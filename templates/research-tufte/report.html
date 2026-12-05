@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--muted:#494640;--paper:#fffff8;--rule:#aaa69b;--accent:#932c24;--serif:"EB Garamond",Palatino,"Palatino Linotype",Georgia,serif;--mono:"Monaspace Argon",ui-monospace,Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:18px/1.53 var(--serif)}
+body{margin:0}
+main{width:min(100%,68rem);margin-inline:auto;padding:clamp(1.25rem,5vw,4rem) clamp(1.1rem,6vw,4.2rem) 4rem}
+header,.reading{max-width:37rem}
+.edition,.status{font:0.65rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.edition{text-transform:uppercase;letter-spacing:.14em}
+h1,h2,h3{font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.25vw,4.2rem);letter-spacing:-.045em;margin:.32em 0 .44em}
+h2{font-size:1.85rem;font-variant:small-caps;margin-bottom:.3em}
+h3{font-size:1.38rem;margin:.05em 0 .2em}
+p{margin:0;overflow-wrap:anywhere}
+p+p{margin-top:.55em}
+.intro{font-size:1.02rem}
+.lede{font-size:1.16rem;font-style:italic}
+section{margin-top:2rem}
+.shortlist{border-top:1px solid var(--rule);padding-top:.8rem}
+.result{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;padding-block:.72rem}
+.result+.result{border-top:1px solid var(--rule)}
+.metric{font-variant-numeric:tabular-nums}
+.refs{white-space:nowrap;font:.70em var(--mono);vertical-align:super}
+.sidenote{border-inline-start:1px solid var(--rule);padding-inline-start:1rem;margin-top:.36rem;font:.81rem/1.45 var(--serif);color:var(--muted)}
+.sidenote b{font:inherit;font-weight:bold;color:var(--ink)}
+.sidenote a{display:inline}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
+.refs a{color:var(--accent);text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ol{font-size:.84rem;margin:0;padding-left:1.5rem}
+li{overflow-wrap:anywhere}
+li+li{margin-top:.32rem}
+.source-url{display:block;color:var(--muted);font:0.75em/1.5 var(--mono)}
+@media(max-width:720px){
+  .result{grid-template-columns:1fr;gap:.45rem}
+  .sidenote{margin-top:0;margin-inline-start:.35rem}
+}
+@media screen{
+  li[id^="src-"]{scroll-margin-block-start:2rem}
+  li[id^="src-"]:target{background:#eeeae0;outline:4px solid #eeeae0}
+}
+@page{size:A4;margin:13mm 16mm}
+@media print{
+  :root{--ink:#111;--paper:#fff;--muted:#333;--accent:#222}
+  html{font-size:11pt;line-height:1.34}
+  main{width:auto;margin:0;padding:0}
+  h1{font-size:34pt;margin-block:5pt 10pt}
+  h2{font-size:19pt}
+  h3{font-size:15pt}
+  h1,h2,h3{break-after:avoid}
+  section{margin-top:13pt}
+  .shortlist{padding-top:5pt}
+  .result{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12pt;padding-block:6pt;break-inside:avoid}
+  .sidenote{margin:.28rem 0 0;padding-inline-start:7pt;font-size:9pt}
+  li{break-inside:avoid}
+  .reading,header{max-width:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="edition">Research brief · ${edition}</p>
+<h1>${title}</h1>
+<div class="intro"><p><b>The task.</b> ${question}</p><p><b>Scope.</b> ${scope}</p></div>
+</header>
+<section class="reading" aria-labelledby="recommendation">
+<h2 id="recommendation">Recommendation</h2>
+<p class="lede">${decision}</p>
+</section>
+<section class="shortlist" aria-labelledby="shortlist">
+<h2 id="shortlist">Shortlist</h2>
+${results}
+</section>
+<section class="reading" aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ol>${sources}</ol>
+</section>
+</main>
+</body>
+</html>

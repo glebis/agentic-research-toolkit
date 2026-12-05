@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+examples/citation-review/evidence-review/items.json
+examples/citation-review/evidence-review/evidence-review.html
+
+/preview/
+.claude/settings.local.json

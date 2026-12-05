@@ -1,0 +1,111 @@
+{
+  "checked_at": "2026-12-05T15:34:18.048060+00:00",
+  "runs": [
+    {
+      "provider": "HN",
+      "query": "deep research citations",
+      "url": "https://hn.algolia.com/api/v1/search?query=deep+research+citations&tags=comment&hitsPerPage=5&numericFilters=created_at_i%3E%3D1793923200%2Ccreated_at_i%3C1796515200",
+      "count": 3,
+      "status": "ok",
+      "items": [
+        {
+          "url": "https://news.ycombinator.com/item?id=50717476",
+          "title": "Ask HN: Who wants to be hired? (December 2026)",
+          "created_at": "2026-12-01T16:57:49Z"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50716648",
+          "title": "Ask HN: Who wants to be hired? (December 2026)",
+          "created_at": "2026-12-01T16:03:13Z"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50573641",
+          "title": "\"I can tell you wrote this yourself\"",
+          "created_at": "2026-11-20T12:12:32Z"
+        }
+      ],
+      "elapsed_ms": 753
+    },
+    {
+      "provider": "HN",
+      "query": "AI citation verification",
+      "url": "https://hn.algolia.com/api/v1/search?query=AI+citation+verification&tags=story&hitsPerPage=5&numericFilters=created_at_i%3E%3D1793923200%2Ccreated_at_i%3C1796515200",
+      "count": 0,
+      "status": "ok",
+      "items": [],
+      "elapsed_ms": 421
+    },
+    {
+      "provider": "GitHub",
+      "query": "\"AI research\" \"citations\" is:issue created:2026-11-06..2026-12-05",
+      "url": "https://api.github.com/search/issues?q=%22AI+research%22+%22citations%22+is%3Aissue+created%3A2026-11-06..2026-12-05&per_page=5",
+      "count": 763,
+      "incomplete": false,
+      "status": "ok",
+      "items": [
+        {
+          "url": "https://github.com/TYF009/MCM-2025-Problem-E-Meritorious-Winner/issues/5",
+          "title": "M5 · Add constrained AI research extensions with citations",
+          "created_at": "2026-11-15T14:33:17Z"
+        },
+        {
+          "url": "https://github.com/avinash2you/jspdigitalteam/issues/48",
+          "title": "[Epic] AI Research Assistant with Pinpoint Page/Bounding-Box Citations & Hard Refusal",
+          "created_at": "2026-11-21T09:01:23Z"
+        },
+        {
+          "url": "https://github.com/JennyJoshua/AI-Workforce-Laboratory/issues/2",
+          "title": "Build AI Research Factory — GitHub Actions + pluggable AI models",
+          "created_at": "2026-12-02T04:35:20Z"
+        },
+        {
+          "url": "https://github.com/nova-izuki/izuki/issues/227",
+          "title": "Follow-up: deeper cross-AI research (after 1.0.232)",
+          "created_at": "2026-12-03T03:51:44Z"
+        },
+        {
+          "url": "https://github.com/EgoShiftLabs/Watchtower-AI/issues/5",
+          "title": "Sprint 3: Source-backed AI research assistant and weekly decision brief",
+          "created_at": "2026-11-17T14:08:22Z"
+        }
+      ],
+      "elapsed_ms": 782
+    },
+    {
+      "provider": "GitHub",
+      "query": "\"citation verification\" \"research\" is:issue created:2026-11-06..2026-12-05",
+      "url": "https://api.github.com/search/issues?q=%22citation+verification%22+%22research%22+is%3Aissue+created%3A2026-11-06..2026-12-05&per_page=5",
+      "count": 515,
+      "incomplete": false,
+      "status": "ok",
+      "items": [
+        {
+          "url": "https://github.com/mattyplo/provision-project/issues/39",
+          "title": "Spike: automated claim-to-source citation verification pipeline",
+          "created_at": "2026-11-22T09:14:18Z"
+        },
+        {
+          "url": "https://github.com/hemanthkumar1012/AI-Research-Agent/issues/1",
+          "title": "Contributor collaboration: expand citation-verification regression coverage",
+          "created_at": "2026-11-15T10:10:03Z"
+        },
+        {
+          "url": "https://github.com/pratikimr6-source/Pratikimr/issues/63",
+          "title": "LLM Grounding and Citation Verification Software Market: AI Accuracy Drives Demand for Evidence-Based Answers",
+          "created_at": "2026-12-01T06:45:16Z"
+        },
+        {
+          "url": "https://github.com/r-a-elu-architecture/RSOS-Multimodal-Cue-Framework/issues/4",
+          "title": "Discoverability: GitHub topics, optional Pages launch, external citation verification",
+          "created_at": "2026-11-11T17:05:17Z"
+        },
+        {
+          "url": "https://github.com/phosphene/refverify/issues/6",
+          "title": "feat(schemas): establish RO-Crate and JSON-LD serialization standards for citation verification",
+          "created_at": "2026-11-10T16:39:48Z"
+        }
+      ],
+      "elapsed_ms": 543
+    }
+  ]
+}

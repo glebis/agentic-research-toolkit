@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "question": "Which title should a bibliography use for DOI 10.1145/1327452.1327492, and what should it do with the alternate title?",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://api.crossref.org/works/10.1145/1327452.1327492",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S2",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1145/1327452.1327492",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S3",
+      "url": "https://doi.org/10.1145/1327452.1327492",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "browser"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "The publisher displays the title MapReduce for this DOI.",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "S3",
+          "locator": "ACM article heading",
+          "value": "MapReduce"
+        },
+        {
+          "source_id": "S1",
+          "locator": "message.title[0]",
+          "value": "MapReduce"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "OpenAlex returns a longer display title for the same DOI.",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "S2",
+          "locator": "doi and display_name",
+          "value": "10.1145/1327452.1327492 | MapReduce: simplified data processing on large clusters"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "Use MapReduce for the current publisher-facing citation and preserve the OpenAlex title as a search alias.",
+      "status": "inference",
+      "evidence": [
+        {
+          "source_id": "S3",
+          "locator": "ACM article heading",
+          "value": "MapReduce"
+        },
+        {
+          "source_id": "S2",
+          "locator": "display_name",
+          "value": "MapReduce: simplified data processing on large clusters"
+        }
+      ],
+      "note": "The publisher owns the field requested in the brief. The alternate title improves search, but is not a second work or evidence of an error in the original print title."
+    }
+  ],
+  "decision_claim_ids": [
+    "C1",
+    "C2",
+    "C3"
+  ]
+}

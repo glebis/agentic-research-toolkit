@@ -1,0 +1,10 @@
+{
+  "order": ["C3", "C2", "C5", "C4", "C1"],
+  "copy": {
+    "C3": {"short": "Start with GitHub next time"},
+    "C2": {"short": "One worked audit: 27 links, 24 distinct URLs", "note": "The issue links an actual audit; the later merged record corroborates the count. It does not show the proposed automation shipped."},
+    "C5": {"short": "The later closeout did not certify earlier results", "note": "The underlying source responses were not retained for inspection. The earlier retrieval breakdown and fresh claim confirmations are not independently verified."},
+    "C4": {"short": "Does the Reddit lead fit the date window?"},
+    "C1": {"short": "The two HN queries found three and zero hits", "note": "None of the three retrieved candidates qualified. This is a result for these two queries, not a finding about Hacker News as a whole."}
+  }
+}

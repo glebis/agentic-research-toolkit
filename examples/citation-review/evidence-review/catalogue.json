@@ -1,0 +1,101 @@
+{
+  "language": "en",
+  "locale": "en-GB",
+  "pageTitle": "Finding real citation audits of AI research",
+  "title": {
+    "lead": "Where can we find real",
+    "accent": "citation audits of AI research?"
+  },
+  "dek": "**The task:** find recent firsthand examples of people checking citations in AI-generated research, without using Reddit’s API. The pilot covered 6 November to 5 December 2026 (UTC). An example counted only if the original had a verifiable date and described a check someone actually performed. **Result:** GitHub yielded one worked audit. For the next run, start there and use public discussions for leads.",
+  "description": "A bounded search for firsthand examples of people checking citations in AI-generated research, without Reddit API access.",
+  "noun": {
+    "one": "claim",
+    "many": "claims"
+  },
+  "storageKey": "citation-evidence-review-20261205",
+  "fields": {
+    "name": "name",
+    "short": "short",
+    "subtitle": "claimId",
+    "url": "url",
+    "sources": "sources"
+  },
+  "images": false,
+  "search": [
+    "name",
+    "short",
+    "note",
+    "sources",
+    "claimId"
+  ],
+  "verification": {
+    "values": [
+      [
+        "supported",
+        "Supported",
+        "ok"
+      ],
+      [
+        "inference",
+        "Inference",
+        "warn"
+      ],
+      [
+        "conflicting",
+        "Conflicting",
+        "alert"
+      ],
+      [
+        "unverified",
+        "Open question",
+        "warn"
+      ]
+    ]
+  },
+  "sorts": [
+    {
+      "key": "review",
+      "label": "Decision first",
+      "field": "order",
+      "better": "low"
+    }
+  ],
+  "defaultSort": "review",
+  "card": [
+    {
+      "label": "Why it matters",
+      "field": "note"
+    }
+  ],
+  "table": [
+    {
+      "label": "Reviewer’s note",
+      "show": [
+        {
+          "field": "note"
+        }
+      ]
+    }
+  ],
+  "detail": {
+    "subtitle": [
+      "claimId"
+    ],
+    "fields": [
+      {
+        "label": "Reviewer’s note",
+        "field": "note"
+      },
+      {
+        "label": "What to inspect",
+        "field": "locators"
+      }
+    ]
+  },
+  "strings": {
+    "nameColumn": "Claim",
+    "source": "Open first source",
+    "criteria": "Scope and method",
+    "searchPlaceholder": "Search claims, notes, or source IDs"
+  }
+}

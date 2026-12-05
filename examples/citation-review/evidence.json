@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "question": "How can an agent find recent firsthand examples of citation-review workflows without Reddit API access?",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://hn.algolia.com/api/v1/search?query=deep+research+citations&tags=comment&hitsPerPage=5&numericFilters=created_at_i%3E%3D1793923200%2Ccreated_at_i%3C1796515200",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S2",
+      "url": "https://hn.algolia.com/api/v1/search?query=AI+citation+verification&tags=story&hitsPerPage=5&numericFilters=created_at_i%3E%3D1793923200%2Ccreated_at_i%3C1796515200",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S3",
+      "url": "https://api.github.com/search/issues?q=%22AI+research%22+%22citations%22+is%3Aissue+created%3A2026-11-06..2026-12-05&per_page=5",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S4",
+      "url": "https://api.github.com/search/issues?q=%22citation+verification%22+%22research%22+is%3Aissue+created%3A2026-11-06..2026-12-05&per_page=5",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S5",
+      "url": "https://github.com/mattyplo/provision-project/issues/39",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "browser"
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/mattyplo/provision-project/blob/research/eitc-comparison-initial-audit-20261116/research/provisions/earned-income-tax-credit/outbound-citation-inventory-final.md",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "browser"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.reddit.com/r/AIToolTalks/comments/1y4i4bt/how_are_you_evaluating_the_reliability_of/",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "browser"
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/mattyplo/provision-project/blob/dacfd5fa6233358ffdf14f908265cce0b56537ef/research/provisions/earned-income-tax-credit/provision-record-draft.md",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/mattyplo/provision-project/blob/b608b87aba4d95f74d13e9ba75ddb8ad488255f6/research/provisions/earned-income-tax-credit/closeout-20261128.md",
+      "checked_on": "2026-12-05",
+      "status": "read",
+      "route": "api"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "The two HN pilot queries returned three and zero hits, respectively.",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "locator": "nbHits",
+          "value": "3"
+        },
+        {
+          "source_id": "S2",
+          "locator": "nbHits",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "statement": "A November 22 issue documents an audit of 27 citation occurrences across 24 distinct URLs and links the audit artifact.",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "S5",
+          "locator": "Opened date and Problem section",
+          "value": "November 22, 2026; 27 citation occurrences / 24 distinct URLs"
+        },
+        {
+          "source_id": "S6",
+          "locator": "Outbound citation inventory",
+          "value": "Audit artifact referenced in the issue"
+        },
+        {
+          "source_id": "S8",
+          "locator": "Inline external URLs in merged draft Markdown, excluding same-repo links",
+          "value": "27 occurrences and 24 distinct URLs; nested footnote labels included"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "statement": "For the next run, look for artifacts in GitHub and use discussion search for leads.",
+      "status": "inference",
+      "note": "This recommendation follows from one successful retrieval, not from a benchmark of providers or a representative sample.",
+      "evidence": [
+        {
+          "source_id": "S5",
+          "locator": "Problem section",
+          "value": "Reports evidence failures from a completed audit"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "statement": "The Reddit example was posted within the exact UTC research window.",
+      "status": "unverified",
+      "note": "The original showed relative dates; exact post and comment timestamps were not independently verified.",
+      "evidence": []
+    },
+    {
+      "id": "C5",
+      "statement": "The November 28 closeout did not certify the earlier retrieval breakdown or fresh claim confirmations.",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "S9",
+          "locator": "Paragraph on inspectable source responses",
+          "value": "Specific access and extraction classifications were not backed by retained, inspectable responses."
+        }
+      ]
+    }
+  ],
+  "decision_claim_ids": [
+    "C1",
+    "C2",
+    "C3"
+  ]
+}

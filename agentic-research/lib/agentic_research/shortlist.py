@@ -1,0 +1,138 @@
+"""Shortlist: criteria and candidates whose every observation cites a ledger claim.
+
+A shortlist holds no sources of its own. `ledger` is a path relative to the
+shortlist file (or an embedded ledger object), and it is validated first.
+"""
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from . import gates, ledger
+
+ID = re.compile(r"[a-z0-9][a-z0-9_-]*")
+SCHEMA = "agentic-research/shortlist@1"
+
+
+@dataclass
+class Standing:
+    candidate: dict
+    status: str
+    failed: list
+    unknown: list
+    values: dict
+    claim_ids: list = field(default_factory=list)
+
+
+@dataclass
+class Shortlist:
+    data: dict
+    ledger: dict
+    criteria: dict
+    sources: dict
+    claims: dict
+    standings: list
+    warnings: list
+
+    def source_ids(self, standing):
+        """Source IDs cited by a candidate's claims, in first-use order."""
+        out = []
+        for cid in standing.claim_ids:
+            for row in self.claims[cid]["evidence"]:
+                if row["source_id"] not in out:
+                    out.append(row["source_id"])
+        return out
+
+
+def ids(rows, label):
+    out = {}
+    if not isinstance(rows, list) or not rows:
+        raise gates.GateError(f"{label} must be a nonempty list")
+    for row in rows:
+        key = row.get("id") if isinstance(row, dict) else None
+        if not isinstance(key, str) or not ID.fullmatch(key) or key in out:
+            raise gates.GateError(f"{label}: invalid or duplicate ID {key!r}")
+        out[key] = row
+    return out
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def load(path):
+    path = Path(path)
+    return build(read_json(path), base=path.parent)
+
+
+def build(data, base=Path(".")):
+    if data.get("schema") != SCHEMA:
+        raise gates.GateError(f"expected schema {SCHEMA}")
+    for key in ("title", "question", "scope", "date", "decision"):
+        if not ledger.string(data.get(key)):
+            raise gates.GateError(f"{key} is required")
+    if not ledger.iso_date(data["date"]):
+        raise gates.GateError("date must be an ISO date")
+    raw = data.get("ledger")
+    book = raw if isinstance(raw, dict) else read_json(Path(base) / raw)
+    warnings = ledger.validate(book)
+    sources, claims = ledger.index(book)
+    criteria = ids(data.get("criteria"), "criteria")
+    for rule in criteria.values():
+        gates.check_criterion(rule)
+    standings = []
+    for cand in ids(data.get("candidates"), "candidates").values():
+        status, failed, unknown, values = gates.evaluate(cand, criteria, claims)
+        cited = [o["claim"] for o in cand.get("observations", {}).values() if o.get("claim")]
+        standings.append(Standing(cand, status, failed, unknown, values, list(dict.fromkeys(cited))))
+        for key, obs in cand.get("observations", {}).items():
+            if key not in unknown and not mentions(claims[obs["claim"]], values[key]):
+                warnings.append(f"{cand['id']}/{key}: claim {obs['claim']} never states {fmt(values[key])}; check the transcription")
+    return Shortlist(data, book, criteria, sources, claims, standings, warnings)
+
+
+def mentions(claim, value):
+    """Cheap transcription check: does the claim's text or evidence mention the number?"""
+    text = " ".join([claim["statement"], *(f"{r.get('excerpt', '')} {r.get('value', '')}" for r in claim["evidence"])])
+    digits = re.sub(r"[,\s]", "", text)
+    plain = fmt(value).replace(",", "")
+    return isinstance(value, bool) or value in (0, 1) or plain in digits
+
+
+def fmt(value):
+    """Exact, readable numbers: 1000000 -> '1,000,000', 2.5 -> '2.5'. Never scientific."""
+    if isinstance(value, bool) or value is None:
+        return str(value)
+    if float(value).is_integer():
+        return f"{int(value):,}"
+    return f"{value:,.6f}".rstrip("0").rstrip(".")
+
+
+def show(value, rule):
+    if value is None:
+        return "Unverified"
+    if rule.get("unit") == "boolean":
+        return "Yes" if value == 1 else "No"
+    return f"{fmt(value)} {rule.get('unit', '')}".strip()
+
+
+def limit_text(rule):
+    unit = "" if rule.get("unit") == "boolean" else f" {rule.get('unit', '')}".rstrip()
+    if rule.get("unit") == "boolean":
+        return "required" if rule.get("min") == 1 else "must be absent"
+    if "min" in rule and "max" in rule:
+        return f"between {fmt(rule['min'])} and {fmt(rule['max'])}{unit}"
+    return f"at least {fmt(rule['min'])}{unit}" if "min" in rule else f"at most {fmt(rule['max'])}{unit}"
+
+
+def summary(sl):
+    """JSON-ready gate result."""
+    return {
+        "title": sl.data["title"],
+        "candidates": [
+            {"id": s.candidate["id"], "name": s.candidate["name"], "status": s.status,
+             "failed": s.failed, "unknown": s.unknown, "values": s.values, "claims": s.claim_ids}
+            for s in sl.standings
+        ],
+        "warnings": sl.warnings,
+    }

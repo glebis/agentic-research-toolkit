@@ -4,8 +4,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
-examples/citation-review/evidence-review/items.json
-examples/citation-review/evidence-review/evidence-review.html
+agentic-research/examples/citation-review/evidence-review/items.json
+agentic-research/examples/citation-review/evidence-review/evidence-review.html
 
 /preview/
 .claude/settings.local.json

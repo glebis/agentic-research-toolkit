@@ -1,10 +1,50 @@
 # Agentic Research
 
-> A Claude Code plugin for research an agent can be held to. A search result is a lead, not evidence; a working citation link is not proof of the attached statement. Unknown values never pass as failures or zeros. A Deep Research report is a set of leads until its citations are checked.
+> A Claude Code plugin for the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript). It checks the quotes a decision rests on against the pages they cite, says which quotes are not on the page, and keeps anything unchecked visibly pending. A link that opens is not a source that agrees.
 
 Plugin `agentic-research`, marketplace `agentic-research-toolkit`, version 0.1.0, MIT licence.
 Source: https://github.com/glebis/agentic-research-toolkit
 Site: https://research.salient.community/
+
+## Who it is for
+
+Research leads and analysts, for example in consultancies, who already work with Claude and put their name on AI-assisted reports. Use it when a Deep Research report or shortlist is about to leave your hands.
+
+## The problem (measured, with sources)
+
+- "even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy"; fact-check accuracy fell about 42% as tool calls rose from 2 to 150. Onweller et al. (PwC), May 2026: https://arxiv.org/abs/2605.06635
+- "citation accuracy ranging from 40--80% across systems". DeepTRACE: https://www.alphaxiv.org/abs/2509.04499
+- "Claude, ChatGPT, and Perplexity all surface hallucinations from EY's flawed report". GPTZero: https://gptzero.me/investigations/ey
+- Deloitte Australia repaid the final A$97,587 instalment of a government report with invented citations; the department's secretary: "should not be receiving work that has glaring errors in footnotes and sources". https://www.replyintelligencegroup.co.uk/insights/deloitte-ai-report-refund-invented-citations
+- "Managers skim the final version and assume somebody else checked the sources properly". https://lawyer-monthly.com/2026/05/ey-ai-report-fake-citations/
+
+## How it works
+
+1. Ask (skill evidence-first-research): answer a question or map a landscape with a report plus an evidence ledger, a JSON file listing every page read and the excerpt each claim rests on. Chooses a route: search API, domain API, browser, Deep Research or firsthand accounts. Commands: ar check, ar authority.
+2. Read and cite (skill shortlist): choose among options under hard limits (gates). Each value cites a page that was read. Limits are inclusive. Only a claim marked supported can pass or fail a gate; missing, inferred, conflicting or unverified values leave the candidate pending; a breach shown by the source excludes; eligible means eligible for a trial, not chosen. Commands: ar gate, ar report, ar catalogue shortlist, ar vault shortlist.
+3. Check (skill verify-report): import a Deep Research run (ChatGPT, Gemini, OpenAI API, Markdown), fetch cited originals via Firecrawl, locate quotes mechanically (quote-located, quote-weak, quote-missing, no-quote), record verdicts attributed to agent:<id> or human:<id>, write a review page with ar run report, export a ledger; extract checkable claims from reports that cite nothing; compare a refresh with ar diff (an unreadable source is a recheck, not a reversal). Commands: ar run import|fetch|locate|judge|status|report|to-ledger, ar claims, ar diff.
+
+## Five separate checks
+
+1. The source exists (page fetched): mechanical.
+2. The words are on it (quote found on the page): mechanical.
+3. It supports the claim: judged, by an agent or a person, and each verdict names who.
+4. The source is reliable: labelled by authority (owner, independent, aggregator, community, unknown).
+5. The search covered the field: not checked.
+
+A found quote proves the words exist on the page, not that the page supports the claim. Output never says "verified"; it says which check was done: quote found on the page, judged by an agent, or confirmed by a person.
+
+Other citation checkers exist, some for scientific literature. This one works on the open web, keeps unconfirmed values pending inside a decision, and reruns checks with a diff when sources change.
+
+## Outputs
+
+- Run review (ar run report): every citation in a Deep Research run with its quote check and verdict, failures first. Example: a real Gemini Deep Research report, 235 citations, 11 quotes found, 0 not found, 14 waiting for their pages, 210 with no quote. https://research.salient.community/examples/run-review.html
+- Swiss and Tufte reports (ar report --style swiss|tufte), opening with an evidence check strip, e.g. "6 claims cited, 6 supported; 0 of 2 deciding claims confirmed by a person". ar report --review-url links the strip to a review page.
+- Filterable catalogue (ar catalogue), Open Knowledge Format vault notes (ar vault).
+
+## Evidence ledger
+
+A JSON file with sources (url, checked_on, status read|blocked|missing, route browser|api|imported, optional authority owner|independent|aggregator|community|unknown, origin), claims (status supported|inference|conflicting|unverified; evidence rows with source, locator and excerpt or value; note; reviewed_by) and decision_claim_ids (the deciding claims).
 
 ## Install
 
@@ -17,28 +57,13 @@ Command line only (standard-library Python 3.9+, no install step):
 
     git clone https://github.com/glebis/agentic-research-toolkit && cd agentic-research-toolkit && agentic-research/scripts/ar --help
 
-## Skills
-
-- evidence-first-research: answer a question or map a landscape with a report plus an evidence ledger. Chooses a route: search API, domain API, browser, Deep Research or firsthand accounts. Commands: ar check, ar authority.
-- shortlist: choose among options under hard constraints. Limits are inclusive. Only a claim marked supported can pass or fail a gate; missing, inferred, conflicting or unverified values leave the candidate pending; a verified breach excludes; eligible means eligible for a trial, not chosen. Commands: ar gate, ar report, ar catalogue shortlist, ar vault shortlist.
-- verify-report: import a Deep Research run (ChatGPT, Gemini, OpenAI API, Markdown), fetch cited originals via Firecrawl, locate quotes mechanically (quote-located, quote-weak, quote-missing, no-quote), record verdicts attributed to agent:<id> or human:<id>, export a ledger; extract checkable claims from uncited reports; compare a refresh with ar diff (an unreadable source is a recheck, not a reversal). Commands: ar run import|fetch|locate|judge|status|to-ledger, ar claims, ar diff.
-
-## Evidence ledger
-
-A JSON file with sources (url, checked_on, status read|blocked|missing, route browser|api|imported, optional authority owner|independent|aggregator|community|unknown, origin), claims (status supported|inference|conflicting|unverified; evidence rows with source, locator and excerpt or value; note; reviewed_by) and decision_claim_ids.
-
-## Command line
-
-One CLI, `ar`, standard-library Python 3.9+. Only `ar run fetch` uses the network.
-
-## Outputs
-
-Swiss report, Tufte report, filterable catalogue, Open Knowledge Format vault notes.
+One CLI, `ar`. Only `ar run fetch` uses the network.
 
 ## Proofs
 
+- Offline: 20 of 20 steps through the real CLI with no network and no API keys: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md
+- Live refresh of the search-API pilot, 6 December 2026: Tavily and Exa eligible, Firecrawl excluded (500 < 1,000 searches a month); decision not affected: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md
 - Comparison with the weighted elimination generator: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/comparison.md
-- Offline proofs, 20 of 20 steps through the real CLI with no network and no API keys: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md
-- Live refresh of the search-API pilot, 6 December 2026: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md
+- 89 unit tests in agentic-research/tests.
 
 Author: Gleb Kalinin, https://glebkalinin.com

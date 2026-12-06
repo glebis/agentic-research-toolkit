@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e8">
-  <title>Agentic Research — research an agent can be held to</title>
-  <meta name="description" content="A Claude Code plugin for evidence-first research: every claim cites a source that was read, unknown values stay unknown, and Deep Research citations are checked against their originals.">
+  <title>Agentic Research — check an AI research report before it leaves</title>
+  <meta name="description" content="A Claude Code plugin for the person who signs off an AI-assisted report: it checks the quotes a decision rests on against the pages they cite, and keeps anything unchecked visibly pending.">
   <meta name="author" content="Gleb Kalinin">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://research.salient.community/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Agentic Research">
   <meta property="og:url" content="https://research.salient.community/">
-  <meta property="og:title" content="Agentic Research — research an agent can be held to">
-  <meta property="og:description" content="A Claude Code plugin for evidence-first research: a search result is a lead, not evidence.">
+  <meta property="og:title" content="Agentic Research — a link that opens is not a source that agrees">
+  <meta property="og:description" content="Check the quotes in an AI-assisted report against the pages they cite, and keep anything unchecked visibly pending. A Claude Code plugin.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Agentic Research summary for language models">
   <link rel="preload" href="assets/fonts/manrope-300.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
     "url": "https://research.salient.community/",
     "codeRepository": "https://github.com/glebis/agentic-research-toolkit",
     "author": { "@type": "Person", "name": "Gleb Kalinin", "url": "https://glebkalinin.com" },
-    "description": "Claude Code plugin with three skills (evidence-first-research, shortlist, verify-report) and one stdlib-only Python CLI, ar."
+    "description": "Claude Code plugin that checks the quotes in an AI-assisted research report against the pages they cite and keeps unchecked values pending. Three skills (evidence-first-research, shortlist, verify-report) and one stdlib-only Python CLI, ar."
   }
   </script>
 </head>
@@ -40,10 +40,11 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Agentic Research, top of page"><span class="brand-mark" aria-hidden="true"></span>Agentic Research</a>
       <nav class="nav" aria-label="Sections">
-        <a class="nav-secondary" href="#skills">Skills</a>
-        <a class="nav-secondary" href="#ledger">Ledger</a>
-        <a class="nav-secondary" href="#outputs">Outputs</a>
+        <a href="#problem">Problem</a>
+        <a href="#how">How it works</a>
+        <a href="#outputs">Output</a>
         <a href="#proofs">Proofs</a>
+        <a href="#reference">Reference</a>
         <a href="https://github.com/glebis/agentic-research-toolkit">GitHub</a>
       </nav>
     </div>
@@ -52,149 +53,305 @@
   <main id="main">
 
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap grid">
-        <h1 class="display" id="hero-title">Research an agent can be <em class="voice">held&nbsp;to</em></h1>
+      <div class="wrap grid hero-grid">
         <div class="hero-copy lg-1-5">
-          <p class="lede">A search result is a lead, not evidence. Agentic Research is a Claude Code plugin that makes your agent keep the two apart: each claim cites a source it read, each unknown stays unknown, and a Deep Research report stays a set of leads until its citations are checked.</p>
-          <p class="muted">Three skills and one command line, <code>ar</code>. Plain Python 3.9+, standard library only. Only <code>ar run fetch</code> touches the network.</p>
+          <h1 class="display" id="hero-title">A link that opens is not a source that <em class="voice">agrees</em></h1>
+          <p class="lede">For the person who signs off an AI-assisted report. Agentic Research is a Claude Code plugin that checks the quotes your decision rests on against the pages they cite, and keeps anything unchecked visibly pending.</p>
+          <p class="audience">Built for research leads and analysts who already work with Claude.</p>
         </div>
 
-        <div class="lg-6-12">
-          <div class="console" aria-labelledby="install-title">
-            <h2 class="sr-only" id="install-title">Install</h2>
-            <div class="tabs" role="tablist" aria-label="Choose how to install">
-              <button class="tab" type="button" role="tab" id="tab-claude" aria-selected="true" aria-controls="panel-claude">Claude Code</button>
-              <button class="tab" type="button" role="tab" id="tab-agent" aria-selected="false" aria-controls="panel-agent" tabindex="-1">Give this to an agent</button>
-              <button class="tab" type="button" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">CLI only</button>
-            </div>
-
-            <div class="tab-panel" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude">
-              <p class="panel-label">Claude Code</p>
-              <button class="install-command" type="button" data-copy="claude plugin marketplace add glebis/agentic-research-toolkit" aria-label="Copy: claude plugin marketplace add glebis/agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">marketplace</span> <span class="t">add</span> <span class="t">glebis/agentic-research-toolkit</span></span></button>
-              <button class="install-command" type="button" data-copy="claude plugin install agentic-research@agentic-research-toolkit" aria-label="Copy: claude plugin install agentic-research@agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">install</span> <span class="t">agentic-research@agentic-research-toolkit</span></span></button>
-              <p class="install-help">Add the marketplace, then install the plugin. The three skills and <code>ar</code> come with it</p>
-            </div>
-
-            <div class="tab-panel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
-              <p class="panel-label">Give this to an agent</p>
-              <button class="install-command is-prose" type="button" data-copy="Add the Claude Code plugin marketplace glebis/agentic-research-toolkit (claude plugin marketplace add glebis/agentic-research-toolkit), then install the plugin agentic-research@agentic-research-toolkit (claude plugin install agentic-research@agentic-research-toolkit). After that, use the evidence-first-research skill for my next research question: answer it with a report plus an evidence ledger." aria-label="Copy the instruction for an agent"><span class="cmd">Add the Claude Code plugin marketplace glebis/agentic-research-toolkit, then install the plugin agentic-research@agentic-research-toolkit. After that, use the evidence-first-research skill for my next research question: answer it with a report plus an evidence ledger.</span></button>
-              <p class="install-help">Paste it into Claude Code. The copied text includes both commands</p>
-            </div>
-
-            <div class="tab-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" hidden>
-              <p class="panel-label">CLI only</p>
-              <button class="install-command" type="button" data-copy="git clone https://github.com/glebis/agentic-research-toolkit &amp;&amp; cd agentic-research-toolkit &amp;&amp; agentic-research/scripts/ar --help" aria-label="Copy the clone and help command"><span class="cmd"><span class="t">git</span> <span class="t">clone</span> <span class="t">https://github.com/glebis/agentic-research-toolkit</span> <span class="t">&amp;&amp;</span> <span class="t">cd</span> <span class="t">agentic-research-toolkit</span> <span class="t">&amp;&amp;</span> <span class="t">agentic-research/scripts/ar</span> <span class="t">--help</span></span></button>
-              <p class="install-help">Standard-library Python 3.9+, no install step</p>
-            </div>
-
-            <div class="install-foot">
-              <span>v0.1.0 · MIT · <a href="https://github.com/glebis/agentic-research-toolkit">GitHub ↗</a></span>
-              <span class="copy-status" id="copy-status" aria-hidden="true"></span>
-            </div>
+        <figure class="demo lg-6-12" id="demo" aria-labelledby="demo-caption">
+          <div class="demo-bar">
+            <span class="demo-title">Replay of a real check</span>
+            <button class="demo-toggle" type="button" aria-pressed="false" id="demo-toggle"><span class="demo-toggle-icon" aria-hidden="true"></span><span class="demo-toggle-label">Pause</span></button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-sheet" id="thesis" aria-labelledby="thesis-title">
-      <div class="wrap grid">
-        <div class="section-head lg-1-8">
-          <h2 class="h2" id="thesis-title">A lead is not <em class="voice">evidence</em></h2>
-          <p class="lede muted">Agents search fast and cite confidently. The plugin keeps what was found apart from what was read and checked, so you can hold the answer to account.</p>
-        </div>
-        <ul class="thesis-list">
-          <li><p class="claim">A search result is a lead, not evidence</p><p class="muted">Evidence is a page that was read, with the excerpt and where in the page it sits.</p></li>
-          <li><p class="claim">A working citation link is not proof of the attached statement</p><p class="muted">The quote has to be found in the original. A link that opens proves only that it opens.</p></li>
-          <li><p class="claim">Unknown values never pass as failures or zeros</p><p class="muted">A missing price is pending, not over budget and not free.</p></li>
-          <li><p class="claim">A Deep Research report is a set of leads until its citations are checked</p><p class="muted">Import the run, fetch what it cites, and record who judged each citation.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band" id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="h2" id="skills-title">Three skills, one for each kind of question</h2>
-        </div>
-        <div class="skills">
-          <article class="skill">
-            <h3>evidence-first-research</h3>
-            <p class="use">Answer a question or map a landscape with a report plus an evidence ledger</p>
-            <ul class="points">
-              <li>Chooses a route: search API, domain API, browser, Deep Research or firsthand accounts</li>
-              <li>Every claim in the report points at a ledger entry and the source behind it</li>
-            </ul>
-            <p class="commands"><span>Commands</span><br>ar check · ar authority</p>
-          </article>
-          <article class="skill">
-            <h3>shortlist</h3>
-            <p class="use">Choose among options under hard constraints</p>
-            <ul class="points">
-              <li>Limits are inclusive: €200 against a €200 ceiling passes</li>
-              <li>Only a claim marked supported can pass or fail a gate</li>
-              <li>Eligible means eligible for a trial, not chosen</li>
-            </ul>
-            <p class="commands"><span>Commands</span><br>ar gate · ar report · ar catalogue shortlist · ar vault shortlist</p>
-          </article>
-          <article class="skill">
-            <h3>verify-report</h3>
-            <p class="use">Check a Deep Research run against the pages it cites</p>
-            <ul class="points">
-              <li>Imports runs from ChatGPT, Gemini, the OpenAI API or Markdown</li>
-              <li>Fetches cited originals through Firecrawl and locates each quote mechanically</li>
-              <li>Extracts checkable claims from reports that cite nothing</li>
-              <li>Compares a refresh with the earlier run</li>
-            </ul>
-            <p class="commands"><span>Commands</span><br>ar run import | fetch | locate | judge | status | to-ledger · ar claims · ar diff</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-ink" id="rules" aria-labelledby="rules-title">
-      <div class="wrap grid">
-        <div class="section-head lg-1-8">
-          <h2 class="h2" id="rules-title">The rules that are fixed</h2>
-          <p class="lede muted">These are not prompts the agent may weigh. The command line enforces them, and the proofs below test them.</p>
-        </div>
-
-        <figure>
-          <div class="gate" role="img" aria-label="How a gate reads an observation. The observation cites a ledger claim. If the claim is supported and within the limit, the candidate is eligible for a trial. If the claim is supported and shows a breach, the candidate is excluded. If the value is missing, inferred, conflicting or unverified, the candidate is pending.">
-            <div class="gate-node"><b>observation</b>cites a claim in the ledger</div>
-            <div class="gate-arrow" aria-hidden="true">→</div>
-            <div class="gate-branches">
-              <div class="gate-branch"><div class="gate-node"><b>supported</b>within the limit, limit included</div><div class="gate-arrow" aria-hidden="true">→</div><div class="gate-node"><b>eligible</b>for a trial, not chosen</div></div>
-              <div class="gate-branch"><div class="gate-node"><b>supported</b>verified breach</div><div class="gate-arrow" aria-hidden="true">→</div><div class="gate-node is-red"><b>excluded</b>out of the shortlist</div></div>
-              <div class="gate-branch"><div class="gate-node"><b>missing · inference · conflicting · unverified</b>no decision either way</div><div class="gate-arrow" aria-hidden="true">→</div><div class="gate-node"><b>pending</b>listed, waiting for evidence</div></div>
+          <div class="demo-stage" role="img" aria-label="Animated replay with real data. A paragraph from a Gemini Deep Research report carries four citations. The commands ar run fetch and ar run locate run. The citations turn into labels: two quotes found on the cited page, one page not fetched yet, one citation with no quote to check. Across the whole run: 11 quotes found, 0 not found, 14 waiting for their pages, 210 citations with no quote. Then a search-API shortlist: Tavily and Exa eligible for a trial, Firecrawl excluded because 500 is less than 1,000 searches a month, and the default choice pending until a relevance test runs. It ends on the evidence check: 0 of 2 deciding claims confirmed by a person.">
+            <div class="demo-doc">
+              <p class="demo-label">Gemini Deep Research report, run R-20261206-03</p>
+              <p class="demo-text">… Analysts are frustrated by deceptive citation polish: <q>A citation can point at a real, relevant, respectable source and still misrepresent what that source says</q> <span class="cite is-found" data-at="5600"><span class="cite-id">C-014</span><span class="cite-badge">Quote found</span></span> and by Deep Research that stops <q>when it’s found a good enough answer</q> <span class="cite is-wait" data-at="6200"><span class="cite-id">C-028</span><span class="cite-badge">Not fetched yet</span></span>. The most common habit is manual spot-checking <span class="cite is-none" data-at="6800"><span class="cite-id">C-033</span><span class="cite-badge">No quote to check</span></span>. <q>Managers skim the final version and assume somebody else checked the sources properly</q> <span class="cite is-found" data-at="7400"><span class="cite-id">C-003</span><span class="cite-badge">Quote found</span></span> …</p>
+              <p class="demo-tally" data-at="8000"><span>Whole run, 235 citations:</span> <b class="t-found">11 quote found</b> <b class="t-miss">0 quote not found</b> <b class="t-wait">14 not fetched yet</b> <b class="t-none">210 no quote to check</b></p>
             </div>
+            <div class="demo-term">
+              <p><span class="prompt">$</span> <span data-type="ar run fetch R-20261206-03" data-from="2200" data-to="3400">ar run fetch R-20261206-03</span></p>
+              <p><span class="prompt">$</span> <span data-type="ar run locate R-20261206-03" data-from="3700" data-to="4900">ar run locate R-20261206-03</span></p>
+              <p class="out" data-at="5200">- Quote check: no-quote 210, not-checked 14, quote-located 11</p>
+              <p><span class="prompt">$</span> <span data-type="ar gate shortlist.json" data-from="8800" data-to="9800">ar gate shortlist.json</span></p>
+            </div>
+            <div class="demo-list">
+              <p class="demo-label">Search-API shortlist, live refresh 6 Dec 2026 · at least 1,000 searches a month</p>
+              <ul>
+                <li data-at="10200"><span>Tavily</span><span class="v">1,000</span><span class="g g-ok">eligible</span></li>
+                <li data-at="10700"><span>Exa</span><span class="v">≈2,500</span><span class="g g-ok">eligible</span></li>
+                <li data-at="11200"><span>Firecrawl</span><span class="v">500 &lt; 1,000</span><span class="g g-out">excluded</span></li>
+                <li data-at="11700"><span>Default choice</span><span class="v">relevance test not run</span><span class="g g-wait">pending</span></li>
+              </ul>
+            </div>
+            <p class="demo-strip" data-at="12400"><b>Evidence check</b> <span>6 claims cited, 6 supported</span> <span class="strip-open">0 of 2 deciding claims confirmed by a person</span></p>
           </div>
-          <figcaption>What <code>ar gate</code> does with each observation in a shortlist</figcaption>
+          <figcaption id="demo-caption" class="demo-caption">Real data: <a href="examples/run-review.html">the run review</a> and <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md">the live refresh</a>. Quotes shortened with “…”.</figcaption>
         </figure>
 
-        <ul class="rules">
-          <li><h3>Limits are inclusive</h3><p>€200 against a €200 ceiling passes.</p></li>
-          <li><h3>Unknown is never zero</h3><p>Missing, inferred, conflicting or unverified values leave a candidate pending. They never pass and never fail.</p></li>
-          <li><h3>Eligible is not chosen</h3><p>A pass makes a candidate eligible for a trial. The choice is still yours.</p></li>
-          <li><h3>Quotes are located, not assumed</h3><p>Each cited quote is checked against the fetched original: <code>quote-located</code>, <code>quote-weak</code>, <code>quote-missing</code> or <code>no-quote</code>.</p></li>
-          <li><h3>Every verdict has an author</h3><p>Verdicts are attributed to <code>agent:&lt;id&gt;</code> or <code>human:&lt;id&gt;</code>. An unattributed verdict is refused.</p></li>
-          <li><h3>An unreadable source is a recheck</h3><p>When a refresh cannot read a page, <code>ar diff</code> asks for a recheck. It does not report a reversal.</p></li>
-          <li><h3>One command touches the network</h3><p>Only <code>ar run fetch</code> goes online. Everything else reads local files.</p></li>
+        <div class="console lg-1-5" aria-labelledby="install-title">
+          <h2 class="sr-only" id="install-title">Install</h2>
+          <div class="tabs" role="tablist" aria-label="Choose how to install">
+            <button class="tab" type="button" role="tab" id="tab-claude" aria-selected="true" aria-controls="panel-claude">Claude Code</button>
+            <button class="tab" type="button" role="tab" id="tab-agent" aria-selected="false" aria-controls="panel-agent" tabindex="-1">Agent prompt</button>
+            <button class="tab" type="button" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">CLI only</button>
+          </div>
+
+          <div class="tab-panel" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude">
+            <p class="panel-label">Claude Code</p>
+            <button class="install-command" type="button" data-copy="claude plugin marketplace add glebis/agentic-research-toolkit" aria-label="Copy: claude plugin marketplace add glebis/agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">marketplace</span> <span class="t">add</span> <span class="t">glebis/agentic-research-toolkit</span></span></button>
+            <button class="install-command" type="button" data-copy="claude plugin install agentic-research@agentic-research-toolkit" aria-label="Copy: claude plugin install agentic-research@agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">install</span> <span class="t">agentic-research@agentic-research-toolkit</span></span></button>
+          </div>
+
+          <div class="tab-panel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
+            <p class="panel-label">Give this to an agent</p>
+            <button class="install-command is-prose" type="button" data-copy="Add the Claude Code plugin marketplace glebis/agentic-research-toolkit (claude plugin marketplace add glebis/agentic-research-toolkit), then install the plugin agentic-research@agentic-research-toolkit (claude plugin install agentic-research@agentic-research-toolkit). After that, use the verify-report skill on my next Deep Research report: fetch the pages it cites, check each quote against its page, and show me what is still unchecked." aria-label="Copy the instruction for an agent"><span class="cmd">Install the agentic-research plugin from glebis/agentic-research-toolkit, then use the verify-report skill on my next Deep Research report: check each quote against its page and show me what is still unchecked.</span></button>
+          </div>
+
+          <div class="tab-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" hidden>
+            <p class="panel-label">CLI only</p>
+            <button class="install-command" type="button" data-copy="git clone https://github.com/glebis/agentic-research-toolkit &amp;&amp; cd agentic-research-toolkit &amp;&amp; agentic-research/scripts/ar --help" aria-label="Copy the clone and help command"><span class="cmd"><span class="t">git</span> <span class="t">clone</span> <span class="t">https://github.com/glebis/agentic-research-toolkit</span> <span class="t">&amp;&amp;</span> <span class="t">cd</span> <span class="t">agentic-research-toolkit</span> <span class="t">&amp;&amp;</span> <span class="t">agentic-research/scripts/ar</span> <span class="t">--help</span></span></button>
+          </div>
+
+          <div class="install-foot">
+            <span>v0.1.0 · MIT · Python 3.9+, no dependencies · <a href="https://github.com/glebis/agentic-research-toolkit">GitHub ↗</a></span>
+            <span class="copy-status" id="copy-status" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-sheet" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="problem-title">The report looks sourced. <em class="voice">Is it?</em></h2>
+          <p class="lede muted">Deep Research tools now produce links that open. Whether the page says what the report says is a separate question, and the person who signs is the one who answers it.</p>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <p class="card-figure">39–77%</p>
+            <h3 class="h3">Links open, facts don’t hold</h3>
+            <blockquote><p>“even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy”</p></blockquote>
+            <p class="muted small">Fact-check accuracy also fell about 42% as tool calls rose from 2 to 150: more searching, lower accuracy.</p>
+            <p class="source">Onweller et al. (PwC), May 2026 · <a href="https://arxiv.org/abs/2605.06635">arXiv 2605.06635 ↗</a></p>
+          </li>
+          <li class="card">
+            <p class="card-figure">3 models</p>
+            <h3 class="h3">Asking a second model repeats the first</h3>
+            <blockquote><p>“Claude, ChatGPT, and Perplexity all surface hallucinations from EY’s flawed report”</p></blockquote>
+            <p class="muted small">Once a flawed report is on the open web, other models cite it back.</p>
+            <p class="source">GPTZero investigation · <a href="https://gptzero.me/investigations/ey">gptzero.me ↗</a></p>
+          </li>
+          <li class="card">
+            <p class="card-figure">A$97,587</p>
+            <h3 class="h3">The signer pays for it</h3>
+            <blockquote><p>“should not be receiving work that has glaring errors in footnotes and sources”</p></blockquote>
+            <p class="muted small">Deloitte Australia repaid the final instalment of a government report with invented citations. The quote is from the department’s secretary.</p>
+            <p class="source">Reply Intelligence Group · <a href="https://www.replyintelligencegroup.co.uk/insights/deloitte-ai-report-refund-invented-citations">replyintelligencegroup.co.uk ↗</a></p>
+          </li>
+        </ul>
+        <p class="aside muted">Across systems, DeepTRACE measured “citation accuracy ranging from 40--80%” (<a href="https://www.alphaxiv.org/abs/2509.04499">alphaxiv.org ↗</a>). And as Lawyer Monthly put it, “Managers skim the final version and assume somebody else checked the sources properly” (<a href="https://lawyer-monthly.com/2026/05/ey-ai-report-fake-citations/">lawyer-monthly.com ↗</a>).</p>
+      </div>
+    </section>
+
+    <section class="band" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="how-title">How it works</h2>
+          <p class="lede muted">Three steps, one skill each. Claude runs them; a small command line, <code>ar</code>, does the checks that must not depend on judgement.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <p class="step-n">1 · Ask</p>
+            <p class="skill-label">evidence-first-research</p>
+            <p class="step-what">Ask a question. Claude answers with a report and an evidence ledger: a file that lists every page it read and the excerpt each claim rests on.</p>
+            <p class="step-when"><b>When:</b> you owe a client a market map by Friday.</p>
+            <p class="commands">ar check · ar authority</p>
+          </li>
+          <li class="step">
+            <p class="step-n">2 · Read and cite</p>
+            <p class="skill-label">shortlist</p>
+            <p class="step-what">Compare options against hard limits, such as a budget or a volume floor. Each value cites a page that was read; a value nobody could confirm stays pending.</p>
+            <p class="step-when"><b>When:</b> you must shortlist three vendors under a fixed budget.</p>
+            <p class="commands">ar gate · ar report · ar catalogue · ar vault</p>
+          </li>
+          <li class="step">
+            <p class="step-n">3 · Check</p>
+            <p class="skill-label">verify-report</p>
+            <p class="step-what">Import a Deep Research report from ChatGPT, Gemini, the OpenAI API or Markdown. <code>ar</code> fetches the cited pages, looks for each quote on its page and writes a review page, failures first. Rerun it later and see what changed.</p>
+            <p class="step-when"><b>When:</b> a Gemini report is about to go into a client deck.</p>
+            <p class="commands">ar run import · fetch · locate · judge · report · ar claims · ar diff</p>
+          </li>
+        </ol>
+
+        <div class="checks" aria-labelledby="checks-title">
+          <h3 class="h3" id="checks-title">Five separate checks, each named for what it proves</h3>
+          <ol class="checks-list">
+            <li><b>The source exists</b><span>the page was fetched</span><span class="by by-mech">mechanical</span></li>
+            <li><b>The words are on it</b><span>the quote was found on the page</span><span class="by by-mech">mechanical</span></li>
+            <li><b>It supports the claim</b><span>judged, and each verdict names who judged it: an agent or a person</span><span class="by">judged</span></li>
+            <li><b>The source is reliable</b><span>labelled by authority: owner, independent, aggregator, community</span><span class="by">labelled</span></li>
+            <li><b>The search covered the field</b><span>not something a tool can confirm</span><span class="by by-none">not checked</span></li>
+          </ol>
+          <p class="checks-note">A found quote proves the words exist on the page. It does not prove the page supports the claim. The plugin keeps the two apart, and keeps anything unchecked visible as pending instead of letting it pass.</p>
+          <p class="muted small">Other citation checkers exist, some built for scientific papers. This one works on the open web, keeps values that nobody could confirm pending in a decision, and reruns a check with a diff when the sources change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-sheet" id="outputs" aria-labelledby="outputs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="outputs-title">See the output</h2>
+          <p class="lede muted">Generated by <code>ar</code>, not mocked up. The run review checks a real Gemini Deep Research report. The Swiss and Tufte reports render a search-API shortlist and open with an evidence check strip: how many claims are cited and supported, and how many deciding claims a person has confirmed.</p>
+        </div>
+
+        <div class="viewer">
+          <div class="tabs" role="tablist" aria-label="Preview a generated page">
+            <button class="tab" type="button" role="tab" id="tab-review" aria-selected="true" aria-controls="view-review">Run review</button>
+            <button class="tab" type="button" role="tab" id="tab-swiss" aria-selected="false" aria-controls="view-swiss" tabindex="-1">Swiss</button>
+            <button class="tab" type="button" role="tab" id="tab-tufte" aria-selected="false" aria-controls="view-tufte" tabindex="-1">Tufte</button>
+          </div>
+          <div class="tab-panel" id="view-review" role="tabpanel" aria-labelledby="tab-review">
+            <iframe class="frame" title="Run review page generated by ar run report" data-src="examples/run-review.html" loading="lazy"></iframe>
+          </div>
+          <div class="tab-panel" id="view-swiss" role="tabpanel" aria-labelledby="tab-swiss" hidden>
+            <iframe class="frame" title="Swiss report generated by ar report" data-src="examples/swiss.html" loading="lazy"></iframe>
+          </div>
+          <div class="tab-panel" id="view-tufte" role="tabpanel" aria-labelledby="tab-tufte" hidden>
+            <iframe class="frame" title="Tufte report generated by ar report" data-src="examples/tufte.html" loading="lazy"></iframe>
+          </div>
+          <noscript><p class="muted small">Open the pages with the links below.</p></noscript>
+        </div>
+
+        <ul class="outputs">
+          <li class="output"><h3 class="h3">Run review</h3><p>Every citation in a Deep Research run with its quote check and verdict, failures first. 235 citations, 11 quotes found, 14 waiting for their pages. <code>ar run report</code></p><a class="go" href="examples/run-review.html">Open the run review →</a></li>
+          <li class="output"><h3 class="h3">Swiss report</h3><p>Recommendation, shortlist with gate results, sources. <code>ar report --style swiss</code></p><a class="go" href="examples/swiss.html">Open the Swiss report →</a></li>
+          <li class="output"><h3 class="h3">Tufte report</h3><p>The same shortlist as a quiet reading page. <code>ar report --style tufte</code></p><a class="go" href="examples/tufte.html">Open the Tufte report →</a></li>
+          <li class="output"><h3 class="h3">Filterable catalogue</h3><p>Candidates, criteria and claims on one page you can filter. <code>ar catalogue shortlist</code></p><a class="go" href="examples/catalogue.html">Open the catalogue →</a></li>
+          <li class="output"><h3 class="h3">Notes for your vault</h3><p>Typed Markdown notes, one per candidate, criterion, claim and source, in the Open Knowledge Format, with an audit. <code>ar vault shortlist</code></p><a class="go" href="https://github.com/glebis/agentic-research-toolkit/tree/main/agentic-research/examples/search-api-shortlist">See the pilot inputs →</a></li>
         </ul>
       </div>
     </section>
 
-    <section class="band band-sheet" id="ledger" aria-labelledby="ledger-title">
-      <div class="wrap grid">
-        <div class="section-head lg-1-8">
-          <h2 class="h2" id="ledger-title">The evidence ledger</h2>
-          <p class="lede muted">One JSON file behind every report: what was read, what it supports, and which claims the decision rests on.</p>
+    <section class="band" id="proofs" aria-labelledby="proofs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="proofs-title">Proofs you can rerun</h2>
+          <p class="lede muted">Each result comes from a script or a run in the repository, and links to the file that records it.</p>
         </div>
-        <dl class="fields lg-1-5">
-          <div><dt>sources</dt><dd><code>url</code>, <code>checked_on</code>, <code>status</code> (read, blocked or missing), <code>route</code> (browser, api or imported), an optional <code>authority</code> (owner, independent, aggregator, community or unknown) and <code>origin</code></dd></div>
-          <div><dt>claims</dt><dd>A statement with a <code>status</code> (supported, inference, conflicting or unverified), <code>evidence</code> rows that each name a source, a locator and an excerpt or value, a <code>note</code> and <code>reviewed_by</code></dd></div>
-          <div><dt>decision_claim_ids</dt><dd>The claims the decision depends on. When their evidence changes, <code>ar diff</code> lists them for review</dd></div>
-        </dl>
-        <figure class="lg-6-12">
+
+        <div class="stats">
+          <div><p class="figure-big">20 of 20</p><p>offline steps through the real command line behaved as expected, with no network and no API keys. Expected refusals count as passes. <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md">proofs/offline.md ↗</a></p></div>
+          <div><p class="figure-big">Not affected</p><p>Live refresh, 6 December 2026: the pilot re-checked against each provider’s own pricing page. No claim changed status and no candidate moved. <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md">proofs/live-refresh.md ↗</a></p></div>
+          <div><p class="figure-big">89</p><p>unit tests pass in <code>agentic-research/tests</code>, standard-library Python only.</p></div>
+        </div>
+
+        <details class="more" id="proof-live">
+          <summary><span class="sum-title">Live refresh, 6 December 2026</span><span class="sum-line">Three providers, their own pricing pages, and the <code>ar diff</code> output</span></summary>
+          <div class="more-body">
+            <p class="muted">The search-API pilot re-checked against each provider’s own pricing page, scraped through Firecrawl. The gates: no payment card, and at least 1,000 basic search calls a month. The figures were unchanged.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Live refresh results, scrolls sideways">
+              <table class="cli">
+                <thead><tr><th scope="col">Provider</th><th scope="col">Excerpt from the owner’s page</th><th scope="col">Gate result</th></tr></thead>
+                <tbody>
+                  <tr><td>Tavily</td><td>“You get 1,000 free API Credits every month. No credit card required.”</td><td>Eligible (1,000 ≥ 1,000, inclusive)</td></tr>
+                  <tr><td>Exa</td><td>“$10 of free credits per month (about 2,500 Lite searches)”</td><td>Eligible</td></tr>
+                  <tr><td>Firecrawl</td><td>“1,000 credits / month … 500 searches or 1,000 pages scraped”</td><td><span class="bad">Excluded (500 &lt; 1,000)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="json-inline" tabindex="0" aria-label="ar diff output">$ ar diff … --old-shortlist … --new-shortlist …
+{"decision_affected": false, "review": ["exa-monthly-calls", "tavily-monthly-calls"], "rechecks": [], "standings": []}</p>
+            <ul class="notes">
+              <li>No claim changed status and no candidate moved, so the decision was not affected. The two deciding claims went to review because their evidence text improved from paraphrase to verbatim excerpt.</li>
+              <li>The run exposed a false alarm: the first <code>ar diff</code> marked any evidence change on a deciding claim as decision-affecting. It now reserves that for status changes, removals and changes to the list of deciding claims.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="more" id="proof-compare">
+          <summary><span class="sum-title">Against the weighted elimination generator</span><span class="sum-line">Five scenarios: the old tool crashed on one and passed an unconfirmed price on another</span></summary>
+          <div class="more-body">
+            <p class="muted">Seven shaver candidates, device price ceiling €200. The old generator ran end to end as a subprocess; the plugin ran its hard gates on the same values. <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/comparison.md">proofs/comparison.md ↗</a></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways">
+              <table class="compare">
+                <thead><tr><th scope="col">Scenario</th><th scope="col">Change</th><th scope="col">Old: eligible / excluded / missing from both</th><th scope="col">Plugin: eligible / excluded / pending</th></tr></thead>
+                <tbody>
+                  <tr><td>Unchanged dataset</td><td>All 7 prices known</td><td class="num">5 / 2 / 0</td><td class="num">5 / 2 / 0</td></tr>
+                  <tr><td>One price unknown</td><td>Remington X7 Limitless XR1775: price set to null</td><td class="num"><span class="bad">4 / 2 / 1</span></td><td class="num">4 / 2 / 1</td></tr>
+                  <tr><td>Price exactly on the limit</td><td>Braun Series 9 Pro+ 9577cc: price set to 200</td><td class="num">6 / 1 / 0</td><td class="num">6 / 1 / 0</td></tr>
+                  <tr><td>One quality metric missing</td><td>Philips S9000 Prestige SP9840/32: effectiveness removed</td><td class="num"><span class="bad">crashed: KeyError: 'effectiveness'</span></td><td class="num">5 / 2 / 0</td></tr>
+                  <tr><td>Price basis unclear</td><td>Remington X7 Limitless XR1775: price known, tax basis not confirmed</td><td class="num"><span class="bad">5 / 2 / 0</span></td><td class="num">4 / 2 / 1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes">
+              <li>With complete data both apply the ceiling inclusively and agree, including a price exactly on the limit.</li>
+              <li>An unknown price is neither eligible nor excluded in the old generator, which has no group to show it in. The plugin lists it as pending.</li>
+              <li>The old weighted scorer needs every metric and stops with a KeyError. Hard gates read only the gated criterion.</li>
+              <li>The old dataset cannot mark a number as unconfirmed, so a price without a confirmed tax basis counts as eligible. In the plugin it stays pending.</li>
+              <li>The old generator also ranks by weighted score, cost-benefit and Pareto frontier; the plugin deliberately does not rank. The two are not interchangeable.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="more" id="proof-offline">
+          <summary><span class="sum-title">Offline, through the real command line</span><span class="sum-line">Every example rebuilt in a fresh folder with no network and no API keys</span></summary>
+          <div class="more-body">
+            <p class="muted">Every example rebuilt through <code>scripts/ar</code> in a fresh temporary folder. Expected refusals count as passes: the fetch without Firecrawl, the unattributed verdict, the vault that would be overwritten. Regenerate with <code>python3 proofs/run_offline.py</code>. <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md">proofs/offline.md ↗</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band band-sheet" id="reference" aria-labelledby="reference-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="reference-title">Under the hood</h2>
+          <p class="lede muted">For when you want to know exactly what the command line enforces. Each block opens on click.</p>
+        </div>
+
+        <details class="more" id="rules">
+          <summary><span class="sum-title">The fixed rules</span><span class="sum-line">Seven rules the command line enforces, and how a gate reads an observation</span></summary>
+          <div class="more-body more-ink">
+            <p class="muted">These are not prompts the agent may weigh. The command line enforces them, and the proofs test them. A <em>gate</em> is a hard limit in a shortlist, such as a price ceiling; a <em>supported</em> claim is one whose excerpt was read on its source.</p>
+            <figure>
+              <div class="gate" role="img" aria-label="How a gate reads an observation. The observation cites a ledger claim. If the claim is supported and within the limit, the candidate is eligible for a trial. If the claim is supported and shows a breach, the candidate is excluded. If the value is missing, inferred, conflicting or unconfirmed, the candidate is pending.">
+                <div class="gate-node"><b>observation</b>cites a claim in the ledger</div>
+                <div class="gate-arrow" aria-hidden="true">→</div>
+                <div class="gate-branches">
+                  <div class="gate-branch"><div class="gate-node"><b>supported</b>within the limit, limit included</div><div class="gate-arrow" aria-hidden="true">→</div><div class="gate-node"><b>eligible</b>for a trial, not chosen</div></div>
+                  <div class="gate-branch"><div class="gate-node"><b>supported</b>breach shown by the source</div><div class="gate-arrow" aria-hidden="true">→</div><div class="gate-node is-red"><b>excluded</b>out of the shortlist</div></div>
+                  <div class="gate-branch"><div class="gate-node"><b>missing · inference · conflicting · unverified</b>no decision either way</div><div class="gate-arrow" aria-hidden="true">→</div><div class="gate-node"><b>pending</b>listed, waiting for evidence</div></div>
+                </div>
+              </div>
+              <figcaption>What <code>ar gate</code> does with each observation in a shortlist</figcaption>
+            </figure>
+            <ul class="rules">
+              <li><h3>Limits are inclusive</h3><p>€200 against a €200 ceiling passes.</p></li>
+              <li><h3>Unknown is never zero</h3><p>Missing, inferred, conflicting or unconfirmed values leave a candidate pending. They never pass and never fail.</p></li>
+              <li><h3>Eligible is not chosen</h3><p>A pass makes a candidate eligible for a trial. The choice is still yours.</p></li>
+              <li><h3>Quotes are located, not assumed</h3><p>Each cited quote is looked up in the fetched original: <code>quote-located</code>, <code>quote-weak</code>, <code>quote-missing</code> or <code>no-quote</code>.</p></li>
+              <li><h3>Every verdict has an author</h3><p>Verdicts are attributed to <code>agent:&lt;id&gt;</code> or <code>human:&lt;id&gt;</code>. An unattributed verdict is refused.</p></li>
+              <li><h3>An unreadable source is a recheck</h3><p>When a refresh cannot read a page, <code>ar diff</code> asks for a recheck. It does not report a reversal.</p></li>
+              <li><h3>One command touches the network</h3><p>Only <code>ar run fetch</code> goes online. Everything else reads local files.</p></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="more" id="ledger">
+          <summary><span class="sum-title">The evidence ledger</span><span class="sum-line">One JSON file behind every report: what was read, what it supports, what the decision rests on</span></summary>
+          <div class="more-body">
+            <div class="grid">
+              <dl class="fields lg-1-5">
+                <div><dt>sources</dt><dd><code>url</code>, <code>checked_on</code>, <code>status</code> (read, blocked or missing), <code>route</code> (browser, api or imported), an optional <code>authority</code> (owner, independent, aggregator, community or unknown) and <code>origin</code></dd></div>
+                <div><dt>claims</dt><dd>A statement with a <code>status</code> (supported, inference, conflicting or unverified), <code>evidence</code> rows that each name a source, a locator and an excerpt or value, a <code>note</code> and <code>reviewed_by</code></dd></div>
+                <div><dt>decision_claim_ids</dt><dd>The deciding claims: the ones the decision rests on. When their evidence changes, <code>ar diff</code> lists them for review</dd></div>
+              </dl>
+              <figure class="lg-6-12">
 <pre class="json" tabindex="0" aria-label="Excerpt from the live refresh evidence ledger">{
   <span class="k">"sources"</span>: [
     {
@@ -224,139 +381,55 @@
   ],
   <span class="k">"decision_claim_ids"</span>: ["exa-monthly-calls", "tavily-monthly-calls"]
 }</pre>
-          <figcaption>One source and one claim from <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh/evidence.json">proofs/live-refresh/evidence.json</a>, other entries left out. The excerpt is verbatim from the provider’s own pricing page</figcaption>
-          <p class="check-line">$ ar check evidence.json<br>Evidence ledger structure is valid. Source meaning still needs review.</p>
-        </figure>
+                <figcaption>One source and one claim from <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh/evidence.json">proofs/live-refresh/evidence.json</a>, other entries left out. The excerpt is verbatim from the provider’s own pricing page</figcaption>
+                <p class="check-line">$ ar check evidence.json<br>Evidence ledger structure is valid. Source meaning still needs review.</p>
+              </figure>
+            </div>
+          </div>
+        </details>
+
+        <details class="more" id="cli">
+          <summary><span class="sum-title">Command reference, <code>ar</code></span><span class="sum-line">Every command, and the one that goes online</span></summary>
+          <div class="more-body">
+            <p class="muted">Standard-library Python 3.9+. Run <code>ar &lt;command&gt; --help</code> for the arguments.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Command reference, scrolls sideways">
+              <table class="cli">
+                <thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Network</th></tr></thead>
+                <tbody>
+                  <tr><td>ar check</td><td>Check an evidence ledger’s structure</td><td>No</td></tr>
+                  <tr><td>ar authority</td><td>Classify ledger sources by authority</td><td>No</td></tr>
+                  <tr><td>ar gate</td><td>Apply hard gates to a shortlist: eligible, excluded or pending</td><td>No</td></tr>
+                  <tr><td>ar report</td><td>Render a shortlist as standalone HTML, <code>--style swiss</code> or <code>tufte</code>, opening with an evidence check strip</td><td>No</td></tr>
+                  <tr><td>ar report --review-url</td><td>Link the evidence check strip to a review page (https URL or relative path)</td><td>No</td></tr>
+                  <tr><td>ar catalogue</td><td><code>shortlist</code>: a filterable catalogue page; <code>ledger</code>: an evidence-review catalogue</td><td>No</td></tr>
+                  <tr><td>ar vault</td><td><code>init</code>, <code>audit</code>, <code>shortlist</code>: Open Knowledge Format notes, written to a new folder only</td><td>No</td></tr>
+                  <tr><td>ar run import</td><td>Import a Deep Research report as a run folder</td><td>No</td></tr>
+                  <tr><td>ar run fetch</td><td>Retrieve cited URLs through the Firecrawl CLI or API</td><td class="net-yes">Yes</td></tr>
+                  <tr><td>ar run locate</td><td>Mechanical quote check against the fetched originals</td><td>No</td></tr>
+                  <tr><td>ar run judge</td><td>Record a verdict attributed to <code>agent:&lt;id&gt;</code> or <code>human:&lt;id&gt;</code></td><td>No</td></tr>
+                  <tr><td>ar run status</td><td>Counts by status</td><td>No</td></tr>
+                  <tr><td>ar run report</td><td>Review page: every citation with its quote check and verdict, failures first</td><td>No</td></tr>
+                  <tr><td>ar run to-ledger</td><td>Write an evidence ledger from a judged run</td><td>No</td></tr>
+                  <tr><td>ar claims</td><td>Extract claims from a report that cites nothing into a ledger skeleton</td><td>No</td></tr>
+                  <tr><td>ar diff</td><td>Compare two ledgers by claim ID, optionally with their shortlists</td><td>No</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section class="band" id="outputs" aria-labelledby="outputs-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="h2" id="outputs-title">The same decision, four ways to read it</h2>
-          <p class="lede muted">Generated by <code>ar</code> from the search-API pilot in the repository: which search API fits a zero-budget research pilot, checked on 5 December 2026.</p>
+    <section class="band band-ink" id="install" aria-labelledby="install-again-title">
+      <div class="wrap grid">
+        <div class="lg-1-5">
+          <h2 class="h2" id="install-again-title">Check your next report <em class="voice">before</em> it leaves</h2>
+          <p class="lede muted">Install in Claude Code, then hand it the next Deep Research report you are about to sign.</p>
         </div>
-        <ul class="outputs">
-          <li class="output"><h3 class="h3">Swiss report</h3><p>A standalone HTML page: recommendation, shortlist with gate results, sources. <code>ar report --style swiss</code></p><a class="go" href="examples/swiss.html">Open the Swiss report →</a></li>
-          <li class="output"><h3 class="h3">Tufte report</h3><p>The same shortlist set as a quiet reading page. <code>ar report --style tufte</code></p><a class="go" href="examples/tufte.html">Open the Tufte report →</a></li>
-          <li class="output"><h3 class="h3">Filterable catalogue</h3><p>Candidates, criteria and claims on one page you can filter. <code>ar catalogue shortlist</code></p><a class="go" href="examples/catalogue.html">Open the catalogue →</a></li>
-          <li class="output"><h3 class="h3">Vault notes</h3><p>Typed Markdown notes in the Open Knowledge Format, one per candidate, criterion, claim and source, with an audit. <code>ar vault shortlist</code></p><a class="go" href="https://github.com/glebis/agentic-research-toolkit/tree/main/agentic-research/examples/search-api-shortlist">See the pilot inputs →</a></li>
-        </ul>
-
-        <div class="viewer">
-          <div class="tabs" role="tablist" aria-label="Preview a generated report">
-            <button class="tab" type="button" role="tab" id="tab-swiss" aria-selected="true" aria-controls="view-swiss">Swiss</button>
-            <button class="tab" type="button" role="tab" id="tab-tufte" aria-selected="false" aria-controls="view-tufte" tabindex="-1">Tufte</button>
-          </div>
-          <div class="tab-panel" id="view-swiss" role="tabpanel" aria-labelledby="tab-swiss">
-            <iframe class="frame" title="Swiss report generated by ar report" data-src="examples/swiss.html" loading="lazy"></iframe>
-          </div>
-          <div class="tab-panel" id="view-tufte" role="tabpanel" aria-labelledby="tab-tufte" hidden>
-            <iframe class="frame" title="Tufte report generated by ar report" data-src="examples/tufte.html" loading="lazy"></iframe>
-          </div>
-          <noscript><p class="muted small">Open the reports with the links above.</p></noscript>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-sheet" id="proofs" aria-labelledby="proofs-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="h2" id="proofs-title">Proofs you can rerun</h2>
-          <p class="lede muted">Each result below comes from a script or a run in the repository, and each links to the file that records it.</p>
-        </div>
-
-        <article class="proof" aria-labelledby="proof-compare">
-          <div class="proof-head">
-            <h3 class="h3" id="proof-compare">Against the weighted elimination generator</h3>
-            <p>Seven shaver candidates, device price ceiling €200. The old generator ran end to end as a subprocess; the plugin ran its hard gates on the same values.</p>
-            <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/comparison.md">proofs/comparison.md ↗</a>
-          </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways">
-            <table class="compare">
-              <thead><tr><th scope="col">Scenario</th><th scope="col">Change</th><th scope="col">Old: eligible / excluded / missing from both</th><th scope="col">Plugin: eligible / excluded / pending</th></tr></thead>
-              <tbody>
-                <tr><td>Unchanged dataset</td><td>All 7 prices known</td><td class="num">5 / 2 / 0</td><td class="num">5 / 2 / 0</td></tr>
-                <tr><td>One price unknown</td><td>Remington X7 Limitless XR1775: price set to null</td><td class="num"><span class="bad">4 / 2 / 1</span></td><td class="num">4 / 2 / 1</td></tr>
-                <tr><td>Price exactly on the limit</td><td>Braun Series 9 Pro+ 9577cc: price set to 200</td><td class="num">6 / 1 / 0</td><td class="num">6 / 1 / 0</td></tr>
-                <tr><td>One quality metric missing</td><td>Philips S9000 Prestige SP9840/32: effectiveness removed</td><td class="num"><span class="bad">crashed: KeyError: 'effectiveness'</span></td><td class="num">5 / 2 / 0</td></tr>
-                <tr><td>Price basis unclear</td><td>Remington X7 Limitless XR1775: price known, tax basis not confirmed</td><td class="num"><span class="bad">5 / 2 / 0</span></td><td class="num">4 / 2 / 1</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <ul class="notes">
-            <li>With complete data both apply the €200 ceiling inclusively and agree, including a price exactly on the limit.</li>
-            <li>An unknown price is neither eligible nor excluded in the old generator, which has no group to show it in. The plugin lists it as pending.</li>
-            <li>The old weighted scorer needs every metric and stops with a KeyError. Hard gates read only the gated criterion.</li>
-            <li>The old dataset cannot mark a number as unverified, so a price without a confirmed tax basis counts as eligible. In the plugin it stays pending.</li>
-            <li>The old generator also ranks by weighted score, cost-benefit and Pareto frontier; the plugin deliberately does not rank. The two are not interchangeable.</li>
-          </ul>
-        </article>
-
-        <article class="proof" aria-labelledby="proof-offline">
-          <div class="proof-head">
-            <h3 class="h3" id="proof-offline">Offline, through the real command line</h3>
-            <p>Every example rebuilt through <code>scripts/ar</code> in a fresh temporary folder, with no network and no API keys. Expected refusals count as passes: the fetch without Firecrawl, the unattributed verdict, the vault that would be overwritten.</p>
-            <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md">proofs/offline.md ↗</a>
-          </div>
-          <div class="stats">
-            <div><p class="figure-big">20 of 20</p><p>steps behaved as expected</p></div>
-            <div><p class="figure-big">76</p><p>unit tests pass, also on the macOS system Python 3.9.6</p></div>
-          </div>
-        </article>
-
-        <article class="proof" aria-labelledby="proof-live">
-          <div class="proof-head">
-            <h3 class="h3" id="proof-live">Live refresh, 6 December 2026</h3>
-            <p>The search-API pilot re-checked against each provider’s own pricing page, scraped through Firecrawl. The gates: no payment card, and at least 1,000 basic search calls a month. The figures were unchanged.</p>
-            <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md">proofs/live-refresh.md ↗</a>
-          </div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Live refresh results, scrolls sideways">
-            <table class="cli">
-              <thead><tr><th scope="col">Provider</th><th scope="col">Excerpt from the owner’s page</th><th scope="col">Gate result</th></tr></thead>
-              <tbody>
-                <tr><td>Tavily</td><td>“You get 1,000 free API Credits every month. No credit card required.”</td><td>Eligible (1,000 ≥ 1,000, inclusive)</td></tr>
-                <tr><td>Exa</td><td>“$10 of free credits per month (about 2,500 Lite searches)”</td><td>Eligible</td></tr>
-                <tr><td>Firecrawl</td><td>“1,000 credits / month … 500 searches or 1,000 pages scraped”</td><td><span class="bad">Excluded (500 &lt; 1,000)</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="json-inline" tabindex="0" aria-label="ar diff output">$ ar diff … --old-shortlist … --new-shortlist …
-{"decision_affected": false, "review": ["exa-monthly-calls", "tavily-monthly-calls"], "rechecks": [], "standings": []}</p>
-          <ul class="notes">
-            <li>No claim changed status and no candidate moved, so the decision was not affected. The two decision premises went to review because their evidence text improved from paraphrase to verbatim excerpt.</li>
-            <li>The run exposed a false alarm: the first <code>ar diff</code> marked any evidence change on a premise as decision-affecting. It now reserves that for status changes, removals and premise-list changes.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="band" id="cli" aria-labelledby="cli-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="h2" id="cli-title">One command line, <code class="voice-code">ar</code></h2>
-          <p class="lede muted">Standard-library Python 3.9+. Run <code>ar &lt;command&gt; --help</code> for the arguments.</p>
-        </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Command reference, scrolls sideways">
-          <table class="cli">
-            <thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Network</th></tr></thead>
-            <tbody>
-              <tr><td>ar check</td><td>Validate an evidence ledger’s structure</td><td>No</td></tr>
-              <tr><td>ar authority</td><td>Classify ledger sources by authority</td><td>No</td></tr>
-              <tr><td>ar gate</td><td>Apply hard gates to a shortlist: eligible, excluded or pending</td><td>No</td></tr>
-              <tr><td>ar report</td><td>Render a shortlist as standalone HTML, <code>--style swiss</code> or <code>tufte</code></td><td>No</td></tr>
-              <tr><td>ar catalogue</td><td><code>shortlist</code>: a filterable catalogue page; <code>ledger</code>: an evidence-review catalogue</td><td>No</td></tr>
-              <tr><td>ar vault</td><td><code>init</code>, <code>audit</code>, <code>shortlist</code>: Open Knowledge Format notes, written to a new folder only</td><td>No</td></tr>
-              <tr><td>ar run import</td><td>Import a Deep Research report as a run folder</td><td>No</td></tr>
-              <tr><td>ar run fetch</td><td>Retrieve cited URLs through the Firecrawl CLI or API</td><td class="net-yes">Yes</td></tr>
-              <tr><td>ar run locate</td><td>Mechanical quote check against the fetched originals</td><td>No</td></tr>
-              <tr><td>ar run judge</td><td>Record a verdict attributed to <code>agent:&lt;id&gt;</code> or <code>human:&lt;id&gt;</code></td><td>No</td></tr>
-              <tr><td>ar run status</td><td>Counts by status</td><td>No</td></tr>
-              <tr><td>ar run to-ledger</td><td>Write an evidence ledger from a judged run</td><td>No</td></tr>
-              <tr><td>ar claims</td><td>Extract claims from a report into an unverified ledger skeleton</td><td>No</td></tr>
-              <tr><td>ar diff</td><td>Compare two ledgers by claim ID, optionally with their shortlists</td><td>No</td></tr>
-            </tbody>
-          </table>
+        <div class="lg-6-12 install-again">
+          <button class="install-command" type="button" data-copy="claude plugin marketplace add glebis/agentic-research-toolkit" aria-label="Copy: claude plugin marketplace add glebis/agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">marketplace</span> <span class="t">add</span> <span class="t">glebis/agentic-research-toolkit</span></span></button>
+          <button class="install-command" type="button" data-copy="claude plugin install agentic-research@agentic-research-toolkit" aria-label="Copy: claude plugin install agentic-research@agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">install</span> <span class="t">agentic-research@agentic-research-toolkit</span></span></button>
+          <p class="install-help">Add the marketplace, then install the plugin. The three skills and <code>ar</code> come with it.</p>
         </div>
       </div>
     </section>
@@ -368,24 +441,14 @@
       <div class="footer-grid">
         <div>
           <span class="footer-title">Agentic Research</span>
-          <p>A Claude Code plugin for research an agent can be held to. Version 0.1.0, MIT licence.</p>
+          <p>A Claude Code plugin that checks AI-assisted research against its sources. Version 0.1.0, MIT licence.</p>
+        </div>
+        <div>
+          <span class="footer-title">Links</span>
           <div class="footer-links">
             <a href="https://github.com/glebis/agentic-research-toolkit">GitHub ↗</a>
             <a href="https://github.com/glebis/agentic-research-toolkit/blob/main/LICENSE">MIT licence ↗</a>
             <a href="llms.txt">llms.txt</a>
-          </div>
-        </div>
-        <div>
-          <span class="footer-title">Install</span>
-          <button class="install-command" type="button" data-copy="claude plugin marketplace add glebis/agentic-research-toolkit" aria-label="Copy: claude plugin marketplace add glebis/agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">marketplace</span> <span class="t">add</span> <span class="t">glebis/agentic-research-toolkit</span></span></button>
-          <button class="install-command" type="button" data-copy="claude plugin install agentic-research@agentic-research-toolkit" aria-label="Copy: claude plugin install agentic-research@agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">install</span> <span class="t">agentic-research@agentic-research-toolkit</span></span></button>
-        </div>
-        <div>
-          <a class="footer-title" href="https://glebkalinin.com">Gleb Kalinin ↗</a>
-          <div class="footer-links" aria-label="Gleb Kalinin elsewhere">
-            <a href="https://www.linkedin.com/in/glebkalinin">LinkedIn ↗</a>
-            <a href="https://github.com/glebis">GitHub ↗</a>
-            <a href="https://x.com/glebis">X ↗</a>
           </div>
         </div>
       </div>

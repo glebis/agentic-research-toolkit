@@ -1,4 +1,4 @@
-/* Tabs (install console, report viewer) and click-to-copy commands. */
+/* Tabs (install console, report viewer), click-to-copy commands, hero demo. */
 (function () {
   var root = document.documentElement;
   root.classList.remove("no-js");
@@ -102,4 +102,89 @@
       }
     });
   });
+
+  /* Demo: a replay driven by one clock. render(t) is a pure function of the
+     time in the loop, so pausing just stops the clock. Without JS, or with
+     reduced motion, the markup already shows the final frame. */
+  (function () {
+    var demo = document.getElementById("demo");
+    if (!demo) return;
+    var toggle = document.getElementById("demo-toggle");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var LOOP = 15500;
+    var timed = Array.prototype.slice.call(demo.querySelectorAll("[data-at]"));
+    var typed = Array.prototype.slice.call(demo.querySelectorAll("[data-type]"));
+    var t = 0, last = null, raf = null;
+    var userPaused = false, hovered = false, focused = false, onScreen = true;
+
+    function render(time) {
+      timed.forEach(function (el) {
+        el.classList.toggle("is-off", time < +el.getAttribute("data-at"));
+      });
+      typed.forEach(function (el) {
+        var text = el.getAttribute("data-type");
+        var from = +el.getAttribute("data-from"), to = +el.getAttribute("data-to");
+        var n = time <= from ? 0 : time >= to ? text.length : Math.round(text.length * (time - from) / (to - from));
+        var shown = text.slice(0, n);
+        if (el.textContent !== shown) el.textContent = shown;
+        el.classList.toggle("is-typing", time > from - 300 && time < to + 300);
+      });
+    }
+    function showFinal() {
+      timed.forEach(function (el) { el.classList.remove("is-off"); });
+      typed.forEach(function (el) { el.textContent = el.getAttribute("data-type"); el.classList.remove("is-typing"); });
+    }
+    function running() { return !userPaused && !hovered && !focused && onScreen && !(reduce && reduce.matches); }
+    function frame(now) {
+      if (last !== null) t = (t + Math.min(now - last, 100)) % LOOP;
+      last = now;
+      render(t);
+      raf = window.requestAnimationFrame(frame);
+    }
+    function update() {
+      if (running()) {
+        if (raf === null) { last = null; raf = window.requestAnimationFrame(frame); }
+      } else if (raf !== null) {
+        window.cancelAnimationFrame(raf); raf = null;
+      }
+    }
+    function setLabel() {
+      toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
+      toggle.querySelector(".demo-toggle-label").textContent = userPaused ? "Play" : "Pause";
+    }
+
+    if (reduce && reduce.matches) {
+      showFinal();
+      toggle.hidden = true;
+      return;
+    }
+    if (reduce && reduce.addEventListener) {
+      reduce.addEventListener("change", function () {
+        if (reduce.matches) { showFinal(); toggle.hidden = true; } else { toggle.hidden = false; }
+        update();
+      });
+    }
+
+    toggle.addEventListener("click", function () {
+      userPaused = !userPaused;
+      if (userPaused) showFinal(); else { t = 0; render(t); }
+      setLabel();
+      update();
+    });
+    var stage = demo.querySelector(".demo-stage");
+    stage.addEventListener("mouseenter", function () { hovered = true; update(); });
+    stage.addEventListener("mouseleave", function () { hovered = false; update(); });
+    demo.addEventListener("focusin", function (e) { focused = e.target !== toggle; update(); });
+    demo.addEventListener("focusout", function (e) { if (!demo.contains(e.relatedTarget) || e.relatedTarget === toggle) { focused = false; update(); } });
+    document.addEventListener("visibilitychange", function () { onScreen = !document.hidden; update(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting && !document.hidden;
+        update();
+      }, { threshold: 0.15 }).observe(demo);
+    }
+    setLabel();
+    render(0);
+    update();
+  })();
 })();

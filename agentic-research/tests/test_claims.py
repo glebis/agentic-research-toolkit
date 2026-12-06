@@ -53,3 +53,21 @@ class ClaimsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GeneralPatternTests(unittest.TestCase):
+    """Regression: the fact-checker patterns alone found nothing in a plain audit report."""
+
+    def test_plain_counts_and_yearless_dates(self):
+        from agentic_research.claims import extract
+        text = ("On November 22, the author of [issue #39](https://github.com/o/r/issues/39) audited "
+                "27 references across 24 URLs.\nNothing numeric here.\n")
+        statements, urls = extract(text)
+        self.assertEqual(len(statements), 1)
+        self.assertIn("27 references", statements[0])
+        self.assertEqual(urls, ["https://github.com/o/r/issues/39"])
+
+    def test_digits_inside_urls_are_not_claims(self):
+        from agentic_research.claims import extract
+        statements, _ = extract("See https://example.com/2026/12/06/report-v2 for details.\n")
+        self.assertEqual(statements, [])

@@ -22,6 +22,10 @@ NUMERIC = [
     rf"(?:{MONTHS})\s+\d{{1,2}},?\s+\d{{4}}",
     r"\d{1,3}(?:,\d{3})*\s+commits?",
     r"\d+\s+(?:year|month|week|day|hour)s?",
+    # General counts and measures: "27 references", "24 distinct URLs", "1,000 credits".
+    r"(?<![#\w/.-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?!\w)",
+    r"(?<![#\w/.-])\d+(?:\.\d+)?\s+(?:[A-Za-z][A-Za-z-]+\s+)?[A-Za-z][A-Za-z-]{2,}",
+    rf"(?:{MONTHS})\s+\d{{1,2}}(?!\d)",
 ]
 QUOTES = [
     (r'"([^"]{10,}?)"\s*[-—–]\s*([^,\n]{3,50})', "standard"),
@@ -52,11 +56,17 @@ def sentence_at(text, start, end):
     return sentence[:MAX_LEN]
 
 
+def mask_urls(text):
+    """Blank out URLs (same length) so digits inside links never match as claims."""
+    return URL.sub(lambda m: " " * len(m.group(0)), text)
+
+
 def extract(text):
     """Return (statements, urls): ordered, de-duplicated claim texts and URLs."""
     found = []
+    masked = mask_urls(text)
     for pattern in NUMERIC:
-        for m in re.finditer(pattern, text, re.I):
+        for m in re.finditer(pattern, masked, re.I):
             found.append((m.start(), sentence_at(text, m.start(), m.end())))
     for pattern, kind in QUOTES:
         for m in re.finditer(pattern, text):

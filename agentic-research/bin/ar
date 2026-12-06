@@ -1,4 +1,4 @@
 #!/bin/sh
-# Agentic Research CLI. Stdlib-only Python 3.10+; no install step.
+# Agentic Research CLI. Stdlib-only Python 3.9+; no install step.
 here=$(cd "$(dirname "$0")/.." && pwd)
 exec python3 "$here/lib/ar.py" "$@"

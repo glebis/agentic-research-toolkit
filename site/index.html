@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e8">
   <title>Agentic Research — check an AI research report before it leaves</title>
-  <meta name="description" content="A Claude Code plugin for the person who signs off an AI-assisted report: it checks the quotes a decision rests on against the pages they cite, and keeps anything unchecked visibly pending.">
+  <meta name="description" content="A Claude Code plugin for the person who signs off an AI-assisted report: it checks the quotes a decision rests on against the pages they cite, and keeps anything unchecked visible as pending.">
   <meta name="author" content="Gleb Kalinin">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://research.salient.community/">
@@ -56,7 +56,7 @@
       <div class="wrap grid hero-grid">
         <div class="hero-copy lg-1-5">
           <h1 class="display" id="hero-title">A link that opens is not a source that <em class="voice">agrees</em></h1>
-          <p class="lede">For the person who signs off an AI-assisted report. Agentic Research is a Claude Code plugin that checks the quotes your decision rests on against the pages they cite, and keeps anything unchecked visibly pending.</p>
+          <p class="lede">For the person who signs off an AI-assisted report. Agentic Research is a Claude Code plugin that checks the quotes your decision rests on against the pages they cite, and keeps anything unchecked visible as pending.</p>
           <p class="audience">Built for research leads and analysts who already work with Claude.</p>
         </div>
 
@@ -134,21 +134,21 @@
             <p class="card-figure">39–77%</p>
             <h3 class="h3">Links open, facts don’t hold</h3>
             <blockquote><p>“even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy”</p></blockquote>
-            <p class="muted small">Fact-check accuracy also fell about 42% as tool calls rose from 2 to 150: more searching, lower accuracy.</p>
+            <p class="muted small">Fact-check accuracy also fell about 42% as tool calls rose from 2 to 150.</p>
             <p class="source">Onweller et al. (PwC), May 2026 · <a href="https://arxiv.org/abs/2605.06635">arXiv 2605.06635 ↗</a></p>
           </li>
           <li class="card">
             <p class="card-figure">3 models</p>
             <h3 class="h3">Asking a second model repeats the first</h3>
             <blockquote><p>“Claude, ChatGPT, and Perplexity all surface hallucinations from EY’s flawed report”</p></blockquote>
-            <p class="muted small">Once a flawed report is on the open web, other models cite it back.</p>
+            <p class="muted small">Once a flawed report is on the open web, other models cite it.</p>
             <p class="source">GPTZero investigation · <a href="https://gptzero.me/investigations/ey">gptzero.me ↗</a></p>
           </li>
           <li class="card">
             <p class="card-figure">A$97,587</p>
             <h3 class="h3">The signer pays for it</h3>
             <blockquote><p>“should not be receiving work that has glaring errors in footnotes and sources”</p></blockquote>
-            <p class="muted small">Deloitte Australia repaid the final instalment of a government report with invented citations. The quote is from the department’s secretary.</p>
+            <p class="muted small">Deloitte Australia repaid the final instalment for a government report with invented citations. The quote is from the department’s secretary.</p>
             <p class="source">Reply Intelligence Group · <a href="https://www.replyintelligencegroup.co.uk/insights/deloitte-ai-report-refund-invented-citations">replyintelligencegroup.co.uk ↗</a></p>
           </li>
         </ul>
@@ -160,7 +160,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="h2" id="how-title">How it works</h2>
-          <p class="lede muted">Three steps, one skill each. Claude runs them; a small command line, <code>ar</code>, does the checks that must not depend on judgement.</p>
+          <p class="lede muted">Three steps, one skill each. Claude runs them; a small command-line tool, <code>ar</code>, runs the checks that must not depend on judgement.</p>
         </div>
         <ol class="steps">
           <li class="step">
@@ -252,7 +252,7 @@
         <details class="more" id="proof-live">
           <summary><span class="sum-title">Live refresh, 6 December 2026</span><span class="sum-line">Three providers, their own pricing pages, and the <code>ar diff</code> output</span></summary>
           <div class="more-body">
-            <p class="muted">The search-API pilot re-checked against each provider’s own pricing page, scraped through Firecrawl. The gates: no payment card, and at least 1,000 basic search calls a month. The figures were unchanged.</p>
+            <p class="muted">The search-API pilot was rechecked against each provider’s own pricing page, scraped through Firecrawl. The gates: no payment card, and at least 1,000 basic search calls a month. The figures were unchanged.</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Live refresh results, scrolls sideways">
               <table class="cli">
                 <thead><tr><th scope="col">Provider</th><th scope="col">Excerpt from the owner’s page</th><th scope="col">Gate result</th></tr></thead>
@@ -266,7 +266,7 @@
             <p class="json-inline" tabindex="0" aria-label="ar diff output">$ ar diff … --old-shortlist … --new-shortlist …
 {"decision_affected": false, "review": ["exa-monthly-calls", "tavily-monthly-calls"], "rechecks": [], "standings": []}</p>
             <ul class="notes">
-              <li>No claim changed status and no candidate moved, so the decision was not affected. The two deciding claims went to review because their evidence text improved from paraphrase to verbatim excerpt.</li>
+              <li>No claim changed status and no candidate moved, so the decision was not affected. The two deciding claims went to review because their paraphrases were replaced with verbatim excerpts.</li>
               <li>The run exposed a false alarm: the first <code>ar diff</code> marked any evidence change on a deciding claim as decision-affecting. It now reserves that for status changes, removals and changes to the list of deciding claims.</li>
             </ul>
           </div>

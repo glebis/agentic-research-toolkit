@@ -1,6 +1,6 @@
 # Agentic Research
 
-> A Claude Code plugin for the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript). It checks the quotes a decision rests on against the pages they cite, says which quotes are not on the page, and keeps anything unchecked visibly pending. A link that opens is not a source that agrees.
+> A Claude Code plugin for the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript). It checks the quotes a decision rests on against the pages they cite, says which quotes are not on the page, and keeps anything unchecked visible as pending. A link that opens is not a source that agrees.
 
 Plugin `agentic-research`, marketplace `agentic-research-toolkit`, version 0.1.0, MIT licence.
 Source: https://github.com/glebis/agentic-research-toolkit
@@ -15,7 +15,7 @@ Research leads and analysts, for example in consultancies, who already work with
 - "even the strongest frontier models maintain link validity above 94% and relevance above 80%, yet achieve only 39-77% factual accuracy"; fact-check accuracy fell about 42% as tool calls rose from 2 to 150. Onweller et al. (PwC), May 2026: https://arxiv.org/abs/2605.06635
 - "citation accuracy ranging from 40--80% across systems". DeepTRACE: https://www.alphaxiv.org/abs/2509.04499
 - "Claude, ChatGPT, and Perplexity all surface hallucinations from EY's flawed report". GPTZero: https://gptzero.me/investigations/ey
-- Deloitte Australia repaid the final A$97,587 instalment of a government report with invented citations; the department's secretary: "should not be receiving work that has glaring errors in footnotes and sources". https://www.replyintelligencegroup.co.uk/insights/deloitte-ai-report-refund-invented-citations
+- Deloitte Australia repaid the final A$97,587 instalment for a government report with invented citations; the department's secretary: "should not be receiving work that has glaring errors in footnotes and sources". https://www.replyintelligencegroup.co.uk/insights/deloitte-ai-report-refund-invented-citations
 - "Managers skim the final version and assume somebody else checked the sources properly". https://lawyer-monthly.com/2026/05/ey-ai-report-fake-citations/
 
 ## How it works

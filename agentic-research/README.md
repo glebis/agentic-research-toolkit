@@ -1,0 +1,11 @@
+# agentic-research
+
+Evidence-first research for Claude Code: three skills and one stdlib-only CLI.
+
+- **evidence-first-research**: a report plus an evidence ledger; route selection across search APIs, domain APIs, the browser, Deep Research and firsthand accounts.
+- **shortlist**: hard-gate elimination with inclusive limits; only supported claims pass or fail a gate, everything else stays pending.
+- **verify-report**: Deep Research import, cited-page retrieval through Firecrawl, mechanical quote checks, attributed verdicts, ledger export, claim extraction and refresh diffs.
+
+Run the CLI as `scripts/ar --help` (Python 3.9+, no install). Only `ar run fetch` uses the network (`api.firecrawl.dev` or the local Firecrawl CLI).
+
+Tests: `python3 -m unittest discover -s tests`. Full documentation, proofs and examples: <https://github.com/glebis/agentic-research-toolkit> · <https://research.salient.community>. MIT; see NOTICE.md for adapted components.

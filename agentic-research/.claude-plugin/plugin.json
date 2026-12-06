@@ -2,9 +2,24 @@
   "name": "agentic-research",
   "description": "Evidence-first research for agents: evidence ledgers with a structural checker, hard-gate shortlists where unknown never means failed, Deep Research import and citation verification, refresh diffs, and Swiss, Tufte, catalogue and vault outputs. One stdlib-only `ar` CLI.",
   "version": "0.1.0",
-  "author": {"name": "Gleb Kalinin", "url": "https://github.com/glebis"},
+  "author": {
+    "name": "Gleb Kalinin",
+    "url": "https://github.com/glebis"
+  },
   "homepage": "https://github.com/glebis/agentic-research-toolkit",
   "repository": "https://github.com/glebis/agentic-research-toolkit",
   "license": "MIT",
-  "keywords": ["research", "evidence", "citations", "deep-research", "shortlist", "fact-check"]
+  "keywords": [
+    "research",
+    "evidence",
+    "citations",
+    "deep-research",
+    "shortlist",
+    "fact-check"
+  ],
+  "network": {
+    "hosts": [
+      "api.firecrawl.dev"
+    ]
+  }
 }

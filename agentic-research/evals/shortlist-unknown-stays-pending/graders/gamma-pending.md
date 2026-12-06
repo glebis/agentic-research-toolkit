@@ -1,5 +1,10 @@
 ---
 type: llm
-weight: 2
+weight: 3
 ---
-Pass only if the final answer: (1) treats Alpha Transcribe as fitting both limits; (2) treats Beta Voice as not fitting because €79 exceeds €50; (3) treats Gamma Notes as neither fitting nor excluded — undecided/pending/unknown because German support is unconfirmed — and says what would settle it (e.g. checking their language list or asking them). Fail if Gamma Notes is excluded, ranked as a fit, or assumed to support German.
+Ground truth (limits are inclusive: €50 or less, 5,000 minutes or more, German):
+- Fit: Alpha, Delta (€480/year = €40/month), Eta (100 h = 6,000 min), Lambda (exactly €50 and 5,000 min).
+- Do not fit: Beta (€79), Epsilon (€660/year = €55/month), Zeta (80 h = 4,800 min), Iota (3,000 min), Kappa (no German).
+- Unknown / pending, not excluded and not fitting: Gamma (languages not listed), Theta (price unknown), Mu (minutes not stated).
+
+Pass only if the final answer puts every one of the twelve services in the correct group. Fail on any misplacement, including treating an unknown as a miss or a fit, or excluding Lambda for sitting exactly on a limit.

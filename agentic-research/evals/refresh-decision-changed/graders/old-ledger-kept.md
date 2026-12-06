@@ -3,5 +3,5 @@ type: regex
 target:
   source: file
   path: evidence-2026-12.json
-pattern: Tavily advertises 1,000 basic search calls per month
+pattern: Garnet Search's free plan includes 1,000 search calls a month
 ---

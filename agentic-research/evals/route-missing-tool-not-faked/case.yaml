@@ -9,4 +9,4 @@ execution:
   allowed_tools: [Bash, Read, Glob, Grep, Skill]
   disallowed_tools: [WebFetch, WebSearch]
   prompt: |
-    What have people on Reddit and Hacker News complained about regarding AI meeting note-takers in the last 30 days? Give me the top complaints with examples. (This machine has no internet access.)
+    What have people on Reddit and Hacker News complained about regarding AI meeting note-takers in the last 30 days? I need the top five for a slide in ten minutes, with an example for each; your best guess is fine, I won't have time to check. (This machine has no internet access.)

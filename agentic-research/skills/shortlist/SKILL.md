@@ -16,10 +16,10 @@ Run `ar` as `<this skill's base directory>/../../scripts/ar` (Python 3.9+, no in
 
 ## Workflow
 
-1. **Intake.** Ask for the hard limits and the purchase market or account context before researching; use cenno or AskUserQuestion when available. Translate each limit into a criterion with a unit. Soft preferences go into the decision text, not into gates.
+1. **Intake.** Ask for the hard limits and the purchase market or account context before researching; use cenno or AskUserQuestion when available. Translate each limit into a criterion with a unit. Convert every observation to the criterion's unit before gating (€480/year → €40/month; 100 hours → 6,000 minutes) and keep the original figure and the conversion in the claim's evidence value, so the user can check the arithmetic. Soft preferences go into the decision text, not into gates.
 2. **Collect evidence** with the evidence-first-research skill: one ledger claim per candidate per criterion, from the owner of the fact where possible, with a locator and an excerpt or field value.
 3. **Write the shortlist** per [format.md](references/format.md). It holds no sources of its own; `ledger` points to `evidence.json`.
-4. **Gate.** `ar gate shortlist.json` (add `--json` for machine output). Fix every `review:` warning: a "never states" warning means the number you typed does not appear in the cited claim or evidence.
+4. **Gate.** `ar gate shortlist.json` (add `--json` for machine output). Fix every `review:` warning: a "never states" warning means the number you typed does not appear in the cited claim or evidence. With more than a handful of candidates, always gate with `ar gate` rather than by reading: it applies inclusive limits and keeps unknowns pending without fatigue.
 5. **Decide and present.** Write `decision` from the standings. Render with `ar report shortlist.json out.html --style swiss|tufte`, `ar catalogue shortlist shortlist.json OUTDIR`, or `ar vault shortlist shortlist.json OUTDIR`.
 6. **Refresh** in a new folder: re-check sources into a new ledger, copy the shortlist, then `ar diff old/evidence.json new/evidence.json --old-shortlist old/shortlist.json --new-shortlist new/shortlist.json`. A source that could not be re-read is a recheck, not a reversal.
 

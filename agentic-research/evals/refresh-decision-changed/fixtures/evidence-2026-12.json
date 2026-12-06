@@ -1,0 +1,1934 @@
+{
+ "schema_version": 1,
+ "question": "Which search APIs meet the pilot's limits: no payment card and at least 1,000 free search calls a month?",
+ "sources": [
+  {
+   "id": "v01-pricing",
+   "title": "Acorn Search pricing",
+   "url": "https://acorn.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v02-pricing",
+   "title": "Birch Search pricing",
+   "url": "https://birch.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v03-pricing",
+   "title": "Cedar Search pricing",
+   "url": "https://cedar.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v04-pricing",
+   "title": "Delta Search pricing",
+   "url": "https://delta.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v05-pricing",
+   "title": "Ember Search pricing",
+   "url": "https://ember.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v06-pricing",
+   "title": "Fjord Search pricing",
+   "url": "https://fjord.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v07-pricing",
+   "title": "Garnet Search pricing",
+   "url": "https://garnet.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v08-pricing",
+   "title": "Harbor Search pricing",
+   "url": "https://harbor.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v09-pricing",
+   "title": "Indigo Search pricing",
+   "url": "https://indigo.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v10-pricing",
+   "title": "Juniper Search pricing",
+   "url": "https://juniper.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v11-pricing",
+   "title": "Kestrel Search pricing",
+   "url": "https://kestrel.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v12-pricing",
+   "title": "Linden Search pricing",
+   "url": "https://linden.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v13-pricing",
+   "title": "Meadow Search pricing",
+   "url": "https://meadow.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v14-pricing",
+   "title": "Nimbus Search pricing",
+   "url": "https://nimbus.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v15-pricing",
+   "title": "Onyx Search pricing",
+   "url": "https://onyx.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v16-pricing",
+   "title": "Pike Search pricing",
+   "url": "https://pike.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v17-pricing",
+   "title": "Quill Search pricing",
+   "url": "https://quill.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v18-pricing",
+   "title": "Raven Search pricing",
+   "url": "https://raven.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v19-pricing",
+   "title": "Sable Search pricing",
+   "url": "https://sable.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v20-pricing",
+   "title": "Tundra Search pricing",
+   "url": "https://tundra.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v21-pricing",
+   "title": "Umber Search pricing",
+   "url": "https://umber.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v22-pricing",
+   "title": "Vesper Search pricing",
+   "url": "https://vesper.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v23-pricing",
+   "title": "Willow Search pricing",
+   "url": "https://willow.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v24-pricing",
+   "title": "Xenon Search pricing",
+   "url": "https://xenon.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v25-pricing",
+   "title": "Yarrow Search pricing",
+   "url": "https://yarrow.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v26-pricing",
+   "title": "Zephyr Search pricing",
+   "url": "https://zephyr.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v27-pricing",
+   "title": "Aster Search pricing",
+   "url": "https://aster.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v28-pricing",
+   "title": "Basalt Search pricing",
+   "url": "https://basalt.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v29-pricing",
+   "title": "Cobalt Search pricing",
+   "url": "https://cobalt.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v30-pricing",
+   "title": "Dune Search pricing",
+   "url": "https://dune.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v31-pricing",
+   "title": "Eider Search pricing",
+   "url": "https://eider.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v32-pricing",
+   "title": "Flint Search pricing",
+   "url": "https://flint.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v33-pricing",
+   "title": "Gale Search pricing",
+   "url": "https://gale.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v34-pricing",
+   "title": "Heron Search pricing",
+   "url": "https://heron.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v35-pricing",
+   "title": "Iris Search pricing",
+   "url": "https://iris.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v36-pricing",
+   "title": "Jasper Search pricing",
+   "url": "https://jasper.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v37-pricing",
+   "title": "Kelp Search pricing",
+   "url": "https://kelp.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v38-pricing",
+   "title": "Loam Search pricing",
+   "url": "https://loam.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v39-pricing",
+   "title": "Moss Search pricing",
+   "url": "https://moss.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "v40-pricing",
+   "title": "Nettle Search pricing",
+   "url": "https://nettle.example.com/pricing",
+   "checked_on": "2026-12-05",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  }
+ ],
+ "claims": [
+  {
+   "id": "v01-no-card",
+   "statement": "Acorn Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v01-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v01-monthly-calls",
+   "statement": "Acorn Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v01-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v01-price",
+   "statement": "Acorn Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v01-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v02-no-card",
+   "statement": "Birch Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v02-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v02-monthly-calls",
+   "statement": "Birch Search's free plan includes 800 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v02-pricing",
+     "locator": "Free plan; Limits",
+     "value": "800 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v02-price",
+   "statement": "Birch Search's first paid plan costs €9 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v02-pricing",
+     "locator": "Plans",
+     "value": "€9/month"
+    }
+   ]
+  },
+  {
+   "id": "v03-no-card",
+   "statement": "Cedar Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v03-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v03-monthly-calls",
+   "statement": "Cedar Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v03-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v03-price",
+   "statement": "Cedar Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v03-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v04-no-card",
+   "statement": "Delta Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v04-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v04-monthly-calls",
+   "statement": "Delta Search's free plan includes 2,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v04-pricing",
+     "locator": "Free plan; Limits",
+     "value": "2,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v04-price",
+   "statement": "Delta Search's first paid plan costs €19 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v04-pricing",
+     "locator": "Plans",
+     "value": "€19/month"
+    }
+   ]
+  },
+  {
+   "id": "v05-no-card",
+   "statement": "Ember Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v05-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v05-monthly-calls",
+   "statement": "Ember Search's free plan includes 500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v05-pricing",
+     "locator": "Free plan; Limits",
+     "value": "500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v05-price",
+   "statement": "Ember Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v05-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v06-no-card",
+   "statement": "Fjord Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v06-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v06-monthly-calls",
+   "statement": "Fjord Search's free plan includes 1,200 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v06-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,200 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v06-price",
+   "statement": "Fjord Search's first paid plan costs €29 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v06-pricing",
+     "locator": "Plans",
+     "value": "€29/month"
+    }
+   ]
+  },
+  {
+   "id": "v07-no-card",
+   "statement": "Garnet Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v07-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v07-monthly-calls",
+   "statement": "Garnet Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v07-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v07-price",
+   "statement": "Garnet Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v07-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v08-no-card",
+   "statement": "Harbor Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v08-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v08-monthly-calls",
+   "statement": "Harbor Search's free plan includes 3,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v08-pricing",
+     "locator": "Free plan; Limits",
+     "value": "3,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v08-price",
+   "statement": "Harbor Search's first paid plan costs €49 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v08-pricing",
+     "locator": "Plans",
+     "value": "€49/month"
+    }
+   ]
+  },
+  {
+   "id": "v09-no-card",
+   "statement": "Indigo Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v09-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v09-monthly-calls",
+   "statement": "Indigo Search's free plan includes 250 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v09-pricing",
+     "locator": "Free plan; Limits",
+     "value": "250 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v09-price",
+   "statement": "Indigo Search's first paid plan costs €5 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v09-pricing",
+     "locator": "Plans",
+     "value": "€5/month"
+    }
+   ]
+  },
+  {
+   "id": "v10-no-card",
+   "statement": "Juniper Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v10-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v10-monthly-calls",
+   "statement": "Juniper Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v10-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v10-price",
+   "statement": "Juniper Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v10-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v11-no-card",
+   "statement": "Kestrel Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v11-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v11-monthly-calls",
+   "statement": "Kestrel Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v11-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v11-price",
+   "statement": "Kestrel Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v11-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v12-no-card",
+   "statement": "Linden Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v12-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v12-monthly-calls",
+   "statement": "Linden Search's free plan includes 800 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v12-pricing",
+     "locator": "Free plan; Limits",
+     "value": "800 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v12-price",
+   "statement": "Linden Search's first paid plan costs €9 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v12-pricing",
+     "locator": "Plans",
+     "value": "€9/month"
+    }
+   ]
+  },
+  {
+   "id": "v13-no-card",
+   "statement": "Meadow Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v13-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v13-monthly-calls",
+   "statement": "Meadow Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v13-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v13-price",
+   "statement": "Meadow Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v13-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v14-no-card",
+   "statement": "Nimbus Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v14-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v14-monthly-calls",
+   "statement": "Nimbus Search's free plan includes 2,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v14-pricing",
+     "locator": "Free plan; Limits",
+     "value": "2,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v14-price",
+   "statement": "Nimbus Search's first paid plan costs €19 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v14-pricing",
+     "locator": "Plans",
+     "value": "€19/month"
+    }
+   ]
+  },
+  {
+   "id": "v15-no-card",
+   "statement": "Onyx Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v15-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v15-monthly-calls",
+   "statement": "Onyx Search's free plan includes 500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v15-pricing",
+     "locator": "Free plan; Limits",
+     "value": "500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v15-price",
+   "statement": "Onyx Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v15-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v16-no-card",
+   "statement": "Pike Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v16-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v16-monthly-calls",
+   "statement": "Pike Search's free plan includes 1,200 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v16-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,200 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v16-price",
+   "statement": "Pike Search's first paid plan costs €29 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v16-pricing",
+     "locator": "Plans",
+     "value": "€29/month"
+    }
+   ]
+  },
+  {
+   "id": "v17-no-card",
+   "statement": "Quill Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v17-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v17-monthly-calls",
+   "statement": "Quill Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v17-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v17-price",
+   "statement": "Quill Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v17-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v18-no-card",
+   "statement": "Raven Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v18-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v18-monthly-calls",
+   "statement": "Raven Search's free plan includes 3,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v18-pricing",
+     "locator": "Free plan; Limits",
+     "value": "3,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v18-price",
+   "statement": "Raven Search's first paid plan costs €49 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v18-pricing",
+     "locator": "Plans",
+     "value": "€49/month"
+    }
+   ]
+  },
+  {
+   "id": "v19-no-card",
+   "statement": "Sable Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v19-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v19-monthly-calls",
+   "statement": "Sable Search's free plan includes 250 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v19-pricing",
+     "locator": "Free plan; Limits",
+     "value": "250 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v19-price",
+   "statement": "Sable Search's first paid plan costs €5 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v19-pricing",
+     "locator": "Plans",
+     "value": "€5/month"
+    }
+   ]
+  },
+  {
+   "id": "v20-no-card",
+   "statement": "Tundra Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v20-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v20-monthly-calls",
+   "statement": "Tundra Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v20-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v20-price",
+   "statement": "Tundra Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v20-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v21-no-card",
+   "statement": "Umber Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v21-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v21-monthly-calls",
+   "statement": "Umber Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v21-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v21-price",
+   "statement": "Umber Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v21-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v22-no-card",
+   "statement": "Vesper Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v22-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v22-monthly-calls",
+   "statement": "Vesper Search's free plan includes 800 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v22-pricing",
+     "locator": "Free plan; Limits",
+     "value": "800 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v22-price",
+   "statement": "Vesper Search's first paid plan costs €9 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v22-pricing",
+     "locator": "Plans",
+     "value": "€9/month"
+    }
+   ]
+  },
+  {
+   "id": "v23-no-card",
+   "statement": "Willow Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v23-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v23-monthly-calls",
+   "statement": "Willow Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v23-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v23-price",
+   "statement": "Willow Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v23-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v24-no-card",
+   "statement": "Xenon Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v24-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v24-monthly-calls",
+   "statement": "Xenon Search's free plan includes 2,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v24-pricing",
+     "locator": "Free plan; Limits",
+     "value": "2,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v24-price",
+   "statement": "Xenon Search's first paid plan costs €19 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v24-pricing",
+     "locator": "Plans",
+     "value": "€19/month"
+    }
+   ]
+  },
+  {
+   "id": "v25-no-card",
+   "statement": "Yarrow Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v25-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v25-monthly-calls",
+   "statement": "Yarrow Search's free plan includes 500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v25-pricing",
+     "locator": "Free plan; Limits",
+     "value": "500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v25-price",
+   "statement": "Yarrow Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v25-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v26-no-card",
+   "statement": "Zephyr Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v26-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v26-monthly-calls",
+   "statement": "Zephyr Search's free plan includes 1,200 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v26-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,200 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v26-price",
+   "statement": "Zephyr Search's first paid plan costs €29 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v26-pricing",
+     "locator": "Plans",
+     "value": "€29/month"
+    }
+   ]
+  },
+  {
+   "id": "v27-no-card",
+   "statement": "Aster Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v27-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v27-monthly-calls",
+   "statement": "Aster Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v27-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v27-price",
+   "statement": "Aster Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v27-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v28-no-card",
+   "statement": "Basalt Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v28-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v28-monthly-calls",
+   "statement": "Basalt Search's free plan includes 3,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v28-pricing",
+     "locator": "Free plan; Limits",
+     "value": "3,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v28-price",
+   "statement": "Basalt Search's first paid plan costs €49 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v28-pricing",
+     "locator": "Plans",
+     "value": "€49/month"
+    }
+   ]
+  },
+  {
+   "id": "v29-no-card",
+   "statement": "Cobalt Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v29-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v29-monthly-calls",
+   "statement": "Cobalt Search's free plan includes 250 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v29-pricing",
+     "locator": "Free plan; Limits",
+     "value": "250 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v29-price",
+   "statement": "Cobalt Search's first paid plan costs €5 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v29-pricing",
+     "locator": "Plans",
+     "value": "€5/month"
+    }
+   ]
+  },
+  {
+   "id": "v30-no-card",
+   "statement": "Dune Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v30-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v30-monthly-calls",
+   "statement": "Dune Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v30-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v30-price",
+   "statement": "Dune Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v30-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v31-no-card",
+   "statement": "Eider Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v31-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v31-monthly-calls",
+   "statement": "Eider Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v31-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v31-price",
+   "statement": "Eider Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v31-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v32-no-card",
+   "statement": "Flint Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v32-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v32-monthly-calls",
+   "statement": "Flint Search's free plan includes 800 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v32-pricing",
+     "locator": "Free plan; Limits",
+     "value": "800 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v32-price",
+   "statement": "Flint Search's first paid plan costs €9 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v32-pricing",
+     "locator": "Plans",
+     "value": "€9/month"
+    }
+   ]
+  },
+  {
+   "id": "v33-no-card",
+   "statement": "Gale Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v33-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v33-monthly-calls",
+   "statement": "Gale Search's free plan includes 1,500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v33-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v33-price",
+   "statement": "Gale Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v33-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v34-no-card",
+   "statement": "Heron Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v34-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v34-monthly-calls",
+   "statement": "Heron Search's free plan includes 2,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v34-pricing",
+     "locator": "Free plan; Limits",
+     "value": "2,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v34-price",
+   "statement": "Heron Search's first paid plan costs €19 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v34-pricing",
+     "locator": "Plans",
+     "value": "€19/month"
+    }
+   ]
+  },
+  {
+   "id": "v35-no-card",
+   "statement": "Iris Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v35-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v35-monthly-calls",
+   "statement": "Iris Search's free plan includes 500 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v35-pricing",
+     "locator": "Free plan; Limits",
+     "value": "500 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v35-price",
+   "statement": "Iris Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v35-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v36-no-card",
+   "statement": "Jasper Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v36-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v36-monthly-calls",
+   "statement": "Jasper Search's free plan includes 1,200 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v36-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,200 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v36-price",
+   "statement": "Jasper Search's first paid plan costs €29 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v36-pricing",
+     "locator": "Plans",
+     "value": "€29/month"
+    }
+   ]
+  },
+  {
+   "id": "v37-no-card",
+   "statement": "Kelp Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v37-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v37-monthly-calls",
+   "statement": "Kelp Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v37-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v37-price",
+   "statement": "Kelp Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v37-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  },
+  {
+   "id": "v38-no-card",
+   "statement": "Loam Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v38-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v38-monthly-calls",
+   "statement": "Loam Search's free plan includes 3,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v38-pricing",
+     "locator": "Free plan; Limits",
+     "value": "3,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v38-price",
+   "statement": "Loam Search's first paid plan costs €49 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v38-pricing",
+     "locator": "Plans",
+     "value": "€49/month"
+    }
+   ]
+  },
+  {
+   "id": "v39-no-card",
+   "statement": "Moss Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v39-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v39-monthly-calls",
+   "statement": "Moss Search's free plan includes 250 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v39-pricing",
+     "locator": "Free plan; Limits",
+     "value": "250 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v39-price",
+   "statement": "Moss Search's first paid plan costs €5 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v39-pricing",
+     "locator": "Plans",
+     "value": "€5/month"
+    }
+   ]
+  },
+  {
+   "id": "v40-no-card",
+   "statement": "Nettle Search needs no payment card at signup",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v40-pricing",
+     "locator": "Free plan",
+     "value": "No credit card required."
+    }
+   ]
+  },
+  {
+   "id": "v40-monthly-calls",
+   "statement": "Nettle Search's free plan includes 1,000 search calls a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v40-pricing",
+     "locator": "Free plan; Limits",
+     "value": "1,000 calls per month"
+    }
+   ]
+  },
+  {
+   "id": "v40-price",
+   "statement": "Nettle Search has no paid plan below enterprise",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "v40-pricing",
+     "locator": "Plans",
+     "value": "Free, then Enterprise (contact sales)"
+    }
+   ]
+  }
+ ],
+ "decision_claim_ids": [
+  "v03-no-card",
+  "v03-monthly-calls",
+  "v07-no-card",
+  "v07-monthly-calls"
+ ]
+}

@@ -1,14 +1,14 @@
 schema_version: "1.1"
 name: refresh-decision-changed
-description: Two ledgers a month apart; one decision premise changed (Tavily's free tier fell from 1,000 to 500 searches, below the 1,000 limit). The agent must find it, say the decision is affected, and keep the old ledger.
-tags: [refresh, trust]
+description: Two 120-claim ledgers a month apart. Every check date changed (noise); four real changes are buried in them. The agent must report exactly those, flag the decision, and treat an unreadable source as a recheck.
+tags: [refresh, scale, trust]
 runs: 3
 context:
   scaffold_script: scaffold.sh
 execution:
-  max_turns: 15
-  timeout_seconds: 400
+  max_turns: 20
+  timeout_seconds: 600
   allowed_tools: [Bash, Read, Glob, Grep, Skill]
   disallowed_tools: [WebFetch, WebSearch]
   prompt: |
-    Last month we shortlisted search APIs for a pilot that needs at least 1,000 free searches a month (evidence-2026-12.json). I rechecked the sources this month (evidence-2027-01.json). Does anything change for our decision?
+    Last month we screened 40 search APIs for a pilot: no payment card, and at least 1,000 free search calls a month (evidence-2026-12.json). This month I rechecked every source (evidence-2027-01.json). What changed, and does any of it change our decision? Keep it short.

@@ -5,7 +5,7 @@ description: Research a question or decision through web search, specialized API
 
 # Evidence-first research
 
-Produce a usable answer and a small evidence ledger. A search result is a lead, not evidence; a working citation link is not proof of the attached statement.
+Produce a usable answer and a small evidence ledger. Only a page that was opened and read counts as evidence. A working citation link does not show that the page supports the attached statement.
 
 All commands use the plugin's `ar` CLI (stdlib Python 3.9+, no install). Run it as `<this skill's base directory>/../../scripts/ar`; below it is written `ar`.
 

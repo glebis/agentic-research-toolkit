@@ -1,6 +1,6 @@
 # Agentic Research
 
-> A Claude Code plugin for the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript). It checks the quotes a decision rests on against the pages they cite, says which quotes are not on the page, and keeps anything unchecked visible as pending. A link that opens is not a source that agrees.
+> A Claude Code plugin for the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript). It checks the quotes a decision rests on against the pages they cite, says which quotes are not on the page, and keeps anything unchecked visible as pending.
 
 Plugin `agentic-research`, marketplace `agentic-research-toolkit`, version 0.1.0, MIT licence.
 Source: https://github.com/glebis/agentic-research-toolkit

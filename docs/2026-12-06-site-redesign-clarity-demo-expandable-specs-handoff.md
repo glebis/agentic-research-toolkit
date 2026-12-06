@@ -19,7 +19,7 @@ What works and must stay: the visual system (Manrope / EB Garamond italic / IBM 
 
 Desk research (GPT Pro and Gemini Deep Research, spot-checked with `ar`) changed the audience and the message. Use this, not the old copy.
 
-**Actor:** the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript) and already works with Claude. First adopters: consultancy research leads and analysts. Not "researchers and marketers" in general.
+**Reader: non-technical specialists.** Analysts, consultants, researchers, policy and product people who use ChatGPT, Gemini or Claude for research and sign off what comes out of it, but don't write code. They know their field well, not the terminal. Write for them: situations before skills, outcomes before commands. Anything that needs a terminal goes into an expandable block or the install section.
 
 **Job:** When an AI-assisted report or shortlist is about to leave my hands and my name is on it, I want to check the claims the decision rests on against the pages they cite, see which quotes are not on the page, and keep anything unchecked visibly pending, so I can stand behind every deciding claim and rerun the check when the sources change.
 
@@ -47,6 +47,37 @@ Desk research (GPT Pro and Gemini Deep Research, spot-checked with `ar`) changed
 - Answer the objection "if you have to fact check anyway, why use AI at all": the point is that checking the report is faster than redoing the research. Don't claim a time saving until it is measured; say what is checked instead.
 - The closest competitor is Google Antigravity's Citation Checker (1 Dec 2026, scientific literature). Don't claim to be the only tool that checks claims; the difference is the open web, decisions with pending values, and reruns with diffs.
 
+## The flow and the tool map
+
+Readers should see one flow, then find their situation in it. Use these words on the page; skill names appear only as small labels.
+
+**Flow:** Ask → Gather → Check → Decide → Check again later.
+
+| Your situation | What the toolkit does | What you get | Skill (small label) |
+|---|---|---|---|
+| "I need to understand a topic or a market." | Plans the research and gathers sources with the research tools you already have (see below) | A short report where every claim links to the words on its source | `evidence-first-research` |
+| "I have to choose between options." | Applies your hard limits (budget, must-haves) to each option, keeps unknowns marked as unknown | A shortlist: fits, doesn't fit, still unknown, with reasons | `shortlist` |
+| "Someone handed me a report." (Deep Research, a colleague, a vendor) | Opens every cited page and looks for the quoted words | A review page: quotes found, quotes not found, pages that couldn't be opened, failures first | `verify-report` |
+| "It's been a month: is it still true?" | Runs the same checks again | What changed, and whether the decision changed | `ar diff` |
+
+**Works with the research tools you already use.** The toolkit doesn't replace them; it sends the question to them and checks what comes back. Show this as a row of plain-language cards, each "what it's good for → what we check":
+
+- **Web search** (Tavily, Firecrawl): finding pages → we open the pages, not the snippets.
+- **Deep Research** (ChatGPT, Gemini, OpenAI Deep Research): broad first drafts → we check every citation.
+- **Academic papers** (OpenAlex, Crossref): who published what → we compare the record with the publisher.
+- **What people are saying** (last30days: Reddit, Hacker News): real complaints and examples → we open the original post and check its date.
+
+Only list tools that `agentic-research/skills/evidence-first-research/references/routes.md` names. Say plainly that each is installed and paid for separately ("bring your own"). Don't list research-monitor, NotebookLM or anything else until the plugin routes to it.
+
+## Style for non-technical readers
+
+- **Situations, not features:** each section opens with a sentence the reader might say ("Someone handed me a report").
+- **Rename on the page:** ledger → *evidence record*; gate → *hard limit*; pending → *still unknown*; premise → *claim the decision rests on*; Open Knowledge Format → leave out above the fold. Keep the technical names inside "Under the hood".
+- **Show the output before explaining it:** a screenshot or the live example comes before any explanation of how it was made.
+- **No terminal above the fold.** The hero's install is one line for Claude ("Add the plugin in Claude: …") with the CLI as a second tab. Commands appear only in Install and Under the hood.
+- **One idea per section, under 60 words of body text** outside expandable blocks.
+- **A small glossary** in Under the hood for the five terms above.
+
 ## Scope
 
 Edit `site/index.html`, `site/assets/site.css`, `site/assets/site.js`, and `site/llms.txt` (keep it in step with the page's claims). New assets go under `site/assets/`.
@@ -55,7 +86,7 @@ Target structure (adjust if something reads better, but keep the order of ideas)
 
 1. **Hero:** plain headline + one sentence + the **animated demo** + install (tabs stay; may move beside or below the demo).
 2. **The problem:** three short cards, each one measured fact from the list above with its source.
-3. **How it works:** three steps, Ask → Read and cite → Check, mapped to the three skills (`evidence-first-research`, `shortlist`, `verify-report`) as small labels, plus a one-line "when you'd use it" situation for each.
+3. **How it works:** the flow strip (Ask → Gather → Check → Decide → Check again later), then the four situation cards from the tool map, then the "works with the research tools you already use" row.
 4. **See the output:** the report viewer moves up. Add a third tab or link for the new **run review** page, `site/examples/run-review.html` (already generated: a real Gemini Deep Research report, 235 citations across 54 sources, 19 quotes found on their pages, 6 on pages that could not be retrieved, 210 citations with no quote; built with `ar run report`). Mention the **evidence check strip** now at the top of the Swiss and Tufte reports.
 5. **Proofs:** keep the headline figures (20 of 20 offline steps; the live refresh: decision not affected). Move the three tables into `<details>`.
 6. **Under the hood:** `<details>` blocks, each closed by default with a one-line summary: the fixed rules with the gate diagram; the evidence ledger format and JSON excerpt; the command reference (add `ar run report` and `ar report --review-url`).
@@ -89,6 +120,7 @@ Use real quotes from `agentic-research/tests/fixtures/runs/gemini/` or the measu
 
 ## Done when
 
+- A non-technical reader can find their situation in the tool map without reading a command, and every research tool named on the page appears in `routes.md`.
 - A first-time reader learns who it is for, the problem and what they get within the first screen at 1440×900 and at 390×844, with the demo visible on desktop.
 - The demo plays, loops, pauses, respects reduced motion and runs with no network.
 - All technical reference is still on the page, inside `<details>` (rules, ledger, commands, proof tables); nothing was deleted, only moved and shortened.
@@ -105,6 +137,8 @@ python3 -c "import html.parser,sys;html.parser.HTMLParser().feed(open('site/inde
 grep -q '<details' site/index.html
 grep -q 'prefers-reduced-motion' site/assets/site.css
 grep -q 'examples/run-review.html' site/index.html
+grep -q 'Check again later' site/index.html
+! grep -qiE 'research-monitor|notebooklm' site/index.html
 ! grep -rqE 'fonts\.googleapis|fonts\.gstatic|https://cdn|<script src="http' site/index.html site/assets
 python3 -c "import re,os;h=open('site/index.html').read();bad=[p for p in re.findall(r'(?:href|src|data-src)=\"([^\"#:?]+)\"',h) if p and not p.startswith('/') and not os.path.exists(os.path.join('site',p))];print(bad);assert not bad"
 test -d docs/site-redesign-screens

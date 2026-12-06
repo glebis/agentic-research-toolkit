@@ -19,7 +19,7 @@ Three skills, one evidence format, one CLI.
 | `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
 | `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
-`ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/bin/ar`. Network access happens only in `ar run fetch`, through the Firecrawl CLI or `FIRECRAWL_API_KEY`.
+`ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. Network access happens only in `ar run fetch`, through the Firecrawl CLI or `FIRECRAWL_API_KEY`.
 
 ### Commands
 

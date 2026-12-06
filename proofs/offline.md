@@ -1,6 +1,6 @@
 # Offline proofs
 
-Every example rebuilt through `bin/ar` in a fresh temporary folder with `PATH=/usr/bin:/bin` and no API keys. 20 of 20 steps behaved as expected. Refusals marked below are expected guards.
+Every example rebuilt through `scripts/ar` in a fresh temporary folder with `PATH=/usr/bin:/bin` and no API keys. 20 of 20 steps behaved as expected. Refusals marked below are expected guards.
 
 | Step | Command | Result | First line of output |
 |---|---|---|---|
@@ -10,8 +10,8 @@ Every example rebuilt through `bin/ar` in a fresh temporary folder with `PATH=/u
 | Gate: search-API pilot | `ar gate examples/search-api-shortlist/shortlist.json` | pass | eligible  Tavily |
 | Report: Swiss | `ar report examples/search-api-shortlist/shortlist.json swiss.html --style swiss` | pass | swiss.html |
 | Report: Tufte | `ar report examples/search-api-shortlist/shortlist.json tufte.html --style tufte` | pass | tufte.html |
-| Catalogue: shortlist | `ar catalogue shortlist examples/search-api-shortlist/shortlist.json cat` | pass | {"output": "./cat/catalogue.html", "items": 3, "html_bytes": 65182} |
-| Catalogue: claims from ledger | `ar catalogue ledger examples/citation-review/evidence.json ./examples/citation-review/evidence-review/editorial.json ./examples/citation-review/evidence-review claims.html` | pass | {"output": "./claims.html", "items": 5, "html_bytes": 68590} |
+| Catalogue: shortlist | `ar catalogue shortlist examples/search-api-shortlist/shortlist.json cat` | pass | {"output": "./cat/catalogue.html", "items": 3, "html_bytes": 64996} |
+| Catalogue: claims from ledger | `ar catalogue ledger examples/citation-review/evidence.json ./examples/citation-review/evidence-review/editorial.json ./examples/citation-review/evidence-review claims.html` | pass | {"output": "./claims.html", "items": 5, "html_bytes": 68300} |
 | Vault: shortlist notes + audit | `ar vault shortlist examples/search-api-shortlist/shortlist.json vault-out` | pass | {"vault": "vault-out", "notes": 22, "candidates": 3, "claims": 6} |
 | Vault: refuses to overwrite | `ar vault shortlist examples/search-api-shortlist/shortlist.json vault-out` | pass | ar vault: vault-out already exists; choose a new directory |
 | Vault: init for imported runs | `ar vault init v --title Proof vault` | pass | {"created": ["sources/index.md", "concepts/index.md", "claims/index.md", "decisions/index.md", "procedures/ind |
@@ -25,6 +25,6 @@ Every example rebuilt through `bin/ar` in a fresh temporary folder with `PATH=/u
 | Authority: classify pilot sources | `ar authority examples/citation-review/evidence.json` | pass | S1	unknown	hn.algolia.com |
 | Diff: identical ledgers | `ar diff examples/search-api-shortlist/evidence.json examples/search-api-shortlist/evidence.json` | pass | { |
 
-Outputs: swiss.html 6,375 bytes, tufte.html 7,240 bytes, cat/catalogue.html 65,182 bytes, claims.html 68,590 bytes; vault 22 notes.
+Outputs: swiss.html 6,375 bytes, tufte.html 7,240 bytes, cat/catalogue.html 64,996 bytes, claims.html 68,300 bytes; vault 22 notes.
 
 Regenerate with `python3 proofs/run_offline.py`. The unit suite (`python3 -m unittest discover -s tests` in `agentic-research/`) covers the same rules in isolation.

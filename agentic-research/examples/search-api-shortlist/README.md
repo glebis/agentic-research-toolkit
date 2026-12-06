@@ -8,10 +8,10 @@ From `agentic-research/` (set `WORKROOM` to an existing local Workroom folder on
 
 ```sh
 mkdir -p ../preview
-bin/ar gate examples/search-api-shortlist/shortlist.json
-bin/ar report examples/search-api-shortlist/shortlist.json ../preview/search-api-report.html
-bin/ar vault shortlist examples/search-api-shortlist/shortlist.json ../preview/search-api-shortlist/vault
-bin/ar catalogue shortlist examples/search-api-shortlist/shortlist.json ../preview/search-api-shortlist
+scripts/ar gate examples/search-api-shortlist/shortlist.json
+scripts/ar report examples/search-api-shortlist/shortlist.json ../preview/search-api-report.html
+scripts/ar vault shortlist examples/search-api-shortlist/shortlist.json ../preview/search-api-shortlist/vault
+scripts/ar catalogue shortlist examples/search-api-shortlist/shortlist.json ../preview/search-api-shortlist
 python3 "$WORKROOM/src/runtime/site.py" build \
   --vault ../preview/search-api-shortlist/vault --out ../preview/search-api-shortlist/site \
   --include index.md --include decisions --include criteria --include candidates --include claims --include sources \

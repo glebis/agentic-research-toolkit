@@ -11,8 +11,8 @@ The existing research-catalogue renderer turns a reviewed evidence ledger into a
 Run from `agentic-research/`. The catalogue renderer is built in (`templates/catalogue.html`); no external checkout is needed.
 
 ```sh
-bin/ar check examples/citation-review/evidence.json
-bin/ar catalogue ledger examples/citation-review/evidence.json \
+scripts/ar check examples/citation-review/evidence.json
+scripts/ar catalogue ledger examples/citation-review/evidence.json \
   examples/citation-review/evidence-review/editorial.json \
   examples/citation-review/evidence-review ../preview/citation-review.html
 ```

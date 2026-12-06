@@ -42,6 +42,7 @@ def classify(url, registry=None, owners=()):
 def cmd_authority(a):
     path = Path(a.ledger)
     data = json.loads(path.read_text(encoding="utf-8"))
+    ledger.validate(data)  # never classify or write back a ledger that fails validation
     registry = json.loads(Path(a.registry).read_text(encoding="utf-8")) if a.registry else None
     if registry is not None and not isinstance(registry, dict):
         raise ValueError("registry must be a JSON object of domain: authority")

@@ -271,3 +271,15 @@ class CliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OfflineTemplateTests(unittest.TestCase):
+    """Rendered files are shared standalone: no template may load remote fonts, styles or scripts."""
+
+    def test_templates_make_no_external_requests(self):
+        import re
+        for path in (ROOT / "templates").glob("*.html"):
+            text = path.read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r'<(?:link|script|img)[^>]+(?:href|src)="https?://', text), path.name)
+            self.assertNotIn("@import", text, path.name)
+            self.assertIsNone(re.search(r"url\(\s*['\"]?https?://", text), path.name)

@@ -95,6 +95,81 @@ class Dek(unittest.TestCase):
             self.assertIn('<div class="dek"><p>First <b>bold</b> &lt;b&gt;.</p><p>Second.</p><p>Third.</p></div>', page)
 
 
+PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+
+
+def project(tmp, schema=None, items=None, manifest=None):
+    root = Path(tmp) / "p"
+    (root / "assets").mkdir(parents=True, exist_ok=True)
+    (root / "catalogue.json").write_text(json.dumps({"title": {"lead": "T"}, **(schema or {})}), encoding="utf-8")
+    (root / "items.json").write_text(json.dumps(items or [{"id": "x", "name": "X"}]), encoding="utf-8")
+    (root / "snapshot.json").write_text(json.dumps({"date": "2026-01-10"}), encoding="utf-8")
+    if manifest is not None:
+        (root / "assets" / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return root
+
+
+def built(tmp, root):
+    catalogue.build(root, Path(tmp) / "o.html")
+    return (Path(tmp) / "o.html").read_text(encoding="utf-8")
+
+
+class Hardening(unittest.TestCase):
+    def test_local_path_cannot_embed_files_outside_assets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            secret = Path(tmp) / "secret.png"
+            secret.write_bytes(PNG + b"SECRET")
+            root = project(tmp, manifest=[{"id": "x", "local_path": "../secret.png"}])
+            (root / "assets" / "link.png").symlink_to(secret)
+            (root / "assets" / "notes.png").write_bytes(b"not an image SECRET")
+            (root / "assets" / "ok.png").write_bytes(PNG)
+            for path in ("../secret.png", str(secret), "/etc/hosts", "assets/link.png", "assets/notes.png", "assets/../../secret.png"):
+                (root / "assets" / "manifest.json").write_text(json.dumps([{"id": "x", "local_path": path}]), encoding="utf-8")
+                page = built(tmp, root)
+                self.assertNotIn("data:", page, path)
+                self.assertNotIn(__import__("base64").b64encode(PNG + b"SECRET").decode()[:20], page, path)
+            (root / "assets" / "manifest.json").write_text(json.dumps([{"id": "x", "local_path": "assets/ok.png"}]), encoding="utf-8")
+            self.assertIn("data:image/png;base64,", built(tmp, root))
+
+    def test_preview_name_from_item_id_cannot_traverse(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = project(tmp, items=[{"id": "../../x", "name": "X"}], manifest=[])
+            (root / "x.webp").write_bytes(b"RIFF\0\0\0\0WEBP" + b"S" * 8)
+            self.assertNotIn("data:", built(tmp, root))
+
+    def test_title_lead_cannot_inject_item_markup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for lead in ("__ITEM_DATA__", "__SCHEMA__ {{s:close}}"):
+                root = project(tmp, schema={"title": {"lead": lead}}, items=[{"id": "x", "name": "</script><img src=x onerror=alert(1)>"}])
+                page = built(tmp, root)
+                self.assertNotIn("</script><img", page)
+                self.assertIn(f'<h1 id="page-title">{lead}</h1>', page)
+                self.assertEqual(page.count('id="page-title"'), 1)
+                self.assertNotIn("<img", page.split("<script")[0])
+
+    def test_shortlist_display_strings_are_exact(self):
+        data = grinders()
+        data["ledger"]["claims"][0]["statement"] = "Alpha costs 2.001 EUR"
+        data["candidates"][0]["observations"]["price"]["value"] = 2.001
+        data["criteria"][0]["max"] = 2
+        sl = shortlist.build(data)
+        cat, items, _ = catalogue.shortlist_project(sl)
+        alpha = next(i for i in items if i["id"] == "alpha")
+        self.assertEqual(alpha["m_price"], 2.001)
+        self.assertEqual(alpha["d_price"], "2.001")
+        self.assertEqual(alpha["m_burr"], 64)
+        self.assertEqual(alpha["d_burr"], "64")
+        self.assertEqual(next(m for m in cat["measures"] if m["key"] == "m_price")["display"], "d_price")
+        gamma = next(i for i in items if i["id"] == "gamma")
+        self.assertIsNone(gamma["d_price"])
+        with tempfile.TemporaryDirectory() as tmp:
+            page = built_page = None
+            catalogue.build_shortlist(write(tmp, data), Path(tmp) / "out")
+            page = (Path(tmp) / "out" / "catalogue.html").read_text(encoding="utf-8")
+            self.assertIn("typeof c[m.display]==='string'", page)
+            self.assertIn('"d_price":"2.001"', page)
+
+
 class LedgerProjection(unittest.TestCase):
     def setUp(self):
         self.book = grinders()["ledger"]

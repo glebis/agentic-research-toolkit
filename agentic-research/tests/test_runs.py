@@ -2,15 +2,18 @@ import argparse
 import contextlib
 import io
 import json
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 
 from agentic_research import cli, ledger, runs  # noqa: E402
+from agentic_research.urls import check_url  # noqa: E402
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "runs"
 
@@ -148,6 +151,87 @@ class RunTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(cli.main(["run", "status", str(self.run)]), 0)
         self.assertIn("Occurrences: 6", out.getvalue())
+
+
+def openai_report(model="m", url="https://example.com/a"):
+    text = "Hello world. The claim is here."
+    return json.dumps({"model": model, "output": [{"type": "message", "content": [{"text": text, "annotations": [
+        {"type": "url_citation", "url": url, "start_index": 13, "end_index": 30, "title": "t"}]}]}]})
+
+
+class Hardening(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.vault = self.tmp / "vault"
+        self.vault.mkdir()
+
+    def import_text(self, text, *extra, adapter="markdown"):
+        src = self.tmp / ("r.json" if adapter == "openai-json" else "r.md")
+        src.write_text(text, encoding="utf-8")
+        return Path(run_cmd("import", src, "--vault", self.vault, "--adapter", adapter, *extra).strip())
+
+    def test_frontmatter_values_cannot_inject_keys(self):
+        evil = 'x"\nstatus: stable\n#'
+        for adapter, text, extra in (("markdown", "A claim ([s](https://example.com/a)).\n", ("--model", evil, "--provider", evil, "--title", evil)),
+                                     ("openai-json", openai_report(model=evil), ())):
+            run = self.import_text(text, *extra, adapter=adapter)
+            head = (run / "run.md").read_text(encoding="utf-8").split("\n---\n")[0]
+            keys = [line.split(":")[0] for line in head.splitlines() if line and not line.startswith(" ") and ":" in line]
+            self.assertEqual(keys.count("status"), 1, adapter)
+            self.assertIn("status: draft", head)
+            self.assertEqual(json.loads(re.search(r"^model: (.*)$", head, re.M).group(1)), evil.replace("\n", " "))
+            shutil.rmtree(run)
+
+    def test_markdown_link_label_survives_as_claim(self):
+        run = self.import_text("[There are 30 items](https://example.com/x)\n\nAlso ([cite](https://example.com/y)).\n")
+        claims = runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS)
+        self.assertEqual(claims[0]["Claim"], "There are 30 items")
+        self.assertEqual(claims[1]["Claim"], "Also.")
+
+    def test_parenthesised_url_is_encoded_and_exports(self):
+        url = "https://en.wikipedia.org/wiki/Python_(programming_language)"
+        run = self.import_text(f"Python is a language ([wiki]({url})). Spaces too ([b](https://example.com/a b)).\n"
+                               f"Another line ([wiki]({url})).\n")
+        cits = runs.parse_table((run / "citations.md").read_text(), "citations", runs.CIT_COLS)
+        self.assertEqual(cits[0]["URL"], "https://en.wikipedia.org/wiki/Python_%28programming_language%29")
+        self.assertIsNone(check_url(cits[0]["URL"]))
+        runs.fetch_run(str(run), 20, fetcher=fake_fetcher, pace=0)
+        run_cmd("judge", run, "O-001", "supports", "--by", "human:t")
+        out = self.tmp / "l.json"
+        run_cmd("to-ledger", run, out)
+        data = json.loads(out.read_text())
+        self.assertIn(cits[0]["URL"], [s["url"] for s in data["sources"]])
+
+    def test_one_rejected_url_does_not_abort_export(self):
+        run = self.import_text("One ([a](https://example.com/a)).\nTwo ([b](https://example.com/b)).\n")
+        path = run / "citations.md"
+        path.write_text(path.read_text().replace("https://example.com/a", "ftp://example.com/a"), encoding="utf-8")
+        runs.fetch_run(str(run), 20, fetcher=fake_fetcher, pace=0)
+        run_cmd("judge", run, "O-002", "supports", "--by", "human:t")
+        out = self.tmp / "l.json"
+        run_cmd("to-ledger", run, out)
+        data = json.loads(out.read_text())
+        ledger.validate(data)
+        self.assertEqual([s["id"] for s in data["sources"]], ["C-002"])
+        claims = {c["id"].rsplit("-", 2)[-2] + "-" + c["id"].rsplit("-", 1)[-1]: c for c in data["claims"]}
+        self.assertEqual(claims["O-001"]["status"], "unverified")
+        self.assertIn("ftp://example.com/a", claims["O-001"]["note"])
+        self.assertEqual(claims["O-002"]["status"], "supported")
+
+    def test_invalid_url_never_reaches_fetcher_or_subprocess(self):
+        run = self.import_text(openai_report(url="--help"), adapter="openai-json")
+        seen = []
+        runs.fetch_run(str(run), 20, fetcher=lambda u, o: seen.append(u) or True, pace=0)
+        self.assertEqual(seen, [])
+        row = runs.parse_table((run / "citations.md").read_text(), "citations", runs.CIT_COLS)[0]
+        self.assertEqual(row["Status"], "retrieval-failed")
+        self.assertIn("not fetched", row["Retrieved"])
+        with mock.patch.object(runs.subprocess, "run") as sub:
+            sub.return_value.returncode = 0
+            runs.firecrawl_cli_fetch("https://example.com/a", "out.md")
+        argv = sub.call_args[0][0]
+        self.assertEqual(argv[-2:], ["--", "https://example.com/a"])
 
 
 if __name__ == "__main__":

@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="__DESCRIPTION__">
 <title>__PAGE_TITLE__</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
  --bg:#ececea;--paper:#f9f9f7;--mat:#e0e0dc;--surface:#e7e7e4;--ink:#1c1d1f;--muted:#5c5a55;--label:#42413f;--faint:#a8a7a2;
@@ -343,7 +340,7 @@ const COUNTDOWN=!!D&&D.countdown!==false&&KIND!=='other';
 const mVal=(m,c)=>typeof c[m.field]==='number'?c[m.field]:null;
 const numberFormats=new Map();
 function numberFormat(m){if(!numberFormats.has(m.key)){const o=m.format==='currency'?{style:'currency',currency:m.currency||'EUR',maximumFractionDigits:m.decimals??2}:m.format==='percent'?{style:'percent',maximumFractionDigits:m.decimals??0}:m.format==='integer'?{maximumFractionDigits:0}:{maximumFractionDigits:m.decimals??2};numberFormats.set(m.key,new Intl.NumberFormat(LOCALE,o));}return numberFormats.get(m.key);}
-function mText(m,c){const v=mVal(m,c);if(v===null)return '—';if(v===0&&m.zeroLabel)return m.zeroLabel;const text=m.format==='year'?String(v):numberFormat(m).format(v);const note=String(c[m.note]||'');return ((m.approxIf||[]).some(s=>note.includes(s))?'≈ ':'')+text+(m.unit?' '+m.unit:'');}
+function mText(m,c){const v=mVal(m,c);if(v===null)return '—';if(v===0&&m.zeroLabel)return m.zeroLabel;const text=typeof c[m.display]==='string'?c[m.display]:m.format==='year'?String(v):numberFormat(m).format(v);const note=String(c[m.note]||'');return ((m.approxIf||[]).some(s=>note.includes(s))?'≈ ':'')+text+(m.unit?' '+m.unit:'');}
 const TABLE_M=M.filter(m=>m.table!==false);
 const PAIRED=TABLE_M[0]||null;        // shares the date column, as deadline / fee did
 const OWN_COLUMNS=TABLE_M.slice(1);

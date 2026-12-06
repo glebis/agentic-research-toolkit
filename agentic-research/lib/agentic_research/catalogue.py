@@ -230,22 +230,55 @@ def resolve_facets(schema, items):
             facet['options'] = [[v, v] for v in seen]
 
 
+IMAGE_MAGIC = (
+    (b'\x89PNG\r\n\x1a\n', 'image/png'),
+    (b'\xff\xd8\xff', 'image/jpeg'),
+    (b'GIF87a', 'image/gif'),
+    (b'GIF89a', 'image/gif'),
+)
+
+
+def sniff_image(data):
+    """MIME type from magic bytes for png, jpeg, gif, webp and avif; None for anything else."""
+    for magic, mime in IMAGE_MAGIC:
+        if data.startswith(magic):
+            return mime
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return 'image/webp'
+    if data[4:8] == b'ftyp' and data[8:12] in (b'avif', b'avis'):
+        return 'image/avif'
+    return None
+
+
+def safe_image(root, rel):
+    """Return (bytes, mime) for an image file inside root/assets, else None.
+
+    Paths are resolved (symlinks followed) and must stay inside the project's assets folder;
+    the content must be an image by magic bytes, whatever the extension says.
+    """
+    if not isinstance(rel, str) or not rel:
+        return None
+    assets = (root / 'assets').resolve()
+    try:
+        path = (root / rel).resolve()
+        if not path.is_relative_to(assets) or not path.is_file():
+            return None
+        data = path.read_bytes()
+    except (OSError, ValueError):
+        return None
+    mime = sniff_image(data)
+    return (data, mime) if mime else None
+
+
 def attach_images(root, items, manifest):
     by_id = {a['id']: a for a in manifest}
     for item in items:
         a = dict(by_id.get(item['id'], {}))
-        src = None
-        preview = root / 'assets' / 'previews' / (item['id'] + '.webp')
-        local = root / a['local_path'] if a.get('local_path') else None
-        image_path = preview if preview.exists() else local
-        if image_path and image_path.exists():
-            mime = 'image/webp' if image_path.suffix == '.webp' else a.get('mime', 'image/jpeg')
-            src = 'data:' + mime + ';base64,' + base64.b64encode(image_path.read_bytes()).decode()
+        found = safe_image(root, f"assets/previews/{item['id']}.webp") or safe_image(root, a.get('local_path'))
+        src = 'data:' + found[1] + ';base64,' + base64.b64encode(found[0]).decode() if found else None
         a['src'] = src or a.get('image_url')
         item['image'] = {k: a.get(k) for k in ['src', 'source_url', 'type', 'caption', 'credit']}
         item['image']['shortCredit'] = a.get('short_credit')
-
-
 
 
 def dek_html(text, tokens):
@@ -353,12 +386,20 @@ def build(project_dir, output_html, template=None):
         '__SCHEMA__': script_json(page_schema),
         '__ITEM_DATA__': script_json(items),
     }
-    page = template_path.read_text(encoding='utf-8')
-    page = re.sub(r'\{\{s:(\w+)\}\}', lambda m: html.escape(strings[m.group(1)]), page)
-    for key, value in replacements.items():
-        page = page.replace(key, value)
-    leftover = sorted(set(re.findall(r'__[A-Z_]{4,}__|\{\{s:\w+\}\}', page)))
-    need(not leftover, f'Unresolved placeholders: {leftover}')
+    unresolved = set()
+
+    def substitute(m):  # one pass: substituted text is never scanned again, so user copy cannot inject placeholders
+        token = m.group(0)
+        if m.group(1):
+            if m.group(1) in strings:
+                return html.escape(strings[m.group(1)])
+        elif token in replacements:
+            return replacements[token]
+        unresolved.add(token)
+        return token
+
+    page = re.sub(r'\{\{s:(\w+)\}\}|__[A-Z]+(?:_[A-Z]+)*__', substitute, template_path.read_text(encoding='utf-8'))
+    need(not unresolved, f'Unresolved placeholders: {sorted(unresolved)}')
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(page, encoding='utf-8')
@@ -383,7 +424,8 @@ def shortlist_project(sl):
             continue
         unit = rule.get('unit')
         measures.append({'key': f'm_{key}', 'field': f'm_{key}', 'label': rule['title'] + (f' ({unit})' if unit else ''),
-                         'better': 'high' if 'min' in rule and 'max' not in rule else 'low', 'format': 'number'})
+                         'better': 'high' if 'min' in rule and 'max' not in rule else 'low', 'format': 'number',
+                         'display': f'd_{key}'})
     items = []
     for s in sl.standings:
         reasons = [f"{sl.criteria[k]['title']}: {shortlist.show(s.values[k], sl.criteria[k])}, needs {shortlist.limit_text(sl.criteria[k])}" for k in s.failed]
@@ -401,7 +443,9 @@ def shortlist_project(sl):
                 'observed': observed, 'note': s.candidate.get('note', '')}
         for key, rule in sl.criteria.items():
             if rule.get('unit') != 'boolean':
-                item[f'm_{key}'] = None if key in s.unknown else s.values.get(key)
+                value = None if key in s.unknown else s.values.get(key)
+                item[f'm_{key}'] = value  # numeric, for sorting
+                item[f'd_{key}'] = None if value is None else shortlist.fmt(value)  # exact text, never re-rounded
         items.append(item)
     rows = [{'label': 'Eligibility', 'field': 'reason'}, {'label': 'Observed', 'field': 'observed'}, {'label': 'Note', 'field': 'note'}]
     catalogue = {

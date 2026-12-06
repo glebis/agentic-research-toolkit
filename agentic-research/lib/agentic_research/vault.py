@@ -22,6 +22,42 @@ PROFILES = {
 STATUSES = ('draft', 'stable', 'deprecated')
 
 
+RESERVED_SLUGS = {'index'}
+
+
+def slug(raw):
+    """Filename-safe form of an ID: letters, digits, `_` and `-` only. Safe IDs are unchanged."""
+    name = re.sub(r'[^A-Za-z0-9_-]', '-', str(raw))
+    if not name.strip('-') or name.lower() in RESERVED_SLUGS:
+        raise ValueError(f'ID {raw!r} cannot be used as a note filename (empty or reserved)')
+    return name
+
+
+class Slugs:
+    """Per-folder ID -> filename stem map; raises ValueError when two IDs share a stem."""
+
+    def __init__(self, kind):
+        self.kind, self.seen, self.by_id = kind, {}, {}
+
+    def __call__(self, raw):
+        if raw in self.by_id:
+            return self.by_id[raw]
+        name = slug(raw)
+        other = self.seen.setdefault(name.lower(), raw)
+        if other != raw:
+            raise ValueError(f'{self.kind} IDs {other!r} and {raw!r} map to the same filename {name!r}')
+        self.by_id[raw] = name
+        return name
+
+
+def inside(root, path):
+    """Return `path` after checking that it resolves inside `root`."""
+    resolved = Path(path).resolve()
+    if not resolved.is_relative_to(Path(root).resolve()):
+        raise ValueError(f'refusing to write outside the vault: {path}')
+    return resolved
+
+
 def frontmatter(meta):
     return '\n'.join(f'{k}: {json.dumps(v, ensure_ascii=False)}' for k, v in meta.items())
 
@@ -169,18 +205,40 @@ def write_shortlist(shortlist_path, outdir):
     if root.exists():
         raise ValueError(f'{root} already exists; choose a new directory')
     data = sl.data
-    init(root, data['title'], 'shortlist')
+    names = {kind: Slugs(kind) for kind in ('criterion', 'source', 'claim', 'candidate')}
+
+    def target(folder, name):
+        return inside(root, root / folder / f'{name}.md')
+
+    # Resolve every filename before writing anything, so a bad ID leaves no partial vault.
+    for k in sl.criteria:
+        names['criterion'](k)
     cited = list(dict.fromkeys(c for s in sl.standings for c in s.claim_ids))
     used = list(dict.fromkeys(sid for s in sl.standings for sid in sl.source_ids(s)))
+    for sid in used:
+        names['source'](sid)
+    for cid in cited:
+        names['claim'](cid)
+    for s in sl.standings:
+        names['candidate'](s.candidate['id'])
+        for sid in sl.source_ids(s):
+            names['source'](sid)
+        for cid in s.claim_ids:
+            names['claim'](cid)
+    for claim in (sl.claims[c] for c in cited):
+        for row in claim['evidence']:
+            names['source'](row['source_id'])
+    crit, srcn, clmn, cann = (names[k] for k in ('criterion', 'source', 'claim', 'candidate'))
+    init(root, data['title'], 'shortlist')
 
     for key, rule in sl.criteria.items():
         bounds = {k: rule[k] for k in ('min', 'max') if k in rule}
-        note(root / 'criteria' / f'{key}.md', 'Criterion', rule['title'],
+        note(target('criteria', crit(key)), 'Criterion', rule['title'],
              f"Requirement: {shortlist.limit_text(rule)}. Limits are inclusive; unverified values stay pending.",
              criterion_id=key, unit=rule.get('unit'), **bounds)
     for sid in used:
         src = sl.sources[sid]
-        note(root / 'sources' / f'{sid}.md', 'Source', src.get('title', sid),
+        note(target('sources', srcn(sid)), 'Source', src.get('title', sid),
              f"[Source page]({src['url']})\n\nChecked on {src['checked_on']} via {src['route']}. Status: {src['status']}.",
              source_id=sid, source_url=src['url'], checked_on=src['checked_on'])
     for cid in cited:
@@ -190,14 +248,14 @@ def write_shortlist(shortlist_path, outdir):
         for row in claim['evidence']:
             what = row.get('excerpt') or row.get('value')
             pos = f" ({row['position']})" if row.get('position') else ''
-            lines.append(f"- [{row['source_id']}](../sources/{row['source_id']}.md){pos} · {row['locator']}: {what}")
+            lines.append(f"- [{row['source_id']}](../sources/{srcn(row['source_id'])}.md){pos} · {row['locator']}: {what}")
         extra = {'reviewed_by': claim['reviewed_by']} if 'reviewed_by' in claim else {}
         reviewed = f"Reviewed by {claim['reviewed_by']}." if 'reviewed_by' in claim else 'No reviewer recorded.'
         body = (f"**{claim['status'].title()}.** {claim['statement']}\n\n{reviewed}"
                 + (f"\n\nNote: {claim['note']}" if claim.get('note') else '')
                 + "\n\n## Evidence\n\n" + "\n".join(lines))
-        note(root / 'claims' / f'{cid}.md', 'Claim', claim['statement'], body, claim_id=cid, claim_status=claim['status'],
-             statement=claim['statement'], sources=[{'id': s, 'resource': f'../sources/{s}.md'} for s in sids], **extra)
+        note(target('claims', clmn(cid)), 'Claim', claim['statement'], body, claim_id=cid, claim_status=claim['status'],
+             statement=claim['statement'], sources=[{'id': s, 'resource': f'../sources/{srcn(s)}.md'} for s in sids], **extra)
     summary = []
     for s in sl.standings:
         cand = s.candidate
@@ -208,28 +266,28 @@ def write_shortlist(shortlist_path, outdir):
         for k, rule in sl.criteria.items():
             value = shortlist.show(None if k in s.unknown else s.values.get(k), rule)
             obs = cand.get('observations', {}).get(k, {})
-            cite = f" · claim [{obs['claim']}](../claims/{obs['claim']}.md)" if obs.get('claim') else ''
-            rows.append(f"- [{rule['title']}](../criteria/{k}.md): {value}{cite}")
+            cite = f" · claim [{obs['claim']}](../claims/{clmn(obs['claim'])}.md)" if obs.get('claim') else ''
+            rows.append(f"- [{rule['title']}](../criteria/{crit(k)}.md): {value}{cite}")
         body = (f"**{s.status.title()}.** {why}\n\n" + '\n'.join(rows)
                 + (f"\n\n{cand['note']}" if cand.get('note') else '') + "\n\n[Back to the decision](../decisions/shortlist.md)")
         sids = sl.source_ids(s)
-        note(root / 'candidates' / f"{cand['id']}.md", 'Candidate', cand['name'], body, candidate_id=cand['id'],
-             standing=s.status, sources=[{'id': x, 'resource': f'../sources/{x}.md'} for x in sids])
-        summary.append(f"- [{cand['name']}](../candidates/{cand['id']}.md): **{s.status}**. {why}")
-    note(root / 'decisions' / 'shortlist.md', 'Decision', data['title'],
+        note(target('candidates', cann(cand['id'])), 'Candidate', cand['name'], body, candidate_id=cand['id'],
+             standing=s.status, sources=[{'id': x, 'resource': f'../sources/{srcn(x)}.md'} for x in sids])
+        summary.append(f"- [{cand['name']}](../candidates/{cann(cand['id'])}.md): **{s.status}**. {why}")
+    note(target('decisions', 'shortlist'), 'Decision', data['title'],
          f"**Research question:** {data['question']}\n\n**Scope:** {data['scope']}\n\n**Proposed next step:** {data['decision']}\n\n"
          + '\n'.join(summary) + "\n\n[Back to the vault index](../index.md)", workflow_status='proposed')
 
     sections = (
         ('decisions', 'Decisions', [('shortlist.md', data['title'])]),
-        ('criteria', 'Criteria', [(f'{k}.md', r['title']) for k, r in sl.criteria.items()]),
-        ('candidates', 'Candidates', [(f"{s.candidate['id']}.md", s.candidate['name']) for s in sl.standings]),
-        ('claims', 'Claims', [(f'{c}.md', sl.claims[c]['statement']) for c in cited]),
-        ('sources', 'Sources', [(f'{x}.md', sl.sources[x].get('title', x)) for x in used]),
+        ('criteria', 'Criteria', [(f'{crit(k)}.md', r['title']) for k, r in sl.criteria.items()]),
+        ('candidates', 'Candidates', [(f"{cann(s.candidate['id'])}.md", s.candidate['name']) for s in sl.standings]),
+        ('claims', 'Claims', [(f'{clmn(c)}.md', sl.claims[c]['statement']) for c in cited]),
+        ('sources', 'Sources', [(f'{srcn(x)}.md', sl.sources[x].get('title', x)) for x in used]),
     )
     for folder, label, rows in sections:
         links = '\n'.join(f'- [{title}]({name})' for name, title in rows)
-        (root / folder / 'index.md').write_text(f'# {label}\n\n{links}\n', encoding='utf-8')
+        inside(root, root / folder / 'index.md').write_text(f'# {label}\n\n{links}\n', encoding='utf-8')
     (root / 'index.md').write_text(
         f"---\nokf_version: \"0.2\"\n---\n\n# {data['title']}\n\n"
         + ''.join(f'- [{label}]({folder}/index.md)\n' for folder, label, _ in sections), encoding='utf-8')

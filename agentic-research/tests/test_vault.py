@@ -71,6 +71,38 @@ class VaultShortlist(unittest.TestCase):
                 vault.write_shortlist(write(tmp, grinders()), out)
             self.assertEqual(list(out.iterdir()), [])
 
+    def renamed(self, **ids):
+        text = json.dumps(grinders())
+        for old, new in ids.items():
+            text = text.replace(json.dumps(old.replace("_", "-")), json.dumps(new))
+        return json.loads(text)
+
+    def test_traversal_ids_stay_inside_outdir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "deep" / "vault"
+            data = self.renamed(a_price="../../outside", s1="../../src")
+            vault.write_shortlist(write(tmp, data), out)
+            written = {p.resolve() for p in Path(tmp).rglob("*") if p.is_file()}
+            self.assertEqual({p for p in written if not p.is_relative_to(out.resolve()) and p.name != "shortlist.json"}, set())
+            self.assertEqual(vault.audit(out), [])
+            claim = next(p for p in (out / "claims").glob("*outside*.md"))
+            self.assertIn('claim_id: "../../outside"', claim.read_text(encoding="utf-8"))
+
+    def test_colliding_slugs_raise(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = self.renamed(a_price="x/y", b_price="x?y")
+            with self.assertRaises(ValueError):
+                vault.write_shortlist(write(tmp, data), Path(tmp) / "vault")
+
+    def test_reserved_index_id_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = self.renamed(a_price="index")
+            with self.assertRaises(ValueError):
+                vault.write_shortlist(write(tmp, data), Path(tmp) / "vault")
+            data = self.renamed(alpha="index")
+            with self.assertRaises(ValueError):
+                vault.write_shortlist(write(tmp, data), Path(tmp) / "vault")
+
 
 class VaultAudit(unittest.TestCase):
     def test_init_is_clean(self):

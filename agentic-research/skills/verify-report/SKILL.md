@@ -7,7 +7,7 @@ description: Audit an existing research report or a Deep Research run (ChatGPT, 
 
 A report is a secondary source; its citations are leads. A claim becomes evidence only after its cited original has been retrieved, hashed and judged.
 
-Run `ar` (or `<this skill's base directory>/../../bin/ar`).
+Run `ar` as `<this skill's base directory>/../../scripts/ar` (Python 3.9+, no install).
 
 ## Deep Research run (has citations)
 

@@ -6,7 +6,7 @@
 .claude-plugin/marketplace.json        marketplace "agentic-research-toolkit"
 agentic-research/                      the plugin
   .claude-plugin/plugin.json
-  bin/ar                               shell entry → lib/ar.py (Python 3.9+, stdlib only)
+  scripts/ar                           shell entry → lib/ar.py (Python 3.9+, stdlib only)
   lib/agentic_research/
     urls.py        the only URL policy (HTTP(S), host, no user info, no spaces or ")")
     ledger.py      evidence ledger v1 validation + review warnings

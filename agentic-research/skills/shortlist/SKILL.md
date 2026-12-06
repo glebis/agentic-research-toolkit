@@ -12,7 +12,7 @@ Eliminate, don't rank. The decision rule is fixed for the whole plugin:
 - **A verified breach excludes**, even when other criteria are unknown. Keep excluded candidates and their reasons in every output.
 - **Eligible is not chosen.** The decision paragraph is authored by you and confirmed by the user; the gate never picks a winner.
 
-Run `ar` (or `<this skill's base directory>/../../bin/ar`).
+Run `ar` as `<this skill's base directory>/../../scripts/ar` (Python 3.9+, no install).
 
 ## Workflow
 

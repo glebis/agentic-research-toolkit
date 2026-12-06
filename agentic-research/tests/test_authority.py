@@ -23,6 +23,13 @@ def run(*argv):
     return out.getvalue()
 
 
+GOOD = {"schema_version": 1, "question": "q",
+        "sources": [{"id": "S1", "url": "https://docs.vendor.io/a", "checked_on": "2026-01-01", "status": "read",
+                     "route": "browser"}],
+        "claims": [{"id": "C1", "statement": "s", "status": "unverified", "evidence": [], "note": "n"}],
+        "decision_claim_ids": []}
+
+
 class AuthorityTests(unittest.TestCase):
     def test_defaults_and_suffix(self):
         c = authority.classify
@@ -64,9 +71,21 @@ class AuthorityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             reg, led = Path(d) / "r.json", Path(d) / "l.json"
             reg.write_text('{"a.com": "bogus"}')
-            led.write_text('{"sources": []}')
-            with self.assertRaises(ValueError):
+            led.write_text(json.dumps(GOOD))
+            with self.assertRaisesRegex(ValueError, "invalid authority"):
                 run(led, "--registry", reg)
+
+    def test_invalid_ledger_rejected_in_read_and_write_modes(self):
+        bad = json.loads(json.dumps(GOOD))
+        bad["sources"][0]["url"] = "javascript:alert(1)"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "l.json"
+            path.write_text(json.dumps(bad))
+            before = path.read_text()
+            for extra in ((), ("--write",)):
+                with self.assertRaises(ledger.LedgerError):
+                    run(path, *extra)
+            self.assertEqual(path.read_text(), before)
 
 
 if __name__ == "__main__":

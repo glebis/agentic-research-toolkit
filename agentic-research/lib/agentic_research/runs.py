@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
 from . import ledger
+from .urls import check_url
 
 PRODUCER = "agentic-research/runs"
 MIN_QUOTE_CHARS = 15  # shorter matched quotes are reported as quote-weak
@@ -44,8 +45,17 @@ def fail(msg):
     raise ValueError(msg)
 
 
+def fm(value):
+    """A frontmatter scalar: one JSON-quoted line, so provider metadata cannot add or break keys."""
+    return json.dumps(re.sub(r"[\r\n\u2028\u2029]+", " ", str(value)), ensure_ascii=False)
+
+
 def now():
     return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
 
 
 def sha256(path):
@@ -124,8 +134,7 @@ def parse_table(text, name, cols):
 
 
 def write_table(path, name, cols, rows):
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
+    text = read(path)
     block = f"<!-- table:{name} -->\n{render_table(cols, rows)}\n<!-- /table:{name} -->"
     text = re.sub(rf"<!-- table:{name} -->\n.*?\n<!-- /table:{name} -->", lambda _: block, text, flags=re.S)
     with open(path, "w", encoding="utf-8") as f:
@@ -134,12 +143,30 @@ def write_table(path, name, cols, rows):
 
 # --- Adapters ---------------------------------------------------------------------
 
-LINK = re.compile(r"(?<!!)\[([^\]]*)\]\((https?://[^)\s]+)\)")
+URL_PATTERN = r"https?://(?:[^()\s]|\([^()\s]*\))+"  # one level of balanced parentheses: .../Python_(language)
+LINK = re.compile(rf"(?<!!)\[([^\]]*)\]\(({URL_PATTERN})\)")
+PAREN_LINK = re.compile(rf"\(\s*{LINK.pattern}\s*\)")
+MARKER_LABEL = re.compile(r"^\s*(?:\d+|source|link|ref|citation)\s*$", re.I)
 LIST_URL = re.compile(r"^\s*\d+\.\s+<?(https?://\S+?)>?\s*$")
 
 
 def strip_links(line):
     return re.sub(LINK, lambda m: m.group(1), line).strip(" -*\t")
+
+
+def claim_text(line):
+    """Sentence for a line with links: parenthesised citations vanish, in-sentence link labels stay."""
+    line = PAREN_LINK.sub("", line)
+    line = LINK.sub(lambda m: "" if MARKER_LABEL.match(m.group(1)) else m.group(1), line)
+    line = re.sub(r"\(\s*\)", "", line.replace("**", ""))
+    return re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s{2,}", " ", line)).strip(" -*\t()")
+
+
+def safe_url(url):
+    """Percent-encode what the URL policy rejects in path and query (parentheses, whitespace)."""
+    parts = urlsplit(url)
+    fix = lambda part: re.sub(r"[()\s]", lambda m: "%{:02X}".format(ord(m.group(0))), part)
+    return urlunsplit(parts._replace(path=fix(parts.path), query=fix(parts.query)))
 
 
 def adapt_markdown(text, surface=""):
@@ -161,11 +188,10 @@ def adapt_markdown(text, surface=""):
         links = LINK.findall(line)
         if not links:
             continue
-        claim = re.sub(r"\(\s*\)", "", strip_links(LINK.sub("", line)))
-        claim = re.sub(r"\s{2,}", " ", claim.replace("**", "")).strip(" ()")
+        claim = claim_text(line)
         for label, url in links:
             clean, quote = split_text_fragment(url)
-            occurrences.append({"line": n, "claim": claim, "url": clean, "quote": quote, "label": label})
+            occurrences.append({"line": n, "claim": claim, "url": safe_url(clean), "quote": quote, "label": label})
     return meta, occurrences, listed, {"consulted": [{"url": u} for u in consulted]} if consulted else None
 
 
@@ -196,7 +222,7 @@ def adapt_openai_json(data):
                 occurrences.append({
                     "line": f"chars {offset + s}-{offset + e}",
                     "claim": strip_links(text[ls:le + 1]),
-                    "url": clean, "quote": quote, "label": ann.get("title", ""),
+                    "url": safe_url(clean), "quote": quote, "label": ann.get("title", ""),
                 })
     return meta, occurrences, [], {"consulted": consulted, "report": "\n\n".join(report)}
 
@@ -236,8 +262,7 @@ def cmd_import(a):
     ext = ".json.raw" if a.adapter == "openai-json" else ".md.raw"
     raw_report = os.path.join(raw, f"report{ext}")
     shutil.copyfile(a.source, raw_report)  # exact original bytes
-    with open(a.source, encoding="utf-8") as f:
-        content = f.read()
+    content = read(a.source)
     if a.adapter == "openai-json":
         meta, occ, listed, extra = adapt_openai_json(json.loads(content))
         derived_report = extra["report"]  # written as report.md below; the JSON stays canonical
@@ -250,7 +275,7 @@ def cmd_import(a):
     for o in occ:
         if o["url"] not in urls:
             urls.append(o["url"])
-    list_only = [u for u in (split_text_fragment(x)[0] for x in listed) if u not in urls]
+    list_only = [u for u in (safe_url(split_text_fragment(x)[0]) for x in listed) if u not in urls]
     urls += list_only
     cid = {u: f"C-{i:03d}" for i, u in enumerate(urls, 1)}
     counts = {u: sum(1 for o in occ if o["url"] == u) for u in urls}
@@ -266,25 +291,24 @@ def cmd_import(a):
     prompt_text, prompt_sha = "unknown", ""
     if a.prompt:
         shutil.copyfile(a.prompt, os.path.join(raw, "prompt.txt.raw"))
-        with open(a.prompt, encoding="utf-8") as f:
-            prompt_text = f.read()
+        prompt_text = read(a.prompt)
         prompt_sha = sha256(a.prompt)
 
     gen = f"generated:\n  by: {PRODUCER}\n  at: '{now()}'"
     with open(os.path.join(run, "run.md"), "w", encoding="utf-8") as f:
         f.write(f"""---
 type: ResearchRun
-title: "{run_id} {(a.title or os.path.basename(a.source)).replace('"', "'")}"
+title: {fm(f"{run_id} {a.title or os.path.basename(a.source)}")}
 description: Deep-research report imported as a run; citations are leads until verified.
 status: draft
 run_id: {run_id}
-provider: {a.provider}
-surface: {a.surface}
-adapter: {a.adapter}
-model: "{a.model or meta.get('model') or 'unknown'}"
-submitted: "{a.submitted or meta.get('submitted') or 'unknown'}"
-claimed_cutoff: "{a.cutoff or 'unknown'}"
-prompt_sha256: "{prompt_sha or 'unknown'}"
+provider: {fm(a.provider)}
+surface: {fm(a.surface)}
+adapter: {fm(a.adapter)}
+model: {fm(a.model or meta.get('model') or 'unknown')}
+submitted: {fm(a.submitted or meta.get('submitted') or 'unknown')}
+claimed_cutoff: {fm(a.cutoff or 'unknown')}
+prompt_sha256: {fm(prompt_sha or 'unknown')}
 report_snapshot: raw/report{ext}
 report_sha256: {sha256(raw_report)}
 imported: '{now()}'
@@ -344,8 +368,8 @@ def run_files(run):
 
 def update_status(run):
     cpath, opath = run_files(run)
-    cits = parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)
-    clms = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    cits = parse_table(read(cpath), "citations", CIT_COLS)
+    clms = parse_table(read(opath), "claims", CLM_COLS)
 
     def tally(rows, key):
         out = {}
@@ -356,7 +380,7 @@ def update_status(run):
              f"- Occurrences: {len(clms)}\n- Quote check: {tally(clms, 'Quote check')}\n"
              f"- Verdicts: {tally(clms, 'Verdict')}\n- Updated: {now()}\n<!-- /status -->")
     ipath = os.path.join(run, "run.md")
-    text = open(ipath, encoding="utf-8").read()
+    text = read(ipath)
     text = re.sub(r"<!-- status -->.*?<!-- /status -->", lambda _: block, text, flags=re.S)
     with open(ipath, "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -365,8 +389,8 @@ def update_status(run):
 
 def cmd_locate(a):
     cpath, opath = run_files(a.run)
-    cits = {r["ID"]: r for r in parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)}
-    rows = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    cits = {r["ID"]: r for r in parse_table(read(cpath), "citations", CIT_COLS)}
+    rows = parse_table(read(opath), "claims", CLM_COLS)
     for r in rows:
         if not r["Quote"]:
             continue
@@ -374,7 +398,7 @@ def cmd_locate(a):
         if c.get("Status") != "retrieved":
             r["Quote check"] = "not-checked"
             continue
-        page = norm(open(os.path.join(a.run, c["Snapshot"]), encoding="utf-8", errors="replace").read())
+        page = norm(Path(os.path.join(a.run, c["Snapshot"])).read_text(encoding="utf-8", errors="replace"))
         start, _, end = r["Quote"].partition(" … ")
         i = page.find(norm(start))
         ok = i != -1 and (not end or page.find(norm(end), i) != -1)
@@ -390,7 +414,7 @@ def cmd_judge(a):
     if not re.match(r"^(agent|human):\S+$", a.by):
         fail("--by must be agent:<id> or human:<id>")
     _, opath = run_files(a.run)
-    rows = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    rows = parse_table(read(opath), "claims", CLM_COLS)
     target = [r for r in rows if r["ID"] == a.occurrence]
     if not target:
         fail(f"{a.occurrence} not found")
@@ -405,7 +429,7 @@ def cmd_judge(a):
 
 
 def firecrawl_cli_fetch(url, out):
-    res = subprocess.run(["firecrawl", "scrape", url, "-f", "markdown", "-o", out],
+    res = subprocess.run(["firecrawl", "scrape", "-f", "markdown", "-o", out, "--", url],  # `--`: a URL can never act as an option
                          capture_output=True, text=True, timeout=180)
     return res.returncode == 0
 
@@ -441,18 +465,21 @@ def fetch_run(run, max_n=20, fetcher=None, pace=None):
     cpath, _ = run_files(run)
     fetcher = fetcher or default_fetcher()
     pace = PACE_SECONDS if pace is None else pace
-    rows = parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)
+    rows = parse_table(read(cpath), "citations", CIT_COLS)
     todo = [r for r in rows if r["Status"] in ("unresolved", "retrieval-failed")][:max_n]
     print(f"Fetching {len(todo)} of {len(rows)} citations (about 1 credit each)", file=sys.stderr)
     for i, r in enumerate(todo):
         rel = f"raw/sources/{r['ID']}.md.raw"
         out = os.path.join(run, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True)
+        problem = check_url(r["URL"])  # never hand an unvalidated string to a fetcher or subprocess
         try:
-            ok = bool(fetcher(r["URL"], out))
+            ok = False if problem else bool(fetcher(r["URL"], out))
         except (OSError, subprocess.SubprocessError):
             ok = False
-        if ok and os.path.exists(out) and os.path.getsize(out) > 0:
+        if problem:
+            r.update({"Status": "retrieval-failed", "Retrieved": f"{now()} not fetched: {problem}"})
+        elif ok and os.path.exists(out) and os.path.getsize(out) > 0:
             r.update({"Status": "retrieved", "Snapshot": rel, "SHA-256": sha256(out), "Retrieved": now()})
         else:
             r.update({"Status": "retrieval-failed", "Retrieved": now()})
@@ -472,7 +499,14 @@ def cmd_fetch(a):
 
 def front(text, key):
     m = re.search(rf"^{key}:\s*(.+?)\s*$", text, re.M)
-    return m.group(1).strip("\"'") if m else ""
+    if not m:
+        return ""
+    raw = m.group(1)
+    try:
+        value = json.loads(raw)
+        return value if isinstance(value, str) else raw
+    except ValueError:
+        return raw.strip("\"'")
 
 
 def judge_by(cell):
@@ -482,14 +516,18 @@ def judge_by(cell):
 def build_ledger(run, question=None):
     run = str(run)
     cpath, opath = run_files(run)
-    run_id = front(open(os.path.join(run, "run.md"), encoding="utf-8").read(), "run_id") or os.path.basename(run.rstrip("/"))
-    cits = parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)
-    occs = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    run_id = front(read(os.path.join(run, "run.md")), "run_id") or os.path.basename(run.rstrip("/"))
+    cits = parse_table(read(cpath), "citations", CIT_COLS)
+    occs = parse_table(read(opath), "claims", CLM_COLS)
     if not occs:
         fail("run has no citation occurrences")
     today = datetime.date.today().isoformat()
-    sources, by_cit = [], {}
+    sources, by_cit, rejected = [], {}, {}
     for c in cits:
+        problem = check_url(c["URL"])
+        if problem:  # isolate it: the sources list keeps only URLs the ledger accepts
+            rejected[c["ID"]] = (c["URL"], problem)
+            continue
         status = {"retrieved": "read", "retrieval-failed": "blocked"}.get(c["Status"], "missing")
         sources.append({"id": c["ID"], "url": c["URL"],
                         "checked_on": (c["Retrieved"][:10] if status == "read" and c["Retrieved"] else today),
@@ -551,12 +589,15 @@ def build_ledger(run, question=None):
             reason = reasons.get(v, "Cited source was not retrieved, so the verdict has no evidence")
             if v in ("supports", "contradicts", "partial") and not readable(o):
                 reason = f"Verdict {v} recorded but the cited source was not retrieved"
+            if o["Cites"] in rejected:
+                url, problem = rejected[o["Cites"]]
+                reason = f"Cited URL rejected by the URL policy ({problem}): {url}"
             claim.update(status="unverified", evidence=[], note=reason + (f": {jnote}" if jnote else ""))
             by = judge_by(o["Judged by"])
         if by:
             claim["reviewed_by"] = by
         claims.append(claim)
-    q = question or front(open(os.path.join(run, "run.md"), encoding="utf-8").read(), "title") or f"Verification of {run_id}"
+    q = question or front(read(os.path.join(run, "run.md")), "title") or f"Verification of {run_id}"
     data = {"schema_version": 1, "question": q, "sources": sources, "claims": claims, "decision_claim_ids": []}
     ledger.validate(data)
     return data

@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent / "agentic-research"
-AR = PLUGIN / "bin" / "ar"
+AR = PLUGIN / "scripts" / "ar"
 
 
 def main():
@@ -66,7 +66,7 @@ def main():
         notes = sum(1 for _ in (work / "vault-out").rglob("*.md"))
 
     lines = ["# Offline proofs", "",
-             f"Every example rebuilt through `bin/ar` in a fresh temporary folder with `PATH=/usr/bin:/bin` and no API keys. "
+             f"Every example rebuilt through `scripts/ar` in a fresh temporary folder with `PATH=/usr/bin:/bin` and no API keys. "
              f"{len(rows) - failures} of {len(rows)} steps behaved as expected. Refusals marked below are expected guards.", "",
              "| Step | Command | Result | First line of output |", "|---|---|---|---|"]
     for label, cmd, result, first in rows:

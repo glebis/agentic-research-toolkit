@@ -120,7 +120,7 @@ em.voice { font-family: var(--serif); font-style: italic; font-weight: 400; font
   display: flex; width: 100%; align-items: flex-start; justify-content: space-between; gap: 16px;
   min-height: 56px; margin: 0 0 8px; padding: 14px 16px;
   border: 1px solid var(--rule-on-ink); background: var(--ink-2); color: var(--paper);
-  font: 500 clamp(.875rem, 1.3vw, 1.0625rem)/1.45 var(--mono); text-align: left; overflow-wrap: anywhere; cursor: copy;
+  font: 500 clamp(.8125rem, 1.1vw, .9375rem)/1.45 var(--mono); text-align: left; overflow-wrap: anywhere; cursor: copy;
   transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out);
 }
 .install-command .cmd { min-width: 0; }
@@ -252,3 +252,5 @@ td .bad { color: var(--accent); font-weight: 500; }
 .band-ink figcaption { color: var(--muted-on-ink); }
 .band-ink figcaption code { color: var(--paper); }
 .voice-code { font-family: var(--mono); font-size: .8em; font-weight: 400; letter-spacing: -.02em; color: var(--accent); }
+
+@media (min-width: 700px) { .install-command .t { white-space: nowrap; } }

@@ -36,9 +36,12 @@ def compare(old, new):
             changes.append({"claim": cid, "kind": "recheck", "stale_sources": stale})
     for c in changes:
         c["decision"] = c["claim"] in decision
-    affected = any(c["decision"] and c["kind"] in ("status", "removed", "evidence") for c in changes)
+    # Affected: a premise changed status, disappeared, or the premise list itself changed.
+    # Changed evidence with the same status is not a reversal; it lists the premise for review.
+    affected = any(c["decision"] and c["kind"] in ("status", "removed") for c in changes)
     affected |= set(old["decision_claim_ids"]) != set(new["decision_claim_ids"])
     return {"changes": changes, "decision_affected": affected,
+            "review": [c["claim"] for c in changes if c["decision"] and c["kind"] == "evidence"],
             "rechecks": [c["claim"] for c in changes if c["kind"] == "recheck"]}
 
 

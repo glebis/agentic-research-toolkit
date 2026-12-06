@@ -1,0 +1,74 @@
+{
+  "schema": "agentic-research/shortlist@1",
+  "ledger": "evidence.json",
+  "noun": {
+    "one": "provider",
+    "many": "providers"
+  },
+  "title": "Which search API fits a zero-budget research pilot?",
+  "question": "Which API should enter the Agentic Research Toolkit trial if setup must require no payment card and the published free tier must cover at least 1,000 basic searches per month?",
+  "scope": "A provisional screening threshold for the discovery stage only. Use advertised basic or Lite search allowances, not extraction, premium search or paid overages. Search relevance and total workflow cost were not measured.",
+  "date": "2026-12-06",
+  "decision": "Trial Exa Lite and Tavily Basic first. Exa has more advertised search-only headroom; Tavily is the second baseline. Do not select a default until a matched query test checks source relevance and usable text. Keep Firecrawl as a separate extraction candidate.",
+  "criteria": [
+    {
+      "id": "no_card",
+      "title": "No payment card at signup",
+      "unit": "boolean",
+      "min": 1
+    },
+    {
+      "id": "monthly_calls",
+      "title": "Monthly basic search calls",
+      "unit": "calls/month",
+      "min": 1000
+    }
+  ],
+  "candidates": [
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "note": "Basic Search only; advanced requests can cost more.",
+      "observations": {
+        "no_card": {
+          "value": 1,
+          "claim": "tavily-no-card"
+        },
+        "monthly_calls": {
+          "value": 1000,
+          "claim": "tavily-monthly-calls"
+        }
+      }
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "note": "Lite Search only; the maximum does not apply to all Exa modes.",
+      "observations": {
+        "no_card": {
+          "value": 1,
+          "claim": "exa-no-card"
+        },
+        "monthly_calls": {
+          "value": 2500,
+          "claim": "exa-monthly-calls"
+        }
+      }
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "note": "Does not fit this search-only volume floor. This does not rule it out for page extraction.",
+      "observations": {
+        "no_card": {
+          "value": 1,
+          "claim": "firecrawl-no-card"
+        },
+        "monthly_calls": {
+          "value": 500,
+          "claim": "firecrawl-monthly-calls"
+        }
+      }
+    }
+  ]
+}

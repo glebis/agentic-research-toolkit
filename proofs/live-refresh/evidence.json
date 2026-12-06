@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "question": "Which API should enter the Agentic Research Toolkit trial if setup must require no payment card and the published free tier must cover at least 1,000 basic searches per month?",
+  "sources": [
+    {
+      "id": "tavily-credits",
+      "title": "Tavily credits and pricing",
+      "url": "https://docs.tavily.com/documentation/api-credits",
+      "checked_on": "2026-12-06",
+      "status": "read",
+      "route": "api",
+      "authority": "owner"
+    },
+    {
+      "id": "exa-pricing",
+      "title": "Exa pricing",
+      "url": "https://exa.ai/pricing",
+      "checked_on": "2026-12-06",
+      "status": "read",
+      "route": "api",
+      "authority": "owner"
+    },
+    {
+      "id": "firecrawl-pricing",
+      "title": "Firecrawl pricing",
+      "url": "https://www.firecrawl.dev/pricing",
+      "checked_on": "2026-12-06",
+      "status": "read",
+      "route": "api",
+      "authority": "owner"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tavily-no-card",
+      "statement": "Tavily needs no payment card at signup",
+      "status": "supported",
+      "reviewed_by": "agent:claude-opus-5.5",
+      "evidence": [
+        {
+          "source_id": "tavily-credits",
+          "locator": "Free API Credits",
+          "excerpt": "You get 1,000 free API Credits every month. No credit card required."
+        }
+      ]
+    },
+    {
+      "id": "tavily-monthly-calls",
+      "statement": "Tavily advertises 1,000 basic search calls per month on the free tier",
+      "status": "supported",
+      "reviewed_by": "agent:claude-opus-5.5",
+      "evidence": [
+        {
+          "source_id": "tavily-credits",
+          "locator": "Free API Credits; Tavily Search, Basic Search",
+          "excerpt": "You get 1,000 free API Credits every month. … Basic Search (basic): Each request costs 1 API credit."
+        }
+      ]
+    },
+    {
+      "id": "exa-no-card",
+      "statement": "Exa needs no payment card at signup",
+      "status": "supported",
+      "reviewed_by": "agent:claude-opus-5.5",
+      "evidence": [
+        {
+          "source_id": "exa-pricing",
+          "locator": "Pricing, Starter plan",
+          "excerpt": "$10 credits a month plus a $10 bonus, no payment method required"
+        }
+      ]
+    },
+    {
+      "id": "exa-monthly-calls",
+      "statement": "Exa advertises about 2,500 Lite searches per month in its free Starter credits",
+      "status": "supported",
+      "reviewed_by": "agent:claude-opus-5.5",
+      "evidence": [
+        {
+          "source_id": "exa-pricing",
+          "locator": "Pricing, Starter plan features",
+          "excerpt": "$10 of free credits per month (about 2,500 Lite searches)"
+        }
+      ]
+    },
+    {
+      "id": "firecrawl-no-card",
+      "statement": "Firecrawl needs no payment card at signup",
+      "status": "supported",
+      "reviewed_by": "agent:claude-opus-5.5",
+      "evidence": [
+        {
+          "source_id": "firecrawl-pricing",
+          "locator": "Pricing, Free Plan",
+          "excerpt": "No cost, no card, no hassle."
+        }
+      ]
+    },
+    {
+      "id": "firecrawl-monthly-calls",
+      "statement": "Firecrawl advertises 500 basic search calls per month on the free tier",
+      "status": "supported",
+      "reviewed_by": "agent:claude-opus-5.5",
+      "evidence": [
+        {
+          "source_id": "firecrawl-pricing",
+          "locator": "Pricing, Free Plan",
+          "excerpt": "1,000 credits / month … 500 searches or 1,000 pages scraped"
+        }
+      ]
+    }
+  ],
+  "decision_claim_ids": [
+    "exa-monthly-calls",
+    "tavily-monthly-calls"
+  ]
+}

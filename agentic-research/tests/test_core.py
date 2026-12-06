@@ -203,7 +203,7 @@ class DiffTests(unittest.TestCase):
         self.new = copy.deepcopy(self.old)
 
     def test_identical(self):
-        self.assertEqual(diff.compare(self.old, self.new), {"changes": [], "decision_affected": False, "rechecks": []})
+        self.assertEqual(diff.compare(self.old, self.new), {"changes": [], "decision_affected": False, "review": [], "rechecks": []})
 
     def test_failed_refetch_is_recheck_not_reversal(self):
         src = next(s for s in self.new["sources"] if s["id"] == "tavily-credits")
@@ -222,7 +222,13 @@ class DiffTests(unittest.TestCase):
         c["evidence"][0]["value"] = "2,000 Lite searches"
         out = diff.compare(self.old, self.new)
         self.assertEqual(out["changes"][0]["kind"], "evidence")
-        self.assertTrue(out["decision_affected"])
+        self.assertFalse(out["decision_affected"])  # same status: review, not reversal
+        self.assertEqual(out["review"], ["exa-monthly-calls"])
+
+    def test_status_change_on_premise_is_affected(self):
+        c = next(c for c in self.new["claims"] if c["id"] == "exa-monthly-calls")
+        c.update(status="inference", note="Only an estimate")
+        self.assertTrue(diff.compare(self.old, self.new)["decision_affected"])
 
 
 class CliTests(unittest.TestCase):

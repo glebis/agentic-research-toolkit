@@ -201,6 +201,49 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("<script>x", report.render(shortlist.build(data), "swiss"))
 
 
+class ChecksStripTests(unittest.TestCase):
+    def pilot(self, mutate=None):
+        data = read(PILOT / "shortlist.json")
+        data["ledger"] = read(PILOT / "evidence.json")
+        if mutate:
+            mutate(data["ledger"])
+        return shortlist.build(data)
+
+    def test_counts_come_from_the_ledger(self):
+        c = report.checks(self.pilot())
+        self.assertEqual(c["claims"], {"supported": 6})
+        self.assertEqual((c["premises"], c["by_person"], c["by_agent_only"], c["unreviewed"]), (2, 0, 2, 0))
+        self.assertEqual((c["sources"], c["sources_read"]), (3, 3))
+
+    def test_person_review_and_unread_source_change_the_strip(self):
+        def mutate(book):
+            for claim in book["claims"]:
+                if claim["id"] == "exa-monthly-calls":
+                    claim["reviewed_by"] = "human:gleb"
+            book["claims"].append({"id": "extra", "statement": "Unchecked", "status": "unverified", "note": "Not yet read", "evidence": []})
+        sl = self.pilot(mutate)
+        c = report.checks(sl)
+        self.assertEqual((c["by_person"], c["by_agent_only"]), (1, 1))
+        html = report.render(sl, "swiss")
+        self.assertIn("1 of 2 deciding claims confirmed by a person", html)
+
+    def test_strip_renders_in_both_styles_with_optional_review_link(self):
+        sl = self.pilot()
+        for style in report.STYLES:
+            html = report.render(sl, style, review_url="review.html")
+            self.assertIn('class="checks', html)
+            self.assertIn("0 of 2 deciding claims confirmed by a person", html)
+            self.assertIn("6 claims cited, 6 supported", html)
+            self.assertIn("3 sources, all read", html)
+            self.assertIn('href="review.html"', html)
+            self.assertNotIn("${", html)
+        self.assertNotIn("Review every citation", report.render(sl, "swiss"))
+
+    def test_review_link_rejects_scripts(self):
+        with self.assertRaises(ValueError):
+            report.render(self.pilot(), "swiss", review_url="javascript:alert(1)")
+
+
 class DiffTests(unittest.TestCase):
     def setUp(self):
         self.old = read(PILOT / "evidence.json")

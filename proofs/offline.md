@@ -25,6 +25,6 @@ Every example rebuilt through `scripts/ar` in a fresh temporary folder with `PAT
 | Authority: classify pilot sources | `ar authority examples/citation-review/evidence.json` | pass | S1	unknown	hn.algolia.com |
 | Diff: identical ledgers | `ar diff examples/search-api-shortlist/evidence.json examples/search-api-shortlist/evidence.json` | pass | { |
 
-Outputs: swiss.html 6,375 bytes, tufte.html 7,240 bytes, cat/catalogue.html 64,996 bytes, claims.html 68,300 bytes; vault 22 notes.
+Outputs: swiss.html 7,093 bytes, tufte.html 7,851 bytes, cat/catalogue.html 64,996 bytes, claims.html 68,300 bytes; vault 22 notes.
 
 Regenerate with `python3 proofs/run_offline.py`. The unit suite (`python3 -m unittest discover -s tests` in `agentic-research/`) covers the same rules in isolation.

@@ -1,4 +1,5 @@
 """Render a checked shortlist as a standalone Swiss or Tufte HTML report."""
+import re
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -12,9 +13,52 @@ STYLES = ("swiss", "tufte")
 STATES = {"eligible": "Eligible for trial", "excluded": "Excluded for this trial", "pending": "Pending evidence"}
 
 
-def render(sl, style="swiss"):
+RELATIVE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]*(?:#[A-Za-z0-9_-]+)?")
+
+
+def checks(sl):
+    """How well the evidence behind this shortlist was checked, counted from its ledger."""
+    cited = list(dict.fromkeys(cid for s in sl.standings for cid in s.claim_ids))
+    claims = {}
+    for cid in cited:
+        status = sl.claims[cid]["status"]
+        claims[status] = claims.get(status, 0) + 1
+    premises = [sl.claims[c] for c in sl.ledger.get("decision_claim_ids", []) if c in sl.claims]
+    reviewers = [p.get("reviewed_by", "") for p in premises]
+    sources = list(dict.fromkeys(sid for s in sl.standings for sid in sl.source_ids(s)))
+    return {
+        "claims": claims, "cited": len(cited), "premises": len(premises),
+        "by_person": sum(r.startswith("human:") for r in reviewers),
+        "by_agent_only": sum(r.startswith("agent:") for r in reviewers),
+        "unreviewed": sum(not r for r in reviewers),
+        "sources": len(sources), "sources_read": sum(sl.sources[s].get("status") == "read" for s in sources),
+        "warnings": len(sl.warnings),
+    }
+
+
+def checks_html(c, review_url=None):
+    other = ", ".join(f"{n} {status}" for status, n in sorted(c["claims"].items()) if status != "supported")
+    lines = [f'{c["cited"]} claims cited, {c["claims"].get("supported", 0)} supported' + (f" ({other})" if other else "")]
+    if c["premises"]:
+        line = f'{c["by_person"]} of {c["premises"]} deciding claims confirmed by a person'
+        rest = [f'{c["by_agent_only"]} reviewed by an agent only' if c["by_agent_only"] else "",
+                f'{c["unreviewed"]} not reviewed' if c["unreviewed"] else ""]
+        lines.append(line + "".join(f"; {r}" for r in rest if r))
+    unread = c["sources"] - c["sources_read"]
+    lines.append(f'{c["sources"]} sources, all read' if not unread else f'{c["sources"]} sources, {unread} not read')
+    settled = c["premises"] and c["by_person"] == c["premises"] and not unread and c["claims"].get("supported", 0) == c["cited"]
+    items = "".join(f"<li>{escape(x)}</li>" for x in lines)
+    link = f'<a class="checks-link" href="{escape(review_url, quote=True)}">Review every citation →</a>' if review_url else ""
+    tone = "checks" if settled else "checks checks-open"
+    return (f'<aside class="{tone}" aria-label="Evidence check"><p class="checks-title">Evidence check</p>'
+            f"<ul>{items}</ul>{link}</aside>")
+
+
+def render(sl, style="swiss", review_url=None):
     if style not in STYLES:
         raise ValueError(f"style must be one of {STYLES}")
+    if review_url and check_url(review_url, https_only=True) is not None and not RELATIVE.fullmatch(review_url):
+        raise ValueError("review_url must be an https URL or a relative path")
     cited = []
     for standing in sl.standings:
         for sid in sl.source_ids(standing):
@@ -35,7 +79,7 @@ def render(sl, style="swiss"):
     return Template((TEMPLATES / f"{style}.html").read_text(encoding="utf-8")).substitute(
         title=escape(data["title"]), edition=escape(date.fromisoformat(data["date"]).strftime("%d %b %Y").lstrip("0")),
         question=escape(data["question"]), scope=escape(data["scope"]), decision=escape(data["decision"]),
-        results="\n".join(articles), sources="\n".join(lines),
+        results="\n".join(articles), sources="\n".join(lines), checks=checks_html(checks(sl), review_url),
     )
 
 

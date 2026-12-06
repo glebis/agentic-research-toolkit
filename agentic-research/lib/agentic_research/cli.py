@@ -32,7 +32,7 @@ def cmd_gate(a):
 
 
 def cmd_report(a):
-    a.output.write_text(report.render(shortlist.load(a.shortlist), a.style), encoding="utf-8")
+    a.output.write_text(report.render(shortlist.load(a.shortlist), a.style, a.review_url), encoding="utf-8")
     print(a.output)
 
 
@@ -57,6 +57,7 @@ def main(argv=None):
     r.add_argument("shortlist", type=Path)
     r.add_argument("output", type=Path)
     r.add_argument("--style", choices=report.STYLES, default="swiss")
+    r.add_argument("--review-url", help="link the evidence check to a review page (https URL or relative path)")
     r.set_defaults(fn=cmd_report)
     d = sub.add_parser("diff", help="compare two ledgers by claim ID")
     d.add_argument("old", type=Path)

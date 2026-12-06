@@ -59,6 +59,7 @@ li+li{margin-top:0.6em}
   .section-index{font-size:66pt;inset-block-start:-0.42em;inset-inline-start:-21pt;opacity:0.12}
   li+li{margin-top:3pt}
 }
+.checks{margin:1.5rem 0 0;padding:.9rem 1rem;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent);max-width:58ch;font-size:.9rem}.checks-open{border-left-color:var(--accent)}.checks-title{margin:0 0 .35rem;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.checks ul{margin:0;padding:0;list-style:none}.checks li+li{margin-top:.2rem}.checks-link{display:inline-block;margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -67,6 +68,7 @@ li+li{margin-top:0.6em}
 <p class="edition">Research brief · ${edition}</p>
 <h1>${title}</h1>
 <div class="intro"><p><b>The task.</b> ${question}</p><p><b>Scope.</b> ${scope}</p></div>
+${checks}
 </header>
 <section aria-labelledby="decision">
 <div class="section-heading">

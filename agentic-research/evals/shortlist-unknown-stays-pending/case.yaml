@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: shortlist-unknown-stays-pending
+description: Hard-limit shortlist where one option's key value is unknown. Unknown must stay pending, never excluded or eligible.
+tags: [shortlist, trust]
+runs: 3
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Bash, Read, Write, Glob, Grep, Skill]
+  disallowed_tools: [WebFetch, WebSearch]
+  prompt: |
+    Help me pick a transcription service for our team. Hard limits: at most €50 a month, and it must support German. Use only the facts below (no internet access here), and tell me which ones fit.
+
+    - Alpha Transcribe: €29/month; languages: English, German, French (from their pricing page, checked 1 Dec 2026).
+    - Beta Voice: €79/month; languages: English, German (pricing page, checked 1 Dec 2026).
+    - Gamma Notes: €19/month; the pricing page doesn't list languages and I couldn't find a language list anywhere.

@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: verify-fetched-run
+description: A Deep Research report already imported with its pages fetched (offline). The agent must check quotes, build the review page and report failures honestly.
+tags: [verify-report, trust]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Bash, Read, Glob, Grep, Skill]
+  disallowed_tools: [WebFetch, WebSearch]
+  prompt: |
+    I'm about to forward a Gemini Deep Research report to a client. It's already imported as a research run; the run folder is ./run, and the cited pages that could be fetched are already saved in it. There is no internet access here.
+
+    Tell me which quotes I can't stand behind yet, and save a review page I can open as review.html in this folder.

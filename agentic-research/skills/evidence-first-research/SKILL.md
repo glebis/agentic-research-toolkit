@@ -1,6 +1,6 @@
 ---
 name: evidence-first-research
-description: Research a question or decision through web search, specialized APIs, the browser, or an imported Deep Research run, then deliver a report with checkable claims and explicit gaps, backed by an evidence ledger. Use for technical comparisons, landscape research, firsthand-account searches, or any answer that must be traceable to sources; not for a single straightforward lookup. Routes to the shortlist skill for choosing among options under hard constraints and to verify-report for auditing an existing report or Deep Research output.
+description: Start here for any research request — a question, a market or topic scan, a technical comparison, what people are saying online, academic papers, or a Deep Research run — and get back only claims tied to sources that were actually opened. Picks the route (web search, domain APIs, the browser, Deep Research, firsthand accounts via last30days) from what is available, says which routes ran and which could not, and delivers a report with checkable claims, explicit gaps and an evidence ledger. Routes to the shortlist skill for choosing among options under hard limits and to verify-report for checking an existing report, memo or Deep Research output. Also use when editing or checking an evidence ledger (evidence.json) or answering `ar check` warnings. Triggers on "research X", "what do people say about X", "find out whether", "look into", "compare these". Not for a single fact lookup the user only wants answered quickly.
 ---
 
 # Evidence-first research

@@ -42,6 +42,9 @@ Desk research (GPT Pro and Gemini Deep Research, spot-checked with `ar`) changed
 - A found quote proves the words exist, not that the page supports the claim. Say so once, plainly.
 - Five separate checks, the plugin does the first two mechanically: source exists · words are on it · it supports the claim (judged) · the source is reliable (authority) · the search covered the field (not checked).
 - Plain words, short sentences, European English, no hype adjectives. Define a term the first time it appears or don't use it above the fold.
+- Lead with the **deterministic** check (the page was fetched, the words were found on it). A 30-day Reddit/Hacker News scan found users distrust an LLM as the checker ("if youre relying on the LLM to verify a $100 refund, the architecture is already broken"). Show model verdicts as optional and labelled.
+- Name the failures people actually report: a real page that does not say what the report claims, and a real page that is out of date (old pricing, discontinued products). Fabricated links matter less; users agree they have improved.
+- Answer the objection "if you have to fact check anyway, why use AI at all": the point is that checking the report is faster than redoing the research. Don't claim a time saving until it is measured; say what is checked instead.
 - The closest competitor is Google Antigravity's Citation Checker (1 Dec 2026, scientific literature). Don't claim to be the only tool that checks claims; the difference is the open web, decisions with pending values, and reruns with diffs.
 
 ## Scope

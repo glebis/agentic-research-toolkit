@@ -1,30 +1,62 @@
 # Agentic Research Toolkit
 
-Agent workflows for different kinds of research. Choose the method based on the question; use the same evidence format to preserve what supports a finding and what is still open.
-
-| Research task | Workflow |
-| --- | --- |
-| Understand a topic or map a landscape | Explore the space, identify key categories, and find original sources. |
-| Find recent firsthand accounts | Use public discussions or Last30Days for leads, then check dates and original material. |
-| Choose among options with hard constraints | Use elimination research; distinguish failed constraints from unknown information. |
-| Investigate one question in depth | Use a browser or specialist APIs, or import a Deep Research run and verify the material claims. |
-| Check or update an existing report | Trace claims to their sources and show what changed and whether it affects the recommendation. |
-
-These are routes, not five shipped integrations. The initial local project contains the [evidence-first skill](skills/evidence-first-research/SKILL.md), its ledger checker, and the [citation-review pilot](examples/citation-review/report.md). The pilot includes an English catalogue preset. No API credentials are required to validate the saved example.
-
-## Check the fixture
+A Claude Code plugin, **agentic-research**, for research an agent can be held to: every material claim points to an opened source, unknown values never pass as failures or zeros, and a Deep Research report is treated as leads until its citations are checked.
 
 ```sh
-python3 skills/evidence-first-research/scripts/check_evidence.py examples/citation-review/evidence.json
-(cd skills/evidence-first-research/scripts && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v)
+claude plugin marketplace add glebis/agentic-research-toolkit
+claude plugin install agentic-research@agentic-research-toolkit
 ```
 
-[Build the catalogue example](examples/citation-review/evidence-review/README.md) using the existing research-catalogue renderer. HTML is a presentation option, not a required step in the research.
+Site: <https://research.salient.community>
 
-[Vault and Workroom workflow](docs/workroom-integration.md): the existing open-knowledge-vault skill creates the portable research vault; Workroom can render selected notes as an optional site.
+## What is in the plugin
 
-[Search API shortlist pilot](examples/search-api-shortlist/README.md): one sourced input, linked vault notes, an interactive catalogue, and an optional Workroom site.
+Three skills, one evidence format, one CLI.
 
-[Swiss report template](templates/research-swiss/README.md): a one-column, print-ready alternative to the interactive catalogue.
+| Skill | Use it to | Main commands |
+|---|---|---|
+| `evidence-first-research` | Answer a question or map a landscape with a report and an evidence ledger. Picks a route: search API, domain API, browser, Deep Research, firsthand accounts. | `ar check`, `ar authority` |
+| `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
+| `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
-[Tufte report template](templates/research-tufte/README.md): a serif report with margin evidence. Select it with `scripts/render_report.py --style tufte`.
+`ar` is stdlib-only Python 3.10+ with no install step: `agentic-research/bin/ar`. Network access happens only in `ar run fetch`, through the Firecrawl CLI or `FIRECRAWL_API_KEY`.
+
+### Commands
+
+| Command | Does |
+|---|---|
+| `ar check LEDGER` | Validates an evidence ledger's structure and references; prints review warnings. Not a truth check. |
+| `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
+| `ar gate SHORTLIST [--json]` | Applies hard gates using only supported claims. |
+| `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
+| `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
+| `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
+| `ar run import\|fetch\|locate\|judge\|status\|to-ledger …` | Deep Research run verification. |
+| `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |
+| `ar diff OLD NEW [--old-shortlist --new-shortlist]` | Compares ledgers by claim ID; failed re-reads are rechecks, not reversals. |
+
+## Evidence format
+
+- **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin` and `reviewed_by` (`agent:` or `human:`). See [the contract](agentic-research/skills/evidence-first-research/references/evidence.md).
+- **Shortlist** (`agentic-research/shortlist@1`): criteria with inclusive `min`/`max` and candidates whose observations cite ledger claims. It has no sources of its own. See [the format](agentic-research/skills/shortlist/references/format.md).
+
+## Proofs
+
+- [Comparison with the weighted elimination generator](proofs/comparison.md): same dataset, five scenarios, old generator run end to end.
+- [Offline proofs](proofs/offline.md): every example rebuilt and checked from a clean folder.
+- [Live refresh](proofs/live-refresh.md): the search-API pilot re-checked against today's pricing pages and diffed.
+
+## Examples
+
+- [Search API shortlist](agentic-research/examples/search-api-shortlist/README.md): hard gates, Swiss and Tufte reports, catalogue, vault, optional Workroom site.
+- [Citation review](agentic-research/examples/citation-review/report.md): a firsthand-accounts pilot with a claim catalogue.
+- [DOI reconciliation](agentic-research/skills/evidence-first-research/examples/doi-reconciliation.md): the publisher settles a metadata conflict.
+
+## Develop
+
+```sh
+cd agentic-research
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
+```
+
+[Design notes and what was merged from which skill](docs/architecture.md) · [Workroom integration](docs/workroom-integration.md) · MIT licence.

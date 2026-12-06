@@ -76,13 +76,7 @@ def main(argv=None):
 
 
 def extensions():
-    """Subcommand modules that register themselves: register(subparsers)."""
-    out = []
-    for name in ("runs", "claims", "catalogue", "vault"):
-        try:
-            module = __import__(f"agentic_research.{name}", fromlist=["register"])
-        except ImportError:
-            continue
-        if hasattr(module, "register"):
-            out.append(module.register)
-    return out
+    """Subcommand modules; each exposes register(subparsers). Imported directly so a
+    broken module fails loudly instead of silently dropping its commands."""
+    from . import authority, catalogue, claims, runs, vault
+    return [m.register for m in (runs, claims, authority, catalogue, vault)]

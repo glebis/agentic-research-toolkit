@@ -1,0 +1,611 @@
+"""ar run: import deep-research reports as ResearchRun folders, verify their citations, export a ledger.
+
+A run folder (research-runs/R-YYYYMMDD-NN/) holds:
+  run.md        type: ResearchRun, provider metadata, counts
+  index.md      plain listing (OKF reserves index.md)
+  report.md     derived report text (openai-json only)
+  prompt.md     the submitted prompt, or "unknown"
+  raw/          immutable report bytes, provider JSON, retrieved source snapshots
+  citations.md  one row per cited URL (retrieval status, snapshot, hash)
+  claims.md     one row per citation occurrence (claim, quote, quote check, verdict)
+
+The Markdown tables are the canonical records. Only the table between the
+<!-- table:... --> markers is rewritten; prose around it is preserved.
+A deep-research report is a secondary source: citations are leads until the
+original is retrieved and judged. `quote-located` proves the words exist, not
+that they support the claim. Agent verdicts stay unverified until a human confirms.
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import unicodedata
+import urllib.request
+from pathlib import Path
+from urllib.parse import unquote, urlsplit, urlunsplit
+
+from . import ledger
+
+PRODUCER = "agentic-research/runs"
+MIN_QUOTE_CHARS = 15  # shorter matched quotes are reported as quote-weak
+VERDICTS = ("supports", "partial", "contradicts", "not-found", "off-topic")
+CIT_COLS = ["ID", "URL", "Domain", "Occurrences", "Status", "Snapshot", "SHA-256", "Retrieved"]
+CLM_COLS = ["ID", "Line", "Claim", "Cites", "Quote", "Quote check", "Verdict", "Judged by", "Note"]
+PACE_SECONDS = 6  # stay under 12 requests/minute; tests set 0
+SCRAPE_URL = "https://api.firecrawl.dev/v2/scrape"
+
+
+def fail(msg):
+    raise ValueError(msg)
+
+
+def now():
+    return datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+# --- URL and quote handling -------------------------------------------------------
+
+
+def split_text_fragment(url):
+    """Return (url_without_text_fragment, quote_dict_or_None).
+
+    Parses a URL text fragment `#:~:text=[prefix-,]start[,end][,-suffix]`
+    (the same idea as a W3C TextQuoteSelector).
+    """
+    parts = urlsplit(url)
+    frag = parts.fragment
+    if ":~:text=" not in frag:
+        return url, None
+    before, _, directive = frag.partition(":~:text=")
+    directive = directive.split("&")[0]
+    pieces = directive.split(",")
+    prefix = suffix = end = None
+    if pieces and pieces[0].endswith("-"):
+        prefix = unquote(pieces.pop(0)[:-1])
+    if pieces and pieces[-1].startswith("-"):
+        suffix = unquote(pieces.pop()[1:])
+    start = unquote(pieces[0]) if pieces else ""
+    if len(pieces) > 1:
+        end = unquote(pieces[1])
+    if not start and end:  # producers sometimes leave a leading comma unencoded: treat the rest as the quote
+        start, end = ("," + end).lstrip(","), None
+    clean = urlunsplit(parts._replace(fragment=before))
+    quote = {k: v for k, v in {"prefix": prefix, "exact": start, "end": end, "suffix": suffix}.items() if v}
+    return clean, quote or None
+
+
+def quote_label(q):
+    if not q:
+        return ""
+    return q["exact"] + (f" … {q['end']}" if q.get("end") else "")
+
+
+def norm(text):
+    text = unicodedata.normalize("NFKC", text).lower()
+    text = re.sub(r"[‘’´`]", "'", text)
+    text = re.sub(r"[“”]", '"', text)
+    text = re.sub(r"[‐-―−]", "-", text)
+    text = re.sub(r"[*_`#>\[\]]", "", text)  # Markdown emphasis and link syntax in snapshots
+    return re.sub(r"\s+", " ", text).strip()
+
+
+# --- Markdown tables ----------------------------------------------------------------
+
+
+def esc(cell):
+    return str(cell if cell is not None else "").replace("\n", " ").replace("|", "\\|").strip()
+
+
+def render_table(cols, rows):
+    lines = ["| " + " | ".join(cols) + " |", "| " + " | ".join("---" for _ in cols) + " |"]
+    lines += ["| " + " | ".join(esc(r.get(c, "")) for c in cols) + " |" for r in rows]
+    return "\n".join(lines)
+
+
+def parse_table(text, name, cols):
+    m = re.search(rf"<!-- table:{name} -->\n(.*?)\n<!-- /table:{name} -->", text, re.S)
+    if not m:
+        fail(f"table:{name} markers not found")
+    rows = []
+    for line in m.group(1).splitlines()[2:]:
+        cells = [c.replace("\\|", "|").strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+        rows.append(dict(zip(cols, cells)))
+    return rows
+
+
+def write_table(path, name, cols, rows):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    block = f"<!-- table:{name} -->\n{render_table(cols, rows)}\n<!-- /table:{name} -->"
+    text = re.sub(rf"<!-- table:{name} -->\n.*?\n<!-- /table:{name} -->", lambda _: block, text, flags=re.S)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+# --- Adapters ---------------------------------------------------------------------
+
+LINK = re.compile(r"(?<!!)\[([^\]]*)\]\((https?://[^)\s]+)\)")
+LIST_URL = re.compile(r"^\s*\d+\.\s+<?(https?://\S+?)>?\s*$")
+
+
+def strip_links(line):
+    return re.sub(LINK, lambda m: m.group(1), line).strip(" -*\t")
+
+
+def adapt_markdown(text, surface=""):
+    """Inline links become occurrences. A numbered URL list counts as consulted (not cited) when it sits under a
+    heading containing "consulted", or under "Sources" in deep-research-skill output, whose list has always been
+    every URL from the web-search steps. Any other numbered URL list adds list-only citations."""
+    meta, occurrences, listed, consulted, heading = {}, [], [], [], ""
+    for n, line in enumerate(text.splitlines(), 1):
+        if line.startswith("#"):
+            heading = line.lower()
+        m = re.match(r"^\*?(Model|Research conducted on):\s*(.+?)\*?\s*$", line.strip())
+        if m:
+            meta["model" if m.group(1) == "Model" else "submitted"] = m.group(2).strip(" *")
+        lm = LIST_URL.match(line)
+        if lm:
+            is_consulted = "consulted" in heading or (surface == "deep-research-skill" and "sources" in heading)
+            (consulted if is_consulted else listed).append(lm.group(1))
+            continue
+        links = LINK.findall(line)
+        if not links:
+            continue
+        claim = re.sub(r"\(\s*\)", "", strip_links(LINK.sub("", line)))
+        claim = re.sub(r"\s{2,}", " ", claim.replace("**", "")).strip(" ()")
+        for label, url in links:
+            clean, quote = split_text_fragment(url)
+            occurrences.append({"line": n, "claim": claim, "url": clean, "quote": quote, "label": label})
+    return meta, occurrences, listed, {"consulted": [{"url": u} for u in consulted]} if consulted else None
+
+
+def adapt_openai_json(data):
+    """OpenAI Responses API output: url_citation annotations plus web_search_call steps."""
+    meta, occurrences, consulted, report = {"model": data.get("model")}, [], [], []
+    if data.get("created_at"):
+        meta["submitted"] = datetime.datetime.fromtimestamp(data["created_at"]).astimezone().isoformat(timespec="seconds")
+    for item in data.get("output", []):
+        if item.get("type") == "web_search_call":
+            a = item.get("action") or {}
+            consulted.append({"type": a.get("type"), "query": a.get("query") or a.get("queries"), "url": a.get("url"),
+                              "sources": [s.get("url") for s in a.get("sources") or [] if s.get("url")]})
+        if item.get("type") != "message":
+            continue
+        for part in item.get("content", []):
+            text = part.get("text", "")
+            offset = sum(len(r) + 2 for r in report)
+            report.append(text)
+            for ann in part.get("annotations", []):
+                if ann.get("type", "url_citation") != "url_citation":
+                    continue
+                s, e = ann.get("start_index", 0), ann.get("end_index", 0)
+                # Expand the cited span to its sentence for a readable claim.
+                ls = max(text.rfind(". ", 0, s), text.rfind("\n", 0, s)) + 1
+                le = min([i for i in (text.find(". ", max(e - 1, s)), text.find("\n", e)) if i != -1] or [len(text)])
+                clean, quote = split_text_fragment(ann.get("url", ""))
+                occurrences.append({
+                    "line": f"chars {offset + s}-{offset + e}",
+                    "claim": strip_links(text[ls:le + 1]),
+                    "url": clean, "quote": quote, "label": ann.get("title", ""),
+                })
+    return meta, occurrences, [], {"consulted": consulted, "report": "\n\n".join(report)}
+
+
+# --- Commands -----------------------------------------------------------------------
+
+
+def consulted_urls(consulted):
+    """Unique URLs from step logs (search sources and opened pages) or report lists."""
+    urls = []
+    for c in consulted or []:
+        urls += c.get("sources") or []
+        if c.get("url"):
+            urls.append(c["url"])
+    return list(dict.fromkeys(urls))
+
+
+def next_run_id(vault):
+    base = os.path.join(vault, "research-runs")
+    os.makedirs(base, exist_ok=True)
+    day = datetime.date.today().strftime("%Y%m%d")
+    n = 1 + sum(1 for d in os.listdir(base) if d.startswith(f"R-{day}-") and os.path.isdir(os.path.join(base, d)))
+    return f"R-{day}-{n:02d}", base
+
+
+def cmd_import(a):
+    if not os.path.isdir(a.vault):
+        fail(f"vault not found: {a.vault}")
+    run_id, base = next_run_id(a.vault)
+    final = os.path.join(base, run_id)
+    run = os.path.join(base, f".{run_id}.partial")  # renamed into place only on success
+    if os.path.exists(run):
+        shutil.rmtree(run)
+    raw = os.path.join(run, "raw")
+    os.makedirs(os.path.join(raw, "sources"))
+
+    ext = ".json.raw" if a.adapter == "openai-json" else ".md.raw"
+    raw_report = os.path.join(raw, f"report{ext}")
+    shutil.copyfile(a.source, raw_report)  # exact original bytes
+    with open(a.source, encoding="utf-8") as f:
+        content = f.read()
+    if a.adapter == "openai-json":
+        meta, occ, listed, extra = adapt_openai_json(json.loads(content))
+        derived_report = extra["report"]  # written as report.md below; the JSON stays canonical
+        consulted = extra["consulted"]
+    else:
+        meta, occ, listed, extra = adapt_markdown(content, a.surface)
+        consulted, derived_report = (extra or {}).get("consulted"), None
+
+    urls = []
+    for o in occ:
+        if o["url"] not in urls:
+            urls.append(o["url"])
+    list_only = [u for u in (split_text_fragment(x)[0] for x in listed) if u not in urls]
+    urls += list_only
+    cid = {u: f"C-{i:03d}" for i, u in enumerate(urls, 1)}
+    counts = {u: sum(1 for o in occ if o["url"] == u) for u in urls}
+    cit_rows = [{"ID": cid[u], "URL": u, "Domain": urlsplit(u).netloc, "Occurrences": counts[u] or "list only",
+                 "Status": "unresolved"} for u in urls]
+    clm_rows = [{"ID": f"O-{i:03d}", "Line": o["line"], "Claim": o["claim"][:400], "Cites": cid[o["url"]],
+                 "Quote": quote_label(o["quote"]), "Quote check": "not-checked" if o["quote"] else "no-quote",
+                 "Verdict": "unjudged"} for i, o in enumerate(occ, 1)]
+    if consulted is not None:
+        with open(os.path.join(raw, "consulted.json"), "w", encoding="utf-8") as f:
+            json.dump(consulted, f, indent=1)
+
+    prompt_text, prompt_sha = "unknown", ""
+    if a.prompt:
+        shutil.copyfile(a.prompt, os.path.join(raw, "prompt.txt.raw"))
+        with open(a.prompt, encoding="utf-8") as f:
+            prompt_text = f.read()
+        prompt_sha = sha256(a.prompt)
+
+    gen = f"generated:\n  by: {PRODUCER}\n  at: '{now()}'"
+    with open(os.path.join(run, "run.md"), "w", encoding="utf-8") as f:
+        f.write(f"""---
+type: ResearchRun
+title: "{run_id} {(a.title or os.path.basename(a.source)).replace('"', "'")}"
+description: Deep-research report imported as a run; citations are leads until verified.
+status: draft
+run_id: {run_id}
+provider: {a.provider}
+surface: {a.surface}
+adapter: {a.adapter}
+model: "{a.model or meta.get('model') or 'unknown'}"
+submitted: "{a.submitted or meta.get('submitted') or 'unknown'}"
+claimed_cutoff: "{a.cutoff or 'unknown'}"
+prompt_sha256: "{prompt_sha or 'unknown'}"
+report_snapshot: raw/report{ext}
+report_sha256: {sha256(raw_report)}
+imported: '{now()}'
+consulted_sources: {len(consulted_urls(consulted)) if consulted is not None else 'unknown'}
+search_steps: {sum(1 for c in consulted if c.get("type")) if a.adapter == "openai-json" else "unknown"}
+cited_sources: {len(urls)}
+occurrences: {len(occ)}
+{gen}
+workflow_status: imported
+---
+
+# {run_id}
+
+Imported from `{os.path.basename(a.source)}` with the `{a.adapter}` adapter. A deep-research report is a secondary source: its citations are leads until each original is retrieved and judged (see D-003).
+
+- [Prompt](prompt.md)
+{"- [Report text](report.md): derived from the provider JSON" + chr(10) if derived_report else ""}- [Citations](citations.md): one row per cited URL
+- [Claims](claims.md): one row per citation occurrence
+{"- Consulted (" + ("step log" if a.adapter == "openai-json" else "list in the report") + "): [raw/consulted.json](raw/consulted.json)" if consulted is not None else "- Consulted sources: unknown. This surface has no step log, so consulted-but-not-cited sources cannot be seen."}
+
+## Status
+
+<!-- status -->
+<!-- /status -->
+""")
+    with open(os.path.join(run, "prompt.md"), "w", encoding="utf-8") as f:
+        f.write(f"---\ntype: ResearchPrompt\ntitle: Prompt for {run_id}\nstatus: draft\n{gen}\n---\n\n"
+                + ("```text\n" + prompt_text.strip() + "\n```\n" if a.prompt else "Prompt: unknown (not supplied at import).\n"))
+    with open(os.path.join(run, "index.md"), "w", encoding="utf-8") as f:  # OKF: plain listing, no frontmatter
+        f.write(f"# {run_id}\n\n- [Run record](run.md)\n- [Prompt](prompt.md)\n"
+                + ("- [Report text](report.md)\n" if derived_report else "")
+                + "- [Citations](citations.md)\n- [Claims](claims.md)\n")
+    if derived_report:
+        with open(os.path.join(run, "report.md"), "w", encoding="utf-8") as f:
+            f.write(f"---\ntype: ResearchReport\ntitle: Report text for {run_id}\nstatus: draft\n"
+                    f"description: Text extracted from raw/report{ext}; the raw file is canonical.\n{gen}\n---\n\n{derived_report}\n")
+    for name, cols, rows, title, note in [
+        ("citations", CIT_COLS, cit_rows, "Citations",
+         "One row per cited URL, with any text fragment removed. Status: unresolved → retrieved | retrieval-failed."),
+        ("claims", CLM_COLS, clm_rows, "Claims",
+         "One row per citation occurrence. Quote check is mechanical; Verdict is a judgment and must name who made it."),
+    ]:
+        with open(os.path.join(run, f"{name}.md"), "w", encoding="utf-8") as f:
+            f.write(f"---\ntype: ResearchRun{title}\ntitle: {title} for {run_id}\nstatus: draft\n{gen}\n---\n\n"
+                    f"# {title}\n\n{note}\n\n<!-- table:{name} -->\n{render_table(cols, rows)}\n<!-- /table:{name} -->\n")
+    update_status(run)
+    os.rename(run, final)
+    print(final)
+
+
+def run_files(run):
+    for name in ("run.md", "citations.md", "claims.md"):
+        if not os.path.exists(os.path.join(run, name)):
+            fail(f"not a run folder: {run}")
+    return os.path.join(run, "citations.md"), os.path.join(run, "claims.md")
+
+
+def update_status(run):
+    cpath, opath = run_files(run)
+    cits = parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)
+    clms = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+
+    def tally(rows, key):
+        out = {}
+        for r in rows:
+            out[r[key]] = out.get(r[key], 0) + 1
+        return ", ".join(f"{k} {v}" for k, v in sorted(out.items())) or "none"
+    block = (f"<!-- status -->\n- Citations: {len(cits)} ({tally(cits, 'Status')})\n"
+             f"- Occurrences: {len(clms)}\n- Quote check: {tally(clms, 'Quote check')}\n"
+             f"- Verdicts: {tally(clms, 'Verdict')}\n- Updated: {now()}\n<!-- /status -->")
+    ipath = os.path.join(run, "run.md")
+    text = open(ipath, encoding="utf-8").read()
+    text = re.sub(r"<!-- status -->.*?<!-- /status -->", lambda _: block, text, flags=re.S)
+    with open(ipath, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return block
+
+
+def cmd_locate(a):
+    cpath, opath = run_files(a.run)
+    cits = {r["ID"]: r for r in parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)}
+    rows = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    for r in rows:
+        if not r["Quote"]:
+            continue
+        c = cits.get(r["Cites"], {})
+        if c.get("Status") != "retrieved":
+            r["Quote check"] = "not-checked"
+            continue
+        page = norm(open(os.path.join(a.run, c["Snapshot"]), encoding="utf-8", errors="replace").read())
+        start, _, end = r["Quote"].partition(" … ")
+        i = page.find(norm(start))
+        ok = i != -1 and (not end or page.find(norm(end), i) != -1)
+        weak = len(norm(start)) + len(norm(end)) < MIN_QUOTE_CHARS  # too short to tell pages apart
+        r["Quote check"] = ("quote-weak" if weak else "quote-located") if ok else "quote-missing"
+    write_table(opath, "claims", CLM_COLS, rows)
+    print(update_status(a.run))
+
+
+def cmd_judge(a):
+    if a.verdict not in VERDICTS:
+        fail(f"verdict must be one of {', '.join(VERDICTS)}")
+    if not re.match(r"^(agent|human):\S+$", a.by):
+        fail("--by must be agent:<id> or human:<id>")
+    _, opath = run_files(a.run)
+    rows = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    target = [r for r in rows if r["ID"] == a.occurrence]
+    if not target:
+        fail(f"{a.occurrence} not found")
+    target[0].update({"Verdict": a.verdict, "Judged by": f"{a.by} {now()[:10]}", "Note": a.note or ""})
+    write_table(opath, "claims", CLM_COLS, rows)
+    print(update_status(a.run))
+
+
+
+
+# --- Fetch -------------------------------------------------------------------------
+
+
+def firecrawl_cli_fetch(url, out):
+    res = subprocess.run(["firecrawl", "scrape", url, "-f", "markdown", "-o", out],
+                         capture_output=True, text=True, timeout=180)
+    return res.returncode == 0
+
+
+def firecrawl_rest_fetch(url, out):
+    key = os.environ.get("FIRECRAWL_API_KEY", "")
+    req = urllib.request.Request(
+        SCRAPE_URL, data=json.dumps({"url": url, "formats": ["markdown"]}).encode(),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.load(resp)
+    except (OSError, ValueError):
+        return False
+    markdown = ((data.get("data") or {}).get("markdown") or "") if isinstance(data, dict) else ""
+    if not markdown:
+        return False
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(markdown)
+    return True
+
+
+def default_fetcher():
+    """A callable (url, out_path) -> bool: the firecrawl CLI if on PATH, else the REST API."""
+    if shutil.which("firecrawl"):
+        return firecrawl_cli_fetch
+    if os.environ.get("FIRECRAWL_API_KEY"):
+        return firecrawl_rest_fetch
+    fail("no fetcher: install the firecrawl CLI or set FIRECRAWL_API_KEY")
+
+
+def fetch_run(run, max_n=20, fetcher=None, pace=None):
+    cpath, _ = run_files(run)
+    fetcher = fetcher or default_fetcher()
+    pace = PACE_SECONDS if pace is None else pace
+    rows = parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)
+    todo = [r for r in rows if r["Status"] in ("unresolved", "retrieval-failed")][:max_n]
+    print(f"Fetching {len(todo)} of {len(rows)} citations (about 1 credit each)", file=sys.stderr)
+    for i, r in enumerate(todo):
+        rel = f"raw/sources/{r['ID']}.md.raw"
+        out = os.path.join(run, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        try:
+            ok = bool(fetcher(r["URL"], out))
+        except (OSError, subprocess.SubprocessError):
+            ok = False
+        if ok and os.path.exists(out) and os.path.getsize(out) > 0:
+            r.update({"Status": "retrieved", "Snapshot": rel, "SHA-256": sha256(out), "Retrieved": now()})
+        else:
+            r.update({"Status": "retrieval-failed", "Retrieved": now()})
+        print(f"{r['ID']} {r['Status']}", file=sys.stderr)
+        write_table(cpath, "citations", CIT_COLS, rows)  # persist after every call
+        if i < len(todo) - 1 and pace:
+            time.sleep(pace)
+    return update_status(run)
+
+
+def cmd_fetch(a):
+    print(fetch_run(str(a.run), a.max))
+
+
+# --- Ledger export -----------------------------------------------------------------
+
+
+def front(text, key):
+    m = re.search(rf"^{key}:\s*(.+?)\s*$", text, re.M)
+    return m.group(1).strip("\"'") if m else ""
+
+
+def judge_by(cell):
+    return cell.split()[0] if cell.strip() else ""
+
+
+def build_ledger(run, question=None):
+    run = str(run)
+    cpath, opath = run_files(run)
+    run_id = front(open(os.path.join(run, "run.md"), encoding="utf-8").read(), "run_id") or os.path.basename(run.rstrip("/"))
+    cits = parse_table(open(cpath, encoding="utf-8").read(), "citations", CIT_COLS)
+    occs = parse_table(open(opath, encoding="utf-8").read(), "claims", CLM_COLS)
+    if not occs:
+        fail("run has no citation occurrences")
+    today = datetime.date.today().isoformat()
+    sources, by_cit = [], {}
+    for c in cits:
+        status = {"retrieved": "read", "retrieval-failed": "blocked"}.get(c["Status"], "missing")
+        sources.append({"id": c["ID"], "url": c["URL"],
+                        "checked_on": (c["Retrieved"][:10] if status == "read" and c["Retrieved"] else today),
+                        "status": status, "route": "api" if status == "read" else "imported"})
+        by_cit[c["ID"]] = sources[-1]
+
+    def evidence(o, position=None):
+        row = {"source_id": o["Cites"], "locator": f"{run_id}/{o['ID']} ({o['Quote check']})"}
+        if o["Quote"]:
+            row["excerpt"] = o["Quote"]
+        else:
+            snap = next((c["Snapshot"] for c in cits if c["ID"] == o["Cites"]), "")
+            row["value"] = f"no quote recorded; judged against snapshot {snap}"
+        if position:
+            row["position"] = position
+        return row
+
+    def readable(o):
+        return by_cit.get(o["Cites"], {}).get("status") == "read"
+
+    def statement(o):
+        return o["Claim"] or f"Citation of {o['Cites']}"
+
+    groups = {}
+    for o in occs:
+        if o["Verdict"] in ("supports", "contradicts") and readable(o):
+            groups.setdefault(statement(o), []).append(o)
+    merged = {t: g for t, g in groups.items() if {o["Verdict"] for o in g} == {"supports", "contradicts"}}
+    merged_first = {g[0]["ID"]: g for g in merged.values()}
+    merged_ids = {o["ID"] for g in merged.values() for o in g}
+    claims = []
+    for o in occs:
+        if o["ID"] in merged_ids and o["ID"] not in merged_first:
+            continue
+        v, jnote = o["Verdict"], o["Note"]
+        claim = {"id": f"{run_id}-{o['ID']}", "statement": statement(o)}
+        if o["ID"] in merged_first:
+            g = merged_first[o["ID"]]
+            claim.update(status="conflicting", evidence=[evidence(x, x["Verdict"]) for x in g],
+                         note="Cited sources disagree" + (f": {jnote}" if jnote else ""))
+            by = judge_by(o["Judged by"])
+        elif v == "supports" and readable(o):
+            claim.update(status="supported", evidence=[evidence(o)])
+            if jnote:
+                claim["note"] = jnote
+            by = judge_by(o["Judged by"])
+        elif v == "contradicts" and readable(o):
+            claim.update(status="unverified", evidence=[evidence(o, "contradicts")],
+                         note="Cited source contradicts the report" + (f": {jnote}" if jnote else ""))
+            by = judge_by(o["Judged by"])
+        elif v == "partial" and readable(o):
+            claim.update(status="unverified", evidence=[evidence(o)],
+                         note="Partial support: " + (jnote or "see excerpt"))
+            by = judge_by(o["Judged by"])
+        else:
+            reasons = {"not-found": "Cited source does not contain the claim",
+                       "off-topic": "Cited source is off topic for the claim",
+                       "unjudged": "Not yet judged against the cited source"}
+            reason = reasons.get(v, "Cited source was not retrieved, so the verdict has no evidence")
+            if v in ("supports", "contradicts", "partial") and not readable(o):
+                reason = f"Verdict {v} recorded but the cited source was not retrieved"
+            claim.update(status="unverified", evidence=[], note=reason + (f": {jnote}" if jnote else ""))
+            by = judge_by(o["Judged by"])
+        if by:
+            claim["reviewed_by"] = by
+        claims.append(claim)
+    q = question or front(open(os.path.join(run, "run.md"), encoding="utf-8").read(), "title") or f"Verification of {run_id}"
+    data = {"schema_version": 1, "question": q, "sources": sources, "claims": claims, "decision_claim_ids": []}
+    ledger.validate(data)
+    return data
+
+
+def cmd_to_ledger(a):
+    data = build_ledger(a.run, a.question)
+    Path(a.out).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(a.out)
+
+
+def cmd_status(a):
+    print(update_status(str(a.run)))
+
+
+def register(sub):
+    r = sub.add_parser("run", help="import deep-research reports and verify their citations")
+    rs = r.add_subparsers(dest="run_cmd", required=True)
+    i = rs.add_parser("import", help="import a report as a ResearchRun folder")
+    i.add_argument("source")
+    i.add_argument("--vault", required=True)
+    i.add_argument("--adapter", choices=["markdown", "openai-json"], default="markdown")
+    i.add_argument("--provider", default="unknown")
+    i.add_argument("--surface", default="unknown")
+    i.add_argument("--model")
+    i.add_argument("--submitted")
+    i.add_argument("--cutoff", help="research cutoff the report claims")
+    i.add_argument("--prompt", help="file with the exact submitted prompt")
+    i.add_argument("--title")
+    i.set_defaults(fn=cmd_import)
+    f = rs.add_parser("fetch", help="retrieve cited URLs (firecrawl CLI or REST)")
+    f.add_argument("run")
+    f.add_argument("--max", type=int, default=20)
+    f.set_defaults(fn=cmd_fetch)
+    l = rs.add_parser("locate", help="mechanical quote check")
+    l.add_argument("run")
+    l.set_defaults(fn=cmd_locate)
+    j = rs.add_parser("judge", help="record an attributed verdict")
+    j.add_argument("run")
+    j.add_argument("occurrence")
+    j.add_argument("verdict")
+    j.add_argument("--by", required=True, help="agent:<id> or human:<id>")
+    j.add_argument("--note")
+    j.set_defaults(fn=cmd_judge)
+    s = rs.add_parser("status", help="counts by status")
+    s.add_argument("run")
+    s.set_defaults(fn=cmd_status)
+    t = rs.add_parser("to-ledger", help="write an evidence ledger from a judged run")
+    t.add_argument("run")
+    t.add_argument("out")
+    t.add_argument("--question")
+    t.set_defaults(fn=cmd_to_ledger)

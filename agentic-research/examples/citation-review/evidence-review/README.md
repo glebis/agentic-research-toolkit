@@ -1,22 +1,23 @@
 # Evidence review: a research-catalogue preset
 
-The existing research-catalogue renderer turns a reviewed evidence ledger into a decision brief with explorable claim cards. It does not retrieve sources, decide whether a claim is true, or revise findings. The renderer is unchanged.
+The existing research-catalogue renderer turns a reviewed evidence ledger into a decision brief with explorable claim cards. It does not retrieve sources, decide whether a claim is true, or revise findings.
 
 - [Open the HTML preview](evidence-review.html)
 - [Read the original report](../report.md) and [evidence ledger](../evidence.json)
-- [Renderer version used](https://github.com/glebis/claude-skills/tree/3b696c98afa7423b65968b8c3a2c1e1e1969ee73/research-catalogue)
+- Renderer adapted from [research-catalogue](https://github.com/glebis/claude-skills/tree/3b696c98afa7423b65968b8c3a2c1e1e1969ee73/research-catalogue)
 
 ## Build again
 
-Run inside this folder. Set `CATALOGUE_SKILL` to an existing checkout of the research-catalogue skill directory.
+Run from `agentic-research/`. The catalogue renderer is built in (`templates/catalogue.html`); no external checkout is needed.
 
 ```sh
-python3 ../../../skills/evidence-first-research/scripts/check_evidence.py ../evidence.json
-python3 ledger_to_items.py ../evidence.json editorial.json items.json
-python3 "$CATALOGUE_SKILL/scripts/build.py" --project . --output evidence-review.html
+bin/ar check examples/citation-review/evidence.json
+bin/ar catalogue ledger examples/citation-review/evidence.json \
+  examples/citation-review/evidence-review/editorial.json \
+  examples/citation-review/evidence-review ../preview/citation-review.html
 ```
 
-The example is in English. Keep the research date in snapshot.json tied to the actual review, not the export date. Update editorial.json when a claim is added or removed; its order must list every claim exactly once. Titles and the summary are editorial copy, not a second source of facts. Review them against the ledger before sharing. Only share ledgers and rendered files cleared for the intended audience; collapsed fields are still embedded in standalone HTML.
+The second command validates the ledger, writes `items.json` into the project folder, and builds the page. The example is in English. Keep the research date in snapshot.json tied to the actual review, not the export date. Update editorial.json when a claim is added or removed; its order must list every claim exactly once. Titles and the summary are editorial copy, not a second source of facts. Review them against the ledger before sharing. Only share ledgers and rendered files cleared for the intended audience; collapsed fields are still embedded in standalone HTML.
 
 ## What to improve next
 

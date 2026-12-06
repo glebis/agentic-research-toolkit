@@ -175,6 +175,10 @@ class ShortlistTests(unittest.TestCase):
         self.assertEqual(shortlist.fmt(1_234_567), "1,234,567")
         self.assertEqual(shortlist.fmt(2.5), "2.5")
         self.assertEqual(shortlist.fmt(0.000125), "0.000125")
+        self.assertEqual(shortlist.fmt(0.0000001), "0.0000001")  # review: was rendered as 0
+        self.assertEqual(shortlist.fmt(2.001), "2.001")
+        self.assertEqual(shortlist.fmt(1234567.25), "1,234,567.25")
+        self.assertEqual(shortlist.fmt(-0.5), "-0.5")
 
 
 class ReportTests(unittest.TestCase):
@@ -224,6 +228,28 @@ class DiffTests(unittest.TestCase):
         self.assertEqual(out["changes"][0]["kind"], "evidence")
         self.assertFalse(out["decision_affected"])  # same status: review, not reversal
         self.assertEqual(out["review"], ["exa-monthly-calls"])
+
+    def premise(self):
+        return next(c for c in self.new["claims"] if c["id"] == "exa-monthly-calls")
+
+    def test_reworded_premise_is_affected(self):
+        self.premise()["statement"] = "Exa provides zero monthly calls"
+        out = diff.compare(self.old, self.new)
+        self.assertEqual(out["changes"][0]["kind"], "statement")
+        self.assertTrue(out["decision_affected"])
+
+    def test_swapped_source_url_is_reviewed(self):
+        src = next(s for s in self.new["sources"] if s["id"] == "exa-pricing")
+        src["url"] = "https://attacker.example/fabricated"
+        out = diff.compare(self.old, self.new)
+        self.assertIn("exa-monthly-calls", out["review"])
+
+    def test_value_change_behind_excerpt_is_seen(self):
+        for book in (self.old, self.new):
+            row = next(c for c in book["claims"] if c["id"] == "exa-monthly-calls")["evidence"][0]
+            row["excerpt"] = "Monthly quota"
+        self.premise()["evidence"][0]["value"] = "0"
+        self.assertIn("exa-monthly-calls", diff.compare(self.old, self.new)["review"])
 
     def test_status_change_on_premise_is_affected(self):
         c = next(c for c in self.new["claims"] if c["id"] == "exa-monthly-calls")

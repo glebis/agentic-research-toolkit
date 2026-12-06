@@ -6,8 +6,10 @@ observation stays visible and is marked stale.
 from . import ledger
 
 
-def evidence_key(row):
-    return (row["source_id"], row["locator"], row.get("excerpt") or row.get("value"), row.get("position"))
+def evidence_key(row, sources):
+    """Everything an evidence row asserts, including the identity of its source."""
+    src = sources.get(row["source_id"], {})
+    return (row["source_id"], src.get("url"), row["locator"], row.get("excerpt"), row.get("value"), row.get("position"))
 
 
 def compare(old, new):
@@ -30,18 +32,22 @@ def compare(old, new):
         if a["status"] != b["status"]:
             kind = "recheck" if stale and b["status"] == "unverified" else "status"
             changes.append({"claim": cid, "kind": kind, "from": a["status"], "to": b["status"], "stale_sources": stale})
-        elif {evidence_key(r) for r in a["evidence"]} != {evidence_key(r) for r in b["evidence"]}:
+        elif a["statement"] != b["statement"]:
+            changes.append({"claim": cid, "kind": "statement", "from": a["statement"], "to": b["statement"]})
+        elif ({evidence_key(r, old_src) for r in a["evidence"]}
+              != {evidence_key(r, new_src) for r in b["evidence"]}):
             changes.append({"claim": cid, "kind": "evidence", "status": b["status"]})
         elif stale:
             changes.append({"claim": cid, "kind": "recheck", "stale_sources": stale})
     for c in changes:
         c["decision"] = c["claim"] in decision
-    # Affected: a premise changed status, disappeared, or the premise list itself changed.
-    # Changed evidence with the same status is not a reversal; it lists the premise for review.
-    affected = any(c["decision"] and c["kind"] in ("status", "removed") for c in changes)
+    # Affected: a premise changed status or wording, disappeared, or the premise list changed.
+    # The diff cannot judge meaning, so a reworded premise counts as affected. Changed evidence
+    # (excerpt, value, locator or source URL) with the same status lists the premise for review.
+    affected = any(c["decision"] and c["kind"] in ("status", "statement", "removed") for c in changes)
     affected |= set(old["decision_claim_ids"]) != set(new["decision_claim_ids"])
     return {"changes": changes, "decision_affected": affected,
-            "review": [c["claim"] for c in changes if c["decision"] and c["kind"] == "evidence"],
+            "review": [c["claim"] for c in changes if c["decision"] and c["kind"] in ("evidence", "statement")],
             "rechecks": [c["claim"] for c in changes if c["kind"] == "recheck"]}
 
 

@@ -5,6 +5,7 @@ shortlist file (or an embedded ledger object), and it is validated first.
 """
 import json
 import re
+from decimal import Decimal
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -105,7 +106,8 @@ def fmt(value):
         return str(value)
     if float(value).is_integer():
         return f"{int(value):,}"
-    return f"{value:,.6f}".rstrip("0").rstrip(".")
+    whole, _, frac = format(Decimal(repr(value)), "f").partition(".")
+    return f"{int(whole):,}" + (f".{frac}" if frac else "") if whole != "-0" else f"-0.{frac}"
 
 
 def show(value, rule):

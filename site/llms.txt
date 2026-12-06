@@ -1,0 +1,44 @@
+# Agentic Research
+
+> A Claude Code plugin for research an agent can be held to. A search result is a lead, not evidence; a working citation link is not proof of the attached statement. Unknown values never pass as failures or zeros. A Deep Research report is a set of leads until its citations are checked.
+
+Plugin `agentic-research`, marketplace `agentic-research-toolkit`, version 0.1.0, MIT licence.
+Source: https://github.com/glebis/agentic-research-toolkit
+Site: https://research.salient.community/
+
+## Install
+
+In Claude Code:
+
+    claude plugin marketplace add glebis/agentic-research-toolkit
+    claude plugin install agentic-research@agentic-research-toolkit
+
+Command line only (standard-library Python 3.9+, no install step):
+
+    git clone https://github.com/glebis/agentic-research-toolkit && cd agentic-research-toolkit && agentic-research/scripts/ar --help
+
+## Skills
+
+- evidence-first-research: answer a question or map a landscape with a report plus an evidence ledger. Chooses a route: search API, domain API, browser, Deep Research or firsthand accounts. Commands: ar check, ar authority.
+- shortlist: choose among options under hard constraints. Limits are inclusive. Only a claim marked supported can pass or fail a gate; missing, inferred, conflicting or unverified values leave the candidate pending; a verified breach excludes; eligible means eligible for a trial, not chosen. Commands: ar gate, ar report, ar catalogue shortlist, ar vault shortlist.
+- verify-report: import a Deep Research run (ChatGPT, Gemini, OpenAI API, Markdown), fetch cited originals via Firecrawl, locate quotes mechanically (quote-located, quote-weak, quote-missing, no-quote), record verdicts attributed to agent:<id> or human:<id>, export a ledger; extract checkable claims from uncited reports; compare a refresh with ar diff (an unreadable source is a recheck, not a reversal). Commands: ar run import|fetch|locate|judge|status|to-ledger, ar claims, ar diff.
+
+## Evidence ledger
+
+A JSON file with sources (url, checked_on, status read|blocked|missing, route browser|api|imported, optional authority owner|independent|aggregator|community|unknown, origin), claims (status supported|inference|conflicting|unverified; evidence rows with source, locator and excerpt or value; note; reviewed_by) and decision_claim_ids.
+
+## Command line
+
+One CLI, `ar`, standard-library Python 3.9+. Only `ar run fetch` uses the network.
+
+## Outputs
+
+Swiss report, Tufte report, filterable catalogue, Open Knowledge Format vault notes.
+
+## Proofs
+
+- Comparison with the weighted elimination generator: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/comparison.md
+- Offline proofs, 20 of 20 steps through the real CLI with no network and no API keys: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md
+- Live refresh of the search-API pilot, 6 December 2026: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md
+
+Author: Gleb Kalinin, https://glebkalinin.com

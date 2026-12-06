@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which search API fits a zero-budget research pilot?</title>
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--muted:#494640;--paper:#fffff8;--rule:#aaa69b;--accent:#932c24;--serif:"EB Garamond",Palatino,"Palatino Linotype",Georgia,serif;--mono:"Monaspace Argon",ui-monospace,Menlo,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:18px/1.53 var(--serif)}
+body{margin:0}
+main{width:min(100%,68rem);margin-inline:auto;padding:clamp(1.25rem,5vw,4rem) clamp(1.1rem,6vw,4.2rem) 4rem}
+header,.reading{max-width:37rem}
+.edition,.status{font:0.65rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.edition{text-transform:uppercase;letter-spacing:.14em}
+h1,h2,h3{font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.25vw,4.2rem);letter-spacing:-.045em;margin:.32em 0 .44em}
+h2{font-size:1.85rem;font-variant:small-caps;margin-bottom:.3em}
+h3{font-size:1.38rem;margin:.05em 0 .2em}
+p{margin:0;overflow-wrap:anywhere}
+p+p{margin-top:.55em}
+.intro{font-size:1.02rem}
+.lede{font-size:1.16rem;font-style:italic}
+section{margin-top:2rem}
+.shortlist{border-top:1px solid var(--rule);padding-top:.8rem}
+.result{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;padding-block:.72rem}
+.result+.result{border-top:1px solid var(--rule)}
+.metric{font-variant-numeric:tabular-nums}
+.refs{white-space:nowrap;font:.70em var(--mono);vertical-align:super}
+.sidenote{border-inline-start:1px solid var(--rule);padding-inline-start:1rem;margin-top:.36rem;font:.81rem/1.45 var(--serif);color:var(--muted)}
+.sidenote b{font:inherit;font-weight:bold;color:var(--ink)}
+.sidenote a{display:inline}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
+.refs a{color:var(--accent);text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ol{font-size:.84rem;margin:0;padding-left:1.5rem}
+li{overflow-wrap:anywhere}
+li+li{margin-top:.32rem}
+.source-url{display:block;color:var(--muted);font:0.75em/1.5 var(--mono)}
+@media(max-width:720px){
+  .result{grid-template-columns:1fr;gap:.45rem}
+  .sidenote{margin-top:0;margin-inline-start:.35rem}
+}
+@media screen{
+  li[id^="src-"]{scroll-margin-block-start:2rem}
+  li[id^="src-"]:target{background:#eeeae0;outline:4px solid #eeeae0}
+}
+@page{size:A4;margin:13mm 16mm}
+@media print{
+  :root{--ink:#111;--paper:#fff;--muted:#333;--accent:#222}
+  html{font-size:11pt;line-height:1.34}
+  main{width:auto;margin:0;padding:0}
+  h1{font-size:34pt;margin-block:5pt 10pt}
+  h2{font-size:19pt}
+  h3{font-size:15pt}
+  h1,h2,h3{break-after:avoid}
+  section{margin-top:13pt}
+  .shortlist{padding-top:5pt}
+  .result{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12pt;padding-block:6pt;break-inside:avoid}
+  .sidenote{margin:.28rem 0 0;padding-inline-start:7pt;font-size:9pt}
+  li{break-inside:avoid}
+  .reading,header{max-width:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="edition">Research brief · 5 Dec 2026</p>
+<h1>Which search API fits a zero-budget research pilot?</h1>
+<div class="intro"><p><b>The task.</b> Which API should enter the Agentic Research Toolkit trial if setup must require no payment card and the published free tier must cover at least 1,000 basic searches per month?</p><p><b>Scope.</b> A provisional screening threshold for the discovery stage only. Use advertised basic or Lite search allowances, not extraction, premium search or paid overages. Search relevance and total workflow cost were not measured.</p></div>
+</header>
+<section class="reading" aria-labelledby="recommendation">
+<h2 id="recommendation">Recommendation</h2>
+<p class="lede">Trial Exa Lite and Tavily Basic first. Exa has more advertised search-only headroom; Tavily is the second baseline. Do not select a default until a matched query test checks source relevance and usable text. Keep Firecrawl as a separate extraction candidate.</p>
+</section>
+<section class="shortlist" aria-labelledby="shortlist">
+<h2 id="shortlist">Shortlist</h2>
+<article class="result" id="tavily"><div class="result-copy"><p class="status">Eligible for trial</p><h3>Tavily</h3><p class="metric">No payment card at signup: Yes · Monthly basic search calls: 1,000 calls/month</p><p>Basic Search only; advanced requests can cost more. <span class="refs"><a href="#src-1" aria-label="Source 1">[1]</a></span></p></div><aside class="sidenote" aria-label="Evidence notes"><p><b><a href="#src-1">[1]</a> Free API Credits; Tavily Search</b> 1,000 recurring free credits, no card; Basic Search costs one credit per call.</p><p><b><a href="#src-1">[1]</a> Free API Credits; Tavily Search</b> 1,000 recurring free credits, no card; Basic Search costs one credit per call.</p></aside></article>
+<article class="result" id="exa"><div class="result-copy"><p class="status">Eligible for trial</p><h3>Exa</h3><p class="metric">No payment card at signup: Yes · Monthly basic search calls: 2,500 calls/month</p><p>Lite Search only; the maximum does not apply to all Exa modes. <span class="refs"><a href="#src-2" aria-label="Source 2">[2]</a></span></p></div><aside class="sidenote" aria-label="Evidence notes"><p><b><a href="#src-2">[2]</a> Starter plan; Search endpoint pricing</b> Recurring $10 in Starter credits, no payment method; the published ceiling is 2,500 Lite searches. Excludes the onboarding bonus.</p><p><b><a href="#src-2">[2]</a> Starter plan; Search endpoint pricing</b> Recurring $10 in Starter credits, no payment method; the published ceiling is 2,500 Lite searches. Excludes the onboarding bonus.</p></aside></article>
+<article class="result" id="firecrawl"><div class="result-copy"><p class="status">Excluded for this trial</p><h3>Firecrawl</h3><p class="metric">No payment card at signup: Yes · Monthly basic search calls: 500 calls/month</p><p>Outside the limit for monthly basic search calls (at least 1,000 calls/month). Does not fit this search-only volume floor. This does not rule it out for page extraction. <span class="refs"><a href="#src-3" aria-label="Source 3">[3]</a></span></p></div><aside class="sidenote" aria-label="Evidence notes"><p><b><a href="#src-3">[3]</a> Free Plan</b> 1,000 monthly credits without a card; plan lists 500 searches or 1,000 pages scraped, not both.</p><p><b><a href="#src-3">[3]</a> Free Plan</b> 1,000 monthly credits without a card; plan lists 500 searches or 1,000 pages scraped, not both.</p></aside></article>
+</section>
+<section class="reading" aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ol><li id="src-1">Tavily credits and pricing · checked 2026-12-05<a class="source-url" href="https://docs.tavily.com/documentation/api-credits">https://docs.tavily.com/documentation/api-credits</a></li>
+<li id="src-2">Exa pricing · checked 2026-12-05<a class="source-url" href="https://exa.ai/pricing">https://exa.ai/pricing</a></li>
+<li id="src-3">Firecrawl pricing · checked 2026-12-05<a class="source-url" href="https://www.firecrawl.dev/pricing">https://www.firecrawl.dev/pricing</a></li></ol>
+</section>
+</main>
+</body>
+</html>

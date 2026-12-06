@@ -17,7 +17,7 @@ Three skills, one evidence format, one CLI.
 |---|---|---|
 | `evidence-first-research` | Answer a question or map a landscape with a report and an evidence ledger. Picks a route: search API, domain API, browser, Deep Research, firsthand accounts. | `ar check`, `ar authority` |
 | `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
-| `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
+| `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. Network access happens only in `ar run fetch`, through the Firecrawl CLI or `FIRECRAWL_API_KEY`.
 
@@ -31,7 +31,7 @@ Three skills, one evidence format, one CLI.
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
 | `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
-| `ar run import\|fetch\|locate\|judge\|status\|to-ledger …` | Deep Research run verification. |
+| `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
 | `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |
 | `ar diff OLD NEW [--old-shortlist --new-shortlist]` | Compares ledgers by claim ID; failed re-reads are rechecks, not reversals. |
 

@@ -681,6 +681,11 @@ def cmd_status(a):
     print(update_status(str(a.run)))
 
 
+def cmd_report(a):
+    from . import catalogue  # the HTML side stays out of the run pipeline's import path
+    print(json.dumps(catalogue.build_run(a.run, a.output_html, a.project_dir)))
+
+
 def register(sub):
     r = sub.add_parser("run", help="import deep-research reports and verify their citations")
     rs = r.add_subparsers(dest="run_cmd", required=True)
@@ -718,3 +723,8 @@ def register(sub):
     t.add_argument("out")
     t.add_argument("--question")
     t.set_defaults(fn=cmd_to_ledger)
+    rp = rs.add_parser("report", help="review page: every citation occurrence with its quote check, failures first")
+    rp.add_argument("run")
+    rp.add_argument("output_html")
+    rp.add_argument("--project-dir", help="where the catalogue project is kept (default: next to the page)")
+    rp.set_defaults(fn=cmd_report)

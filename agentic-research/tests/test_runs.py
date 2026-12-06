@@ -249,6 +249,45 @@ class Hardening(unittest.TestCase):
         self.assertEqual(checks["A citation can point at a real, relevant, respectable source and still misrepresent what that source says"], "quote-located")
         self.assertEqual(checks["some errors, not all"], "quote-located")
 
+    def review_page(self, run):
+        out = self.tmp / "review.html"
+        run_cmd("report", run, out)
+        page = out.read_text(encoding="utf-8")
+        items = json.loads(re.search(r'<script[^>]*id="item-data"[^>]*>(.*?)</script>', page, re.S).group(1).replace("<\\/", "</"))
+        return page, items
+
+    def test_run_report_lists_every_occurrence_failures_first(self):
+        run, _ = self.gemini_run()
+        pages = {"reply.": "deloitte-page.md"}
+
+        def fetcher(url, out):
+            if "reply." in url:
+                Path(out).write_text("The firm's review corrected some errors, not all.", encoding="utf-8")
+                return True
+            return False
+        runs.fetch_run(str(run), 20, fetcher=fetcher, pace=0)
+        run_cmd("locate", run)
+        page, items = self.review_page(run)
+        self.assertEqual(len(items), len(self.occs_of(run)))
+        first = min(items, key=lambda i: (i["severity"], i["position"]))
+        self.assertEqual(first["status"], ["quote-missing"])  # the "whoever signs" quote is not on the fetched page
+        self.assertIn("whoever signs", first["quote"])
+        statuses = {s for i in items for s in i["status"]}
+        self.assertTrue({"quote-missing", "quote-located", "unreachable", "no-quote"} <= statuses, statuses)
+        self.assertIn('"defaultSort":"severity"', page)
+        self.assertIn("1 quote not found", page)
+        self.assertIn("not that the page supports the claim", page)
+
+    def test_run_report_survives_unsafe_urls(self):
+        run = self.import_text('Plain http "a quotation long enough to check" ([s](http://example.com/a)).\n')
+        _, items = self.review_page(run)
+        self.assertEqual(len(items), 1)
+        self.assertIsNone(items[0]["url"])
+        self.assertEqual(items[0]["status"], ["not-checked"])
+
+    def occs_of(self, run):
+        return runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS)
+
     def cits_of(self, run):
         return runs.parse_table((run / "citations.md").read_text(), "citations", runs.CIT_COLS)
 

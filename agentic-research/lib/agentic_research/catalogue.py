@@ -530,3 +530,95 @@ def register(sub):
     l.add_argument('project_dir', type=Path)
     l.add_argument('output_html', type=Path)
     l.set_defaults(fn=lambda a: print(json.dumps(build_ledger(a.ledger, a.editorial, a.project_dir, a.output_html))))
+
+
+# --- research-run review page ------------------------------------------------------
+
+RUN_STATUSES = [  # value, label, tone; listed worst first, which is also the severity order
+    ['quote-missing', 'Quote not found', 'alert'],
+    ['unreachable', 'Page not retrieved', 'alert'],
+    ['quote-weak', 'Quote too short to tell', 'warn'],
+    ['not-checked', 'Not fetched yet', 'warn'],
+    ['no-quote', 'No quote to check', ''],
+    ['quote-located', 'Quote found', 'ok'],
+]
+SEVERITY = {value: rank for rank, (value, _, _) in enumerate(RUN_STATUSES)}
+STATUS_MEANING = {
+    'quote-missing': 'The quoted words were not found on the fetched page. Recheck against the full page before calling it invented.',
+    'unreachable': 'The cited page could not be retrieved, so nothing about it was checked.',
+    'quote-weak': 'The quotation was found but is too short to tell pages apart.',
+    'not-checked': 'The cited page has not been fetched yet. Run ar run fetch, then ar run locate.',
+    'no-quote': 'The report cites this page without quoting it. Only a judgment against the page can check the claim.',
+    'quote-located': 'The quoted words are on the cited page. That proves the words exist, not that the page supports the claim.',
+}
+
+
+def run_project(run):
+    """A research run's citation occurrences as catalogue items, failures first. Nothing is fetched or judged here."""
+    from . import runs  # runs imports nothing from catalogue; keep the dependency one way at import time
+    run = Path(run)
+    cpath, opath = runs.run_files(str(run))
+    cits = {c['ID']: c for c in runs.parse_table(runs.read(cpath), 'citations', runs.CIT_COLS)}
+    occs = runs.parse_table(runs.read(opath), 'claims', runs.CLM_COLS)
+    meta = runs.read(str(run / 'run.md'))
+    title = runs.front(meta, 'title') or run.name
+    items = []
+    for o in occs:
+        cit = cits.get(o['Cites'], {})
+        check = o['Quote check'] or 'no-quote'
+        if check in ('not-checked', 'no-quote') and cit.get('Status') == 'retrieval-failed':
+            check = 'unreachable'
+        url = cit.get('URL', '')
+        safe = url if url and check_url(url, https_only=True) is None else None
+        number = int(re.sub(r'\D', '', o['ID']) or 0)
+        items.append({
+            'id': o['ID'].lower(), 'name': o['Claim'], 'status': check, 'severity': SEVERITY.get(check, len(SEVERITY)),
+            'position': number, 'checked': (cit.get('Retrieved') or '')[:10] or None, 'url': safe,
+            'sourceLinks': f"[{o['Cites']}]({safe})" if safe else f"{o['Cites']} {url}".strip(),
+            'domain': cit.get('Domain') or 'unknown', 'quote': o['Quote'] or '—',
+            'meaning': STATUS_MEANING.get(check, ''), 'verdict': o['Verdict'] or 'unjudged',
+            'judgedBy': o['Judged by'] or '—', 'note': o['Note'] or '', 'line': o['Line'],
+        })
+    count = {value: sum(1 for i in items if i['status'] == value) for value, _, _ in RUN_STATUSES}
+    plural = lambda n, one, many: f"{n} {one if n == 1 else many}"
+    tally = ' · '.join(filter(None, [
+        plural(count['quote-missing'], 'quote not found', 'quotes not found'),
+        count['unreachable'] and plural(count['unreachable'], 'page not retrieved', 'pages not retrieved'),
+        count['quote-weak'] and plural(count['quote-weak'], 'weak quote', 'weak quotes'),
+        plural(count['quote-located'], 'quote found', 'quotes found'),
+        count['not-checked'] and plural(count['not-checked'], 'quote waiting for its page', 'quotes waiting for their pages'),
+        plural(count['no-quote'], 'citation with no quote', 'citations with no quote'),
+    ]))
+    rows = [{'label': 'Quote', 'field': 'quote'}, {'label': 'What this means', 'field': 'meaning'},
+            {'label': 'Verdict', 'field': 'verdict'}, {'label': 'Judged by', 'field': 'judgedBy'},
+            {'label': 'Report line', 'field': 'line'}, {'label': 'Note', 'field': 'note'}]
+    catalogue = {
+        'language': 'en', 'pageTitle': f'Run review: {title}', 'title': {'lead': 'Run review', 'accent': run.name},
+        'dek': (f"**Checked so far:** {tally}.\n\n"
+                "**What a check proves:** a found quote means the words are on the cited page, not that the page "
+                "supports the claim. Agent verdicts stay unverified until a person confirms them.\n\n"
+                f"**Run:** {title}. {len(items)} citation occurrences across {len(cits)} sources."),
+        'noun': {'one': 'citation', 'many': 'citations'}, 'storageKey': f"run-review-{slug(run.name)}",
+        'fields': {'sources': 'sourceLinks'}, 'images': False,
+        'verification': {'values': RUN_STATUSES},
+        'facets': [{'key': 'verdictFacet', 'field': 'verdict', 'label': 'Verdict', 'counts': True},
+                   {'key': 'domainFacet', 'field': 'domain', 'label': 'Source', 'counts': True}],
+        'sorts': [{'key': 'severity', 'label': 'Failures first', 'field': 'severity', 'better': 'low'},
+                  {'key': 'position', 'label': 'Report order', 'field': 'position', 'better': 'low'}],
+        'defaultSort': 'severity',
+        'card': rows[:1], 'table': [{'label': 'Quote', 'show': [{'field': 'quote'}]}, {'label': 'Source', 'show': [{'field': 'domain'}]},
+                  {'label': 'Verdict', 'show': [{'field': 'verdict'}, {'field': 'judgedBy'}]}],
+        'detail': {'fields': rows},
+    }
+    return catalogue, items, {'date': date.today().isoformat()}
+
+
+def build_run(run, output_html, project_dir=None):
+    out = Path(output_html)
+    project = Path(project_dir) if project_dir else out.parent / (out.stem + '-project')
+    project.mkdir(parents=True, exist_ok=True)
+    catalogue, items, snap = run_project(run)
+    write_json(project / 'catalogue.json', catalogue)
+    write_json(project / 'items.json', items)
+    write_json(project / 'snapshot.json', snap)
+    return build(project, out)

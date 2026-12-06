@@ -153,6 +153,19 @@ URL_ASIDE = re.compile(r"(?<!\])\(\s*https?://[^)]*\)")  # "(https://…, Author
 QUOTED = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
 SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]*\s+(?=[\["“(A-Z0-9])')
 CLAIM_MAX = 400
+TABLE_RULE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
+
+
+def table_cells(line):
+    """Cells of a Markdown table row ("| a | b |", or "a | b | c" as pasted from a page), else None."""
+    s = line.strip()
+    if not (s.startswith("|") or s.count(" | ") >= 2):
+        return None
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    return [c.strip() for c in re.split(r"(?<!\\)\|", s)]
 
 
 def strip_links(line):
@@ -234,33 +247,45 @@ def adapt_markdown(text, surface=""):
             is_consulted = "consulted" in heading or (surface == "deep-research-skill" and "sources" in heading)
             (consulted if is_consulted else listed).append(lm.group(1))
             continue
-        cites = line_citations(line)
-        if not cites:
+        cells = table_cells(line)
+        if cells is not None and TABLE_RULE.match(line.strip()):
             continue
-        spans = sentences(line)
-        groups = {}
-        for c in cites:
-            k = next(i for i, (a, b) in enumerate(spans) if a <= c[0] <= b or i == len(spans) - 1)
-            if k and not line[spans[k][0]:c[0]].strip():  # the sentence starts with this citation
-                k -= 1
-            groups.setdefault(k, []).append(c)
-        for k, group in sorted(groups.items()):
-            a, b = spans[k][0], max(spans[k][1], max(c[1] for c in group))
-            sentence = line[a:b]
-            claim = claim_text(URL_ASIDE.sub("", sentence))
-            seen, prev_end = {}, 0
-            for start, end, url, label, quote in group:
-                lo, hi = prev_end, start - a
-                prev_end = end - a
-                quote = quote or prose_quote(sentence, lo, hi)
-                key = safe_url(url)
-                if key in seen:  # bare URL plus marker for one page: keep one, with whichever found the quote
-                    if quote and not seen[key]["quote"]:
-                        seen[key]["quote"] = quote
-                    continue
-                seen[key] = {"line": n, "claim": claim, "url": key, "quote": quote, "label": label}
-                occurrences.append(seen[key])
+        for segment, lead in ([(cells[0], "")] + [(c, cells[0]) for c in cells[1:]] if cells else [(line, "")]):
+            occurrences.extend(segment_occurrences(segment, n, strip_links(lead)))
     return meta, occurrences, listed, {"consulted": [{"url": u} for u in consulted]} if consulted else None
+
+
+def segment_occurrences(line, n, lead=""):
+    """Occurrences in one line or table cell; `lead` (a table row's first cell) prefixes the claim."""
+    out = []
+    cites = line_citations(line)
+    if not cites:
+        return out
+    spans = sentences(line)
+    groups = {}
+    for c in cites:
+        k = next(i for i, (a, b) in enumerate(spans) if a <= c[0] <= b or i == len(spans) - 1)
+        if k and not line[spans[k][0]:c[0]].strip():  # the sentence starts with this citation
+            k -= 1
+        groups.setdefault(k, []).append(c)
+    for k, group in sorted(groups.items()):
+        a, b = spans[k][0], max(spans[k][1], max(c[1] for c in group))
+        sentence = line[a:b]
+        claim = claim_text(URL_ASIDE.sub("", sentence))
+        seen, prev_end = {}, 0
+        for start, end, url, label, quote in group:
+            lo, hi = prev_end, start - a
+            prev_end = end - a
+            quote = quote or prose_quote(sentence, lo, hi)
+            key = safe_url(url)
+            if key in seen:  # bare URL plus marker for one page: keep one, with whichever found the quote
+                if quote and not seen[key]["quote"]:
+                    seen[key]["quote"] = quote
+                continue
+            seen[key] = {"line": n, "claim": f"{lead}: {claim}" if lead and claim else (claim or lead),
+                         "url": key, "quote": quote, "label": label}
+            out.append(seen[key])
+    return out
 
 
 def adapt_openai_json(data):

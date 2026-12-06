@@ -53,7 +53,7 @@ Target structure (adjust if something reads better, but keep the order of ideas)
 1. **Hero:** plain headline + one sentence + the **animated demo** + install (tabs stay; may move beside or below the demo).
 2. **The problem:** three short cards, each one measured fact from the list above with its source.
 3. **How it works:** three steps, Ask → Read and cite → Check, mapped to the three skills (`evidence-first-research`, `shortlist`, `verify-report`) as small labels, plus a one-line "when you'd use it" situation for each.
-4. **See the output:** the report viewer moves up. Add a third tab or link for the new **run review** page, `site/examples/run-review.html` (already generated: a real Gemini Deep Research report, 235 citations, 11 quotes found, 14 waiting for pages; built with `ar run report`). Mention the **evidence check strip** now at the top of the Swiss and Tufte reports.
+4. **See the output:** the report viewer moves up. Add a third tab or link for the new **run review** page, `site/examples/run-review.html` (already generated: a real Gemini Deep Research report, 235 citations across 54 sources, 19 quotes found on their pages, 6 on pages that could not be retrieved, 210 citations with no quote; built with `ar run report`). Mention the **evidence check strip** now at the top of the Swiss and Tufte reports.
 5. **Proofs:** keep the headline figures (20 of 20 offline steps; the live refresh: decision not affected). Move the three tables into `<details>`.
 6. **Under the hood:** `<details>` blocks, each closed by default with a one-line summary: the fixed rules with the gate diagram; the evidence ledger format and JSON excerpt; the command reference (add `ar run report` and `ar report --review-url`).
 7. **Install again + footer.**

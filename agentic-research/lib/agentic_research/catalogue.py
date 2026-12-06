@@ -576,6 +576,8 @@ def run_project(run):
             'position': number, 'checked': (cit.get('Retrieved') or '')[:10] or None, 'url': safe,
             'sourceLinks': f"[{o['Cites']}]({safe})" if safe else f"{o['Cites']} {url}".strip(),
             'domain': cit.get('Domain') or 'unknown', 'quote': o['Quote'] or '—',
+            'evidence': (f"“{o['Quote']}” · {cit.get('Domain') or 'unknown source'}" if o['Quote']
+                         else cit.get('Domain') or 'unknown source'),
             'meaning': STATUS_MEANING.get(check, ''), 'verdict': o['Verdict'] or 'unjudged',
             'judgedBy': o['Judged by'] or '—', 'note': o['Note'] or '', 'line': o['Line'],
         })
@@ -599,14 +601,14 @@ def run_project(run):
                 "supports the claim. Agent verdicts stay unverified until a person confirms them.\n\n"
                 f"**Run:** {title}. {len(items)} citation occurrences across {len(cits)} sources."),
         'noun': {'one': 'citation', 'many': 'citations'}, 'storageKey': f"run-review-{slug(run.name)}",
-        'fields': {'sources': 'sourceLinks'}, 'images': False,
+        'fields': {'sources': 'sourceLinks', 'url': 'titleUrl'}, 'images': False,  # titles stay text; links live in sources
         'verification': {'values': RUN_STATUSES},
         'facets': [{'key': 'verdictFacet', 'field': 'verdict', 'label': 'Verdict', 'counts': True},
                    {'key': 'domainFacet', 'field': 'domain', 'label': 'Source', 'counts': True}],
         'sorts': [{'key': 'severity', 'label': 'Failures first', 'field': 'severity', 'better': 'low'},
                   {'key': 'position', 'label': 'Report order', 'field': 'position', 'better': 'low'}],
         'defaultSort': 'severity',
-        'card': rows[:1], 'table': [{'label': 'Quote', 'show': [{'field': 'quote'}]}, {'label': 'Source', 'show': [{'field': 'domain'}]},
+        'card': [{'label': 'Evidence', 'field': 'evidence'}], 'table': [{'label': 'Quote', 'show': [{'field': 'quote'}]}, {'label': 'Source', 'show': [{'field': 'domain'}]},
                   {'label': 'Verdict', 'show': [{'field': 'verdict'}, {'field': 'judgedBy'}]}],
         'detail': {'fields': rows},
     }

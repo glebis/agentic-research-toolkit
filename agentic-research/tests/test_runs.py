@@ -219,6 +219,16 @@ class Hardening(unittest.TestCase):
                                   'The firm\'s review corrected "some errors, not all" in the report.',
                                   "Usage studies exclude coding sessions."})
 
+    def test_table_row_claim_is_its_cell(self):
+        _, occs = self.gemini_run()
+        tow = [o for o in occs if "Tow" in o["Claim"]]
+        self.assertEqual([o["Claim"] for o in tow], ["ChatGPT Deep Research: 67% ChatGPT Search error rate (Tow); polished prose breeds over-trust."])
+        perp = [o for o in occs if "fully support" in o["Claim"]]
+        self.assertEqual(len(perp), 1)
+        self.assertEqual(perp[0]["Claim"], 'Perplexity: "cites a page that does not fully support its sentence"')
+        self.assertEqual(perp[0]["Quote"], "cites a page that does not fully support its sentence")
+        self.assertFalse(any(o["Claim"].startswith("|") or "---" in o["Claim"] for o in occs))
+
     def test_long_claim_is_cut_visibly_and_keeps_its_quote(self):
         q = "x" * 30
         run = self.import_text(("word " * 120) + f'"{q}" ([s](https://example.com/a)).\n')
@@ -277,6 +287,8 @@ class Hardening(unittest.TestCase):
         self.assertIn('"defaultSort":"severity"', page)
         self.assertIn("1 quote not found", page)
         self.assertIn("not that the page supports the claim", page)
+        self.assertIn('"url":"titleUrl"', page)  # card titles are text, not links to the source
+        self.assertTrue(all(i["evidence"] and "—" not in i["evidence"] for i in items))
 
     def test_run_report_survives_unsafe_urls(self):
         run = self.import_text('Plain http "a quotation long enough to check" ([s](http://example.com/a)).\n')

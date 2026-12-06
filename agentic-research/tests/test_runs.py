@@ -183,6 +183,75 @@ class Hardening(unittest.TestCase):
             self.assertEqual(json.loads(re.search(r"^model: (.*)$", head, re.M).group(1)), evil.replace("\n", " "))
             shutil.rmtree(run)
 
+    def gemini_run(self):
+        """Prose quotations as Gemini and ChatGPT write them: no #:~:text= fragments, bare URLs in parentheses."""
+        run = self.import_text((FIX / "gemini" / "report.md").read_text())
+        return run, runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS)
+
+    def test_prose_quotation_becomes_the_checked_quote(self):
+        _, occs = self.gemini_run()
+        quotes = [o["Quote"] for o in occs]
+        self.assertIn("A citation can point at a real, relevant, respectable source and still misrepresent what that source says", quotes)
+        self.assertIn("whoever signs a document owns every line of it, and checking sources against the originals is the work, not a finishing touch", quotes)
+        self.assertIn("some errors, not all", quotes)
+        for o in occs:
+            self.assertEqual(o["Quote check"], "not-checked" if o["Quote"] else "no-quote", o["ID"])
+
+    def test_quote_goes_only_to_the_citation_that_follows_it(self):
+        _, occs = self.gemini_run()
+        by_quote = {o["Quote"]: o["Cites"] for o in occs if o["Quote"]}
+        cits = {c["ID"]: c["URL"] for c in self.cits_of(self.gemini_run()[0])}
+        self.assertTrue(cits[by_quote["A citation can point at a real, relevant, respectable source and still misrepresent what that source says"]].startswith("https://cohorte."))
+        self.assertTrue(cits[by_quote["some errors, not all"]].startswith("https://reply."))
+        unquoted = [o for o in occs if "A$97,587" in o["Claim"]]
+        self.assertEqual([o["Quote"] for o in unquoted], [""])  # no quote borrowed from a neighbouring sentence
+
+    def test_bare_url_and_marker_for_one_source_count_once(self):
+        _, occs = self.gemini_run()
+        push = [o for o in occs if o["Claim"].startswith("Push:")]
+        self.assertEqual(len(push), 2)  # cohorte and reply: bare URL + [n] marker are one occurrence each
+        self.assertNotIn("https://", push[0]["Claim"])
+
+    def test_claim_is_the_sentence_not_the_paragraph(self):
+        _, occs = self.gemini_run()
+        claims = {o["Claim"] for o in occs if o["Line"] == "7"}
+        self.assertEqual(claims, {"The department repaid the final instalment of A$97,587.",
+                                  'The firm\'s review corrected "some errors, not all" in the report.',
+                                  "Usage studies exclude coding sessions."})
+
+    def test_long_claim_is_cut_visibly_and_keeps_its_quote(self):
+        q = "x" * 30
+        run = self.import_text(("word " * 120) + f'"{q}" ([s](https://example.com/a)).\n')
+        o = runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS)[0]
+        self.assertTrue(o["Claim"].endswith("…"))
+        self.assertLessEqual(len(o["Claim"]), 401)
+        self.assertEqual(o["Quote"], q)
+
+    def test_short_quoted_term_is_not_a_quote(self):
+        run = self.import_text('The status is "pending" here ([s](https://example.com/a)).\n')
+        o = runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS)[0]
+        self.assertEqual(o["Quote"], "")
+
+    def test_misquoted_prose_is_reported_missing_after_fetch(self):
+        run, _ = self.gemini_run()
+        pages = {"cohorte.": "cohorte-page.md", "reply.": "deloitte-page.md"}
+
+        def fetcher(url, out):
+            for key, name in pages.items():
+                if key in url:
+                    Path(out).write_text((FIX / "gemini" / name).read_text(), encoding="utf-8")
+                    return True
+            return False
+        runs.fetch_run(str(run), 20, fetcher=fetcher, pace=0)
+        run_cmd("locate", run)
+        checks = {o["Quote"]: o["Quote check"] for o in runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS) if o["Quote"]}
+        self.assertEqual(checks["whoever signs a document owns every line of it, and checking sources against the originals is the work, not a finishing touch"], "quote-missing")
+        self.assertEqual(checks["A citation can point at a real, relevant, respectable source and still misrepresent what that source says"], "quote-located")
+        self.assertEqual(checks["some errors, not all"], "quote-located")
+
+    def cits_of(self, run):
+        return runs.parse_table((run / "citations.md").read_text(), "citations", runs.CIT_COLS)
+
     def test_markdown_link_label_survives_as_claim(self):
         run = self.import_text("[There are 30 items](https://example.com/x)\n\nAlso ([cite](https://example.com/y)).\n")
         claims = runs.parse_table((run / "claims.md").read_text(), "claims", runs.CLM_COLS)

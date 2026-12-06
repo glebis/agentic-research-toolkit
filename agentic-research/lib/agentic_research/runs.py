@@ -148,6 +148,11 @@ LINK = re.compile(rf"(?<!!)\[([^\]]*)\]\(({URL_PATTERN})\)")
 PAREN_LINK = re.compile(rf"\(\s*{LINK.pattern}\s*\)")
 MARKER_LABEL = re.compile(r"^\s*(?:\d+|source|link|ref|citation)\s*$", re.I)
 LIST_URL = re.compile(r"^\s*\d+\.\s+<?(https?://\S+?)>?\s*$")
+BARE_URL = re.compile(URL_PATTERN)
+URL_ASIDE = re.compile(r"(?<!\])\(\s*https?://[^)]*\)")  # "(https://…, Author, 2026)": the bare-URL citation style of chat reports
+QUOTED = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
+SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]*\s+(?=[\["“(A-Z0-9])')
+CLAIM_MAX = 400
 
 
 def strip_links(line):
@@ -169,10 +174,54 @@ def safe_url(url):
     return urlunsplit(parts._replace(path=fix(parts.path), query=fix(parts.query)))
 
 
+def sentences(line):
+    """(start, end) spans of the sentences in one line. A link that opens a sentence belongs to the one before it."""
+    spans, start = [], 0
+    for m in SENTENCE_END.finditer(line):
+        spans.append((start, m.start()))
+        start = m.end()
+    spans.append((start, len(line)))
+    return spans
+
+
+def line_citations(line):
+    """[(start, end, url, label, fragment_quote)] for markdown links and bare URLs, in order of appearance."""
+    found, taken = [], []
+    for m in LINK.finditer(line):
+        clean, quote = split_text_fragment(m.group(2))
+        found.append((m.start(), m.end(), clean, m.group(1), quote))
+        taken.append((m.start(), m.end()))
+    for m in BARE_URL.finditer(line):
+        if any(a <= m.start() < b for a, b in taken):
+            continue
+        url = m.group(0).rstrip(".,;:")
+        clean, quote = split_text_fragment(url)
+        found.append((m.start(), m.start() + len(url), clean, "", quote))
+    return sorted(found)
+
+
+def prose_quote(sentence, lo, hi):
+    """The last quotation of at least MIN_QUOTE_CHARS that sits between the previous citation and this one."""
+    best = None
+    for m in QUOTED.finditer(sentence):
+        if m.start() >= lo and m.end() <= hi:
+            q = (m.group(1) or m.group(2)).strip()
+            if len(norm(q)) >= MIN_QUOTE_CHARS:
+                best = q
+    return {"exact": best} if best else None
+
+
+def clip(text, n=CLAIM_MAX):
+    return text if len(text) <= n else text[:n - 1].rstrip() + "…"
+
+
 def adapt_markdown(text, surface=""):
-    """Inline links become occurrences. A numbered URL list counts as consulted (not cited) when it sits under a
-    heading containing "consulted", or under "Sources" in deep-research-skill output, whose list has always been
-    every URL from the web-search steps. Any other numbered URL list adds list-only citations."""
+    """Each link or bare URL becomes an occurrence whose claim is its sentence. Its quote is the URL text fragment
+    or, failing that, the last quotation between the previous citation in the sentence and this one. A bare URL
+    and a marker link to the same page in one sentence count once. A numbered URL list counts as consulted (not
+    cited) when it sits under a heading containing "consulted", or under "Sources" in deep-research-skill output,
+    whose list has always been every URL from the web-search steps. Any other numbered URL list adds list-only
+    citations."""
     meta, occurrences, listed, consulted, heading = {}, [], [], [], ""
     for n, line in enumerate(text.splitlines(), 1):
         if line.startswith("#"):
@@ -185,13 +234,32 @@ def adapt_markdown(text, surface=""):
             is_consulted = "consulted" in heading or (surface == "deep-research-skill" and "sources" in heading)
             (consulted if is_consulted else listed).append(lm.group(1))
             continue
-        links = LINK.findall(line)
-        if not links:
+        cites = line_citations(line)
+        if not cites:
             continue
-        claim = claim_text(line)
-        for label, url in links:
-            clean, quote = split_text_fragment(url)
-            occurrences.append({"line": n, "claim": claim, "url": safe_url(clean), "quote": quote, "label": label})
+        spans = sentences(line)
+        groups = {}
+        for c in cites:
+            k = next(i for i, (a, b) in enumerate(spans) if a <= c[0] <= b or i == len(spans) - 1)
+            if k and not line[spans[k][0]:c[0]].strip():  # the sentence starts with this citation
+                k -= 1
+            groups.setdefault(k, []).append(c)
+        for k, group in sorted(groups.items()):
+            a, b = spans[k][0], max(spans[k][1], max(c[1] for c in group))
+            sentence = line[a:b]
+            claim = claim_text(URL_ASIDE.sub("", sentence))
+            seen, prev_end = {}, 0
+            for start, end, url, label, quote in group:
+                lo, hi = prev_end, start - a
+                prev_end = end - a
+                quote = quote or prose_quote(sentence, lo, hi)
+                key = safe_url(url)
+                if key in seen:  # bare URL plus marker for one page: keep one, with whichever found the quote
+                    if quote and not seen[key]["quote"]:
+                        seen[key]["quote"] = quote
+                    continue
+                seen[key] = {"line": n, "claim": claim, "url": key, "quote": quote, "label": label}
+                occurrences.append(seen[key])
     return meta, occurrences, listed, {"consulted": [{"url": u} for u in consulted]} if consulted else None
 
 
@@ -281,7 +349,7 @@ def cmd_import(a):
     counts = {u: sum(1 for o in occ if o["url"] == u) for u in urls}
     cit_rows = [{"ID": cid[u], "URL": u, "Domain": urlsplit(u).netloc, "Occurrences": counts[u] or "list only",
                  "Status": "unresolved"} for u in urls]
-    clm_rows = [{"ID": f"O-{i:03d}", "Line": o["line"], "Claim": o["claim"][:400], "Cites": cid[o["url"]],
+    clm_rows = [{"ID": f"O-{i:03d}", "Line": o["line"], "Claim": clip(o["claim"]), "Cites": cid[o["url"]],
                  "Quote": quote_label(o["quote"]), "Quote check": "not-checked" if o["quote"] else "no-quote",
                  "Verdict": "unjudged"} for i, o in enumerate(occ, 1)]
     if consulted is not None:

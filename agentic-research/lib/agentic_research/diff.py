@@ -29,15 +29,22 @@ def compare(old, new):
             continue
         stale = sorted({r["source_id"] for r in a["evidence"]
                         if new_src.get(r["source_id"], {}).get("status", "missing") != "read"})
+        if a.get("reviewed_by") != b.get("reviewed_by"):
+            changes.append({"claim": cid, "kind": "reviewer",
+                            "from": a.get("reviewed_by"), "to": b.get("reviewed_by")})
         if a["status"] != b["status"]:
-            kind = "recheck" if stale and b["status"] == "unverified" else "status"
-            changes.append({"claim": cid, "kind": kind, "from": a["status"], "to": b["status"], "stale_sources": stale})
+            if stale and b["status"] == "unverified":
+                changes.append({"claim": cid, "kind": "recheck", "from": a["status"],
+                                "to": b["status"], "stale_sources": stale})
+                continue
+            changes.append({"claim": cid, "kind": "status", "from": a["status"], "to": b["status"]})
         elif a["statement"] != b["statement"]:
             changes.append({"claim": cid, "kind": "statement", "from": a["statement"], "to": b["statement"]})
         elif ({evidence_key(r, old_src) for r in a["evidence"]}
               != {evidence_key(r, new_src) for r in b["evidence"]}):
             changes.append({"claim": cid, "kind": "evidence", "status": b["status"]})
-        elif stale:
+        # Replacing evidence or rewording a claim cannot clear a failed refresh.
+        if stale:
             changes.append({"claim": cid, "kind": "recheck", "stale_sources": stale})
     for c in changes:
         c["decision"] = c["claim"] in decision
@@ -45,9 +52,13 @@ def compare(old, new):
     # The diff cannot judge meaning, so a reworded premise counts as affected. Changed evidence
     # (excerpt, value, locator or source URL) with the same status lists the premise for review.
     affected = any(c["decision"] and c["kind"] in ("status", "statement", "removed") for c in changes)
+    affected |= any(c["decision"] and c["kind"] == "reviewer"
+                    and (c["from"] or "").startswith("human:")
+                    and not (c["to"] or "").startswith("human:") for c in changes)
     affected |= set(old["decision_claim_ids"]) != set(new["decision_claim_ids"])
     return {"changes": changes, "decision_affected": affected,
-            "review": [c["claim"] for c in changes if c["decision"] and c["kind"] in ("evidence", "statement")],
+            "review": sorted({c["claim"] for c in changes if c["decision"]
+                              and c["kind"] in ("evidence", "statement", "reviewer")}),
             "rechecks": [c["claim"] for c in changes if c["kind"] == "recheck"]}
 
 

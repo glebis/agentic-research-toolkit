@@ -296,6 +296,49 @@ class DiffTests(unittest.TestCase):
     def premise(self):
         return next(c for c in self.new["claims"] if c["id"] == "exa-monthly-calls")
 
+    def test_human_signoff_removed(self):
+        cid = self.premise()["id"]
+        next(c for c in self.old["claims"] if c["id"] == cid)["reviewed_by"] = "human:a"
+        for reviewer in ("agent:b", None):
+            if reviewer:
+                self.premise()["reviewed_by"] = reviewer
+            else:
+                self.premise().pop("reviewed_by", None)
+            out = diff.compare(self.old, self.new)
+            self.assertTrue(out["decision_affected"])
+            self.assertEqual(out["review"], [cid])
+            self.assertEqual(out["changes"], [{"claim": cid, "kind": "reviewer", "from": "human:a",
+                                               "to": reviewer, "decision": True}])
+
+    def test_human_handoff_and_nonpremise(self):
+        cid = self.premise()["id"]
+        next(c for c in self.old["claims"] if c["id"] == cid)["reviewed_by"] = "human:a"
+        self.premise()["reviewed_by"] = "human:b"
+        out = diff.compare(self.old, self.new)
+        self.assertFalse(out["decision_affected"])
+        self.assertEqual(out["review"], [cid])
+        for book in (self.old, self.new):
+            book["decision_claim_ids"] = []
+        self.premise()["reviewed_by"] = "agent:b"
+        out = diff.compare(self.old, self.new)
+        self.assertFalse(out["decision_affected"])
+        self.assertEqual(out["review"], [])
+        self.assertEqual(out["changes"][0]["kind"], "reviewer")
+
+    def test_stale_replacement_and_reviewer_change(self):
+        cid = self.premise()["id"]
+        self.premise()["reviewed_by"] = "human:new"
+        next(s for s in self.new["sources"] if s["id"] == "exa-pricing")["status"] = "blocked"
+        for c in self.new["claims"]:
+            for row in c["evidence"]:
+                if row["source_id"] == "exa-pricing":
+                    row["source_id"] = "tavily-credits"
+        out = diff.compare(self.old, self.new)
+        self.assertIn(cid, out["rechecks"])
+        self.assertEqual(out["review"].count(cid), 1)
+        self.assertEqual({c["kind"] for c in out["changes"] if c["claim"] == cid},
+                         {"recheck", "evidence", "reviewer"})
+
     def test_reworded_premise_is_affected(self):
         self.premise()["statement"] = "Exa provides zero monthly calls"
         out = diff.compare(self.old, self.new)

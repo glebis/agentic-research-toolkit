@@ -903,7 +903,7 @@ def source_warnings(root, cits, rows):
         saved = _snapshot(root, citation, {})
         if saved is None:
             continue
-        for oid, warning in adequacy.assess(saved[1], claims):
+        for oid, warning in adequacy.assess(saved[1], claims, url=citation["URL"]):
             warnings[oid] = dict(warning, citation=cid, snapshot_sha256=citation["SHA-256"])
     return warnings
 

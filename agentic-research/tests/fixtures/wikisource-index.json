@@ -1,0 +1,22 @@
+{
+  "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz",
+  "source_sha256": "6aeb0202ec9961b39754ea174f1e2f17849bd7ed3cba16c5dddd7ac6d62dd2e5",
+  "index": "LIST OF CHAPTERS. CHAPTER I.—The Cyclone. CHAPTER II.—The Council with The Munchkins. CHAPTER III.—How Dorothy Saved the Scarecrow. CHAPTER IV.—The Road Through the Forest. CHAPTER V.—The Rescue of the Tin Woodman. CHAPTER VI.—The Cowardly Lion. CHAPTER VII.—The Journey to The Great Oz. CHAPTER VIII.—The Deadly Poppy Field. CHAPTER IX.—The Queen of the Field Mice. CHAPTER X.—The Guardian of the Gates. CHAPTER XI.—The Wonderful Emerald City of Oz. CHAPTER XII.—The Search for the Wicked Witch. CHAPTER XIII.—How the Four were Reunited. CHAPTER XIV.—The Winged Monkeys. CHAPTER XV.—The Discovery of Oz the Terrible. CHAPTER XVI.—The Magic Art of the Great Humbug. CHAPTER XVII.—How the Balloon was Launched. CHAPTER XVIII.—Away to the South. CHAPTER XIX.—Attacked by the Fighting Trees. CHAPTER XX.—The Dainty China Country. CHAPTER XXI.—The Lion Becomes the King of Beasts. CHAPTER XXII.—The Country of the Quadlings. CHAPTER XXIII.—The Good Witch grants Dorothy's Wish. CHAPTER XXIV.—Home Again. ​This book is dedicated to my good friend & comrade. MY Wife L.F.B.This book is dedicated to my good friend & comrade. MY Wife L.F.B. This work was published before January 1, 1931, and is in the public domain worldwide because the author died at least 100 years ago. Public domainPublic domainfalsefalse ",
+  "cases": [
+    {
+      "id": "K18",
+      "claim": "The listed author is L. Frank Baum.",
+      "quote": ""
+    },
+    {
+      "id": "K20",
+      "claim": "Chapter III. The text reads «Dorothy had only one other dress, but that».",
+      "quote": "Dorothy had only one other dress, but that"
+    },
+    {
+      "id": "K26",
+      "claim": "Chapter III. Dorothy’s other dress is gingham.",
+      "quote": ""
+    }
+  ]
+}

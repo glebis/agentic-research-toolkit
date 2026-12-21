@@ -579,6 +579,8 @@ def run_project(run):
         safe = url if url and check_url(url, https_only=True) is None else None
         advisory = ("Catalogue page. Check the full text for this passage."
                     if o['ID'] in warnings else "")
+        if warnings.get(o['ID'], {}).get("source_type") == "chapter-index":
+            advisory = "Chapter index. Check the linked chapter for this passage."
         number = int(re.sub(r'\D', '', o['ID']) or 0)
         items.append({
             'id': o['ID'].lower(), 'name': o['Claim'], 'status': check, 'severity': -1 if advisory else SEVERITY.get(check, len(SEVERITY)),

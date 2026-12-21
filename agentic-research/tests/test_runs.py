@@ -218,6 +218,29 @@ class RunTests(unittest.TestCase):
             self.assertIn(status, claim["note"])
             self.assertEqual(self.occs()[0]["Verdict"], "supports")
 
+    def test_documented_single_verdict_exports(self):
+        guide = Path(__file__).resolve().parents[1] / "skills/verify-report/SKILL.md"
+        text = guide.read_text(encoding="utf-8").split("### How judgments appear in the ledger", 1)[1]
+        text = text.split("\n##", 1)[0]
+        rows = re.findall(r"^\| `([-a-z]+)` \| `([a-z]+)` \| (Yes|No) \|", text, re.M)
+        self.assertCountEqual([v for v, _, _ in rows], [*runs.VERDICTS, "unjudged"])
+        self.fetch()
+        run_cmd("locate", self.run)
+        for verdict, status, evidence in sorted(rows, key=lambda row: row[0] != "unjudged"):
+            with self.subTest(verdict=verdict):
+                if verdict != "unjudged":
+                    run_cmd("judge", self.run, "O-001", verdict, "--by", "agent:test")
+                data = runs.build_ledger(self.run)
+                self.assertEqual(data["decision_claim_ids"], [])
+                claim = next(c for c in data["claims"] if c["id"].endswith("-O-001"))
+                self.assertEqual(claim["status"], status)
+                self.assertEqual(len(claim["evidence"]), 1 if evidence == "Yes" else 0)
+                if verdict == "contradicts":
+                    self.assertEqual(claim["evidence"][0]["position"], "contradicts")
+                if verdict in ("not-found", "off-topic"):
+                    reason = "does not contain" if verdict == "not-found" else "off topic"
+                    self.assertIn(reason, claim["note"])
+
     def test_to_ledger_maps_verdicts(self):
         self.fetch()
         run_cmd("locate", self.run)

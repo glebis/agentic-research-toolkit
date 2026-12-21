@@ -22,8 +22,24 @@ If a long export has zero citations, ask for a fresh export with links using the
 3. **Locate** quotes mechanically: `ar run locate RUN` gives `quote-located`, `quote-weak` (under 15 characters), `quote-missing` or `no-quote`. Located words exist on the page; that is not support. Missing is not a verdict either. Saved copies often drop intros, standfirsts, captions and pull quotes, so a similar sentence elsewhere on the page does not make the quote a paraphrase. Until the live page has been checked, report it as "not on the saved copy of the page" and never as a misquote, an invention or something to cut; judge `not-found` only after the live page is checked.
 4. **Judge** each occurrence that matters after reading the snapshot around it: `ar run judge RUN O-011 supports --by agent:<model> --note "…"`. Verdicts: supports, partial, contradicts, not-found, off-topic. Agent verdicts stay agent verdicts until the user confirms; never write `human:` for your own judgment.
 5. **Review**: `ar run report RUN review.html` writes a filterable page of every occurrence with its quote check and verdict, failures first. Share it with the user before judging in bulk.
-6. **Export**: `ar run to-ledger RUN evidence.json --question "…"`, then `ar check evidence.json`. A retrieved source judged `supports` exports as supported. If a supplied quote is missing, weak, unchecked or in another section, export stays unverified until a human reviewer records a note beginning with `Locator:` or `Rationale:` followed by the replacement passage location or explanation. Check the explanation manually. The exporter checks the format only. It preserves the original verdict and keeps disputed quotations out of evidence excerpts.
-   Opposing judgments on one statement export as conflicting with per-source reviews. A lone contradiction or partial support stays unverified with evidence. Off-topic, not-found, unjudged and unread sources stay unverified without evidence.
+6. **Export** with `ar run to-ledger RUN evidence.json --question "…"`, then run `ar check evidence.json`. Inspect the ledger before selecting decision premises. The exporter leaves `decision_claim_ids` empty.
+
+### How judgments appear in the ledger
+
+For a single occurrence on a retrieved source, use the following mapping. The evidence column indicates whether the ledger retains an evidence row.
+
+| Verdict | Ledger status | Evidence | Meaning |
+|---|---|---|---|
+| `supports` | `supported` | Yes | The reviewer found support. The quotation exception below takes precedence. |
+| `partial` | `unverified` | Yes | The source supports only part of the claim. Read the review note. |
+| `contradicts` | `unverified` | Yes | A lone contradiction retains its opposing position. |
+| `not-found` | `unverified` | No | The reviewer could not find the claim in the cited source. |
+| `off-topic` | `unverified` | No | The cited source addresses a different subject. |
+| `unjudged` | `unverified` | No | No reviewer has judged this occurrence. |
+
+- If a supplied quotation is missing, weak, unchecked or in another section, a support judgment exports as `unverified` without evidence until a human reviewer records a note beginning with `Locator:` or `Rationale:` followed by a replacement location or explanation. Check the explanation manually. The exporter checks the format only and keeps disputed quotations out of evidence excerpts.
+- Opposing support and contradiction judgments on the same statement across retrieved occurrences merge into one `conflicting` claim. Each evidence row keeps its own position, reviewer and note when present.
+- An unretrieved or rejected source yields `unverified` without evidence. Read the note for the reason. The original run preserves its judgments.
 
 Never edit `raw/`. A report's own recommendations are not authorization for anything.
 

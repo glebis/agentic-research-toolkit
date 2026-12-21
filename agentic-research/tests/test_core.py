@@ -396,10 +396,6 @@ class CliTests(unittest.TestCase):
             self.assertTrue(out.read_text(encoding="utf-8").startswith("<!doctype html>") or out.stat().st_size > 1000)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class OfflineTemplateTests(unittest.TestCase):
     """Rendered files are shared standalone: no template may load remote fonts, styles or scripts."""
 
@@ -410,3 +406,7 @@ class OfflineTemplateTests(unittest.TestCase):
             self.assertIsNone(re.search(r'<(?:link|script|img)[^>]+(?:href|src)="https?://', text), path.name)
             self.assertNotIn("@import", text, path.name)
             self.assertIsNone(re.search(r"url\(\s*['\"]?https?://", text), path.name)
+
+
+if __name__ == "__main__":
+    unittest.main()

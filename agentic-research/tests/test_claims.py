@@ -51,10 +51,6 @@ class ClaimsTests(unittest.TestCase):
             ledger.validate(json.loads(out.read_text()))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class GeneralPatternTests(unittest.TestCase):
     """Regression: the fact-checker patterns alone found nothing in a plain audit report."""
 
@@ -71,3 +67,7 @@ class GeneralPatternTests(unittest.TestCase):
         from agentic_research.claims import extract
         statements, _ = extract("See https://example.com/2026/12/06/report-v2 for details.\n")
         self.assertEqual(statements, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

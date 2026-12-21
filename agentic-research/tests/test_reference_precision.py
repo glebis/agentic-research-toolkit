@@ -53,11 +53,13 @@ class ReferencePrecision(unittest.TestCase):
         self.assertEqual([c["Occurrences"] for c in cites], ["list only"])
 
     def test_doi_and_linked_doi_preserve_attribution(self):
-        for profile, count in (("quick", 5), ("standard", 3)):
+        common = ["10.1073/pnas.1209746109", "10.1073/pnas.2115397118", "10.1073/pnas.1911695117"]
+        quick = common + ["10.1073/pnas.2610441123", "10.1038/s41562-024-02009-0"]
+        for profile, dois in (("quick", quick), ("standard", common)):
             rows, urls = self.replay("papers-" + profile)
-            self.assertEqual((len(rows), len(urls)), (count, count))
-            for (_, url, claim), suffix in zip(rows, ["1209746109", "2115397118", "1911695117"]):
-                self.assertEqual(url, "https://doi.org/10.1073/pnas." + suffix)
+            expected = ["https://doi.org/" + doi for doi in dois]
+            self.assertEqual([cite["URL"] for cite in urls], expected)
+            self.assertEqual([url for _, url, _ in rows], expected)
             self.assertIn("Shu et al.", rows[0][2])
             self.assertIn("retracted", rows[1][2])
             self.assertIn("Kristal et al.", rows[2][2])

@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from . import ledger, proposals, quotes, structure
+from . import ledger, proposals, quotes, sections, structure
 from .urls import check_url
 
 PRODUCER = "agentic-research/runs"
@@ -897,6 +897,13 @@ def cmd_locate(a):
                 # Legacy runs recorded only the range label.
                 start, end = start.split(" … ")
         check.update(quotes.verify(page, start, end))
+        if check["status"] == "quote-located" and end is None:
+            location = sections.locate(page, r["Claim"], c["URL"], start)
+            check["section"] = location
+            if location["status"] == "elsewhere":
+                check["status"] = "quote-elsewhere"
+            if "span" in location:
+                check["spans"] = [location.pop("span")]
         r["Quote check"] = check["status"]
     (root / "quote-checks.json").write_text(
         json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -535,6 +535,7 @@ def register(sub):
 # --- research-run review page ------------------------------------------------------
 
 RUN_STATUSES = [  # value, label, tone; listed worst first, which is also the severity order
+    ['quote-elsewhere', 'Quote in another section', 'alert'],
     ['quote-missing', 'Quote not found', 'alert'],
     ['unreachable', 'Page not retrieved', 'alert'],
     ['quote-weak', 'Quote too short to tell', 'warn'],
@@ -544,6 +545,7 @@ RUN_STATUSES = [  # value, label, tone; listed worst first, which is also the se
 ]
 SEVERITY = {value: rank for rank, (value, _, _) in enumerate(RUN_STATUSES)}
 STATUS_MEANING = {
+    'quote-elsewhere': 'The excerpt occurs outside the cited section in this snapshot. Review the section and edition.',
     'quote-missing': 'The quoted words were not found on the fetched page. Recheck against the full page before calling it invented.',
     'unreachable': 'The cited page could not be retrieved, so nothing about it was checked.',
     'quote-weak': 'The quotation was found but is too short to tell pages apart.',
@@ -584,6 +586,7 @@ def run_project(run):
     count = {value: sum(1 for i in items if i['status'] == value) for value, _, _ in RUN_STATUSES}
     plural = lambda n, one, many: f"{n} {one if n == 1 else many}"
     tally = ' · '.join(filter(None, [
+        plural(count['quote-elsewhere'], 'quote in another section', 'quotes in other sections'),
         plural(count['quote-missing'], 'quote not found', 'quotes not found'),
         count['unreachable'] and plural(count['unreachable'], 'page not retrieved', 'pages not retrieved'),
         count['quote-weak'] and plural(count['quote-weak'], 'weak quote', 'weak quotes'),

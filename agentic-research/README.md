@@ -30,3 +30,11 @@ Run `ar run locate RUN` against saved UTF-8 snapshots. A match permits whitespac
 New imports also capture one unambiguous `«…»` excerpt on a single-source claim when no quote was already recorded. Reimport a saved response into a separate run to use this extraction on old reports. Locate preserves the existing Quote field and manual judgments.
 
 `quote-checks.json` records each checked occurrence, its status and diagnostic reason. Each matching span contains the actual source text and zero-based, end-exclusive character offsets in the decoded snapshot before newline conversion. Text-fragment ranges have separate start and end spans. A short match remains weak. Unavailable, unreadable or changed snapshots stay unchecked. A missing match carries no evidence. Check for incomplete pages, formatting or edition differences before treating a mismatch as a misquote.
+
+### Checking sections
+
+Keep Markdown headings in snapshots. For an exact, non-weak continuous quotation, `ar run locate RUN` also compares a single explicit locator such as “Section 4”, “§ 2.5”, “Chapter II” or a supported URL fragment such as `#section-4` or `#chap02` with numbered Markdown hash headings. A book qualifier can disambiguate repeated chapters.
+
+The review page flags `quote-elsewhere` when the saved text contains the quotation under a different heading and the target has a visible closing boundary. Inspect the section details in `quote-checks.json`. A match inside the target takes precedence over earlier occurrences elsewhere. Ambiguous or missing headings, conflicting locators and unsupported anchors leave the section unknown. A document-level match alone never establishes section support. A catalogue link cannot establish wording in a book it lists.
+
+These checks preserve manual verdicts. They do not determine whether an unquoted fact follows from the source or whether a quotation is the requested opening passage.

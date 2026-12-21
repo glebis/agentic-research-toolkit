@@ -1,0 +1,159 @@
+{
+  "dickens": {
+    "prefix": "Book the First—Recalled to Life CHAPTER I.The Period ",
+    "suffix": "",
+    "headings": [
+      [
+        0,
+        2,
+        "Book the First—Recalled to Life"
+      ],
+      [
+        32,
+        2,
+        "CHAPTER I.The Period"
+      ],
+      [
+        5817,
+        2,
+        "CHAPTER II.The Mail"
+      ]
+    ],
+    "sha256": "b056bc1c1b1cb516dc2dfcca51ce1d8c6c8dfb3f118ebe6674af9e52781d2a38"
+  },
+  "austen": {
+    "prefix": "Chapter 1 ",
+    "suffix": "",
+    "headings": [
+      [
+        0,
+        2,
+        "Chapter 1"
+      ],
+      [
+        4452,
+        2,
+        "Chapter 2"
+      ]
+    ],
+    "sha256": "312816d45db7e50f762a030ba47e32942577e5b5478ae750b9526e085a278d1d"
+  },
+  "alice": {
+    "prefix": "CHAPTER I. Down the Rabbit-Hole ",
+    "suffix": "",
+    "headings": [
+      [
+        0,
+        2,
+        "CHAPTER I. Down the Rabbit-Hole"
+      ],
+      [
+        11314,
+        2,
+        "CHAPTER II. The Pool of Tears"
+      ]
+    ],
+    "sha256": "84b2f4bf174e735752b713f916061c3ce79073570fd3764b905dd44918a88a96"
+  },
+  "xml": {
+    "prefix": "2.5 Comments [Definition: ",
+    "suffix": "",
+    "headings": [
+      [
+        0,
+        3,
+        "2.5 Comments"
+      ],
+      [
+        503,
+        5,
+        "Comments"
+      ],
+      [
+        767,
+        3,
+        "2.6 Processing Instructions"
+      ],
+      [
+        897,
+        5,
+        "Processing Instructions"
+      ],
+      [
+        1542,
+        3,
+        "2.7 CDATA Sections"
+      ]
+    ],
+    "sha256": "c791872be3868bcee99d04920cd401a97da8343678d85f97343c3e30d9107302"
+  },
+  "websocket": {
+    "prefix": "5.5.2. Ping ",
+    "suffix": "",
+    "headings": [
+      [
+        0,
+        4,
+        "5.5.2. Ping"
+      ],
+      [
+        559,
+        4,
+        "5.5.3. Pong"
+      ]
+    ],
+    "sha256": "763c551109e0c02b7b5eee1b00f9fc549fd371af514dcd46bd80ff91e8012e52"
+  },
+  "json": {
+    "prefix": "1. Introduction JavaScript Object Notation (JSON) is a text format for the serialization of structured data. It is derived from the object literals of JavaScript, as defined in the ECMAScript Programming Language Standard, Third Edition [ECMA-262]. JSON can represent four primitive types (strings, numbers, booleans, and null) and two structured types (objects and arrays). A string is a sequence of zero or more Unicode characters [UNICODE]. Note that this citation references the latest version of Unicode rather than a specific release. It is not expected that future changes in the Unicode specification will impact the syntax of JSON. ",
+    "suffix": " value ) ] end-array There is no requirement that the values in an array be of the same type. 6. Numbers",
+    "headings": [
+      [
+        0,
+        2,
+        "1. Introduction"
+      ],
+      [
+        1083,
+        3,
+        "1.1. Conventions Used in This Document"
+      ],
+      [
+        1505,
+        3,
+        "1.2. Specifications of JSON"
+      ],
+      [
+        2729,
+        3,
+        "1.3. Introduction to This Revision"
+      ],
+      [
+        3375,
+        2,
+        "2. JSON Grammar"
+      ],
+      [
+        4439,
+        2,
+        "3. Values"
+      ],
+      [
+        4793,
+        2,
+        "4. Objects"
+      ],
+      [
+        6073,
+        2,
+        "5. Arrays"
+      ],
+      [
+        6357,
+        2,
+        "6. Numbers"
+      ]
+    ],
+    "sha256": "b663effc9efb321420e52aa2a98220341ea9c2296d7f3fca5d4c16e723160a97"
+  }
+}

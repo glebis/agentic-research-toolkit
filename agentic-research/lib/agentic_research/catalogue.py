@@ -298,6 +298,8 @@ def build(project_dir, output_html, template=None):
     items = read_json(first_existing(root, 'items.json', 'calls.json'))
     meta = read_json(first_existing(root, 'items-meta.json', 'catalog-meta.json'), {})
     snapshot = read_json(root / 'snapshot.json')
+    need(isinstance(snapshot, dict) and ledger.iso_date(snapshot.get('date')),
+         'snapshot date must be a valid YYYY-MM-DD')
     profile = read_json(root / 'profile.json', {})
     manifest_path = root / 'assets' / 'manifest.json'
     manifest = read_json(manifest_path, [])
@@ -322,13 +324,15 @@ def build(project_dir, output_html, template=None):
         item.update(meta.get(item['id'], {}))
         if date_block:
             value = item.get(date_block['field'])
-            need(value in (None, '') or ISO.fullmatch(value), f'{item["id"]}: date must be YYYY-MM-DD, got {value!r}')
+            need(value in (None, '') or ledger.iso_date(value), f'{item["id"]}: date must be YYYY-MM-DD, got {value!r}')
         for m in measures:
             value = item.get(m['field'])
             need(value is None or (isinstance(value, (int, float)) and not isinstance(value, bool)),
                  f'{item["id"]}: {m["field"]} must be a number or null, got {value!r}')
-        if verification and item.get(verification['checked']):
-            need(ISO.fullmatch(item[verification['checked']]), f'{item["id"]}: checked date must be YYYY-MM-DD')
+        if verification:
+            checked = item.get(verification['checked'])
+            need(checked in (None, '') or ledger.iso_date(checked),
+                 f'{item["id"]}: checked date must be YYYY-MM-DD')
 
     taken = {m['key'] for m in measures} | {m['zeroKey'] for m in measures if m.get('zeroFilter')} | {s['key'] for s in schema.get('sorts', [])}
     for facet in schema.get('facets', []):

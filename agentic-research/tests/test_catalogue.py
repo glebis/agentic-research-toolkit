@@ -115,6 +115,31 @@ def built(tmp, root):
 
 
 class Hardening(unittest.TestCase):
+    def test_calendar_dates(self):
+        schema = {"date": {"field": "due"}, "verification": {"checked": "reviewed"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            for field in ("due", "reviewed"):
+                for value in ("2026-02-31", "2025-02-29", "2026-13-01", "20260201",
+                              "2024-02-29T00:00:00", "2024-02-29\n", [], {}, 0, False, 20260101):
+                    with self.subTest(field=field, value=value):
+                        root = project(tmp, schema, [{"id": "x", "name": "X", field: value}])
+                        with self.assertRaisesRegex(ValueError, "YYYY-MM-DD"):
+                            built(tmp, root)
+                for value in ("2024-02-29", "", None):
+                    with self.subTest(field=field, value=value):
+                        root = project(tmp, schema, [{"id": "x", "name": "X", field: value}])
+                        self.assertTrue(built(tmp, root))
+
+    def test_snapshot_date_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = project(tmp)
+            for record in (None, [], {}, {"date": "2026-02-31"}, {"date": 20260201},
+                           {"date": ""}, {"date": False}, {"date": None}):
+                with self.subTest(record=record):
+                    (root / "snapshot.json").write_text(json.dumps(record), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "snapshot.*YYYY-MM-DD"):
+                        built(tmp, root)
+
     def test_local_path_cannot_embed_files_outside_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             secret = Path(tmp) / "secret.png"

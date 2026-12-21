@@ -95,6 +95,42 @@ class RunTests(unittest.TestCase):
         run_cmd("judge", self.run, "O-001", "supports", "--by", "agent:t1", "--note", "ok")
         self.assertTrue(self.occs()[0]["Judged by"].startswith("agent:t1 "))
 
+    def test_disputed_quote_requires_documented_support(self):
+        self.fetch()
+        run_cmd("locate", self.run)
+        for oid, status in (("O-004", "quote-missing"), ("O-002", "quote-weak")):
+            for note, expected in (("ok", "unverified"), ("Locator:", "unverified"),
+                                   ("Locator: Chapter III, paragraph 4", "supported"),
+                                   ("Rationale: Data table confirms the underlying claim", "supported")):
+                run_cmd("judge", self.run, oid, "supports", "--by", "human:test", "--note", note)
+                before = self.occs()
+                data = runs.build_ledger(self.run)
+                claim = next(c for c in data["claims"] if c["id"].endswith(oid))
+                self.assertEqual(claim["status"], expected)
+                self.assertIn(status, claim["note"])
+                self.assertEqual(claim["reviewed_by"], "human:test")
+                self.assertEqual(before, self.occs())
+                self.assertFalse(any("excerpt" in e for e in claim["evidence"]))
+                data["decision_claim_ids"] = [claim["id"]]
+                if expected == "unverified":
+                    with self.assertRaises(ValueError):
+                        ledger.validate(data)
+                else:
+                    ledger.validate(data)
+
+    def test_agent_cannot_silently_support_wrong_or_unchecked_quote(self):
+        self.fetch()
+        run_cmd("judge", self.run, "O-001", "supports", "--by", "agent:test",
+                "--note", "Rationale: A different passage supports it")
+        rows = self.occs()
+        for status in ("not-checked", "quote-elsewhere", "quote-missing"):
+            rows[0]["Quote check"] = status
+            runs.write_table(self.run / "claims.md", "claims", runs.CLM_COLS, rows)
+            claim = runs.build_ledger(self.run)["claims"][0]
+            self.assertEqual(claim["status"], "unverified")
+            self.assertIn(status, claim["note"])
+            self.assertEqual(self.occs()[0]["Verdict"], "supports")
+
     def test_to_ledger_maps_verdicts(self):
         self.fetch()
         run_cmd("locate", self.run)

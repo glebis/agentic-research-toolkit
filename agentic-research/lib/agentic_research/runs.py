@@ -1074,9 +1074,17 @@ def build_ledger(run, question=None):
                         "status": status, "route": "api" if status == "read" else "imported"})
         by_cit[c["ID"]] = sources[-1]
 
+    def quote_warning(o):
+        if o["Quote"].strip() and o["Quote check"] != "quote-located":
+            return f"Review quotation ({o['Quote check']})."
+        return ""
+
     def evidence(o, position=None):
         row = {"source_id": o["Cites"], "locator": f"{run_id}/{o['ID']} ({o['Quote check']})"}
-        if o["Quote"]:
+        if quote_warning(o):
+            # Keep the disputed text in the run, never present it as a source excerpt.
+            row["value"] = quote_warning(o)
+        elif o["Quote"]:
             row["excerpt"] = o["Quote"]
         else:
             snap = next((c["Snapshot"] for c in cits if c["ID"] == o["Cites"]), "")
@@ -1122,17 +1130,25 @@ def build_ledger(run, question=None):
                          note="Cited sources disagree")
             by = None  # Each reviewer judged one occurrence, not the merged claim.
         elif v == "supports" and readable(o):
-            claim.update(status="supported", evidence=[evidence(o)])
-            if jnote:
-                claim["note"] = jnote
+            warning = quote_warning(o)
+            explanation = re.fullmatch(r"(?:locator|rationale):\s*\S.*", jnote.strip(), re.I)
             by = judge_by(o["Judged by"])
+            if warning and not (by.startswith("human:") and explanation):
+                claim.update(status="unverified", evidence=[],
+                             note=f"{warning} Supports verdict needs a human reviewer’s locator or rationale. {jnote}".strip())
+            else:
+                claim.update(status="supported", evidence=[evidence(o)])
+                if warning:
+                    claim["evidence"][0]["value"] = jnote
+                if jnote:
+                    claim["note"] = f"{warning} {jnote}".strip()
         elif v == "contradicts" and readable(o):
             claim.update(status="unverified", evidence=[evidence(o, "contradicts")],
                          note="Cited source contradicts the report" + (f": {jnote}" if jnote else ""))
             by = judge_by(o["Judged by"])
         elif v == "partial" and readable(o):
             claim.update(status="unverified", evidence=[evidence(o)],
-                         note="Partial support: " + (jnote or "see excerpt"))
+                         note="Partial support: " + (jnote or quote_warning(o) or "see evidence"))
             by = judge_by(o["Judged by"])
         else:
             reasons = {"not-found": "Cited source does not contain the claim",

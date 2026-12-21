@@ -27,3 +27,7 @@
 - `criteria[].min` / `max`: inclusive; at least one; `min ≤ max`. Booleans use `unit: "boolean"` with `min: 1` (required) or `max: 0` (must be absent); values may be `true`/`false` or `1`/`0`.
 - `observations`: keyed by criterion ID. `value` is a finite number (or a boolean); `claim` is a ledger claim ID. Omit an observation, or set `value: null`, when nothing was verified: the candidate stays pending.
 - `date` is the research date shown on reports; each source keeps its own `checked_on` in the ledger.
+
+## Comparing a reported decision
+
+Optionally record a source's verdict as `reported_status` on a candidate (`eligible`, `excluded` or `pending`). Transcribe observations separately, preserving units and citing the corresponding ledger claims. The gate evaluates the observations independently and warns when the reported verdict differs. For example, 500 supported monthly searches fail a 1,000-search minimum even if the answer says eligible. An unverified figure stays unknown. Importing a report does not populate a shortlist or verify observations.

@@ -1,0 +1,122 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "As of 21 December 2026, all three providers offer recurring monthly credit allotments without requiring a payment card.\n\n### Provider Status\n\n| Provider | Verdict | Notes |\n| :--- | :--- | :--- |\n| **Tavily** | **Eligible** | 1,000 credits/month recurring [1]. |\n| **Exa** | **Eligible** | $10/month recurring (~2,500 \"Lite\" searches) [2]. |\n| **Firecrawl** | **Eligible** | 1,000 credits/month recurring [3]. |\n\n### Details and Conversion\n*   **Tavily:** Offers 1,000 API credits monthly. Credits generally equate to one search request, though complex operations may consume more [1, 4]. No payment card is required [1].\n*   **Exa:** Provides $10 in credits monthly, which can be used for various endpoints. The provider explicitly equates this to \"up to 2,500 Lite searches\" [2]. Users also receive a one-time $10 onboarding bonus upon completing account setup [5]. No card is required [2].\n*   **Firecrawl:** Provides 1,000 credits monthly [3]. The conversion rate depends on the operation: the free plan is advertised as covering \"500 searches or 1,000 pages scraped\" [6]. No card is required [3].\n\n### Disclaimers and Observations\n*   **Page Scraping vs. Searching:** Firecrawl is primarily a web-scraping tool; its credit usage distinguishes between a search (which costs more credits) and a single page scrape [6]. Tavily and Exa are primarily search-focused, though they may offer integrated scraping capabilities [4, 5].\n*   **Inference:** While \"basic\" search usage is the standard metric provided, users must monitor account dashboards, as individual API calls for advanced features (e.g., specific extractors or deep-crawling) may consume credits faster than a standard search.\n*   **Unresolved Points:** While all providers have terms stating no card is required for free tiers, users must ensure they do not accidentally enable \"pay-as-you-go\" features, which typically trigger a requirement for billing information [1, 3].\n\n***\n\n**Sources:**\n[1] https://www.tavily.com/pricing\n[2] https://exa.ai/pricing\n[3] https://docs.firecrawl.dev/billing\n[4] https://docs.tavily.com/documentation/api-credits\n[5] https://exa.ai/docs/admin/billing\n[6] https://www.firecrawl.dev/pricing",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.tavily.com/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://help.tavily.com/articles/8298987937-billing-credits-usage-limits",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://docs.tavily.com/documentation/api-credits",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://help.tavily.com/articles/8816424538-pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://apio.sh/apis/tavily",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/docs/admin/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/docs/admin/billing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://ivoucha.com/deals/exa-free-tier-monthly-api-credits-onboarding-bonus",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://freetier.wiki/services/exa/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://docs.firecrawl.dev/billing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.firecrawl.dev/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://extranous.com/blog/firecrawl-free-trial/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://rohitai.com/blog/firecrawl-mcp-free-access-limits",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://aiymao.com/guides/firecrawl-free-plan-guide/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

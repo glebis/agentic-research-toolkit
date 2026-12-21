@@ -320,6 +320,84 @@ def adapt_openai_json(data):
     return meta, occurrences, [], {"consulted": consulted, "report": "\n\n".join(report)}
 
 
+# Only use explicit references in the answer. Search-result order is never a bibliography.
+REFERENCE = re.compile(r"^\s*\[(\d+)\]:?\s+<?(https?://[^\s<>]+)>?\s*$")
+MARKERS = re.compile(r"(?<![!\\])\[(\d+(?:\s*,\s*\d+)*)\](?![(:])")
+SOURCE_ROW = re.compile(r"^\s*(?:[-*+]\s+)?[*_]*sources?[*_]*:[*_]*\s*", re.I)
+
+
+def recover_references(text):
+    """Recover review leads only when no usable provider spans exist."""
+    lines, definitions, listed = [], {}, []
+    fence = None
+    for n, line in enumerate(text.splitlines(), 1):
+        marker = line.lstrip()[:3]
+        if marker in ('~~~', '```'):
+            if not fence or marker == fence:
+                fence = None if fence else marker
+            continue
+        if fence:
+            continue
+        line = re.sub(r"`[^`]*`", "", line)
+        match = REFERENCE.fullmatch(line)
+        if match:
+            key, url = match.groups()
+            clean = safe_url(split_text_fragment(url)[0])
+            definitions.setdefault(key, set()).add(url)
+            if not check_url(clean):
+                listed.append(clean)
+        else:
+            lines.append((n, line))
+
+    def resolve(match):
+        links = []
+        for key in re.split(r"\s*,\s*", match[1]):
+            targets = definitions.get(key, set())
+            if len(targets) == 1:
+                target = next(iter(targets))
+                if not check_url(safe_url(split_text_fragment(target)[0])):
+                    links.append(f"[{key}]({target})")
+        return " ".join(links) or match[0]
+
+    occurrences, parent = [], None
+    for n, line in lines:
+        if not line.startswith((" ", "\t")) or not line.strip():
+            parent = None
+        if SOURCE_ROW.match(line):
+            for _, _, url, label, quote in line_citations(line):
+                clean = safe_url(url)
+                if check_url(clean):
+                    continue
+                if parent and line.startswith((" ", "\t")):
+                    occurrences.append(dict(line=f"section {parent[0]}, sources {n}", claim=parent[1],
+                                            url=clean, quote=quote, label=label))
+                else:
+                    listed.append(clean)
+            continue
+        bullet = re.match(r"^[-*+]\s+(.+)", line)
+        if bullet and not line_citations(bullet[1]):
+            parent = n, claim_text(bullet[1])
+        topic = re.match(r"^[-*+]\s+\*\*([^*]+?)\*\*:?\s+", line)
+        if topic:
+            line = line[topic.end():]
+        cells = table_cells(line)
+        parts = cells or [line]
+        for j, part in enumerate(parts):
+            expanded = MARKERS.sub(resolve, part)
+            lead = claim_text(cells[0]) if j else (topic[1].rstrip(":") if topic else "")
+            for row in segment_occurrences(expanded, n, lead):
+                if check_url(row["url"]):
+                    continue
+                if not row["claim"] or not BARE_URL.sub("", LINK.sub("", expanded)).strip(" .,*:-"):
+                    listed.append(row["url"])
+                    continue
+                kind = "numbered" if expanded != part and row["label"].isdigit() else "inline"
+                row["line"] = f"{kind} {n}"
+                occurrences.append(row)
+    used = {o["url"] for o in occurrences}
+    return occurrences, [url for url in dict.fromkeys(listed) if url not in used]
+
+
 def adapt_openrouter_json(data):
     """Normalize completed Responses payloads without assigning ungrounded citations."""
     if not isinstance(data, dict) or data.get("status") != "completed" or data.get("error"):
@@ -373,6 +451,12 @@ def _normalize_openrouter(data):
     if any(not isinstance(url, str) for url in consulted_urls(activity)):
         raise ValueError("invalid consulted URL")
     extra["consulted"] = activity or None
+    if occ:
+        for row in occ:
+            row["line"] = "provider " + row["line"]
+    else:
+        occ, other = recover_references(extra["report"])
+        listed = list(dict.fromkeys(listed + other))
     if not occ:
         print("Warning: no usable citation spans. Check the original report before judging claims.", file=sys.stderr)
     return meta, occ, listed, extra
@@ -444,6 +528,10 @@ def cmd_import(a):
     clm_rows = [{"ID": f"O-{i:03d}", "Line": o["line"], "Claim": clip(o["claim"]), "Cites": cid[o["url"]],
                  "Quote": quote_label(o["quote"]), "Quote check": "not-checked" if o["quote"] else "no-quote",
                  "Verdict": "unjudged"} for i, o in enumerate(occ, 1)]
+    if a.adapter == "openrouter-json" and occ:
+        with open(os.path.join(raw, "citation-origins.json"), "w", encoding="utf-8") as f:
+            json.dump({row["ID"]: {"origin": row["Line"].split()[0], "location": row["Line"],
+                                    "url": o["url"]} for row, o in zip(clm_rows, occ)}, f, indent=2)
     if consulted is not None:
         with open(os.path.join(raw, "consulted.json"), "w", encoding="utf-8") as f:
             json.dump(consulted, f, indent=1)

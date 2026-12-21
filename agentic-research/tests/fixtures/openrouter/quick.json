@@ -1,0 +1,87 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "As of 21 December 2026, the status for the requested providers is as follows:\n\n| Provider | Verdict | Recurring Monthly \"Basic Search\" Capacity (Free) |\n| :--- | :--- | :--- |\n| **Tavily** | **Eligible** | 1,000 searches |\n| **Exa** | **Eligible** | ~2,500 \"Lite\" searches |\n| **Firecrawl** | **Pending** | Insufficient public data |\n\n### Provider Details\n\n*   **Tavily**: The \"Researcher\" plan grants 1,000 API credits monthly without a payment card. A basic search consumes 1 credit, providing exactly 1,000 basic searches per month.\n    *   *Scraping*: The \"Extract\" endpoint costs 1 credit per 5 successful URLs at basic depth.\n    *   *Bonus*: Startups may apply for 100,000 credits; students are eligible for free access.\n    *   *Source*: [Tavily Docs (Credits)](https://docs.tavily.com/documentation/api-credits), [Tavily Help Center (Billing)](https://help.tavily.com/articles/8298987937-billing-credits-usage-limits).\n\n*   **Exa**: The \"Starter\" plan provides $10 in monthly credits without a payment card. At the \"Lite\" search rate of $4 per 1,000 requests, this equates to approximately 2,500 searches per month.\n    *   *Scraping*: The `/contents` endpoint costs $1 per 1,000 pages.\n    *   *Bonus*: Users receive a one-time $10 onboarding bonus that does not expire. Credits do not carry over monthly.\n    *   *Source*: [Exa Pricing](https://exa.ai/pricing), [Exa Docs (Billing)](https://exa.ai/docs/admin/billing).\n\n*   **Firecrawl**: While publicly cited as offering a free tier without a payment card (e.g., 1,000 credits), available evidence is insufficient to verify the exact monthly recurring search volume, how \"basic web searches\" map to credit usage, or the specific exclusion of payment cards for all tiers as of this date.\n    *   *Note*: The 1,000-credit figure is often referenced, but distinct conversion rates for search vs. page scraping remain unresolved in high-confidence, current documentation.\n\n### Summary of Constraints\n*   **Card Requirements**: None of the eligible providers require a payment card for their free tiers.\n*   **Inference**: It is inferred that \"basic web search\" equates to the lowest-cost search unit provided by each vendor (Tavily's `basic` depth; Exa's `lite` type).\n*   **Contradictions**: No contradictions found in the primary pricing documentation for Tavily or Exa regarding the monthly credit reset or card requirements. \n*   **Unresolved**: Firecrawl's precise credit-to-search conversion for 2026 remains inadequately documented for a definitive verdict.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://docs.tavily.com/documentation/api-credits",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://replynodes.com/blog/tavily-pricing-explained",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://help.tavily.com/articles/8298987937-billing-credits-usage-limits",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://devshot.co/blog/tavily-pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.landbase.com/blog/tavily-pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/docs/admin/billing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://replynodes.com/blog/exa-pricing-explained/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/blog/best-free-web-search-apis",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://stillfree.dev/search-scrape/exa/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

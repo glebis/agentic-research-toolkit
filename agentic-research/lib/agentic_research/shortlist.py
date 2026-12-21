@@ -84,6 +84,15 @@ def build(data, base=Path(".")):
     standings = []
     for cand in ids(data.get("candidates"), "candidates").values():
         status, failed, unknown, values = gates.evaluate(cand, criteria, claims)
+        if "reported_status" in cand:
+            reported = cand["reported_status"]
+            if reported not in (gates.ELIGIBLE, gates.EXCLUDED, gates.PENDING):
+                raise gates.GateError(f"{cand['id']}: invalid reported_status")
+            if reported != status:
+                details = [f"{k} = {show(values[k], criteria[k])}, requires {limit_text(criteria[k])}" for k in failed]
+                details.extend(f"{k} unverified" for k in unknown)
+                reason = " (" + ", ".join(details) + ")" if details else ""
+                warnings.append(f"{cand['id']}: reported {reported}, gate {status}{reason}")
         cited = [o["claim"] for o in cand.get("observations", {}).values() if o.get("claim")]
         standings.append(Standing(cand, status, failed, unknown, values, list(dict.fromkeys(cited))))
         for key, obs in cand.get("observations", {}).items():

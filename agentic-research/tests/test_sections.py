@@ -102,6 +102,17 @@ class Sections(unittest.TestCase):
                      f"```\n## 1. Example\n{phrase}\n```\n## 2. Target\nText\n## End"]:
             self.assertEqual(runs.sections.locate(text, "Section 2", "", phrase)["status"], "unknown")
 
+    def test_book_scope_ends_before_sibling_appendix(self):
+        phrase = "This sentence is in the appendix only."
+        for title in ("## Appendix", "# Appendix", "## Contents\n## Appendix"):
+            page = f"## Book I\n{title}\n### Chapter II\n{phrase}\n### Chapter III\n"
+            result = runs.sections.locate(page, "Book I, Chapter II", "", phrase)
+            self.assertEqual((result["status"], result["reason"]), ("unknown", "missing-heading"))
+        flat = f"## Book I\n## Chapter II\n{phrase}\n## Chapter III\n"
+        self.assertEqual(runs.sections.locate(flat, "Book I, Chapter II", "", phrase)["status"], "in-section")
+        nested = f"## Book I\n### Part A\n#### Chapter II\n{phrase}\n#### Chapter III\n"
+        self.assertEqual(runs.sections.locate(nested, "Book I, Chapter II", "", phrase)["status"], "in-section")
+
     def test_chapter_numbers_and_books(self):
         phrase = "A distinct chapter passage"
         page = (f"# Book I\n## Chapter II\n{phrase}\n# Book II\n## Chapter 2\nOther text.\n## Chapter 3\n")

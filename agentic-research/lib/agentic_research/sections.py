@@ -75,6 +75,12 @@ def locate(page, claim, url, excerpt):
         b = BOOK.match(title)
         while stack and (b or stack[-1][0] >= level):
             stack.pop()[1]["end"] = start
+        # Some books use flat chapter headings. Only explicit chapters may
+        # inherit a book across a sibling boundary, never an appendix or TOC.
+        locator = LOCATOR.match(title)
+        flat_chapter = locator and locator[2]
+        if book_level is not None and (level < book_level or (level == book_level and not flat_chapter)):
+            current_book = book_level = None
         if toc_level and level <= toc_level:
             toc_level = None
         if title.strip(" #").casefold() in ("contents", "table of contents"):
@@ -83,9 +89,7 @@ def locate(page, claim, url, excerpt):
             continue
         if b:
             current_book, book_level = ordinal(b[1]), level
-        elif book_level and level < book_level:
-            current_book = book_level = None
-        if (m := LOCATOR.match(title)):
+        if (m := locator):
             label = None if RANGE.match(title, m.end()) else key(m)
         elif (m := re.match(rf"({NUMBER})[.)]?(?:\s|$)", title)):
             label = None if len(m[1]) == 4 and m[1].isdigit() else "section " + m[1]

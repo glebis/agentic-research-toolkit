@@ -230,6 +230,26 @@ class ChecksStripTests(unittest.TestCase):
             mutate(data["ledger"])
         return shortlist.build(data)
 
+    def test_duplicate_premise_rejected(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            self.pilot(lambda b: b["decision_claim_ids"].append(b["decision_claim_ids"][0]))
+
+    def test_transcription_warning_keeps_review_open(self):
+        data = read(PILOT / "shortlist.json")
+        data["ledger"] = read(PILOT / "evidence.json")
+        for claim in data["ledger"]["claims"]:
+            claim["reviewed_by"] = "human:test"
+        self.assertIn('class="checks"', report.render(shortlist.build(data)))
+        data["candidates"][0]["observations"]["monthly_calls"]["value"] = 987654
+        sl = shortlist.build(data)
+        self.assertTrue(any("transcription" in w for w in sl.warnings))
+        sl.warnings.append("<warning>")
+        for style in report.STYLES:
+            html = report.render(sl, style)
+            self.assertIn('class="checks checks-open"', html)
+            self.assertIn("check the transcription", html)
+            self.assertIn("&lt;warning&gt;", html)
+
     def test_counts_come_from_the_ledger(self):
         c = report.checks(self.pilot())
         self.assertEqual(c["claims"], {"supported": 6})

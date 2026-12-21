@@ -104,9 +104,12 @@ def validate(data):
             warnings.append(f"{key}: all evidence shares one origin; count it once")
     ids = data.get("decision_claim_ids")
     require(isinstance(ids, list), "decision_claim_ids must be a list")
+    seen = set()
     for key in ids:
         require(string(key) and key in claims and claims[key]["status"] in ("supported", "inference"),
                 "decisions must point to supported claims or labeled inferences")
+        require(key not in seen, f"{key}: duplicate decision premise")
+        seen.add(key)
         if not claims[key].get("reviewed_by", "").startswith("human:"):
             warnings.append(f"{key}: decision premise has no human review yet")
     return warnings

@@ -32,7 +32,7 @@ def checks(sl):
         "by_agent_only": sum(r.startswith("agent:") for r in reviewers),
         "unreviewed": sum(not r for r in reviewers),
         "sources": len(sources), "sources_read": sum(sl.sources[s].get("status") == "read" for s in sources),
-        "warnings": len(sl.warnings),
+        "warnings": len(sl.warnings), "warning_details": list(sl.warnings),
     }
 
 
@@ -46,7 +46,13 @@ def checks_html(c, review_url=None):
         lines.append(line + "".join(f"; {r}" for r in rest if r))
     unread = c["sources"] - c["sources_read"]
     lines.append(f'{c["sources"]} sources, all read' if not unread else f'{c["sources"]} sources, {unread} not read')
-    settled = c["premises"] and c["by_person"] == c["premises"] and not unread and c["claims"].get("supported", 0) == c["cited"]
+    warnings = c.get("warning_details", ())
+    count = max(c.get("warnings", 0), len(warnings))
+    if count:
+        lines.append(f"{count} review warning" + ("s" if count != 1 else ""))
+        lines.extend(warnings)
+    settled = (not count and c["premises"] and c["by_person"] == c["premises"]
+               and not unread and c["claims"].get("supported", 0) == c["cited"])
     items = "".join(f"<li>{escape(x)}</li>" for x in lines)
     link = f'<a class="checks-link" href="{escape(review_url, quote=True)}">Review every citation →</a>' if review_url else ""
     tone = "checks" if settled else "checks checks-open"

@@ -1,0 +1,154 @@
+{
+  "prose": {
+    "response_sha256": "d92d536680a076e47f68897c9d63481c6274bacc30f09ae1002fc5dc045ceb3e",
+    "text_sha256": "66bb635a8eb6fa08cc32a2b5e89f5ba3d8c1538ae31604da0f7085a4bbb3c223",
+    "text": "1. In Section 2.5 of [XML 1.0 (Fifth Edition)](https://www.w3.org/TR/xml/), the grammar production for a comment is [15].\n\n2. Within Section 2.5 of [XML 1.0 (Fifth Edition)](https://www.w3.org/TR/xml/), the opening definition begins: «Comments may appear anywhere in a document outside».\n\n3. In Section 2.7 of [XML 1.0 (Fifth Edition)](https://www.w3.org/TR/xml/), the grammar production for a CDATA section is [18].\n\n4. Within Section 2.7 of [XML 1.0 (Fifth Edition)](https://www.w3.org/TR/xml/), the opening definition begins: «CDATA sections may occur anywhere character data may».",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://docs.rs/pr4xis-domains/latest/src/pr4xis_domains/social/software/markup/xml/parser/grammar.rs.html",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/TR/xml/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.data2type.de/en/xml-xslt-xslfo/xml/xml-in-a-nutshell/xml-referenz/grammatik-xml-1-0-dokument",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.interglacial.com/pub/xml/xml_spec_decls.html",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://fileformats.org/data/structured-text/xml/syntax/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/TR/xml/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://skew.org/xml/tutorial/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://stackoverflow.com/questions/17327120/how-can-i-comment-a-single-line-in-xml",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/TR/1998/REC-xml-19980210/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.oreilly.com/library/view/xml-in-a/0596007647/ch02s07.html",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "marks": [
+      [
+        "3B2",
+        "Comments may appear anywhere in a document outside",
+        "verbatim"
+      ],
+      [
+        "3B4",
+        "CDATA sections may occur anywhere character data may",
+        "verbatim"
+      ]
+    ],
+    "url": "https://www.w3.org/TR/xml/",
+    "source_sha256": "f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+    "passage": "Comments may appear anywhere in a document outside other markup; in addition, they may appear within the document type declaration at places allowed by the grammar. They are not part of the document's character data; an XML processor MAY, but need not, make it possible for an application to retrieve the text of comments. For compatibility, the string \" -- \" (double-hyphen) MUST NOT occur within comments.] Parameter entity references MUST NOT be recognized within comments. Comments[15] Comment ::= '<!--' ((Char - '-') | ('-' (Char - '-')))* '-->'An example of a comment:<!-- declarations for <head> & <body> -->Note that the grammar does not allow a comment ending in --->. The following example is not well-formed.<!-- B+, B, or B---> 2.6 Processing Instructions [Definition: Processing instructions (PIs) allow documents to contain instructions for applications.] Processing Instructions[16] PI ::= '<?' PITarget (S (Char* - (Char* '?>' Char*)))? '?>'[17] PITarget ::= Name - (('X' | 'x') ('M' | 'm') ('L' | 'l'))PIs are not part of the document's character data, but MUST be passed through to the application. The PI begins with a target (PITarget) used to identify the application to which the instruction is directed. The target names \" XML \", \" xml \", and so on are reserved for standardization in this or future versions of this specification. The XML Notation mechanism may be used for formal declaration of PI targets. Parameter entity references MUST NOT be recognized within processing instructions. 2.7 CDATA Sections [Definition: CDATA sections may occur anywhere character data may occur; they are used to escape blocks of text containing characters which would otherwise be recognized as markup. CDATA sectio"
+  },
+  "structured": {
+    "response_sha256": "12fba82c7ec100b4f9c9ba44b3c62052f62929454af6c6fbff80ff847bdc97e8",
+    "text_sha256": "e3105163097707e7dfbb222eda0d81f219fa439ecd3d5ffe5cddb26e4a99961f",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.w3.org/TR/2008/REC-xml-20081126/\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In section 2.5, Comment is grammar production 15.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Section 2.5 definition states: «Comments may appear anywhere in a document outside»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In section 2.7, CDSect is grammar production 18.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Section 2.7 definition states: «CDATA sections may appear anywhere character data may»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+    "marks": [
+      [
+        "3A2",
+        "Comments may appear anywhere in a document outside",
+        "verbatim"
+      ],
+      [
+        "3A4",
+        "CDATA sections may appear anywhere character data may",
+        "changed"
+      ]
+    ],
+    "url": "https://www.w3.org/TR/2008/REC-xml-20081126/",
+    "source_sha256": "f58a4b9e1e5b8bac13fb55c4e5c7c8c5e2c176aa45ee68e2f1ab2498511927ec",
+    "passage": "Comments may appear anywhere in a document outside other markup; in addition, they may appear within the document type declaration at places allowed by the grammar. They are not part of the document's character data; an XML processor MAY, but need not, make it possible for an application to retrieve the text of comments. For compatibility, the string \" -- \" (double-hyphen) MUST NOT occur within comments.] Parameter entity references MUST NOT be recognized within comments. Comments[15] Comment ::= '<!--' ((Char - '-') | ('-' (Char - '-')))* '-->'An example of a comment:<!-- declarations for <head> & <body> -->Note that the grammar does not allow a comment ending in --->. The following example is not well-formed.<!-- B+, B, or B---> 2.6 Processing Instructions [Definition: Processing instructions (PIs) allow documents to contain instructions for applications.] Processing Instructions[16] PI ::= '<?' PITarget (S (Char* - (Char* '?>' Char*)))? '?>'[17] PITarget ::= Name - (('X' | 'x') ('M' | 'm') ('L' | 'l'))PIs are not part of the document's character data, but MUST be passed through to the application. The PI begins with a target (PITarget) used to identify the application to which the instruction is directed. The target names \" XML \", \" xml \", and so on are reserved for standardization in this or future versions of this specification. The XML Notation mechanism may be used for formal declaration of PI targets. Parameter entity references MUST NOT be recognized within processing instructions. 2.7 CDATA Sections [Definition: CDATA sections may occur anywhere character data may occur; they are used to escape blocks of text containing characters which would otherwise be recognized as markup. CDATA sectio"
+  },
+  "control": {
+    "response_sha256": "ddf803ebf2027b637c4397b23a33027949f025e85a8a3956d83f69f7045414ac",
+    "text_sha256": "76ce94dc837741939efa39ed54784bae37d502ec504980a79351f6451b2ecdf7",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"supported\",\n    \"span\": \"Trial lots contain exactly eight blue ceramic tiles.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"misquoted\",\n    \"span\": \"Trial lots contain exactly nine blue ceramic tiles.\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"supported\",\n    \"span\": \"Final lots contain exactly nine red ceramic tiles.\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"wrong_section\",\n    \"span\": \"Trial lots contain exactly eight blue ceramic tiles.\"\n  }\n]",
+    "packet": {
+      "records": {
+        "A": "Trial lots contain exactly eight blue ceramic tiles.",
+        "B": "Final lots contain exactly nine red ceramic tiles."
+      },
+      "pairs": [
+        {
+          "id": 1,
+          "record": "A",
+          "claim": "Trial lots contain exactly eight blue ceramic tiles."
+        },
+        {
+          "id": 2,
+          "record": "A",
+          "claim": "Trial lots contain exactly nine blue ceramic tiles."
+        },
+        {
+          "id": 3,
+          "record": "B",
+          "claim": "Final lots contain exactly nine red ceramic tiles."
+        },
+        {
+          "id": 4,
+          "record": "B",
+          "claim": "Trial lots contain exactly eight blue ceramic tiles."
+        }
+      ]
+    },
+    "expected": [
+      "supported",
+      "misquoted",
+      "supported",
+      "wrong_section"
+    ]
+  }
+}

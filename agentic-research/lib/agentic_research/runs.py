@@ -15,6 +15,7 @@ A deep-research report is a secondary source: citations are leads until the
 original is retrieved and judged. `quote-located` proves the words exist, not
 that they support the claim. Agent verdicts stay unverified until a human confirms.
 """
+from collections import Counter
 import datetime
 import hashlib
 import json
@@ -29,11 +30,11 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from . import ledger, proposals, structure
+from . import ledger, proposals, quotes, structure
 from .urls import check_url
 
 PRODUCER = "agentic-research/runs"
-MIN_QUOTE_CHARS = 15  # shorter matched quotes are reported as quote-weak
+MIN_QUOTE_CHARS = quotes.MIN_CHARS  # shorter matched quotes are reported as quote-weak
 VERDICTS = ("supports", "partial", "contradicts", "not-found", "off-topic")
 CIT_COLS = ["ID", "URL", "Domain", "Occurrences", "Status", "Snapshot", "SHA-256", "Retrieved"]
 CLM_COLS = ["ID", "Line", "Claim", "Cites", "Quote", "Quote check", "Verdict", "Judged by", "Note"]
@@ -717,9 +718,21 @@ def cmd_import(a):
     counts = {u: sum(1 for o in occ if o["url"] == u) for u in urls}
     cit_rows = [{"ID": cid[u], "URL": u, "Domain": urlsplit(u).netloc, "Occurrences": counts[u] or "list only",
                  "Status": "unresolved"} for u in urls]
+    # Capture once, before clipping. Never overwrite manual edits during locate.
+    counts_by_claim = Counter((o["line"], o["claim"]) for o in occ)
+    for o in occ:
+        if not o["quote"] and counts_by_claim[o["line"], o["claim"]] == 1:
+            excerpt = quotes.single_excerpt(o["claim"])
+            if excerpt:
+                o["quote"] = {"exact": excerpt}
     clm_rows = [{"ID": f"O-{i:03d}", "Line": o["line"], "Claim": clip(o["claim"]), "Cites": cid[o["url"]],
                  "Quote": quote_label(o["quote"]), "Quote check": "not-checked" if o["quote"] else "no-quote",
                  "Verdict": "unjudged"} for i, o in enumerate(occ, 1)]
+    # The display label alone cannot distinguish a literal ellipsis from a
+    # two-ended URL text fragment. Preserve the selector for that case.
+    selectors = {r["ID"]: o["quote"] for r, o in zip(clm_rows, occ) if " … " in r["Quote"]}
+    if selectors:
+        Path(raw, "quote-selectors.json").write_text(json.dumps(selectors), encoding="utf-8")
     if a.adapter in ("openrouter-json", "structured-json") and occ:
         with open(os.path.join(raw, "citation-origins.json"), "w", encoding="utf-8") as f:
             json.dump({row["ID"]: {"origin": row["Line"].split()[0], "location": row["Line"],
@@ -831,19 +844,62 @@ def cmd_locate(a):
     cpath, opath = run_files(a.run)
     cits = {r["ID"]: r for r in parse_table(read(cpath), "citations", CIT_COLS)}
     rows = parse_table(read(opath), "claims", CLM_COLS)
+    checks = {}
+    root = Path(a.run).resolve()
+    selector_file = root / "raw" / "quote-selectors.json"
+    try:
+        selectors = json.loads(read(selector_file)) if selector_file.is_file() else {}
+    except (OSError, ValueError):
+        selectors = None
     for r in rows:
         if not r["Quote"]:
+            r["Quote check"] = "no-quote"
             continue
         c = cits.get(r["Cites"], {})
-        if c.get("Status") != "retrieved":
-            r["Quote check"] = "not-checked"
+        check = dict(status="not-checked", reason="no-snapshot", spans=[])
+        checks[r["ID"]] = check
+        r["Quote check"] = "not-checked"
+        if c.get("Status") != "retrieved" or not c.get("Snapshot"):
             continue
-        page = norm(Path(os.path.join(a.run, c["Snapshot"])).read_text(encoding="utf-8", errors="replace"))
-        start, _, end = r["Quote"].partition(" … ")
-        i = page.find(norm(start))
-        ok = i != -1 and (not end or page.find(norm(end), i) != -1)
-        weak = len(norm(start)) + len(norm(end)) < MIN_QUOTE_CHARS  # too short to tell pages apart
-        r["Quote check"] = ("quote-weak" if weak else "quote-located") if ok else "quote-missing"
+        try:
+            path = (root / c["Snapshot"]).resolve()
+            if root not in path.parents:
+                check["reason"] = "invalid-snapshot"
+                continue
+            raw = path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            check["snapshot_sha256"] = digest
+            if not c.get("SHA-256"):
+                check["reason"] = "missing-hash"
+                continue
+            if digest != c["SHA-256"]:
+                check["reason"] = "snapshot-changed"
+                continue
+            page = raw.decode("utf-8")
+        except (OSError, UnicodeDecodeError):
+            check["reason"] = "unreadable"
+            continue
+        start = r["Quote"]
+        end = None
+        if " … " in start:
+            if not isinstance(selectors, dict):
+                check["reason"] = "invalid-selector"
+                continue
+            selector = selectors.get(r["ID"])
+            if selector is not None:
+                if not (isinstance(selector, dict) and isinstance(selector.get("exact"), str)
+                        and isinstance(selector.get("end", ""), str)):
+                    check["reason"] = "invalid-selector"
+                    continue
+                if quote_label(selector) == start:
+                    start, end = selector["exact"], selector.get("end")
+            elif start.count(" … ") == 1 and start not in r["Claim"] and not r["Claim"].endswith("…"):
+                # Legacy runs recorded only the range label.
+                start, end = start.split(" … ")
+        check.update(quotes.verify(page, start, end))
+        r["Quote check"] = check["status"]
+    (root / "quote-checks.json").write_text(
+        json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_table(opath, "claims", CLM_COLS, rows)
     print(update_status(a.run))
 

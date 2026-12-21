@@ -22,3 +22,11 @@ Two optional workflows run locally without credentials. Neither submits a reques
 2. Run `ar run prepare --report answer.md > packet.json` on the exact UTF-8 answer. Review the packet before sharing it with a model. It contains report text and URLs. Return the two hashes and a proposals array following its schema. Use `ar run review-proposals answer.md proposals.json > review.json`. This checks the report bytes, source inventory, exact unique body lines and known IDs. It cannot determine whether a URL belongs to that claim. Inspect each suggestion manually. The output stays separate from runs and ledgers.
 
 Keep the original report. Continue with the usual fetch, locate and judge steps for imported claims.
+
+### Checking quoted text offline
+
+Run `ar run locate RUN` against saved UTF-8 snapshots. A match permits whitespace differences only. Case, punctuation and Markdown characters matter. A match can occur anywhere on the page, including in another section. Check the passage and its meaning before judging support.
+
+New imports also capture one unambiguous `«…»` excerpt on a single-source claim when no quote was already recorded. Reimport a saved response into a separate run to use this extraction on old reports. Locate preserves the existing Quote field and manual judgments.
+
+`quote-checks.json` records each checked occurrence, its status and diagnostic reason. Each matching span contains the actual source text and zero-based, end-exclusive character offsets in the decoded snapshot before newline conversion. Text-fragment ranges have separate start and end spans. A short match remains weak. Unavailable, unreadable or changed snapshots stay unchecked. A missing match carries no evidence. Check for incomplete pages, formatting or edition differences before treating a mismatch as a misquote.

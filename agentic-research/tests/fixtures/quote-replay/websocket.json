@@ -1,0 +1,119 @@
+{
+  "prose": {
+    "response_sha256": "5cda78fd8713e93f3e404a4b5126450c6b038956d66b6ea0a67de4ce6994a713",
+    "text_sha256": "1c2e9e130027c82b3706771bae8d0b74d4ea41a106d1234c9c4fd27b31f30092",
+    "text": "1. In [Section 5.5.2](https://www.rfc-editor.org/rfc/rfc6455#section-5.5.2) of RFC 6455, the Ping frame is assigned the opcode 0x9.\n\n2. [Section 5.5.2](https://www.rfc-editor.org/rfc/rfc6455#section-5.5.2) of RFC 6455 states regarding the Ping frame body: «A Ping frame MAY include \"Application data\".»\n\n3. In [Section 5.5.3](https://www.rfc-editor.org/rfc/rfc6455#section-5.5.3) of RFC 6455, the Pong frame is assigned the opcode 0xA.\n\n4. The [Section 5.5.3](https://www.rfc-editor.org/rfc/rfc6455#section-5.5.3) of RFC 6455 states regarding the Pong frame body: «A Pong frame sent in response to a» Ping frame must have identical \"Application data\".",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://www.rfc-editor.org/info/rfc6455/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://datatracker.ietf.org/doc/pdf/rfc6455.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.ietf.org/proceedings/85/rfc/rfc6455.txt",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://websocket.org/guides/websocket-protocol/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://learn.python.land/lesson/websockets-with-python/masks-and-control-frames/ping-pong-and-other-control-frames",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "marks": [
+      [
+        "1B2",
+        "A Ping frame MAY include \"Application data\".",
+        "verbatim"
+      ],
+      [
+        "1B4",
+        "A Pong frame sent in response to a",
+        "verbatim"
+      ]
+    ],
+    "url": "https://www.rfc-editor.org/rfc/rfc6455",
+    "source_sha256": "41ac26f6776b69a051eefb667c58e1abab9c3bbc0adc3e53cb40d13c319553a8",
+    "passage": "The Ping frame contains an opcode of 0x9. A Ping frame MAY include \"Application data\". Upon receipt of a Ping frame, an endpoint MUST send a Pong frame in response, unless it already received a Close frame. It SHOULD respond with Pong frame as soon as is practical. Pong frames are discussed in Section 5.5.3. An endpoint MAY send a Ping frame any time after the connection is established and before the connection is closed. NOTE: A Ping frame may serve either as a keepalive or as a means to verify that the remote endpoint is still responsive. 5.5.3. Pong The Pong frame contains an opcode of 0xA. Section 5.5.2 details requirements that apply to both Ping and Pong frames. A Pong frame sent in response to a Ping frame must have identical \"Application data\" as found in the message body of the Ping frame being replied to. If an endpoint receives a Ping"
+  },
+  "structured": {
+    "response_sha256": "f5e43533a34f25982c5ecc5de958152c45dd648fdd195f068a6b693ca48d99d8",
+    "text_sha256": "692932c6c9803a78b348c267de58beb9783f2a5500d571aa1d8ac93fbbe938d9",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://datatracker.ietf.org/doc/html/rfc6455\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The Ping control frame is defined in Section 5.5.2 of RFC 6455 and has an opcode of 0x9.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Section 5.5.2 of RFC 6455, the Ping frame body begins: «A Ping frame may include \"Application data\", which»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The Pong control frame is defined in Section 5.5.3 of RFC 6455 and has an opcode of 0xA.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Section 5.5.3 of RFC 6455, the Pong frame body begins: «A Pong frame sent in response to a»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+    "marks": [
+      [
+        "1A2",
+        "A Ping frame may include \"Application data\", which",
+        "changed"
+      ],
+      [
+        "1A4",
+        "A Pong frame sent in response to a",
+        "verbatim"
+      ]
+    ],
+    "url": "https://datatracker.ietf.org/doc/html/rfc6455",
+    "source_sha256": "5f42e2d829a5203231bbac32dd521f92756394e65fcd0912abdbb496cd38a0d9",
+    "passage": "The Ping frame contains an opcode of 0x9. A Ping frame MAY include \"Application data\". Upon receipt of a Ping frame, an endpoint MUST send a Pong frame in response, unless it already received a Close frame. It SHOULD respond with Pong frame as soon as is practical. Pong frames are discussed in Section 5.5.3. An endpoint MAY send a Ping frame any time after the connection is established and before the connection is closed. NOTE: A Ping frame may serve either as a keepalive or as a means to verify that the remote endpoint is still responsive. 5.5.3. Pong The Pong frame contains an opcode of 0xA. Section 5.5.2 details requirements that apply to both Ping and Pong frames. A Pong frame sent in response to a Ping frame must have identical \"Application data\" as found in the message body of the Ping frame being replied to. If an endpoint receives a Ping"
+  },
+  "control": {
+    "response_sha256": "3affb1386845f8f02a93a7788091ff7df5033f15264cc8dc3344b6c1b1b45799",
+    "text_sha256": "d02b8f793af33ad479cd8b74f8fa7a166569636b40c6b39baf46561db7b74fce",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"supported\",\n    \"span\": \"The green lamp must blink twice before departure.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"supported\",\n    \"span\": \"The amber lamp may blink once after arrival.\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"wrong_section\",\n    \"span\": \"The green lamp must blink twice before departure.\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"misquoted\",\n    \"span\": \"The green lamp may blink twice before departure.\"\n  }\n]",
+    "packet": {
+      "records": {
+        "A": "The green lamp must blink twice before departure.",
+        "B": "The amber lamp may blink once after arrival."
+      },
+      "pairs": [
+        {
+          "id": 1,
+          "record": "A",
+          "claim": "The green lamp must blink twice before departure."
+        },
+        {
+          "id": 2,
+          "record": "B",
+          "claim": "The amber lamp may blink once after arrival."
+        },
+        {
+          "id": 3,
+          "record": "B",
+          "claim": "The green lamp must blink twice before departure."
+        },
+        {
+          "id": 4,
+          "record": "A",
+          "claim": "The green lamp may blink twice before departure."
+        }
+      ]
+    },
+    "expected": [
+      "supported",
+      "supported",
+      "wrong_section",
+      "misquoted"
+    ]
+  }
+}

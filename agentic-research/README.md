@@ -38,3 +38,11 @@ Keep Markdown headings in snapshots. For an exact, non-weak continuous quotation
 The review page flags `quote-elsewhere` when the saved text contains the quotation under a different heading and the target has a visible closing boundary. Inspect the section details in `quote-checks.json`. A match inside the target takes precedence over earlier occurrences elsewhere. Ambiguous or missing headings, conflicting locators and unsupported anchors leave the section unknown. A document-level match alone never establishes section support. A catalogue link cannot establish wording in a book it lists.
 
 These checks preserve manual verdicts. They do not determine whether an unquoted fact follows from the source or whether a quotation is the requested opening passage.
+
+### Preserving headings during retrieval
+
+The built-in Firecrawl CLI and REST fetchers request Markdown and HTML together in one scrape. The Markdown snapshot stays authoritative for quote matching. A sibling `.structure.json` stores heading-aware text derived from HTML and hashes of the Markdown, returned HTML and derived text. Raw HTML is not retained. The renderer recognizes standard heading elements, ARIA headings and RFC-style heading spans inside preformatted blocks.
+
+When the quote is present but its target heading is missing in Markdown, locate can check the second rendering. The source URL and Markdown hash must agree, the derived text must match its hash and both renderings must have the same number of copies of the excerpt. A duplicate target heading in Markdown stays ambiguous. Without usable HTML, existing Markdown checks still apply.
+
+In `quote-checks.json`, top-level spans always refer to the original Markdown. A supplemental `section.span` refers to the `text` field in the file named by `section.source` alongside the Markdown. The two sets of offsets are independent. Previous runs without a structure file keep their existing behavior. No extra retrieval happens during locate.

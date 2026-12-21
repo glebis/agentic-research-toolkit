@@ -110,7 +110,7 @@ def locate(page, claim, url, excerpt):
                                              text=match.group())))
     result = dict(status="unknown", target=target)
     if len(candidates) != 1:
-        return dict(result, reason="ambiguous-or-missing-heading")
+        return dict(result, reason="ambiguous-heading" if candidates else "missing-heading")
     section = candidates[0]
     end = section["end"] or len(page)
     for _, span in hits:

@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from . import ledger, proposals, quotes, sections, structure
+from . import ledger, proposals, quotes, retrieval, sections, structure
 from .urls import check_url
 
 PRODUCER = "agentic-research/runs"
@@ -899,10 +899,12 @@ def cmd_locate(a):
         check.update(quotes.verify(page, start, end))
         if check["status"] == "quote-located" and end is None:
             location = sections.locate(page, r["Claim"], c["URL"], start)
+            if location.get("reason") == "missing-heading":
+                location = retrieval.supplement(path, c["URL"], page, r["Claim"], start) or location
             check["section"] = location
             if location["status"] == "elsewhere":
                 check["status"] = "quote-elsewhere"
-            if "span" in location:
+            if "span" in location and "source" not in location:
                 check["spans"] = [location.pop("span")]
         r["Quote check"] = check["status"]
     (root / "quote-checks.json").write_text(
@@ -932,27 +934,33 @@ def cmd_judge(a):
 
 
 def firecrawl_cli_fetch(url, out):
-    res = subprocess.run(["firecrawl", "scrape", "-f", "markdown", "-o", out, "--", url],  # `--`: a URL can never act as an option
+    res = subprocess.run(["firecrawl", "scrape", "-f", "markdown,html", "--json", "--", url],  # `--`: a URL can never act as an option
                          capture_output=True, text=True, timeout=180)
-    return res.returncode == 0
+    if res.returncode or not isinstance(res.stdout, str):
+        return False
+    try:
+        data = json.loads(res.stdout)
+    except ValueError:
+        return False
+    if isinstance(data, dict) and "data" in data and "markdown" not in data:
+        if data.get("success") is False:
+            return False
+        data = data["data"]
+    return retrieval.save(url, out, data)
 
 
 def firecrawl_rest_fetch(url, out):
     key = os.environ.get("FIRECRAWL_API_KEY", "")
     req = urllib.request.Request(
-        SCRAPE_URL, data=json.dumps({"url": url, "formats": ["markdown"]}).encode(),
+        SCRAPE_URL, data=json.dumps({"url": url, "formats": ["markdown", "html"]}).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
             data = json.load(resp)
     except (OSError, ValueError):
         return False
-    markdown = ((data.get("data") or {}).get("markdown") or "") if isinstance(data, dict) else ""
-    if not markdown:
-        return False
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(markdown)
-    return True
+    return (isinstance(data, dict) and data.get("success") is not False
+            and retrieval.save(url, out, data.get("data")))
 
 
 def default_fetcher():

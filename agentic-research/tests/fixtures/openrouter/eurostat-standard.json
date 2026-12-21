@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Based on Eurostat data for EU-27 enterprises with at least 10 employees, the adoption of AI technologies significantly accelerated between 2023 and 2025.\n\n### Adoption Shares and Annual Changes\nThe reported shares of enterprises using at least one AI technology are:\n*   **2023:** 8.1% [Eurostat, 2025a]\n*   **2024:** 13.5% [Eurostat, 2025b]\n*   **2025:** 20.0% [Eurostat, 2025b]\n\nThe percentage-point (pp) changes are as follows:\n*   **2023–2024:** +5.4 pp\n*   **2024–2025:** +6.5 pp\n\nThe increase from 2023 to 2024 was 5.4 percentage points, whereas the increase from 2024 to 2025 was 6.5 percentage points. This indicates an acceleration in the growth rate of AI adoption in the final year of the period.\n\n### Methodological Qualifications\n*   **Scope:** The data refers to enterprises with 10 or more persons employed (employees and self-employed persons) [Eurostat, 2025c].\n*   **Definition:** \"AI technologies\" encompasses a specific basket of AI tools as defined in the annual Eurostat survey on ICT usage in enterprises.\n*   **Inference:** While Eurostat data confirms a clear acceleration (6.5 pp growth vs. 5.4 pp growth), readers should note that the survey methodology for identifying \"AI usage\" may evolve to reflect technological developments, which can impact longitudinal comparability.\n*   **Unresolved Point/Contradiction:** While the data shows a clear upward trend, the *aibarometer.eu* data source lists a 2025 value of 19.9%, whereas the Eurostat News release explicitly rounds this to 20.0% [Eurostat, 2025b; aibarometer.eu]. This is a minor rounding discrepancy rather than a fundamental contradiction.\n\n***\n\n**Sources:**\n1.  [Eurostat (2025a)](https://aibarometer.eu/explorer) – *AI adoption by country and size.*\n2.  [Eurostat (2025b)](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2) – *20% of EU enterprises use AI technologies.*\n3.  [Eurostat (2025c)](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises) – *Digital economy and society statistics.*",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises&utm=",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://ec.europa.eu/eurostat/databrowser/product/page/isoc_eb_ai__custom_15180193",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://aibarometer.eu/explorer",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

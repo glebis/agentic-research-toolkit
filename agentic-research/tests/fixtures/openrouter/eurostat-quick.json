@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "For the EU-27, the adoption of AI among enterprises with at least 10 persons employed accelerated significantly from 2023 to 2025. Based on Eurostat’s official \"EU survey on ICT usage and e-commerce in enterprises\" (dataset *isoc_eb_ai*), the annual shares are as follows:\n\n| Year | AI Adoption Share (EU-27) |\n| :--- | :--- |\n| **2023** | 8.1% |\n| **2024** | 13.5% |\n| **2025** | 19.9% |\n\n### Percentage-Point Changes\n*   **2023 to 2024:** An increase of **5.4 percentage points** (8.1% to 13.5%).\n*   **2024 to 2025:** An increase of **6.4 percentage points** (13.5% to 19.9%).\n\nThe acceleration is evidenced by the larger year-over-year increase in the second interval.\n\n### Methodological Qualifications\n*   **Scope:** The data covers enterprises with 10 or more employees, excluding the financial sector (NACE Rev. 2 sectors C–J, L–N, and group 95.1).\n*   **Measurement:** An enterprise is counted as an AI user if it employs at least one technology from a predefined list (e.g., text mining, speech recognition, language generation, image recognition, or machine learning). The indicator does not measure the intensity or sophistication of AI use within the firm.\n*   **Consistency:** Eurostat notes that these statistics are based on annual surveys and are subject to methodological updates. For instance, there is a known break in the time series for certain countries (e.g., the Netherlands) in 2025, and Eurostat occasionally publishes re-estimates of previous years when NACE classifications change (e.g., transitioning to NACE Rev. 2.1).\n\n***\n\n**Notes and Inferences:**\n*   *Inference:* The acceleration in adoption figures correlates with the post-2023 surge in interest surrounding generative AI technologies, which were added to the Eurostat survey criteria.\n*   *Unresolved points:* While the data shows a clear upward trend, it remains an \"extensive\" measure (count of firms) rather than an \"intensive\" one; therefore, it does not confirm the extent to which these firms have integrated AI into core business processes versus limited trial use.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://aibarometer.eu/explorer",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://seo-digital-marketing.org/data/eu-ai-adoption-business",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://aitoolcompare.ai/research/ai-adoption-statistics-europe",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://optinest.de/ai-infrastructure/adoption/enterprise-penetration/ai-adoption-rate-europe-businesses-by-country",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "http://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20250123-3",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The requested URL (`https://github.com/mattyplo/provision-project/issues/39`) does not resolve to a valid GitHub repository or issue page in public records. Search inquiries confirm no project under the username \"mattyplo\" exists in the context of a \"provision-project\" repository.\n\nBecause the primary source URL is a **failed retrieval (404/non-existent)**, all derived claims, PR links, and linked artifacts are unrecoverable. Consequently, the research draft cannot be constructed.\n\n**Uncertainties:**\n*   **Source Verification:** It is unknown whether the repository was deleted, made private, or if the provided URL was incorrect.\n*   **Contextual Mismatch:** Independent searches identified two distinct entities: \"Provision Project\" (a breast cancer support nonprofit, *provisionproject.org*) and \"Provision\" (a fatherhood-development initiative, *provisionproject.partners*). Neither entity appears associated with a GitHub user \"mattyplo.\" \n\nNo verification of claims is possible under these conditions.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://provisionproject.partners/about",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://provisionproject.org/how-to-help/meet-our-provision-project-applicants",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://linkedin.com/company/provision-project",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "http://provisionproject.org/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://provisionproject.org/about-us",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

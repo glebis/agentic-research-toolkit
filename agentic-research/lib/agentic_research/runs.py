@@ -191,6 +191,8 @@ def sentences(line):
     """(start, end) spans of the sentences in one line. A link that opens a sentence belongs to the one before it."""
     spans, start = [], 0
     for m in SENTENCE_END.finditer(line):
+        if line[max(0, m.start() - 6):m.start()].lower() == "et al.":
+            continue
         spans.append((start, m.start()))
         start = m.end()
     spans.append((start, len(line)))
@@ -326,10 +328,44 @@ MARKERS = re.compile(r"(?<![!\\])\[(\d+(?:\s*,\s*\d+)*)\](?![(:])")
 SOURCE_ROW = re.compile(r"^\s*(?:[-*+]\s+)?[*_]*sources?[*_]*:[*_]*\s*", re.I)
 
 
-def recover_references(text):
-    """Recover review leads only when no usable provider spans exist."""
-    lines, definitions, listed = [], {}, []
-    fence = None
+BIB_HEADING = re.compile(r"(?:primary\s+)?(?:sources|references|bibliography|works cited)", re.I)
+BIB_ITEM = re.compile(r"^\s*(?:(\d+)[.)]|[-*+])\s+(?=\[|https?://|<https?://)")
+NAMED = re.compile(r"(?<![!\\])\[([^\[\]\n]+)\](?![(:])")
+DOI = re.compile(r"(?<![\w/])10\.\d{4,9}/[-._;()/:a-z0-9]+", re.I)
+FAILED_TARGET = re.compile(
+    r"\b(?:404|not (?:found|accessible|available)|unreachable|unavailable|inaccessible|"
+    r"does not (?:resolve|exist)|failed (?:to (?:open|fetch|retrieve)|retrieval)|could not (?:access|retrieve))\b", re.I)
+TARGET_LABEL = re.compile(r"\b(?:requested|supplied|provided|target) (?:url|resource|issue|link|page|repository)\b", re.I)
+
+
+def reference_key(label):
+    label = re.sub(r"\s+", " ", label.strip()).casefold()
+    return re.sub(r"\s*\(((?:19|20)\d\d[a-z]?)\)$", r", \1", label)
+
+
+def document_aliases(label, url):
+    """Allow a short title only if the host and terminal path corroborate it."""
+    parts = urlsplit(url)
+    host = (parts.hostname or "").removeprefix("www.")
+    publisher = host.partition(".")[0]
+    path = parts.path.casefold().strip("/").split("/")
+    page = path[-1].replace("-", " ").replace("_", " ")
+    if not publisher or not page:
+        return
+    prefix, _, title = reference_key(label).partition(" ")
+    if prefix not in (publisher, host):
+        return
+    if title == page or title.startswith(page + " and "):
+        if title != page or prefix != publisher:
+            yield publisher + " " + page
+        if "docs" in path[:-1]:
+            yield publisher + " " + page + " docs"
+
+
+def reference_lines(text):
+    """Index explicit labels and keep bibliography entries out of sentence parsing."""
+    lines, definitions, listed, aliases = [], {}, [], set()
+    fence, bibliography = None, False
     for n, line in enumerate(text.splitlines(), 1):
         marker = line.lstrip()[:3]
         if marker in ('~~~', '```'):
@@ -339,26 +375,84 @@ def recover_references(text):
         if fence:
             continue
         line = re.sub(r"`[^`]*`", "", line)
-        match = REFERENCE.fullmatch(line)
-        if match:
-            key, url = match.groups()
+        if BIB_HEADING.fullmatch(line.strip(" #*_:")):
+            bibliography = True
+            lines.append((n, ""))
+            continue
+        if line.startswith("#"):
+            bibliography = False
+        ref = REFERENCE.fullmatch(line)
+        item = BIB_ITEM.match(line)
+        if not (ref or bibliography or (item and item[1])):
+            lines.append((n, line))
+            continue
+        entries = [(ref[2], "")] if ref else [(c[2], c[3]) for c in line_citations(line)]
+        for url, label in entries:
             clean = safe_url(split_text_fragment(url)[0])
-            definitions.setdefault(key, set()).add(url)
             if not check_url(clean):
                 listed.append(clean)
-        else:
-            lines.append((n, line))
+            keys = [ref[1] if ref else item[1] if item else None]
+            if label:
+                for alias in document_aliases(label, url):
+                    aliases.add(alias)
+                    keys.append(alias)
+                # Author (2025a), Publisher: Title, or Title (host/path).
+                keys.extend([reference_key(label), reference_key(label.split(":")[0]),
+                             reference_key(re.sub(r"\s+\([^()\s]+\.[^()\s]+\)$", "", label))])
+            keys.append((urlsplit(url).hostname or "").removeprefix("www."))
+            for key in filter(None, keys):
+                definitions.setdefault(key, set()).add(url)
+    return lines, definitions, listed, aliases
+
+
+def expand_references(part, definitions, aliases):
+    """Expand only unique keys. Leave unmatched and ambiguous labels unresolved."""
+    kinds = {}
 
     def resolve(match):
+        if MARKERS.fullmatch(match[0]):
+            keys = re.split(r"\s*,\s*", match[1])
+            kind = "numbered"
+        else:
+            keys = re.sub(r"^source:\s*", "", match[1], flags=re.I).split(";")
+            kind = "named"
         links = []
-        for key in re.split(r"\s*,\s*", match[1]):
-            targets = definitions.get(key, set())
-            if len(targets) == 1:
+        for raw in keys:
+            key = reference_key(raw)
+            targets = definitions.get(key)
+            if targets is None and kind == "named":
+                # A yearless publisher label may carry a date in the citation.
+                key = re.sub(r", (?:[a-z]+ )?(?:19|20)\d\d(?:-\d\d-\d\d(?: \w+)?)?$", "", key)
+                targets = definitions.get(key)
+            if targets and len(targets) == 1:
                 target = next(iter(targets))
-                if not check_url(safe_url(split_text_fragment(target)[0])):
-                    links.append(f"[{key}]({target})")
+                clean = safe_url(split_text_fragment(target)[0])
+                if not check_url(clean):
+                    kinds[clean] = "alias" if key in aliases else kind
+                    links.append(f"[{key if kind == 'numbered' else 'ref'}]({target})")
         return " ".join(links) or match[0]
 
+    def doi_link(match):
+        token = match[0].rstrip(".,;:")
+        while token.endswith(")") and token.count(")") > token.count("("):
+            token = token[:-1]
+        url = "https://doi.org/" + token
+        kinds[safe_url(url)] = "doi"
+        return f"[{token}]({url})" + match[0][len(token):]
+
+    # Never rewrite identifiers inside existing links or URL paths.
+    chunks, cursor = [], 0
+    for start, end, *_ in line_citations(part) + [(len(part), len(part))]:
+        chunk = NAMED.sub(resolve, part[cursor:start])
+        chunks.append(DOI.sub(doi_link, chunk))
+        chunks.append(part[start:end])
+        cursor = end
+    return "".join(chunks), kinds
+
+
+def recover_references(text):
+    """Recover review leads only when no usable provider spans exist."""
+    lines, definitions, listed, aliases = reference_lines(text)
     occurrences, parent = [], None
     for n, line in lines:
         if not line.startswith((" ", "\t")) or not line.strip():
@@ -383,34 +477,36 @@ def recover_references(text):
         cells = table_cells(line)
         parts = cells or [line]
         for j, part in enumerate(parts):
-            expanded = MARKERS.sub(resolve, part)
+            expanded, kinds = expand_references(part, definitions, aliases)
             lead = claim_text(cells[0]) if j else (topic[1].rstrip(":") if topic else "")
+            # A bare identifier, like a bare URL, is a lead without a claim.
+            remainder = BARE_URL.sub("", LINK.sub("", expanded)).strip(" .,*:-")
             for row in segment_occurrences(expanded, n, lead):
                 if check_url(row["url"]):
                     continue
-                if not row["claim"] or not BARE_URL.sub("", LINK.sub("", expanded)).strip(" .,*:-"):
+                if not row["claim"] or not remainder or remainder.casefold() == "doi":
                     listed.append(row["url"])
                     continue
-                kind = "numbered" if expanded != part and row["label"].isdigit() else "inline"
+                kind = kinds.get(row["url"], "inline")
                 row["line"] = f"{kind} {n}"
                 occurrences.append(row)
     used = {o["url"] for o in occurrences}
     return occurrences, [url for url in dict.fromkeys(listed) if url not in used]
 
 
-def adapt_openrouter_json(data):
+def adapt_openrouter_json(data, prompt=""):
     """Normalize completed Responses payloads without assigning ungrounded citations."""
     if not isinstance(data, dict) or data.get("status") != "completed" or data.get("error"):
         raise ValueError("expected a completed OpenRouter response")
     if not isinstance(data.get("output"), list):
         raise ValueError("expected OpenRouter Responses API output")
     try:
-        return _normalize_openrouter(data)
+        return _normalize_openrouter(data, prompt)
     except (AttributeError, TypeError, OverflowError, OSError) as exc:
         raise ValueError("malformed OpenRouter response") from exc
 
 
-def _normalize_openrouter(data):
+def _normalize_openrouter(data, prompt):
     listed, consulted, output = [], [], []
     for item in data["output"]:
         if not isinstance(item, dict):
@@ -457,6 +553,25 @@ def _normalize_openrouter(data):
     else:
         occ, other = recover_references(extra["report"])
         listed = list(dict.fromkeys(listed + other))
+    # A lookup target can be reopened, but cannot prove its own failed retrieval.
+    targets = {safe_url(c[2]) for c in line_citations(prompt)}
+    for line in extra["report"].splitlines():
+        # Only the URL following the target label is the lookup subject.
+        label = TARGET_LABEL.search(line)
+        if label:
+            tail = line[label.end():]
+            for start, _, url, _, _ in line_citations(tail):
+                if not tail[:start].strip(" :*(<`"):
+                    targets.add(safe_url(url))
+                break
+    kept = []
+    for row in occ:
+        if row["url"] in targets and FAILED_TARGET.search(row["claim"]):
+            listed.append(row["url"])
+        else:
+            kept.append(row)
+    occ = kept
+    listed = list(dict.fromkeys(listed))
     if not occ:
         print("Warning: no usable citation spans. Check the original report before judging claims.", file=sys.stderr)
     return meta, occ, listed, extra
@@ -502,7 +617,8 @@ def cmd_import(a):
     shutil.copyfile(a.source, raw_report)  # exact original bytes
     content = read(raw_report)
     if a.adapter in JSON_ADAPTERS:
-        meta, occ, listed, extra = JSON_ADAPTERS[a.adapter](json.loads(content))
+        options = {"prompt": read(a.prompt)} if a.adapter == "openrouter-json" and a.prompt else {}
+        meta, occ, listed, extra = JSON_ADAPTERS[a.adapter](json.loads(content), **options)
         if a.adapter == "openrouter-json" and a.provider == "unknown":
             a.provider = "openrouter"
         derived_report = extra["report"]  # written as report.md below; the JSON stays canonical

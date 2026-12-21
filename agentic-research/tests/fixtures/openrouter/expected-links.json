@@ -1,0 +1,72 @@
+{
+  "quick": [
+    "11 https://docs.tavily.com/documentation/api-credits",
+    "11 https://help.tavily.com/articles/8298987937-billing-credits-usage-limits",
+    "16 https://exa.ai/pricing",
+    "16 https://exa.ai/docs/admin/billing"
+  ],
+  "standard": [
+    "7 https://www.tavily.com/pricing",
+    "8 https://exa.ai/pricing",
+    "9 https://docs.firecrawl.dev/billing",
+    "12 https://www.tavily.com/pricing",
+    "12 https://docs.tavily.com/documentation/api-credits",
+    "12 https://www.tavily.com/pricing",
+    "13 https://exa.ai/pricing",
+    "13 https://exa.ai/docs/admin/billing",
+    "13 https://exa.ai/pricing",
+    "14 https://docs.firecrawl.dev/billing",
+    "14 https://www.firecrawl.dev/pricing",
+    "14 https://docs.firecrawl.dev/billing",
+    "17 https://www.firecrawl.dev/pricing",
+    "17 https://docs.tavily.com/documentation/api-credits",
+    "17 https://exa.ai/docs/admin/billing",
+    "19 https://www.tavily.com/pricing",
+    "19 https://docs.firecrawl.dev/billing"
+  ],
+  "eurostat-quick": [],
+  "eurostat-standard": [
+    "5 https://aibarometer.eu/explorer",
+    "6 https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+    "7 https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+    "16 https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+    "19 https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+    "19 https://aibarometer.eu/explorer"
+  ],
+  "github-quick": [],
+  "github-standard": [],
+  "papers-quick": [
+    "1 https://doi.org/10.1073/pnas.1209746109",
+    "1 https://doi.org/10.1073/pnas.2115397118",
+    "3 https://doi.org/10.1073/pnas.1911695117",
+    "3 https://doi.org/10.1073/pnas.2610441123",
+    "14 https://doi.org/10.1038/s41562-024-02009-0"
+  ],
+  "papers-standard": [
+    "1 https://doi.org/10.1073/pnas.1209746109",
+    "1 https://doi.org/10.1073/pnas.2115397118",
+    "3 https://doi.org/10.1073/pnas.1911695117"
+  ],
+  "history-quick": [
+    "5 https://exa.ai/docs/admin/billing",
+    "5 https://agentdeals.dev/vendor/exa",
+    "8 https://exa.ai/docs/admin/billing",
+    "8 https://agentdeals.dev/vendor/exa",
+    "9 https://agentdeals.dev/vendor/exa",
+    "10 https://exa.ai/docs/admin/billing",
+    "10 https://exa.ai/docs/admin/billing",
+    "13 https://agentdeals.dev/vendor/exa",
+    "13 https://plans.intoperson.com/p/exa-search"
+  ],
+  "history-standard": [
+    "1 https://exa.ai/pricing",
+    "1 https://exa.ai/docs/admin/billing",
+    "4 https://exa.ai/pricing",
+    "4 https://www.theaidirectory.com.au/review-exa-australia-2026/",
+    "5 https://exa.ai/docs/admin/billing",
+    "6 https://exa.ai/docs/admin/billing",
+    "9 https://www.theaidirectory.com.au/review-exa-australia-2026/",
+    "9 https://lempile.com/guides/exa-ai-pricing",
+    "10 https://exa.ai/docs/admin/billing"
+  ]
+}

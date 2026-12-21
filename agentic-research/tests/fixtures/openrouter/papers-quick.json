@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The claim that signing an honesty declaration at the beginning of a form (rather than at the end) reduces dishonest reporting was originally published by **Shu et al. (2012)** (DOI: [10.1073/pnas.1209746109](https://doi.org/10.1073/pnas.1209746109)). This article has been **retracted** (PNAS, 2021, DOI: [10.1073/pnas.2115397118](https://doi.org/10.1073/pnas.2115397118)) due to concerns regarding the validity of the data.\n\nA subsequent high-powered replication attempt was conducted and published by **Kristal et al. (2020)** (DOI: [10.1073/pnas.1911695117](https://doi.org/10.1073/pnas.1911695117)), which was later **corrected** (PNAS, 2026, DOI: [10.1073/pnas.2610441123](https://doi.org/10.1073/pnas.2610441123)).\n\n### Comparison of Evidence\n*   **Original Evidence:** Shu et al. (2012) reported that signing first made ethics salient, resulting in decreased dishonest self-reporting in laboratory and field settings.\n*   **Replication Evidence:** Kristal et al. (2020) conducted five conceptual replications and one preregistered, high-powered direct replication of the original study. They failed to detect any significant effect of signing first on honest reporting across all studies. The 2026 correction to the replication paper updated statistical details but did not change the primary conclusion of null results.\n\n### Conclusions\nIt can be concluded that the initial evidence for this \"sign-first\" effect is unreliable. The replication evidence indicates that simply moving a signature to the beginning of a form is ineffective at curbing dishonest reporting. \n\n*   **Inference:** The original positive results were likely artifacts or data errors rather than a genuine behavioral phenomenon.\n*   **Contradictions:** The original publication claimed a significant reduction in dishonesty, while the replication effort—conducted by several original authors—consistently failed to reproduce these findings.\n*   **Unresolved Points:** This research specifically tested the *location* of the signature/oath. It does not preclude the possibility that the *content* or presence of an honesty oath (as opposed to just its placement) might affect behavior, a distinction supported by later meta-scientific work (e.g., Zickfeld et al., 2024, DOI: [10.1038/s41562-024-02009-0](https://doi.org/10.1038/s41562-024-02009-0)). The findings emphasize the necessity of rigorous replication to validate behavioral nudges before their real-world application.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2610441123",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.1911695117",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.thebehavioralscientist.com/learn/evidence/signing-first",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.scientificamerican.com/blog/observations/when-were-wrong-its-our-responsibility-as-scientists-to-say-so/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://link.springer.com/article/10.1038/s41562-024-02009-0",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The recurring free search allowance provided by Exa remained consistent between 1 June 2026 and 5 December 2026. Official documentation throughout this period stated that the \"Starter\" plan provides a $10 credit allowance that resets to $10 on the first day of every calendar month [Exa Pricing, 2026; Exa Billing, 2026].\n\n**Pricing Details:**\n*   **Recurring Allowance:** Users receive $10 in credits monthly, which can be used for approximately 2,500 \"Lite\" searches [Exa Pricing, 2026; The AI Directory, 2026].\n*   **Bonus Credits:** In addition to the monthly recurring grant, new users receive a one-time $10 bonus upon onboarding. Unlike the recurring monthly grant, this bonus does not expire and is not subject to a monthly reset [Exa Billing, 2026].\n*   **Terms:** The recurring $10 grant does not accumulate; unused credits from the previous month are forfeited upon the first-of-the-month reset [Exa Billing, 2026].\n\n**Comparison Methodology:**\n*   **Endpoint 1 (1 June 2026):** Publicly available documentation and third-party guides confirm the $10 monthly reset structure was in effect during mid-2026 [The AI Directory, 2026; Lempile, 2026].\n*   **Endpoint 2 (5 December 2026):** Exa’s official billing documentation explicitly maintained the \"$10 on the first day of every calendar month\" policy through late 2026 [Exa Billing, 2026].\n\n**Labels and Observations:**\n*   **Inference:** It is inferred that the \"Starter\" plan parameters were stable, as all primary documentation sources reviewed for the 2026 period reference the identical $10 monthly reset value.\n*   **Status:** Resolved. The allowance did not change between the specified dates.\n\n**Sources:**\n1.  [Exa Pricing (exa.ai/pricing)](https://exa.ai/pricing)\n2.  [Exa Billing and Rate Limits (exa.ai/docs/admin/billing)](https://exa.ai/docs/admin/billing)\n3.  [Exa Documentation: Pricing (exa.ai/docs/admin/pricing)](https://exa.ai/docs/admin/pricing)\n4.  [Lempile: Exa.ai Pricing 2026 Guide](https://lempile.com/guides/exa-ai-pricing)\n5.  [The AI Directory: Exa Review 2026](https://www.theaidirectory.com.au/review-exa-australia-2026/)",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/docs/admin/pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/docs/admin/billing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://lempile.com/guides/exa-ai-pricing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.theaidirectory.com.au/review-exa-australia-2026/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

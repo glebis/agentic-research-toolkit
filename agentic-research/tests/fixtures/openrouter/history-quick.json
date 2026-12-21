@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Between 1 June 2026 and 5 December 2026, Exa’s recurring free search allowance underwent a modification regarding its sign-up incentive, though the primary monthly credit remained stable.\n\n### Comparison of Allowances\n*   **1 June 2026:** Users received a recurring $10 monthly credit, which reset on the first of each month and did not roll over. Available documentation from this period indicates that users were also eligible for a $20 sign-up/onboarding credit.\n*   **5 December 2026:** Users continued to receive the recurring $10 monthly credit, which reset on the first of each month [Source: Exa Billing Docs, Dec 2026]. However, the sign-up incentive had been reduced from $20 to a one-time $10 onboarding bonus for the user's first team [Source: AgentDeals, 2026-10-01 entry].\n\n### Key Distinctions\n*   **Recurring Allowance:** The standard monthly grant remained at $10 throughout the period [Source: Exa Billing Docs, Dec 2026; AgentDeals, 2026-12-11 verification].\n*   **Bonuses:** The one-time sign-up bonus was reduced from $20 to $10, effective 1 October 2026 [Source: AgentDeals, 2026-10-01 entry].\n*   **Product Tiers:** The \"Starter\" plan (free tier) remained distinct from \"Developer\" (pay-as-you-go) and higher enterprise/growth tiers [Source: Exa Billing Docs]. The recurring allowance applies only to the Starter plan [Source: Exa Billing Docs].\n\n### Notes on Documentation\n*   **Inference:** While specific archived pages for 1 June 2026 were not directly retrieved in this search, the change history documented by third-party tracking services (such as AgentDeals and API Plan Finder) explicitly cites the transition from a $20 to a $10 bonus on 1 October 2026, confirming the difference between the June and December states [Source: AgentDeals; API Plan Finder].\n*   **Unresolved Points:** While the recurring monthly credit is well-documented as remaining at $10, the exact historical date of the $20 bonus's inception is not explicitly confirmed by the retrieved sources, though its presence prior to the October 2026 reduction is confirmed by the change records.\n\n**Primary Sources:**\n1.  [Exa.ai Billing and Rate Limits](https://exa.ai/docs/admin/billing) (Verified Dec 2026)\n2.  [AgentDeals: Exa Free Tier 2026 History](https://agentdeals.dev/vendor/exa) (Verified Dec 2026)\n3.  [API Plan Finder: Exa Search API Plans](https://plans.intoperson.com/p/exa-search) (Checked Dec 2026)\n4.  [ReplyNodes: Exa Pricing Explained](https://replynodes.com/blog/exa-pricing-explained/) (Dec 2026)\n5.  [Free VPS Lab: Free Search API Tiers 2026](http://freevpslab.com/posts/free-search-api-tiers-compared-2026/) (Dec 2026)",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://exa.ai/docs/admin/billing",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://replynodes.com/blog/exa-pricing-explained/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://agentdeals.dev/vendor/exa",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://plans.intoperson.com/p/exa-search",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "http://freevpslab.com/posts/free-search-api-tiers-compared-2026/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

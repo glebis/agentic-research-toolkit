@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The requested resource (https://github.com/mattyplo/provision-project/issues/39) is not accessible as a public artifact; search results indicate the repository `mattyplo/provision-project` does not exist or is private. Consequently, no claims can be traced.\n\n### Failed Retrievals\n*   **Target Issue:** `https://github.com/mattyplo/provision-project/issues/39` resulted in a 404-equivalent state in public indexes. \n*   **Uncertainty:** Because the source repository is unreachable, it is impossible to determine the nature of the \"provisioning\" claims, the existence of a linked Pull Request (PR), or any associated project artifacts.\n\n### Research Summary\n*   **Inline External Links:** 0.\n*   **Distinct Target URLs:** 0.\n*   **Verification Status:** No verification claims exist for review as the primary source could not be retrieved. \n\n**Note on Methodology:** Per your instructions, I have not relied on speculative matches from similarly named repositories (e.g., `perses/perses` or `aleh-op/provision`) as they are unrelated to the specific requested identifier. The lack of public evidence leaves the status of the investigation entirely unresolved.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://github.com/mattyplo",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://github.com/perses/perses/issues/3936",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://github.com/opendevstack/ods-provisioning-app/issues",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://github.com/aleh-op/provision/issues",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://github.com/platform-projects/provisioner/issues",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

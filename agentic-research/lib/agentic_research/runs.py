@@ -1082,10 +1082,15 @@ def build_ledger(run, question=None):
         fail("run has no citation occurrences")
     today = datetime.date.today().isoformat()
     sources, by_cit, rejected = [], {}, {}
+    if len({c["ID"] for c in cits}) != len(cits):
+        fail("duplicate citation ID")
     for c in cits:
-        problem = check_url(c["URL"])
+        try:
+            problem = check_url(c["URL"])
+        except ValueError:
+            problem = "malformed URL"
         if problem:  # isolate it: the sources list keeps only URLs the ledger accepts
-            rejected[c["ID"]] = (c["URL"], problem)
+            rejected[c["ID"]] = problem
             continue
         status = {"retrieved": "read", "retrieval-failed": "blocked"}.get(c["Status"], "missing")
         sources.append({"id": c["ID"], "url": c["URL"],
@@ -1177,8 +1182,7 @@ def build_ledger(run, question=None):
             if v in ("supports", "contradicts", "partial") and not readable(o):
                 reason = f"Verdict {v} recorded but the cited source was not retrieved"
             if o["Cites"] in rejected:
-                url, problem = rejected[o["Cites"]]
-                reason = f"Cited URL rejected by the URL policy ({problem}): {url}"
+                reason = f"Citation {o['Cites']} rejected by URL policy ({rejected[o['Cites']]})"
             claim.update(status="unverified", evidence=[], note=reason + (f": {jnote}" if jnote else ""))
             by = judge_by(o["Judged by"])
         if by:
@@ -1186,6 +1190,24 @@ def build_ledger(run, question=None):
         claims.append(claim)
     q = question or front(read(os.path.join(run, "run.md")), "title") or f"Verification of {run_id}"
     data = {"schema_version": 1, "question": q, "sources": sources, "claims": claims, "decision_claim_ids": []}
+    # A rejected URL may also be repeated in free text or a reviewer note.
+    # Longest first when one rejected link is a prefix of another.
+    for citation in sorted(cits, key=lambda c: len(c["URL"]), reverse=True):
+        url = citation["URL"]
+        if citation["ID"] not in rejected or not url:
+            continue
+        placeholder = f"[rejected {citation['ID']}]"
+        data["question"] = data["question"].replace(url, placeholder)
+        for claim in claims:
+            for field in ("statement", "note"):
+                if field in claim:
+                    claim[field] = claim[field].replace(url, placeholder)
+            for row in claim["evidence"]:
+                for field in ("excerpt", "value", "note"):
+                    if field in row and url in row[field]:
+                        row[field] = row[field].replace(url, placeholder)
+                        if field == "excerpt":
+                            row["value"] = row.pop("excerpt")
     ledger.validate(data)
     return data
 

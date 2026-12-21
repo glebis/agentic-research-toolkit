@@ -473,6 +473,40 @@ class Hardening(unittest.TestCase):
         data = json.loads(out.read_text())
         self.assertIn(cits[0]["URL"], [s["url"] for s in data["sources"]])
 
+    def test_rejected_non_web_uri_is_removed_from_free_text(self):
+        run = self.import_text("One ([a](https://example.com/a)).\nTwo ([b](https://example.com/b)).\n")
+        path = run / "citations.md"
+        original = path.read_text()
+        for uri in ("mailto:a@example.com?body=PRIVATE", "//user:PRIVATE@example.com/a"):
+            path.write_text(original.replace("https://example.com/a", uri))
+            run_cmd("judge", run, "O-001", "off-topic", "--by", "agent:test", "--note", uri)
+            data = runs.build_ledger(run, "Check " + uri)
+            self.assertNotIn("PRIVATE", json.dumps(data))
+            self.assertIn("PRIVATE", path.read_text())
+
+    def test_rejected_link_stays_local(self):
+        run = self.import_text("One ([a](https://example.com/a)).\nTwo ([b](https://example.com/b)).\n")
+        path = run / "citations.md"
+        url = "https://user:PRIVATE@example.com/a?token=LOCAL"
+        path.write_text(path.read_text().replace("https://example.com/a", url))
+        run_cmd("judge", run, "O-001", "off-topic", "--by", "agent:test", "--note", "Skip " + url)
+        out = self.tmp / "redacted.json"
+        run_cmd("to-ledger", run, out, "--question", "Is " + url + " relevant?")
+        data = json.loads(out.read_text())
+        self.assertEqual([s["id"] for s in data["sources"]], ["C-002"])
+        self.assertIn(url, path.read_text())
+        self.assertNotIn("PRIVATE", json.dumps(data))
+        self.assertNotIn("token=LOCAL", json.dumps(data))
+        self.assertIn("C-001", data["claims"][0]["note"])
+        self.assertIn("no user info", data["claims"][0]["note"])
+
+    def test_duplicate_citation_ids_cannot_override_rejection(self):
+        run = self.import_text("One ([a](https://example.com/a)).\nTwo ([b](https://example.com/b)).\n")
+        path = run / "citations.md"
+        path.write_text(path.read_text().replace("C-002", "C-001"))
+        with self.assertRaisesRegex(ValueError, "duplicate citation ID"):
+            runs.build_ledger(run)
+
     def test_one_rejected_url_does_not_abort_export(self):
         run = self.import_text("One ([a](https://example.com/a)).\nTwo ([b](https://example.com/b)).\n")
         path = run / "citations.md"
@@ -486,7 +520,8 @@ class Hardening(unittest.TestCase):
         self.assertEqual([s["id"] for s in data["sources"]], ["C-002"])
         claims = {c["id"].rsplit("-", 2)[-2] + "-" + c["id"].rsplit("-", 1)[-1]: c for c in data["claims"]}
         self.assertEqual(claims["O-001"]["status"], "unverified")
-        self.assertIn("ftp://example.com/a", claims["O-001"]["note"])
+        self.assertNotIn("ftp://example.com/a", json.dumps(data))
+        self.assertIn("C-001", claims["O-001"]["note"])
         self.assertEqual(claims["O-002"]["status"], "supported")
 
     def test_invalid_url_never_reaches_fetcher_or_subprocess(self):

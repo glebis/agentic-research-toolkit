@@ -16,7 +16,7 @@ Three skills, one evidence format, one CLI.
 | Skill | Use it to | Main commands |
 |---|---|---|
 | `evidence-first-research` | Answer a question or map a landscape with a report and an evidence ledger. Picks a route: search API, domain API, browser, Deep Research, firsthand accounts. | `ar check`, `ar authority` |
-| `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
+| `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar summary`, `ar catalogue shortlist`, `ar vault shortlist` |
 | `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
@@ -45,6 +45,7 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
 | `ar gate SHORTLIST [--json]` | Applies hard gates using only supported claims. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
+| `ar summary SHORTLIST OUT.html` | Executive summary for the person who decides, with the evidence behind each reason. Needs a `brief` in the shortlist. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
 | `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |

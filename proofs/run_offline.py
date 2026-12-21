@@ -66,6 +66,7 @@ def main():
         step("Gate: search-API pilot", ["gate", sl], contains="excluded  Firecrawl")
         step("Report: Swiss", ["report", sl, "swiss.html", "--style", "swiss"])
         step("Report: Tufte", ["report", sl, "tufte.html", "--style", "tufte"])
+        step("Summary: executive page from the brief", ["summary", sl, "summary.html"])
         step("Catalogue: shortlist", ["catalogue", "shortlist", sl, "cat"])
         step("Catalogue: claims from ledger", ["catalogue", "ledger", "examples/citation-review/evidence.json",
                                                str(ev / "editorial.json"), str(ev), "claims.html"])

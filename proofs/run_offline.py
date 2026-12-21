@@ -4,6 +4,7 @@ folder, with no network, and write proofs/offline.md with each command and outco
 
 Expected failures (guards that must refuse) are part of the proof.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent / "agentic-research"
 AR = PLUGIN / "scripts" / "ar"
+
+
+def snapshot(root):
+    """Compare final directory membership and bytes, including hidden outputs."""
+    entries = {}
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            value = ("link", os.readlink(path))
+        elif path.is_dir():
+            value = ("directory",)
+        else:
+            value = ("file", path.read_bytes())
+        entries[path.relative_to(root)] = value
+    return entries
 
 
 def main():
@@ -25,14 +40,23 @@ def main():
         ev = work / "examples/citation-review/evidence-review"
         sl = "examples/search-api-shortlist/shortlist.json"
 
-        def step(label, args, expect=0, contains=None):
+        def step(label, args, contains=None, refusal=None):
             nonlocal failures
+            before = snapshot(work) if refusal else None
             res = subprocess.run([str(AR), *args], cwd=work, capture_output=True, text=True,
                                  env={"PATH": "/usr/bin:/bin", "HOME": tmp})  # no firecrawl, no keys
-            out = (res.stdout + res.stderr).strip().replace("/private" + str(work), ".").replace(str(work), ".")
-            ok = res.returncode == expect and (contains is None or contains in out)
+            out = (res.stdout + "\n" + res.stderr).strip().replace("/private" + str(work), ".").replace(str(work), ".")
+            if refusal:
+                unchanged = snapshot(work) == before
+                ok = res.returncode == 1 and refusal in out.splitlines() and unchanged
+            else:
+                ok = res.returncode == 0 and (contains is None or contains in out)
             failures += not ok
             first = next((ln for ln in out.splitlines() if ln.strip()), "")
+            if refusal:
+                first = refusal if refusal in out.splitlines() else "Expected refusal missing"
+                if not unchanged:
+                    first += " (workspace changed)"
             rows.append((label, ("ar " + " ".join(args)).replace(str(work), "."), "pass" if ok else f"FAIL (exit {res.returncode})", first[:110]))
             return out
 
@@ -46,14 +70,17 @@ def main():
         step("Catalogue: claims from ledger", ["catalogue", "ledger", "examples/citation-review/evidence.json",
                                                str(ev / "editorial.json"), str(ev), "claims.html"])
         step("Vault: shortlist notes + audit", ["vault", "shortlist", sl, "vault-out"])
-        step("Vault: refuses to overwrite", ["vault", "shortlist", sl, "vault-out"], expect=1)
+        step("Vault: refuses to overwrite", ["vault", "shortlist", sl, "vault-out"],
+             refusal="ar vault: vault-out already exists; choose a new directory")
         step("Vault: init for imported runs", ["vault", "init", "v", "--title", "Proof vault"])
         step("Run: import Deep Research report", ["run", "import", "fixture/report.md", "--vault", "v",
                                                   "--provider", "fixture", "--surface", "markdown", "--title", "Proof run"])
         runs = sorted((work / "v" / "research-runs").iterdir())
         run = str(runs[0].relative_to(work))
-        step("Run: fetch without Firecrawl refuses", ["run", "fetch", run], expect=1)
-        step("Run: judge rejects unattributed verdict", ["run", "judge", run, "O-001", "supports", "--by", "claude"], expect=1)
+        step("Run: fetch without Firecrawl refuses", ["run", "fetch", run],
+             refusal="ar run: no fetcher: install the firecrawl CLI or set FIRECRAWL_API_KEY")
+        step("Run: judge rejects unattributed verdict", ["run", "judge", run, "O-001", "supports", "--by", "claude"],
+             refusal="ar run: --by must be agent:<id> or human:<id>")
         step("Run: unjudged run exports a valid ledger", ["run", "to-ledger", run, "run-ledger.json"])
         step("Run: exported ledger checks", ["check", "run-ledger.json"], contains="structure is valid")
         step("Claims: skeleton from uncited report", ["claims", "examples/citation-review/report.md", "claims.json",

@@ -27,6 +27,15 @@ class RoutesTests(unittest.TestCase):
     def detect(self, env=None, which=no_which):
         return by_id(routes.detect(env or {}, which, self.home))
 
+    def test_optional_openrouter_host_declared(self):
+        from urllib.parse import urlsplit
+        from agentic_research import openrouter
+        manifest = Path(__file__).resolve().parents[1] / ".claude-plugin" / "plugin.json"
+        hosts = json.loads(manifest.read_text())["network"]["hosts"]
+        self.assertEqual(hosts.count(urlsplit(openrouter.API).hostname), 1)
+        self.assertEqual(urlsplit(openrouter.API).scheme, "https")
+        self.assertFalse(any("*" in host for host in hosts))
+
     def test_fresh_machine(self):
         r = self.detect()
         self.assertEqual(r["web-builtin"]["status"], "built-in")

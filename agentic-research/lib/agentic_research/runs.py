@@ -913,6 +913,7 @@ def cmd_locate(a):
     cits = {r["ID"]: r for r in parse_table(read(cpath), "citations", CIT_COLS)}
     rows = parse_table(read(opath), "claims", CLM_COLS)
     checks = {}
+    section_warnings = {}
     root = Path(a.run).resolve()
     selector_file = root / "raw" / "quote-selectors.json"
     try:
@@ -922,6 +923,13 @@ def cmd_locate(a):
     for r in rows:
         if not r["Quote"]:
             r["Quote check"] = "no-quote"
+            if "()" in r["Claim"] and sections.LOCATOR.search(r["Claim"]):
+                c = cits.get(r["Cites"], {})
+                saved = _snapshot(root, c, {})
+                if saved:
+                    warning = retrieval.definition_warning(saved[0], c["URL"], saved[1], r["Claim"])
+                    if warning:
+                        section_warnings[r["ID"]] = dict(warning, citation=r["Cites"], snapshot_sha256=c["SHA-256"])
             continue
         c = cits.get(r["Cites"], {})
         check = dict(status="not-checked", reason="no-snapshot", spans=[])
@@ -959,6 +967,10 @@ def cmd_locate(a):
             if "span" in location and "source" not in location:
                 check["spans"] = [location.pop("span")]
         r["Quote check"] = check["status"]
+    retrieval._write(root / "section-warnings.json",
+        json.dumps(section_warnings, ensure_ascii=False, indent=2) + "\n")
+    if section_warnings:
+        print("Function definition locations needing review: " + ", ".join(section_warnings))
     warnings = source_warnings(root, cits, rows)
     retrieval._write(root / "source-adequacy.json",
         json.dumps(warnings, ensure_ascii=False, indent=2) + "\n")

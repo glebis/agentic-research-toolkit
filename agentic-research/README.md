@@ -35,7 +35,12 @@ New imports also capture one unambiguous `«…»` excerpt on a single-source cl
 
 Keep Markdown headings in snapshots. For an exact, non-weak continuous quotation, `ar run locate RUN` also compares a single explicit locator such as “Section 4”, “§ 2.5”, “Chapter II” or a supported URL fragment such as `#section-4` or `#chap02` with numbered Markdown hash headings. A book qualifier can disambiguate repeated chapters.
 
-The review page flags `quote-elsewhere` when the saved text contains the quotation under a different heading and the target has a visible closing boundary. Inspect the section details in `quote-checks.json`. A match inside the target takes precedence over earlier occurrences elsewhere. Ambiguous or missing headings, conflicting locators and unsupported anchors leave the section unknown. A document-level match alone never establishes section support. A catalogue link cannot establish wording in a book it lists.
+The review page flags `quote-elsewhere` when the saved text contains the quotation under a different heading and the target has a visible closing boundary. Inspect the section details in `quote-checks.json`. A match inside the target takes precedence over earlier occurrences elsewhere. Ambiguous headings and conflicting numeric locators leave the section unknown. A named function fragment may corroborate a misplaced exact excerpt when the function heading and quoted function agree. The fragment itself remains unverified.
+
+Three consecutive Roman-numbered peer headings can identify chapters. A single chapter page can also show a locator conflict when its sole top-level heading and URL agree and the excerpt occurs once. This checks only the cited page.
+
+For unquoted function claims, `locate` writes review hints to `section-warnings.json` keyed by occurrence ID. A hint requires a unique numbered function definition and a different bounded sibling definition at the cited section or its immediate parent. Inspect the reported headings before judging the claim. These hints leave quote checks and verdicts unchanged.
+A document-level match alone never establishes section support. A catalogue link cannot establish wording in a book it lists.
 
 These checks preserve manual verdicts. They do not determine whether an unquoted fact follows from the source or whether a quotation is the requested opening passage.
 

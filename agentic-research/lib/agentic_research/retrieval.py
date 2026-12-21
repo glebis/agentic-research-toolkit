@@ -136,8 +136,8 @@ def save(url, out, data):
     return True
 
 
-def supplement(path, url, markdown, claim, excerpt):
-    """Return a separate location and source span, never a Markdown offset."""
+def _structure(path, url, markdown):
+    """Read only a validated rendering bound to this exact Markdown snapshot."""
     sidecar = Path(str(path) + ".structure.json")
     try:
         if not sidecar.is_file() or sidecar.is_symlink():
@@ -153,6 +153,29 @@ def supplement(path, url, markdown, claim, excerpt):
             return None
     except (OSError, ValueError):
         return None
+    return text, dict(source=sidecar.name, text_sha256=record["text_sha256"],
+                      html_sha256=record["html_sha256"], resolved_url_sha256=record.get("resolved_url_sha256"))
+
+
+def definition_warning(path, url, markdown, claim):
+    if any(sections.FUNCTION_TITLE.fullmatch(h[3]) for h in sections.headings(markdown)):
+        return sections.definition_warning(markdown, claim, url)
+    saved = _structure(path, url, markdown)
+    if saved:
+        text, provenance = saved
+        warning = sections.definition_warning(text, claim, url)
+        flat = " ".join(markdown.split())
+        if warning and all(warning[k] in flat for k in ("scope", "definition")):
+            return dict(warning, **provenance)
+    return None
+
+
+def supplement(path, url, markdown, claim, excerpt):
+    """Return a separate location and source span, never a Markdown offset."""
+    saved = _structure(path, url, markdown)
+    if not saved:
+        return None
+    text, provenance = saved
     # Never infer scope from a rendering with missing or extra copies.
     needle = " ".join(excerpt.split())
     copies = " ".join(markdown.split()).count(needle)
@@ -161,5 +184,4 @@ def supplement(path, url, markdown, claim, excerpt):
     location = sections.locate(text, claim, url, excerpt)
     if location["status"] == "unknown" or (copies > 1 and location["status"] == "elsewhere"):
         return None
-    return dict(location, source=sidecar.name, text_sha256=record["text_sha256"],
-                html_sha256=record["html_sha256"], resolved_url_sha256=record.get("resolved_url_sha256"))
+    return dict(location, **provenance)

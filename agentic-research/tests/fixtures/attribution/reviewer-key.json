@@ -1,0 +1,84 @@
+[
+  {
+    "id": "A",
+    "challenge": "A short label has two possible targets",
+    "expected_claim_fragment_and_url": []
+  },
+  {
+    "id": "B",
+    "challenge": "Two year suffixes in reversed order",
+    "expected_claim_fragment_and_url": [
+      [
+        "Oak grew",
+        "https://flora.example/oak"
+      ],
+      [
+        "Pine shrank",
+        "https://flora.example/pine"
+      ]
+    ]
+  },
+  {
+    "id": "C",
+    "challenge": "A missing marker adjacent to a valid marker",
+    "expected_claim_fragment_and_url": [
+      [
+        "North opened",
+        "https://rail.example/north"
+      ]
+    ]
+  },
+  {
+    "id": "D",
+    "challenge": "A failed target and a separate witness",
+    "expected_claim_fragment_and_url": [
+      [
+        "unavailable",
+        "https://status.example/incident"
+      ]
+    ]
+  },
+  {
+    "id": "E",
+    "challenge": "A bibliography without a body citation",
+    "expected_claim_fragment_and_url": []
+  },
+  {
+    "id": "F",
+    "challenge": "Two clauses cite different pages",
+    "expected_claim_fragment_and_url": [
+      [
+        "The hall opened",
+        "https://hall.example/open"
+      ],
+      [
+        "the gallery closed",
+        "https://gallery.example/close"
+      ]
+    ]
+  },
+  {
+    "id": "G",
+    "challenge": "Quotation attribution and shared hostname",
+    "expected_claim_fragment_and_url": [
+      [
+        "north gate opens",
+        "https://park.example/north"
+      ],
+      [
+        "south gate closes",
+        "https://park.example/south"
+      ]
+    ]
+  },
+  {
+    "id": "H",
+    "challenge": "Code sample and a real citation",
+    "expected_claim_fragment_and_url": [
+      [
+        "actual finding",
+        "https://lab.example/result"
+      ]
+    ]
+  }
+]

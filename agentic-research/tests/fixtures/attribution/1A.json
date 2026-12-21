@@ -1,0 +1,87 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Voyager 1 was the first spacecraft to cross the heliopause. While the physical crossing occurred in 2012, the scientific community required extensive data analysis to confirm the event, resulting in an announcement delay. Voyager 2’s crossing was confirmed much more rapidly.\n\n| Spacecraft | Heliopause Crossing Date | NASA Announcement Date |\n| :--- | :--- | :--- |\n| Voyager 1 | August 25, 2012 [1][2] | September 12, 2013 [2][3] |\n| Voyager 2 | November 5, 2018 [4][5] | December 10, 2018 [4][6] |\n\n***\n\n### References\n*   [1] NASA. \"NASA Spacecraft Embarks on Historic Journey into Interstellar Space.\" https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/\n*   [2] PBS NewsHour. \"Voyager 1 Has Entered Interstellar Space.\" https://www.pbs.org/newshour/science/voyager-has-entered-interstellar-space\n*   [3] Boston University. \"Tracking Voyager Beyond the Solar System.\" https://www.bu.edu/cas/tracking-voyagers-path/\n*   [4] NASA. \"NASA’s Voyager 2 Probe Enters Interstellar Space.\" https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/\n*   [5] NASA Science. \"Interstellar Mission.\" https://science.nasa.gov/mission/voyager/interstellar-mission/\n*   [6] MIT News. \"3 Questions: MIT goes interstellar with Voyager 2.\" https://news.mit.edu/2018/3q-mit-going-interstellar-voyager-plasma-1210",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.bu.edu/cas/tracking-voyagers-path/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2106371118",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.pbs.org/newshour/science/voyager-has-entered-interstellar-space",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://science.nasa.gov/mission/voyager/questions-and-answers-with-dr-ed-stone/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://spacenews.com/voyager-2-enters-interstellar-space/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.reuters.com/article/world/nasas-intrepid-voyager-2-probe-crosses-into-interstellar-space-idUSKBN1O92EH/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://news.mit.edu/2018/3q-mit-going-interstellar-voyager-plasma-1210",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

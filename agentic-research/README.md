@@ -11,3 +11,14 @@ Run the CLI as `scripts/ar --help` (Python 3.9+, no install). `ar papers`, `ar s
 Optional [OpenRouter research](skills/evidence-first-research/references/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
 
 Tests: `python3 -m unittest discover -s tests`. Full documentation, proofs and examples: <https://github.com/glebis/agentic-research-toolkit> · <https://research.salient.community>. MIT; see NOTICE.md for adapted components.
+
+## Local citation review
+
+When a completed OpenRouter answer lacks usable provider spans, the importer separates table cells, cited clauses, adjacent quotation sources, reference sections and fenced examples. Inspect the original for ambiguous labels, dates, caption links and section leads. These heuristics cannot establish source support.
+
+Two optional workflows run locally without credentials. Neither submits a request.
+
+1. Run `ar run prepare > contract.json` for instructions and a JSON schema to use alongside a research brief. Supply the returned answer object to `ar run import answer.json --adapter structured-json --vault .`. For example, `{"sources":[{"id":"S1","url":"https://example.org/"}],"claims":[{"text":"The service opened.","source_ids":["S1"]}]}`. Use unique source IDs and URLs. Empty source lists on claims mark uncited text in the report. Only citation occurrences enter the verification pipeline, initially unjudged.
+2. Run `ar run prepare --report answer.md > packet.json` on the exact UTF-8 answer. Review the packet before sharing it with a model. It contains report text and URLs. Return the two hashes and a proposals array following its schema. Use `ar run review-proposals answer.md proposals.json > review.json`. This checks the report bytes, source inventory, exact unique body lines and known IDs. It cannot determine whether a URL belongs to that claim. Inspect each suggestion manually. The output stays separate from runs and ledgers.
+
+Keep the original report. Continue with the usual fetch, locate and judge steps for imported claims.

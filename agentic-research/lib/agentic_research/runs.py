@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from . import ledger
+from . import ledger, proposals, structure
 from .urls import check_url
 
 PRODUCER = "agentic-research/runs"
@@ -151,7 +151,7 @@ LIST_URL = re.compile(r"^\s*\d+\.\s+<?(https?://\S+?)>?\s*$")
 BARE_URL = re.compile(URL_PATTERN)
 URL_ASIDE = re.compile(r"(?<!\])\(\s*https?://[^)]*\)")  # "(https://…, Author, 2026)": the bare-URL citation style of chat reports
 QUOTED = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
-SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]*\s+(?=[\["“(A-Z0-9])')
+SENTENCE_END = re.compile(r'(?<=[.!?])["”’)]*\s+(?=[*\["“(A-Z0-9])')
 CLAIM_MAX = 400
 TABLE_RULE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
 
@@ -176,7 +176,7 @@ def claim_text(line):
     """Sentence for a line with links: parenthesised citations vanish, in-sentence link labels stay."""
     line = PAREN_LINK.sub("", line)
     line = LINK.sub(lambda m: "" if MARKER_LABEL.match(m.group(1)) else m.group(1), line)
-    line = re.sub(r"\(\s*\)", "", line.replace("**", ""))
+    line = re.sub(r"(?<!\w)\(\s*\)", "", line.replace("**", ""))
     return re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s{2,}", " ", line)).strip(" -*\t()")
 
 
@@ -328,7 +328,6 @@ MARKERS = re.compile(r"(?<![!\\])\[(\d+(?:\s*,\s*\d+)*)\](?![(:])")
 SOURCE_ROW = re.compile(r"^\s*(?:[-*+]\s+)?[*_]*sources?[*_]*:[*_]*\s*", re.I)
 
 
-BIB_HEADING = re.compile(r"(?:primary\s+)?(?:sources|references|bibliography|works cited)", re.I)
 BIB_ITEM = re.compile(r"^\s*(?:(\d+)[.)]|[-*+])\s+(?=\[|https?://|<https?://)")
 NAMED = re.compile(r"(?<![!\\])\[([^\[\]\n]+)\](?![(:])")
 DOI = re.compile(r"(?<![\w/])10\.\d{4,9}/[-._;()/:a-z0-9]+", re.I)
@@ -365,33 +364,33 @@ def document_aliases(label, url):
 def reference_lines(text):
     """Index explicit labels and keep bibliography entries out of sentence parsing."""
     lines, definitions, listed, aliases = [], {}, [], set()
-    fence, bibliography = None, False
-    for n, line in enumerate(text.splitlines(), 1):
-        marker = line.lstrip()[:3]
-        if marker in ('~~~', '```'):
-            if not fence or marker == fence:
-                fence = None if fence else marker
-            continue
-        if fence:
-            continue
-        line = re.sub(r"`[^`]*`", "", line)
-        if BIB_HEADING.fullmatch(line.strip(" #*_:")):
-            bibliography = True
-            lines.append((n, ""))
-            continue
-        if line.startswith("#"):
-            bibliography = False
+    for block in structure.blocks(text):
+        n, line = block.line, block.text
         ref = REFERENCE.fullmatch(line)
         item = BIB_ITEM.match(line)
-        if not (ref or bibliography or (item and item[1])):
+        if block.kind == "body" and not (ref or (item and item[1])):
             lines.append((n, line))
             continue
         entries = [(ref[2], "")] if ref else [(c[2], c[3]) for c in line_citations(line)]
+        if not entries:
+            entries = [("https://doi.org/" + m[0].rstrip(".,;:)"), "") for m in DOI.finditer(line)]
+        number = structure.NUMBER.match(line)
+        author = structure.AUTHOR.match(line)
         for url, label in entries:
             clean = safe_url(split_text_fragment(url)[0])
+            if block.kind == "unused":
+                continue
             if not check_url(clean):
                 listed.append(clean)
-            keys = [ref[1] if ref else item[1] if item else None]
+            if block.kind == "caption" or check_url(clean):
+                continue
+            keys = []
+            if number:
+                keys.append(number[1] or number[2])
+            if author:
+                keys.append(reference_key(f"{author[1]} et al., {author[2]}"))
+            if ref:
+                keys.append(ref[1])
             if label:
                 for alias in document_aliases(label, url):
                     aliases.add(alias)
@@ -405,9 +404,18 @@ def reference_lines(text):
     return lines, definitions, listed, aliases
 
 
+MARKUP = re.compile(f"(?P<named>{NAMED.pattern})|(?P<author>{structure.INLINE_AUTHOR.pattern})|(?P<doi>{DOI.pattern})", re.I)
+
+
 def expand_references(part, definitions, aliases):
     """Expand only unique keys. Leave unmatched and ambiguous labels unresolved."""
     kinds = {}
+
+    def destination(url):
+        clean = safe_url(split_text_fragment(url)[0])
+        if check_url(clean) or any(c in url for c in "<>\r\n"):
+            return None
+        return clean
 
     def resolve(match):
         if MARKERS.fullmatch(match[0]):
@@ -422,14 +430,16 @@ def expand_references(part, definitions, aliases):
             targets = definitions.get(key)
             if targets is None and kind == "named":
                 # A yearless publisher label may carry a date in the citation.
+                if any(k.startswith(key.split(",")[0] + ", ") for k in definitions):
+                    continue
                 key = re.sub(r", (?:[a-z]+ )?(?:19|20)\d\d(?:-\d\d-\d\d(?: \w+)?)?$", "", key)
                 targets = definitions.get(key)
             if targets and len(targets) == 1:
                 target = next(iter(targets))
-                clean = safe_url(split_text_fragment(target)[0])
-                if not check_url(clean):
+                clean = destination(target)
+                if clean:
                     kinds[clean] = "alias" if key in aliases else kind
-                    links.append(f"[{key if kind == 'numbered' else 'ref'}]({target})")
+                    links.append(f"[{key if kind == 'numbered' else 'ref'}]({safe_url(target)})")
         return " ".join(links) or match[0]
 
     def doi_link(match):
@@ -437,14 +447,37 @@ def expand_references(part, definitions, aliases):
         while token.endswith(")") and token.count(")") > token.count("("):
             token = token[:-1]
         url = "https://doi.org/" + token
+        if not destination(url):
+            return match[0]
         kinds[safe_url(url)] = "doi"
-        return f"[{token}]({url})" + match[0][len(token):]
+        return f"[{token}]({safe_url(url)})" + match[0][len(token):]
+
+    def author_marker(match):
+        key = reference_key(f"{match[1]} et al., {match[2]}")
+        targets = definitions.get(key, set())
+        if len(targets) != 1:
+            return match[0]
+        dest = next(iter(targets))
+        clean = destination(dest)
+        if not clean:
+            return match[0]
+        kinds[clean] = "author-year"
+        return f"[{match[0]}]({safe_url(dest)})"
 
     # Never rewrite identifiers inside existing links or URL paths.
+    replacers = {"named": (NAMED, resolve), "author": (structure.INLINE_AUTHOR, author_marker),
+                 "doi": (DOI, doi_link)}
     chunks, cursor = [], 0
     for start, end, *_ in line_citations(part) + [(len(part), len(part))]:
-        chunk = NAMED.sub(resolve, part[cursor:start])
-        chunks.append(DOI.sub(doi_link, chunk))
+        chunk = part[cursor:start]
+        # Never pass a generated Markdown destination through another recognizer.
+        pos = 0
+        for match in MARKUP.finditer(chunk):
+            chunks.append(chunk[pos:match.start()])
+            pattern, replace = replacers[match.lastgroup]
+            chunks.append(replace(pattern.fullmatch(match[0])))
+            pos = match.end()
+        chunks.append(chunk[pos:])
         chunks.append(part[start:end])
         cursor = end
     return "".join(chunks), kinds
@@ -454,7 +487,15 @@ def recover_references(text):
     """Recover review leads only when no usable provider spans exist."""
     lines, definitions, listed, aliases = reference_lines(text)
     occurrences, parent = [], None
+    headers = previous = None
     for n, line in lines:
+        current = table_cells(line)
+        if current and TABLE_RULE.match(line.strip()):
+            headers = previous
+            continue
+        if not current:
+            headers = None
+        previous = current
         if not line.startswith((" ", "\t")) or not line.strip():
             parent = None
         if SOURCE_ROW.match(line):
@@ -476,10 +517,13 @@ def recover_references(text):
             line = line[topic.end():]
         cells = table_cells(line)
         parts = cells or [line]
-        for j, part in enumerate(parts):
+        for j, part in ((j, span) for j, cell in enumerate(parts) for span in structure.clauses(cell)):
             expanded, kinds = expand_references(part, definitions, aliases)
             lead = claim_text(cells[0]) if j else (topic[1].rstrip(":") if topic else "")
+            if j and headers and len(headers) == len(cells):
+                lead = claim_text(headers[j]) + " / " + lead
             # A bare identifier, like a bare URL, is a lead without a claim.
+            expanded = expanded.lstrip("> ")
             remainder = BARE_URL.sub("", LINK.sub("", expanded)).strip(" .,*:-")
             for row in segment_occurrences(expanded, n, lead):
                 if check_url(row["url"]):
@@ -577,7 +621,7 @@ def _normalize_openrouter(data, prompt):
     return meta, occ, listed, extra
 
 
-JSON_ADAPTERS = {"openai-json": adapt_openai_json, "openrouter-json": adapt_openrouter_json}
+JSON_ADAPTERS = {"structured-json": proposals.adapt, "openai-json": adapt_openai_json, "openrouter-json": adapt_openrouter_json}
 
 
 # --- Commands -----------------------------------------------------------------------
@@ -618,7 +662,9 @@ def cmd_import(a):
     content = read(raw_report)
     if a.adapter in JSON_ADAPTERS:
         options = {"prompt": read(a.prompt)} if a.adapter == "openrouter-json" and a.prompt else {}
-        meta, occ, listed, extra = JSON_ADAPTERS[a.adapter](json.loads(content), **options)
+        meta, occ, listed, extra = JSON_ADAPTERS[a.adapter](
+            json.loads(content, object_pairs_hook=proposals.unique_fields if a.adapter == "structured-json" else None),
+            **options)
         if a.adapter == "openrouter-json" and a.provider == "unknown":
             a.provider = "openrouter"
         derived_report = extra["report"]  # written as report.md below; the JSON stays canonical
@@ -644,7 +690,7 @@ def cmd_import(a):
     clm_rows = [{"ID": f"O-{i:03d}", "Line": o["line"], "Claim": clip(o["claim"]), "Cites": cid[o["url"]],
                  "Quote": quote_label(o["quote"]), "Quote check": "not-checked" if o["quote"] else "no-quote",
                  "Verdict": "unjudged"} for i, o in enumerate(occ, 1)]
-    if a.adapter == "openrouter-json" and occ:
+    if a.adapter in ("openrouter-json", "structured-json") and occ:
         with open(os.path.join(raw, "citation-origins.json"), "w", encoding="utf-8") as f:
             json.dump({row["ID"]: {"origin": row["Line"].split()[0], "location": row["Line"],
                                     "url": o["url"]} for row, o in zip(clm_rows, occ)}, f, indent=2)
@@ -985,6 +1031,7 @@ def cmd_report(a):
 def register(sub):
     r = sub.add_parser("run", help="import deep-research reports and verify their citations")
     rs = r.add_subparsers(dest="run_cmd", required=True)
+    proposals.register(rs)
     i = rs.add_parser("import", help="import a report as a ResearchRun folder")
     i.add_argument("source")
     i.add_argument("--vault", required=True)

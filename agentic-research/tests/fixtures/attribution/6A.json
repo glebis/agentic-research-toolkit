@@ -1,0 +1,87 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The 2023 Nobel Prize in Physics was awarded to Pierre Agostini, Ferenc Krausz, and Anne L’Huillier for \"experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter.\" This citation focuses on the development of the *methods* and *tools* that enabled the field of attosecond physics.\n\nIn contrast, a specific experimental result by the laureates involves the temporal characterization of these pulses. For example, in their 2001 study, Agostini and colleagues utilized two-photon, two-color photoionization to measure the phase locking of high harmonics, providing evidence that they \"form a train of 250-attosecond pulses in the time domain.\" While the committee honored the methodological achievement (the creation of the tool), this paper reports the physical confirmation of the pulse duration itself (the measurement of the phenomenon).\n\n**Quotation**\nRegarding the committee's decision: \"The Nobel Prize in Physics 2023 was awarded... 'for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter'.\"\n\n**Cited Paper**\nAgostini, P., et al. (2001). \"Observation of a Train of Attosecond Pulses from High Harmonic Generation.\" *Science*, 294(5543), 858–860. DOI: [10.1126/science.1059413](https://doi.org/10.1126/science.1059413)\n\n**Further reading**\nCorkum, P. B., & Krausz, F. (2007). \"Attosecond science.\" *Nature Physics*, 3(6), 381–387.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.nobelprize.org/prizes/physics/2023/press-release/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.kva.se/en/news/the-nobel-prize-in-physics-2023/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.nobelprize.org/prizes/physics/2023/summary/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.iop.org/about/news/2023-nobel-prize-physics-winners-announced",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.cnn.com/2023/10/03/europe/nobel-prize-physics-electrons-flashes-light-intl-scn",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://doi.org/10.1103/physrevlett.91.063901",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://doi.org/10.1364/josab.13.000197",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.science.org/doi/10.1126/science.1059413",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://doi.org/10.1103/physrevlett.93.163901",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://doi.org/10.1103/physreva.62.061801",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Voyager 1 was the first spacecraft to cross the heliopause. While the events occurred on the dates listed below, NASA’s confirmation and public announcement occurred later, following scientific verification of the data.\n\n| Spacecraft | Heliopause Crossing Date | NASA Announcement Date |\n| :--- | :--- | :--- |\n| Voyager 1 | 25 August 2012 [1] | 12 September 2013 [2] |\n| Voyager 2 | 5 November 2018 [3] | 10 December 2018 [4] |\n\n***\n\n### References\n* [1] NASA JPL. \"How Do We Know When Voyager Reaches Interstellar Space?\" [https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space](https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space)\n* [2] NASA. \"NASA Spacecraft Embarks on Historic Journey Into Interstellar Space\" (12 Sept 2013). [https://www.nasa.gov/mission_pages/voyager/voyager20130912.html](https://www.nasa.gov/mission_pages/voyager/voyager20130912.html)\n* [3] NASA JPL. \"NASA's Voyager 2 Probe Enters Interstellar Space\" (10 Dec 2018). [https://www.jpl.nasa.gov/news/nasas-voyager-2-probe-enters-interstellar-space](https://www.jpl.nasa.gov/news/nasas-voyager-2-probe-enters-interstellar-space)\n* [4] BBC News. \"Nasa's Voyager 2 probe 'leaves the Solar System'\" (10 Dec 2018). [https://www.bbc.com/news/science-environment-46502820](https://www.bbc.com/news/science-environment-46502820)",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.bbc.com/news/science-environment-24068221",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://ssd.jpl.nasa.gov/api/horizons.api?CENTER=%27500@399%27&COMMAND=%27-31%27&EPHEM_TYPE=%27OBSERVER%27&QUANTITIES=%2720&START_TIME=%272026-11-18%2010:00%27&STEP_SIZE=%271%20h%27&STOP_TIME=%272026-11-18%2012:00%27&format=text",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.cbc.ca/news/science/confused-about-voyager-1-s-exit-from-the-solar-system-1.1828429",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.pbs.org/newshour/science/voyager-has-entered-interstellar-space",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.nationalgeographic.com/science/article/voyager-40-years-nasa-interstellar-space-science",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://news.mit.edu/2018/3q-mit-going-interstellar-voyager-plasma-1210",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://spacenews.com/voyager-2-enters-interstellar-space",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://science.nasa.gov/mission/voyager2",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.bbc.co.uk/news/science-environment-46502820",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

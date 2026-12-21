@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The third Gaia data release was divided into two installments. **Gaia EDR3** (Early Data Release 3) was released on 3 December 2020, and the full **Gaia DR3** followed on 13 June 2022.\n\nThe astrometry shared by both releases—including celestial positions, parallaxes, and proper motions for approximately 1.46 billion sources—was first introduced in Gaia EDR3. Gaia DR3 subsequently incorporated this same astrometric solution (with minor updates to some photometric corrections) while expanding the catalogue with a vast array of new data products based on the same 34-month observational period.\n\nA concrete example of a new data product introduced in Gaia DR3 is the inclusion of **mean BP/RP spectra for 219 million sources**, which provide low-resolution, all-sky spectrophotometry not present in the earlier release. Other major additions included astrophysical parameters for hundreds of millions of stars, extensive radial velocity surveys, and data on non-single stars.\n\n### Bibliography\n*   [ESA (2020) *Gaia Early Data Release 3*](https://cosmos.esa.int/web/gaia/early-data-release-3)\n*   [ESA (2022) *Gaia Data Release 3*](https://cosmos.esa.int/web/gaia/data-release-3)\n*   [Gaia Collaboration, Vallenari, A., et al. (2023) \"Gaia Data Release 3: Summary of the content and survey properties\", *Astronomy & Astrophysics*, 674, A1](https://doi.org/10.1051/0004-6361/202243940)",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.aanda.org/articles/aa/full_html/2023/06/aa43940-22/aa43940-22.html",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.cosmos.esa.int/web/gaia/release",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "http://www.cosmos.esa.int/web/gaia/dr3",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.cosmos.esa.int/en/web/gaia/earlydr3",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://gaia.aip.de/cms/data/gdr3",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The Gaia third data release was published in two installments. **Gaia Early Data Release 3 (EDR3)** was released on **3 December 2020** [1], followed by the full **Gaia Data Release 3 (DR3)** on **13 June 2022** [2].\n\n**Astrometry**—specifically the improved positions, parallaxes, and proper motions—was first released in Gaia EDR3 [1]. Gaia DR3 maintained this astrometric foundation while significantly expanding the catalogue with new data products [2].\n\nThe primary difference is that Gaia DR3 provides comprehensive astrophysical information that was absent in EDR3. A concrete example of a new data product in Gaia DR3 is the inclusion of **non-single star orbital solutions** (e.g., binaries), which were not present in EDR3 [2]. Additionally, Gaia DR3 introduced extensive spectroscopy, object classifications, and astrophysical parameters derived from XP (BP/RP) spectra [2, 3].\n\n***\n\n### Bibliography\n\n*   [1] ESA, \"Gaia Early Data Release 3 (Gaia EDR3),\" 3 December 2020, [https://www.cosmos.esa.int/web/gaia/earlydr3](https://www.cosmos.esa.int/web/gaia/earlydr3)\n*   [2] ESA, \"Gaia Data Release 3 (Gaia DR3),\" 13 June 2022, [https://www.cosmos.esa.int/web/gaia/dr3](https://www.cosmos.esa.int/web/gaia/dr3)\n*   [3] ESA, \"Gaia DR3 documentation: 1.2 The contents of Gaia DR3,\" [https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dmdiff_dm_diffs/](https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dmdiff_dm_diffs/)",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.cosmos.esa.int/web/gaia/dr3",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.cosmos.esa.int/web/gaia/earlydr3",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.cosmos.esa.int/web/gaia/release",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://gaia.aip.de/files/cms/data/catalogues/",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia%5Farchive/chap_datamodel/sec_dmdiff_dm_diffs/ssec_dmdiff_new_column_changes.html",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

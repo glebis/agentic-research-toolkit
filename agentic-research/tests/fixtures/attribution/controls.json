@@ -1,0 +1,34 @@
+[
+  {
+    "id": "A",
+    "text": "The count rose [Orchid, 2022].\n\nSources\n1. [Orchid (2022)](https://archive.example/east)\n2. [Orchid (2022)](https://archive.example/west)"
+  },
+  {
+    "id": "B",
+    "text": "Oak grew [Atlas, 2020b]. Pine shrank [Atlas, 2020a].\n\nReferences\n1. [Atlas (2020a)](https://flora.example/pine)\n2. [Atlas (2020b)](https://flora.example/oak)"
+  },
+  {
+    "id": "C",
+    "text": "North opened [2, 8]. South closed [7].\n\n[2] https://rail.example/north\n[3] https://rail.example/south"
+  },
+  {
+    "id": "D",
+    "text": "The requested page (https://map.example/tile) was unavailable according to [the monitor](https://status.example/incident)."
+  },
+  {
+    "id": "E",
+    "text": "The index doubled.\n\n## Further reading\n1. [Market index](https://book.example/index)\n2. [Data guide](https://book.example/guide)"
+  },
+  {
+    "id": "F",
+    "text": "The hall opened [1], but the gallery closed [2].\n\n[1] https://hall.example/open\n[2] https://gallery.example/close"
+  },
+  {
+    "id": "G",
+    "text": "“The north gate opens at noon” [1]. “The south gate closes at noon” [2].\n\n[1] https://park.example/north\n[2] https://park.example/south"
+  },
+  {
+    "id": "H",
+    "text": "Example only: `[A](https://code.example/sample)`. The actual finding is [here](https://lab.example/result)."
+  }
+]

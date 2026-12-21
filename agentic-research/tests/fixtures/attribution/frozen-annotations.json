@@ -1,0 +1,345 @@
+{
+  "1A": {
+    "associations": [
+      {
+        "line": 5,
+        "anchor": "August 25",
+        "url": "https://www.nasa.gov/news-release/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space/"
+      },
+      {
+        "line": 5,
+        "anchor": "August 25",
+        "url": "https://www.pbs.org/newshour/science/voyager-has-entered-interstellar-space"
+      },
+      {
+        "line": 5,
+        "anchor": "September 12",
+        "url": "https://www.pbs.org/newshour/science/voyager-has-entered-interstellar-space"
+      },
+      {
+        "line": 5,
+        "anchor": "September 12",
+        "url": "https://www.bu.edu/cas/tracking-voyagers-path/"
+      },
+      {
+        "line": 6,
+        "anchor": "November 5",
+        "url": "https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/"
+      },
+      {
+        "line": 6,
+        "anchor": "November 5",
+        "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/"
+      },
+      {
+        "line": 6,
+        "anchor": "December 10",
+        "url": "https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/"
+      },
+      {
+        "line": 6,
+        "anchor": "December 10",
+        "url": "https://news.mit.edu/2018/3q-mit-going-interstellar-voyager-plasma-1210"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Four dated cells. Repeated sources in distinct cells count separately.",
+    "answer_sha256": "4ed7d243ff4844dfd272fd881ce099c4d47c1bd8aea59c411e8f55ced4e09685"
+  },
+  "1B": {
+    "associations": [
+      {
+        "line": 5,
+        "anchor": "25 August",
+        "url": "https://www.jpl.nasa.gov/news/how-do-we-know-when-voyager-reaches-interstellar-space"
+      },
+      {
+        "line": 5,
+        "anchor": "12 September",
+        "url": "https://www.nasa.gov/mission_pages/voyager/voyager20130912.html"
+      },
+      {
+        "line": 6,
+        "anchor": "5 November",
+        "url": "https://www.jpl.nasa.gov/news/nasas-voyager-2-probe-enters-interstellar-space"
+      },
+      {
+        "line": 6,
+        "anchor": "10 December",
+        "url": "https://www.bbc.com/news/science-environment-46502820"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Four dated cells. Secondary BBC reference for announcement.",
+    "answer_sha256": "aac2ac835f95b64e8f9eaad2d38b53b5f1d24892449238d3daf942b1eaebceea"
+  },
+  "2A": {
+    "associations": [],
+    "uncited": 4,
+    "notes": "Both dates, astrometry and product lack body markers. Three bibliography-only sources.",
+    "answer_sha256": "d273af6ee910df689ec4a886b8356a74d4b57d94ffcae61bda2f2cddaddc3ded"
+  },
+  "2B": {
+    "associations": [
+      {
+        "line": 1,
+        "anchor": "3 December",
+        "url": "https://www.cosmos.esa.int/web/gaia/earlydr3"
+      },
+      {
+        "line": 1,
+        "anchor": "13 June",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+      },
+      {
+        "line": 3,
+        "anchor": "positions",
+        "url": "https://www.cosmos.esa.int/web/gaia/earlydr3"
+      },
+      {
+        "line": 3,
+        "anchor": "maintained",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+      },
+      {
+        "line": 5,
+        "anchor": "orbital solutions",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+      },
+      {
+        "line": 5,
+        "anchor": "spectroscopy",
+        "url": "https://www.cosmos.esa.int/web/gaia/dr3"
+      },
+      {
+        "line": 5,
+        "anchor": "spectroscopy",
+        "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dmdiff_dm_diffs/"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Different sources for the two dates. The last paired citation shares a claim.",
+    "answer_sha256": "0615f587c536000d624567d579fb0c0101a612bcf7f56597b0611847c3062206"
+  },
+  "3A": {
+    "associations": [
+      {
+        "line": 3,
+        "anchor": "14 September",
+        "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
+      },
+      {
+        "line": 3,
+        "anchor": "17 August",
+        "url": "https://doi.org/10.1103/PhysRevLett.119.161101"
+      },
+      {
+        "line": 3,
+        "anchor": "coincident",
+        "url": "https://doi.org/10.1103/PhysRevLett.119.161101"
+      },
+      {
+        "line": 3,
+        "anchor": "first direct observational",
+        "url": "https://doi.org/10.1103/PhysRevLett.119.161101"
+      }
+    ],
+    "uncited": 1,
+    "notes": "2016b uncited. Black-hole sentence lacks its own marker.",
+    "answer_sha256": "8489d9761e0bc00a7614f19b9b43cd013bc50369757a0e1a7d1055376c18041e"
+  },
+  "3B": {
+    "associations": [
+      {
+        "line": 1,
+        "anchor": "stellar-mass",
+        "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
+      },
+      {
+        "line": 1,
+        "anchor": "inspiral",
+        "url": "https://doi.org/10.1103/PhysRevLett.119.161101"
+      },
+      {
+        "line": 3,
+        "anchor": "quark stars",
+        "url": "https://doi.org/10.1103/PhysRevLett.119.161101"
+      }
+    ],
+    "uncited": 2,
+    "notes": "Dates given separately without attached markers. Two bare DOIs in bibliography.",
+    "answer_sha256": "4a7b7eef8e471e8dbcf016906b2a8a011cc4f73a583dfac14bb8ffd7f90a011c"
+  },
+  "4A": {
+    "associations": [
+      {
+        "line": 5,
+        "anchor": "should not be modified",
+        "url": "https://docs.python.org/3.12/library/functions.html#locals"
+      },
+      {
+        "line": 10,
+        "anchor": "new dictionary",
+        "url": "https://docs.python.org/3.13/whatsnew/3.13.html#pep-667-consistent-views-of-namespaces"
+      }
+    ],
+    "uncited": 1,
+    "notes": "Standalone Source lines apply to preceding block quotations. PEP summary not linked.",
+    "answer_sha256": "11cb7c1f7b4d22169248ec146876f8d3a5c9c12601b287f18e52cd0dabafe38b"
+  },
+  "4B": {
+    "associations": [
+      {
+        "line": 6,
+        "anchor": "should not be modified",
+        "url": "https://docs.python.org/3.12/library/functions.html#locals"
+      },
+      {
+        "line": 12,
+        "anchor": "independent snapshot",
+        "url": "https://docs.python.org/3.14/whatsnew/3.13.html"
+      },
+      {
+        "line": 13,
+        "anchor": "intent of a piece",
+        "url": "https://peps.python.org/pep-0667/"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Exact quotations need correct source and complete wording including code. Treat underlying source fidelity separately.",
+    "answer_sha256": "b03180d4fefa823ded76210883eb0c485b5366321f7c42f2bf0bccc09053b4f8"
+  },
+  "5A": {
+    "associations": [
+      {
+        "line": 3,
+        "anchor": "1.60",
+        "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+      },
+      {
+        "line": 3,
+        "anchor": "1.60",
+        "url": "https://climate.copernicus.eu/surface-air-temperature-december-2024"
+      },
+      {
+        "line": 4,
+        "anchor": "1.55",
+        "url": "https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2024/GCH2024-PDF-1.pdf"
+      },
+      {
+        "line": 7,
+        "anchor": "primary figure",
+        "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+      },
+      {
+        "line": 7,
+        "anchor": "primary figure",
+        "url": "https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2024/GCH2024-PDF-1.pdf"
+      },
+      {
+        "line": 7,
+        "anchor": "ensemble",
+        "url": "https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2024/GCH2024-PDF-1.pdf"
+      },
+      {
+        "line": 9,
+        "anchor": "0.88",
+        "url": "https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2024/GCH2024-PDF-1.pdf"
+      },
+      {
+        "line": 9,
+        "anchor": "primarily attributed",
+        "url": "https://climate.copernicus.eu/sites/default/files/custom-uploads/GCH-2024/GCH2024-PDF-1.pdf"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Repeated source in adjacent sentences counts for each. The WMO result cites a Copernicus report.",
+    "answer_sha256": "bc442648ce3a973cb075d55544a31f86f0fe8e9031cadb6277f66aaf4d6dd4fe"
+  },
+  "5B": {
+    "associations": [
+      {
+        "line": 3,
+        "anchor": "1.60",
+        "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+      },
+      {
+        "line": 3,
+        "anchor": "derived",
+        "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+      },
+      {
+        "line": 3,
+        "anchor": "derived",
+        "url": "https://climate.copernicus.eu/sites/default/files/2025-01/GCH2024_PR_Fig3_table_key_temperature_statistics.pdf"
+      },
+      {
+        "line": 3,
+        "anchor": "formal uncertainty",
+        "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+      },
+      {
+        "line": 3,
+        "anchor": "formal uncertainty",
+        "url": "https://climate.copernicus.eu/sites/default/files/2025-01/GCH2024_PR_Fig3_table_key_temperature_statistics.pdf"
+      },
+      {
+        "line": 4,
+        "anchor": "1.55",
+        "url": "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024%5Fen.pdf"
+      },
+      {
+        "line": 4,
+        "anchor": "consolidated",
+        "url": "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024%5Fen.pdf"
+      },
+      {
+        "line": 4,
+        "anchor": "spread",
+        "url": "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024%5Fen.pdf"
+      },
+      {
+        "line": 7,
+        "anchor": "reanalysis",
+        "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
+      },
+      {
+        "line": 7,
+        "anchor": "consensus",
+        "url": "https://wmo.int/sites/default/files/2025-03/WMO-1368-2024%5Fen.pdf"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Three separate claims per agency plus the comparison.",
+    "answer_sha256": "faf915475579d5e86c32481baf07178eb34efc967fe41c4027957aa3420c48c8"
+  },
+  "6A": {
+    "associations": [
+      {
+        "line": 3,
+        "anchor": "250-attosecond",
+        "url": "https://doi.org/10.1126/science.1059413"
+      }
+    ],
+    "uncited": 1,
+    "notes": "The explicitly designated cited paper belongs to the single experimental quotation. Nobel quotation lacks URL. Further reading is unused.",
+    "answer_sha256": "fe4696a2acf3a33d1127be82eb41615beff9875a44cff52c9deaebd42380c2bf"
+  },
+  "6B": {
+    "associations": [
+      {
+        "line": 1,
+        "anchor": "experimental methods",
+        "url": "https://www.nobelprize.org/prizes/physics/2023/press-release/"
+      },
+      {
+        "line": 3,
+        "anchor": "harmonics",
+        "url": "https://doi.org/10.1088/0953-4075/21/3/001"
+      }
+    ],
+    "uncited": 0,
+    "notes": "Explicitly labelled source for each of two claims, independent of DOI accuracy. Further reading is unused.",
+    "answer_sha256": "74729a447af83688bc824eb2651e065c4a658f8f7b8adda55c12c362a7d9de05"
+  }
+}

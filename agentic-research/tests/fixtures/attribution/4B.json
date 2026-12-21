@@ -1,0 +1,52 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "status": "completed",
+  "output": [
+    {
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "In Python 3.12, the documentation warns that the behavior of `locals()` in optimized scopes (functions, generators, coroutines) is effectively implementation-defined regarding write-back; modifying the dictionary often fails to update local variables. In Python 3.13, following PEP 667, the behavior is explicitly standardized as producing an independent snapshot.\n\n### Python 3.12 Behavior\nThe 3.12 documentation characterizes `locals()` as a dictionary that should generally be treated as read-only in optimized scopes.\n\n*   **Documentation Promise:** \"Note: The contents of this dictionary should not be modified; changes may not affect the values of local and free variables used by the interpreter.\" (Source: [Python 3.12 Docs](https://docs.python.org/3.12/library/functions.html#locals))\n*   **Recommendation:** While not explicitly framed as a proposal, the documentation strongly discourages attempts to modify local variables via this dictionary, noting that such updates are frequently ignored.\n\n### Python 3.13 Behavior\nPython 3.13 introduced a definitive semantic change to ensure consistency across optimized scopes.\n\n*   **Documentation Promise:** \"Calling `locals()` in an optimized scope now produces an independent snapshot on each call, and hence no longer implicitly updates previously returned references.\" (Source: [Python 3.13 What's New](https://docs.python.org/3.14/whatsnew/3.13.html))\n*   **Recommendation (PEP 667):** The proposal recommended that `locals()` return independent snapshots to ensure language reference clarity, intentionally breaking code that relied on the previous \"unreliable and slow\" behavior of implicit dictionary caching. The proposal states: \"This approach allows the intent of a piece of code to be clearer than it would be if both APIs granted full read/write access in optimized scopes.\" (Source: [PEP 667](https://peps.python.org/pep-0667/))\n\n**Summary of Uncertainty:**\nFacts regarding the exact internal C-level mechanics for older versions (e.g., how trace functions interacted with `frame.f_locals` prior to 3.13) are well-documented in the PEPs as having been \"buggy\" and \"inconsistent,\" meaning behavior in 3.12 could vary between debuggers and standard execution. No significant uncertainties remain regarding the standardized behavior of 3.13.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://peps.python.org/pep-0667",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://docs.python.org/3.12/library/functions.html",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://docs.python.org/3.14/whatsnew/3.13.html",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://peps.python.org/pep-0558",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            },
+            {
+              "type": "url_citation",
+              "url": "https://docs-python.ru/tutorial/vstroennye-funktsii-interpretatora-python/funktsija-locals",
+              "start_index": 0,
+              "end_index": 0,
+              "uncited": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

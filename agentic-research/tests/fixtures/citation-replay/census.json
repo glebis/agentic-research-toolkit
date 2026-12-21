@@ -1,0 +1,47 @@
+{
+  "prose": "The 2020 Census figures for California and Texas are provided below. The **Apportionment Population** includes the resident population plus overseas federal employees and military personnel allocated to their home state. The **Resident Population** consists of all people (citizens and noncitizens) living in the state on Census Day (April 1, 2020).\n\n### 2020 Census Population Data\n\n| State | Resident Population | Apportionment Population |\n| :--- | :--- | :--- |\n| **California** | 39,538,223 [2] | 39,576,757 [1] |\n| **Texas** | 29,145,505 [2] | 29,183,290 [1] |\n\n***\n\n### Sources and Notes\n*   **[1]** [U.S. Census Bureau: Table 1. Apportionment Population and Number of Representatives by State: 2020 Census](https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.pdf)\n*   **[2]** [U.S. Census Bureau: Table 2. Resident Population for the 50 States...: 2020 Census](https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf)\n\n**Uncertainty Statement:** These figures represent the official counts as released by the U.S. Census Bureau for the 2020 Decennial Census. While these counts are definitive for the purposes of apportionment, the Census Bureau acknowledges that all census data are subject to potential coverage errors (undercounts or overcounts) inherent in large-scale demographic surveys.",
+  "prose_sha256": "fa0b814b809f245a29a3b58d12c2178387d89136f920133cbb05e0ea39fea406",
+  "annotations": [
+    {
+      "type": "url_citation",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.pdf",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-tableA.xlsx",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www2.census.gov/library/publications/decennial/2020/census-briefs/c2020br-01.pdf",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    }
+  ],
+  "model": "google/gemini-3.1-flash-lite",
+  "structured": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.pdf\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The 2020 Census apportionment population for California was 39,576,757.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The 2020 Census resident population for California was 39,538,223.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The 2020 Census apportionment population for Texas was 29,183,290.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The 2020 Census resident population for Texas was 29,145,505.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+  "structured_sha256": "5b58cf3de50140ef024aa9d4ae75291387eb3842bdf22a6ee4dd882ef35a0bd1",
+  "hybrid": "{\n  \"inventory_sha256\": \"3a82794c098b907bba20586526a923b48d490c690d56ee715615288786a6abb7\",\n  \"sha256\": \"fa0b814b809f245a29a3b58d12c2178387d89136f920133cbb05e0ea39fea406\",\n  \"proposals\": [\n    {\n      \"line\": 1,\n      \"claim\": \"The Apportionment Population includes the resident population plus overseas federal employees and military personnel allocated to their home state.\",\n      \"source_id\": \"S1\"\n    },\n    {\n      \"line\": 1,\n      \"claim\": \"The Resident Population consists of all people (citizens and noncitizens) living in the state on Census Day (April 1, 2020).\",\n      \"source_id\": \"S2\"\n    }\n  ]\n}",
+  "hybrid_sha256": "b8ae76f64c84c7e4f8aad2713acedbf45a727d7021583ecdba352748457563ad",
+  "inventory_sha256": "3a82794c098b907bba20586526a923b48d490c690d56ee715615288786a6abb7"
+}

@@ -1,0 +1,47 @@
+{
+  "prose": "### The Wright Brothers' First Flight at Kitty Hawk\n\n**Camera Operation and Pilot**\nThe iconic photograph of the first powered flight was taken by John T. Daniels, a member of the Kill Devil Hill Lifesaving Station, who operated the camera under instructions from Orville Wright. In this specific image, Orville Wright is the pilot, positioned lying prone on the lower wing of the aircraft.\n\n*   Source [LOC-1]: https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/\n*   Source [LOC-2]: https://www.loc.gov/exhibitions/images-from-americas-library/about-this-exhibition/icons/john-daniels-orville-wrights-first-flight/\n\n**Fourth Flight Statistics**\nThe fourth and final flight of the day, piloted by Wilbur Wright, covered a distance of 852 feet and lasted for 59 seconds.\n\n*   Source [LOC-3]: https://loc.gov/item/today-in-history/december-17\n*   Source [LOC-4]: https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/the-wilbur-and-orville-wright-timeline-1846-to-1948/1901-to-1910/\n*   Source [LOC-5]: https://www.loc.gov/exhibits/dreamofflight/dream-achieve.html\n\n***\n\n**Note on Image Credit and Records:**\nThe photograph credit belongs to John T. Daniels (who snapped the shutter), while the historical event records (the flight logs and data) are attributed to the Wright brothers' personal papers and documentation preserved in the Library of Congress. There is no uncertainty in the Library of Congress records regarding the identity of the camera operator or the pilot of the first flight image, nor in the recorded duration and distance of the fourth flight.",
+  "prose_sha256": "f600c364eeba93caabb6fcb78ebf9ac3cfa83627d298fea539f4e8cdf266e962",
+  "annotations": [
+    {
+      "type": "url_citation",
+      "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://loc.gov/item/today-in-history/december-17",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/the-wilbur-and-orville-wright-timeline-1846-to-1948/1901-to-1910/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.loc.gov/exhibitions/images-from-americas-library/about-this-exhibition/icons/john-daniels-orville-wrights-first-flight/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.loc.gov/exhibits/dreamofflight/dream-achieve.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    }
+  ],
+  "model": "google/gemini-3.1-flash-lite",
+  "structured": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.loc.gov/item/00651874/\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://www.loc.gov/resource/wri.02001/\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The photograph of the first powered flight was taken by John T. Daniels.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Orville Wright piloted the aircraft during the first powered flight captured in the photograph.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The fourth flight of the day on December 17, 1903, lasted 59 seconds.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The fourth flight of the day on December 17, 1903, covered a distance of 852 feet.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The image is credited to the 'Wright brothers' in the Library of Congress catalog, while the event record identifies the specific camera operator as John T. Daniels.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+  "structured_sha256": "0593fc12f5f22ab00f0f14d0340119f1067f43ae2783ef68c2c8c44250a3d29c",
+  "hybrid": "{\n  \"inventory_sha256\": \"db22d50c6b6e370eb11df58738ff48a328742aff015859772c1ac1dabb4855b6\",\n  \"sha256\": \"f600c364eeba93caabb6fcb78ebf9ac3cfa83627d298fea539f4e8cdf266e962\",\n  \"proposals\": [\n    {\n      \"line\": 4,\n      \"claim\": \"The iconic photograph of the first powered flight was taken by John T. Daniels, a member of the Kill Devil Hill Lifesaving Station, who operated the camera under instructions from Orville Wright. In this specific image, Orville Wright is the pilot, positioned lying prone on the lower wing of the aircraft.\",\n      \"source_id\": \"S2\"\n    },\n    {\n      \"line\": 10,\n      \"claim\": \"The fourth and final flight of the day, piloted by Wilbur Wright, covered a distance of 852 feet and lasted for 59 seconds.\",\n      \"source_id\": \"S3\"\n    }\n  ]\n}",
+  "hybrid_sha256": "51b67b43fbe0e6f0914588ab6771ab98d3d6ad1acb7911cb2a5a8faa0aa5463f",
+  "inventory_sha256": "db22d50c6b6e370eb11df58738ff48a328742aff015859772c1ac1dabb4855b6"
+}

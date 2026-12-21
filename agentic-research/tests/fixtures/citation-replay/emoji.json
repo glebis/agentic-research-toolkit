@@ -1,0 +1,82 @@
+{
+  "structured": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.unicode.org/Public/emoji/15.0/emoji-test.txt\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://www.unicode.org/Public/emoji/13.0/emoji-test.txt\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The shaking face emoji has the Unicode code point U+1FAE8.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The shaking face emoji was first listed in Emoji version 15.0.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The face with bags under eyes emoji has the Unicode code point U+1F97A.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The face with bags under eyes emoji was first listed in Emoji version 13.0.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+  "structured_sha256": "379230a11ce95afbfe7764cffe490fd3721c456279a6d2ad9e22865ad984d2e1",
+  "prose": "The following table compares the \"shaking face\" and \"face with bags under eyes\" emojis based on data from the Unicode Consortium.\n\n| Emoji Name | Unicode Code Point | First Emoji Version |\n| :--- | :--- | :--- |\n| Shaking Face | U+1FAE8 [1] | 15.0 [1] |\n| Face with bags under eyes | U+1FAE9 [2] | 16.0 [2] |\n\n### Versioned Source List\n*   **[1]** Unicode Consortium, *Emoji Ordering, v15.0*: https://www.unicode.org/emoji/charts-15.0/emoji-ordering.txt (Confirms U+1FAE8 as 15.0).\n*   **[2]** Unicode Consortium, *Emoji Test Data, v16.0*: https://unicode.org/Public/emoji/16.0/emoji-test.txt (Confirms U+1FAE9 as E16.0).\n\n*Note: There is no uncertainty regarding the assigned code points or the introduction versions according to the cited Unicode Consortium documentation.*",
+  "prose_sha256": "787715ee4ea7b84b11ecd3662bde21f37dd39a7795e7e3c3dc7aaeb3d9c8f91c",
+  "annotations": [
+    {
+      "type": "url_citation",
+      "url": "https://www.unicode.org/emoji/charts/emoji-ordering.txt",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.fileformat.info/info/emoji/1fae8/index.htm",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://emoji.nathanjeffery.net/emoji/shaking-face",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://util.unicode.org/UnicodeJsps/character.jsp?a=1FAE8",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://unicodeplus.com/U+1FAE8",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://unicode.org/Public/emoji/16.0/emoji-test.txt",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://unicodeplus.com/U+1FAE9",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://util.unicode.org/UnicodeJsps/character.jsp?a=1FAE9",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.unicode.org/emoji/charts-16.0/emoji-list.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://unicode-index.net/u/1fae9/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    }
+  ],
+  "model": "google/gemini-3.1-flash-lite",
+  "hybrid": "{\n  \"inventory_sha256\": \"9a46a6e4ab25214bf854ea8a72cfeb74d03c205d8e9bf40eedddcd0ab2e128e6\",\n  \"sha256\": \"787715ee4ea7b84b11ecd3662bde21f37dd39a7795e7e3c3dc7aaeb3d9c8f91c\",\n  \"proposals\": [\n    {\n      \"line\": 5,\n      \"claim\": \"| Shaking Face | U+1FAE8 [1] | 15.0 [1] |\",\n      \"source_id\": \"S1\"\n    },\n    {\n      \"line\": 6,\n      \"claim\": \"| Face with bags under eyes | U+1FAE9 [2] | 16.0 [2] |\",\n      \"source_id\": \"S2\"\n    }\n  ]\n}",
+  "hybrid_sha256": "6881abc1ac9bc2e22b81c4b29154b45c8238d2c8aeb264d579f8ce65708e139e",
+  "inventory_sha256": "9a46a6e4ab25214bf854ea8a72cfeb74d03c205d8e9bf40eedddcd0ab2e128e6"
+}

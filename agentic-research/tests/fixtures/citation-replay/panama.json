@@ -1,0 +1,82 @@
+{
+  "prose": "The Torrijos–Carter Treaties consist of two distinct agreements signed on September 7, 1977 [5].\n\n### Timeline of Key Events\n1. **September 7, 1977:** Treaties signed [5].\n2. **October 1, 1979:** Treaties entered into force [4].\n3. **December 31, 1999:** Panama assumed full control of the Canal and its facilities [1, 3].\n\n### Distinction of the Treaties\n*   **The Panama Canal Treaty:** Governed the transition, management, operation, and maintenance of the Canal from 1979 until the transfer of control to Panama at noon on December 31, 1999 [3, 4].\n*   **The Treaty Concerning the Permanent Neutrality and Operation of the Panama Canal (Neutrality Treaty):** Establishes that the Canal remains permanently neutral, ensuring it stays secure and open to ships of all nations on equal terms [6].\n\n### Continued Provisions After Handover\nThe Neutrality Treaty has no termination date [6]. Post-1999, the following conditions continue:\n*   **Permanent Neutrality:** Panama declares the Canal a neutral international transit waterway [6].\n*   **Right of Intervention:** Under the Neutrality Treaty, both the United States and Panama retain the right to act independently to defend the Canal and restore its operations if it is closed or interfered with [6].\n\n***\n\n### Bibliography\n[1] OAS, \"OAS Permanent Council Hails 25th Anniversary of Panama Canal Treaties,\" https://www.oas.org/en/media_center/press_release.asp?sCodigo=E-169%2F04\n[2] Embassy of Panama, \"History of Relationship,\" https://www.embassyofpanama.org/history-of-relationship\n[3] U.S. Department of State, \"Fact Sheet: Background on Panama Canal Transfer 12/07/99,\" https://1997-2001.state.gov/regions/wha/panama/991207_fs_pancanal.html\n[4] OAS, \"Permanent Council of the OAS Resolution,\" http://www.oas.org/consejo/resolutions/dec27.asp\n[5] U.S. Department of State, \"Panama Canal Treaty of 1977,\" https://2001-2009.state.gov/p/wha/rlnks/11936.htm\n[6] Congressional Research Service, \"Panama: Canal Issues and U.S. Interests,\" https://www.everycrsreport.com/files/20060120_RL30981_bb7eed39f088465fd73a8eeca17b555c1be019e0.pdf",
+  "prose_sha256": "cb965f6b5dd87ad1873a74bc0efeb0dd0c56235396f27bbd395820a50cd6617a",
+  "annotations": [
+    {
+      "type": "url_citation",
+      "url": "https://www.oas.org/en/media_center/press_release.asp?sCodigo=E-169%2F04",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.embassyofpanama.org/history-of-relationship",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://1997-2001.state.gov/regions/wha/panama/991207_fs_pancanal.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "http://www.oas.org/consejo/resolutions/dec27.asp",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://2001-2009.state.gov/p/wha/rlnks/11936.htm",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://tile.loc.gov/storage-services/service/ll/lltreaties/lltreaties-33-1/lltreaties-33-1.pdf",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://2001-2009.state.gov/p/wha/rlnks/11936.htm",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201161/volume-1161-I-18342-English.pdf",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://scholar.smu.edu/cgi/viewcontent.cgi?article=3332&context=til",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.everycrsreport.com/files/20060120_RL30981_bb7eed39f088465fd73a8eeca17b555c1be019e0.pdf",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    }
+  ],
+  "model": "google/gemini-3.1-flash-lite",
+  "structured": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://history.state.gov/milestones/1977-1980/panama-canal\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://history.state.gov/milestones/1977-1980/torrijos-carter-treaties\"\n    },\n    {\n      \"id\": \"S3\",\n      \"url\": \"https://www.archives.gov/milestone-documents/torrijos-carter-treaties\"\n    },\n    {\n      \"id\": \"S4\",\n      \"url\": \"https://avalon.law.yale.edu/20th_century/pan001.asp\"\n    },\n    {\n      \"id\": \"S5\",\n      \"url\": \"https://avalon.law.yale.edu/20th_century/pan002.asp\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The Torrijos–Carter Treaties were signed on September 7, 1977.\",\n      \"source_ids\": [\n        \"S1\",\n        \"S3\"\n      ]\n    },\n    {\n      \"text\": \"The treaties entered into force on October 1, 1979.\",\n      \"source_ids\": [\n        \"S1\",\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"Panama assumed full control of the Panama Canal on December 31, 1999.\",\n      \"source_ids\": [\n        \"S1\",\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The Panama Canal Treaty provided for the transfer of the canal and administrative responsibility to Panama, ending in 1999.\",\n      \"source_ids\": [\n        \"S2\",\n        \"S4\"\n      ]\n    },\n    {\n      \"text\": \"The Treaty Concerning the Permanent Neutrality and Operation of the Panama Canal established the canal's permanent neutrality.\",\n      \"source_ids\": [\n        \"S2\",\n        \"S5\"\n      ]\n    },\n    {\n      \"text\": \"Under the Neutrality Treaty, the canal remains permanently neutral and open to vessels of all nations on terms of entire equality.\",\n      \"source_ids\": [\n        \"S5\"\n      ]\n    },\n    {\n      \"text\": \"The Neutrality Treaty grants the United States and Panama the right to defend the canal against threats to its neutrality or operation.\",\n      \"source_ids\": [\n        \"S2\",\n        \"S5\"\n      ]\n    },\n    {\n      \"text\": \"The Neutrality Treaty remains in effect indefinitely even after the expiry of the Panama Canal Treaty.\",\n      \"source_ids\": [\n        \"S2\",\n        \"S5\"\n      ]\n    }\n  ]\n}",
+  "structured_sha256": "6b2ad2ea9ce3d778d32131ce35721da38b03639cb6108fb9ac756ee3d016e33d",
+  "hybrid": "{\n  \"inventory_sha256\": \"6262313a3bf869e1c357c438dff700e6402dc5534d995f880c3e3dc5abe709c5\",\n  \"sha256\": \"cb965f6b5dd87ad1873a74bc0efeb0dd0c56235396f27bbd395820a50cd6617a\",\n  \"proposals\": [\n    {\n      \"line\": 1,\n      \"claim\": \"The Torrijos–Carter Treaties consist of two distinct agreements signed on September 7, 1977\",\n      \"source_id\": \"S2\"\n    },\n    {\n      \"line\": 6,\n      \"claim\": \"December 31, 1999: Panama assumed full control of the Canal and its facilities\",\n      \"source_id\": \"S2\"\n    }\n  ]\n}",
+  "hybrid_sha256": "e34fe35c09802564d4f795a1c930dafdd07195cec4158d22a60538bf905772c3",
+  "inventory_sha256": "6262313a3bf869e1c357c438dff700e6402dc5534d995f880c3e3dc5abe709c5"
+}

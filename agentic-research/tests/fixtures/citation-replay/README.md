@@ -1,0 +1,5 @@
+# Three-way citation replay
+
+Six development cases from the first-pass benchmark on a643517. Each contains the exact UTF-8 output text for three requests (prose, structured JSON and hybrid suggestion JSON), SHA-256 digests, the prose model and reduced URL annotations, and the original proposal inventory digest. Provider IDs, billing data, tool traces and search excerpts are excluded. The answers include known wrong and unavailable citations. They are test data only.
+
+Run `python3 -B -m unittest discover -s tests` from agentic-research. test_citation_replay.py records the human link assignments. Each match consumes one expected association at the original line with its own claim anchor and URL. Each table cell requires the row label, column header and value. For Wright, all five source-only lines remain review leads. No links are inferred by proximity. The two accepted and four rejected hybrid batches are replayed without another generation. Transport fidelity is separate from checking the cited document.

@@ -1,0 +1,82 @@
+{
+  "structured": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://datatracker.ietf.org/doc/html/rfc9110\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://datatracker.ietf.org/doc/html/rfc9111\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"RFC 9110, Section 15.4.5 defines the 304 Not Modified status code.\",\n      \"source_ids\": [\"S1\"]\n    },\n    {\n      \"text\": \"The 304 status code \\\"indicates that a conditional GET request has been received\\\".\",\n      \"source_ids\": [\"S1\"]\n    },\n    {\n      \"text\": \"RFC 9111, Section 4.3.4 explains freshening stored responses upon validation.\",\n      \"source_ids\": [\"S2\"]\n    },\n    {\n      \"text\": \"The validation process allows \\\"updating the stored response with the new headers\\\".\",\n      \"source_ids\": [\"S2\"]\n    },\n    {\n      \"text\": \"The 304 status code informs the client that the cached representation is still valid without re-sending the body.\",\n      \"source_ids\": [\"S1\"]\n    },\n    {\n      \"text\": \"The freshening process updates existing cache entries with metadata from a 304 response, extending their lifetime.\",\n      \"source_ids\": [\"S2\"]\n    }\n  ]\n}",
+  "structured_sha256": "5021661f535671951733e284cfc03419ea1c9e60d8946f5d1f967f083d5f8fbe",
+  "prose": "The [304 (Not Modified)](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.5) status code is defined in [RFC 9110](https://www.rfc-editor.org/info/rfc9110) Section 15.4.5. It functions as a server-side signal that a conditional request was successful but the resource has not changed, stating: \"the condition evaluated to false.\" This status code's primary role is to minimize bandwidth by avoiding redundant transfers of unchanged content.\n\nFreshening of stored responses is detailed in [RFC 9111](https://www.rfc-editor.org/info/rfc9111) Section 4.3.4, titled \"Freshening Stored Responses upon Validation.\" The section explains how a cache updates its metadata based on the 304 response, noting: \"update its header fields.\" While the 304 status code acts as the semantic trigger for this process, RFC 9111 defines the algorithmic requirements for the cache to successfully reconcile and refresh its stored state. I am certain of these references.",
+  "prose_sha256": "a948ac551b7ac82cf4148a83a279330f630e459655c6639dedabb49b8084e9fd",
+  "annotations": [
+    {
+      "type": "url_citation",
+      "url": "https://www.rfc-editor.org/info/rfc9110/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.ietf.org/ietf-ftp/rfc/rfc9110.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://rfc.breadtoasting.com/rfc/9110/15",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.iana.org/assignments/http-status-codes",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://rfcinfo.com/rfc-9110/15-status-codes/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://httpwg.org/specs/rfc9111.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://www.rfc-editor.org/info/rfc9111/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://github.com/httpwg/http-core/blob/main/rfc9111.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://cache-tests.fyi/spec/rfc9111.html",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    },
+    {
+      "type": "url_citation",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpbis-cache/10/",
+      "start_index": 0,
+      "end_index": 0,
+      "uncited": true
+    }
+  ],
+  "model": "google/gemini-3.1-flash-lite",
+  "hybrid": "{\n  \"inventory_sha256\": \"a600beb4fad38f6c3ea664e80a14849cb007daeb77f3a48cf8181590ca7fa854\",\n  \"sha256\": \"a948ac551b7ac82cf4148a83a279330f630e459655c6639dedabb49b8084e9fd\",\n  \"proposals\": [\n    {\n      \"line\": 3,\n      \"claim\": \"Freshening of stored responses is detailed in [RFC 9111](https://www.rfc-editor.org/info/rfc9111) Section 4.3.4, titled \\\"Freshening Stored Responses upon Validation.\\\"\",\n      \"source_id\": \"S3\"\n    }\n  ]\n}",
+  "hybrid_sha256": "0ea22268dd45f1446c3edf203db26d20be8227c4f386a344709303bfdfaf7036",
+  "inventory_sha256": "a600beb4fad38f6c3ea664e80a14849cb007daeb77f3a48cf8181590ca7fa854"
+}

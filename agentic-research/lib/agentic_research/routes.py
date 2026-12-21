@@ -3,7 +3,7 @@
 Reads environment variables, PATH and skill folders only: no network, and key values are never
 printed. A route is one of:
   built-in      Claude's own tools (web search and fetch); nothing to set up
-  ready         usable now
+  ready         local prerequisites appear satisfied
   needs-key     set the named environment variable (an empty value counts as unset)
   not-installed install the named skill or CLI
   assisted      a subscription app you run yourself: the toolkit prepares the prompt and opens
@@ -13,6 +13,11 @@ import json
 import os
 import shutil
 from pathlib import Path
+
+READY_NOTE = (
+    "'ready' means local prerequisites appear to be satisfied. "
+    "Credentials and service availability are not verified."
+)
 
 APPS = {
     "chatgpt": ("ChatGPT / GPT Pro Deep Research", "https://chatgpt.com/"),
@@ -96,6 +101,7 @@ def cmd_routes(a, env=None, which=None, home=None):
     if a.json:
         print(json.dumps({"routes": rows}, indent=2, ensure_ascii=False))
         return
+    print(READY_NOTE)
     width = max(len(r["label"]) for r in rows)
     kind = None
     for r in rows:
@@ -106,6 +112,6 @@ def cmd_routes(a, env=None, which=None, home=None):
 
 
 def register(sub):
-    p = sub.add_parser("routes", help="list research routes this machine can run and how to enable the rest")
+    p = sub.add_parser("routes", help="check local prerequisites for research routes", epilog=READY_NOTE)
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_routes)

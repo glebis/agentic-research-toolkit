@@ -110,8 +110,10 @@ Work in `agentic-research/`. Add one module per route under `lib/agentic_researc
 
 ## Checks
 
+Run these commands from the repository root.
+
 ```bash
-cd agentic-research && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
+(cd agentic-research && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests)
 agentic-research/scripts/ar routes --json > /dev/null
 agentic-research/scripts/ar papers --help > /dev/null
 agentic-research/scripts/ar search --help > /dev/null

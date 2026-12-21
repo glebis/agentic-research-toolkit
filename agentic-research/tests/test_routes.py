@@ -73,9 +73,20 @@ class RoutesTests(unittest.TestCase):
             text = out.getvalue()
             self.assertNotIn("SECRET", text)
             if extra:
+                self.assertNotIn(routes.READY_NOTE, text)
                 self.assertEqual(len(json.loads(text)["routes"]), len(routes.ROUTES))
             else:
                 self.assertIn("needs-key", text)
+                self.assertIn(routes.READY_NOTE, text)
+
+    def test_routes_help_explains_ready(self):
+        parser = argparse.ArgumentParser()
+        routes.register(parser.add_subparsers())
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), self.assertRaises(SystemExit) as result:
+            parser.parse_args(["routes", "--help"])
+        self.assertEqual(result.exception.code, 0)
+        self.assertIn(routes.READY_NOTE, " ".join(out.getvalue().split()))
 
 
 if __name__ == "__main__":

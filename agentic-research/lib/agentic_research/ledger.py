@@ -89,6 +89,11 @@ def validate(data):
             require(sources[row["source_id"]]["status"] == "read", f"{key}: unread source is not evidence")
             require(string(row.get("locator")) and (string(row.get("excerpt")) or string(row.get("value"))),
                     f"{key}: evidence needs a locator and excerpt or field value")
+            if "reviewed_by" in row:
+                require(isinstance(row["reviewed_by"], str) and REVIEWER.fullmatch(row["reviewed_by"]),
+                        f"{key}: invalid evidence reviewer")
+            if "note" in row:
+                require(string(row["note"]), f"{key}: invalid evidence note")
             if status == "conflicting":
                 require(row.get("position") in ("supports", "contradicts"), f"{key}: conflict needs positions")
                 positions.add(row["position"])

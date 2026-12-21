@@ -249,8 +249,14 @@ def write_shortlist(shortlist_path, outdir):
             what = row.get('excerpt') or row.get('value')
             pos = f" ({row['position']})" if row.get('position') else ''
             lines.append(f"- [{row['source_id']}](../sources/{srcn(row['source_id'])}.md){pos} · {row['locator']}: {what}")
+            if row.get('reviewed_by'):
+                lines.append(f"  - Reviewed by {row['reviewed_by']}")
+            if row.get('note'):
+                lines.append("  - " + "\n    ".join(row['note'].splitlines()))
         extra = {'reviewed_by': claim['reviewed_by']} if 'reviewed_by' in claim else {}
         reviewed = f"Reviewed by {claim['reviewed_by']}." if 'reviewed_by' in claim else 'No reviewer recorded.'
+        if 'reviewed_by' not in claim and any(r.get('reviewed_by') for r in claim['evidence']):
+            reviewed = 'See individual evidence reviews below.'
         body = (f"**{claim['status'].title()}.** {claim['statement']}\n\n{reviewed}"
                 + (f"\n\nNote: {claim['note']}" if claim.get('note') else '')
                 + "\n\n## Evidence\n\n" + "\n".join(lines))

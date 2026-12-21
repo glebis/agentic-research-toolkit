@@ -9,7 +9,8 @@ from . import ledger
 def evidence_key(row, sources):
     """Everything an evidence row asserts, including the identity of its source."""
     src = sources.get(row["source_id"], {})
-    return (row["source_id"], src.get("url"), row["locator"], row.get("excerpt"), row.get("value"), row.get("position"))
+    return (row["source_id"], src.get("url"), row["locator"], row.get("excerpt"),
+            row.get("value"), row.get("position"), row.get("reviewed_by"), row.get("note"))
 
 
 def compare(old, new):

@@ -45,6 +45,22 @@ def write(tmp, data):
 
 
 class VaultShortlist(unittest.TestCase):
+    def test_individual_reviews(self):
+        data = grinders()
+        claim = data["ledger"]["claims"][0]
+        claim.pop("reviewed_by")
+        claim.update(status="conflicting", note="Two reviews")
+        row = claim["evidence"][0]
+        claim["evidence"] = [dict(row, position="supports", reviewed_by="human:a", note="first"),
+                             dict(row, position="contradicts", reviewed_by="agent:b", note="second")]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "vault"
+            vault.write_shortlist(write(tmp, data), out)
+            text = (out / "claims/a-price.md").read_text(encoding="utf-8")
+            self.assertIn("Reviewed by human:a\n  - first", text)
+            self.assertIn("Reviewed by agent:b\n  - second", text)
+            self.assertNotIn("No reviewer recorded", text)
+
     def test_notes_link_resolve_and_claims_present(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "vault"

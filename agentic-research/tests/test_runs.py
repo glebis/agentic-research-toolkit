@@ -12,7 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 
-from agentic_research import cli, ledger, runs  # noqa: E402
+from agentic_research import cli, diff, ledger, runs  # noqa: E402
 from agentic_research.urls import check_url  # noqa: E402
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "runs"
@@ -124,6 +124,32 @@ class RunTests(unittest.TestCase):
         self.assertEqual(st["https://example.net/other"], "blocked")
         self.assertEqual(st["https://example.com/study"], "read")
 
+    def test_conflict_retains_each_review_in_either_order(self):
+        self.fetch()
+        runs.fetch_run(str(self.run), 20, fetcher=lambda u, o: Path(o).write_text("opposing evidence"), pace=0)
+        run_cmd("locate", self.run)
+        run_cmd("judge", self.run, "O-001", "supports", "--by", "human:a", "--note", "first")
+        run_cmd("judge", self.run, "O-005", "contradicts", "--by", "agent:b", "--note", "second")
+
+        def merged():
+            return next(c for c in runs.build_ledger(self.run)["claims"] if c["status"] == "conflicting")
+
+        claim = merged()
+        self.assertNotIn("reviewed_by", claim)
+        self.assertEqual([(e["position"], e["reviewed_by"], e["note"]) for e in claim["evidence"]],
+                         [("supports", "human:a", "first"), ("contradicts", "agent:b", "second")])
+        runs.write_table(self.run / "claims.md", "claims", runs.CLM_COLS, self.occs()[::-1])
+        self.assertEqual(merged(), claim)
+        run_cmd("judge", self.run, "O-005", "contradicts", "--by", "agent:c", "--note", "updated")
+        book = runs.build_ledger(self.run)
+        delta = diff.compare(dict(book, claims=[claim]), dict(book, claims=[merged()]))
+        self.assertEqual([item["kind"] for item in delta["changes"]], ["evidence"])
+        for field, value in (("reviewed_by", "unknown"), ("note", " ")):
+            invalid = merged()
+            invalid["evidence"][0][field] = value
+            with self.assertRaises(ValueError):
+                ledger.validate(dict(book, claims=[invalid]))
+
     def test_to_ledger_contradicts_and_conflicting(self):
         self.fetch()
         # the second fetch retries failed citations and succeeds
@@ -146,6 +172,7 @@ class RunTests(unittest.TestCase):
         self.assertEqual(lone["status"], "unverified")
         self.assertEqual(lone["evidence"][0]["position"], "contradicts")
         self.assertEqual(lone["note"], "Cited source contradicts the report")
+        self.assertNotIn("reviewed_by", lone["evidence"][0])
 
     def test_cli_registers_run(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:

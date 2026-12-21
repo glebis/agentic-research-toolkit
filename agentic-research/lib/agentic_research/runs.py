@@ -1085,6 +1085,15 @@ def build_ledger(run, question=None):
             row["position"] = position
         return row
 
+    def conflict_evidence(o):
+        row = evidence(o, o["Verdict"])
+        reviewer = judge_by(o["Judged by"])
+        if reviewer:
+            row["reviewed_by"] = reviewer
+        if o["Note"].strip():
+            row["note"] = o["Note"]
+        return row
+
     def readable(o):
         return by_cit.get(o["Cites"], {}).get("status") == "read"
 
@@ -1096,6 +1105,9 @@ def build_ledger(run, question=None):
         if o["Verdict"] in ("supports", "contradicts") and readable(o):
             groups.setdefault(statement(o), []).append(o)
     merged = {t: g for t, g in groups.items() if {o["Verdict"] for o in g} == {"supports", "contradicts"}}
+    # Stable claim identity and evidence order even if the table was reordered.
+    for group in merged.values():
+        group.sort(key=lambda row: (len(row["ID"]), row["ID"]))
     merged_first = {g[0]["ID"]: g for g in merged.values()}
     merged_ids = {o["ID"] for g in merged.values() for o in g}
     claims = []
@@ -1106,9 +1118,9 @@ def build_ledger(run, question=None):
         claim = {"id": f"{run_id}-{o['ID']}", "statement": statement(o)}
         if o["ID"] in merged_first:
             g = merged_first[o["ID"]]
-            claim.update(status="conflicting", evidence=[evidence(x, x["Verdict"]) for x in g],
-                         note="Cited sources disagree" + (f": {jnote}" if jnote else ""))
-            by = judge_by(o["Judged by"])
+            claim.update(status="conflicting", evidence=[conflict_evidence(x) for x in g],
+                         note="Cited sources disagree")
+            by = None  # Each reviewer judged one occurrence, not the merged claim.
         elif v == "supports" and readable(o):
             claim.update(status="supported", evidence=[evidence(o)])
             if jnote:

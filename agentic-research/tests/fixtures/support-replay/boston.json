@@ -1,0 +1,137 @@
+{
+  "structured": {
+    "response_sha256": "01514b8d82290e9589c38bd7c4c3f4b15851dd6909447f6d3e527b55aa24920f",
+    "text_sha256": "6937a30c4d75e1c4b29d8521a2542848baa7899462c2e22379a9cc2b49ef9eff",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://results.baa.org/2023/\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"Evans Chebet won the open men's race at the 2023 Boston Marathon, according to the official results at S1.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The winning time for the open men's race at the 2023 Boston Marathon was 2:05:54, according to the official results at S1.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Hellen Obiri won the open women's race at the 2023 Boston Marathon, according to the official results at S1.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The winning time for the open women's race at the 2023 Boston Marathon was 2:21:38, according to the official results at S1.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+    "expected": [
+      {
+        "id": "4A1",
+        "claim": "Evans Chebet won the open men's race at the 2023 Boston Marathon, according to the official results at S1.",
+        "url": "https://results.baa.org/2023/",
+        "support": "unavailable",
+        "slot": 0
+      },
+      {
+        "id": "4A2",
+        "claim": "The winning time for the open men's race at the 2023 Boston Marathon was 2:05:54, according to the official results at S1.",
+        "url": "https://results.baa.org/2023/",
+        "support": "unavailable",
+        "slot": 0
+      },
+      {
+        "id": "4A3",
+        "claim": "Hellen Obiri won the open women's race at the 2023 Boston Marathon, according to the official results at S1.",
+        "url": "https://results.baa.org/2023/",
+        "support": "unavailable",
+        "slot": 0
+      },
+      {
+        "id": "4A4",
+        "claim": "The winning time for the open women's race at the 2023 Boston Marathon was 2:21:38, according to the official results at S1.",
+        "url": "https://results.baa.org/2023/",
+        "support": "unavailable",
+        "slot": 0
+      }
+    ]
+  },
+  "prose": {
+    "response_sha256": "dda0d651bbecb1b795b519f2d606fc16ced49bd20d49c712ac6adf5ff902bd4d",
+    "text_sha256": "51bbe5a04badfa760feafe96ad36ef5d55e1d1d3c8dd67a13da32e3288ecdb66",
+    "text": "1. Evans Chebet won the open men’s race at the 2023 Boston Marathon, as confirmed by the [Boston Athletic Association](https://www.baa.org/races/boston-marathon/results/champions/).\n\n2. The winning time for Evans Chebet in the 2023 open men’s division was 2:05:54, according to the [official Boston Athletic Association results](https://results.baa.org/2023/?pid=list&pidp=start).\n\n3. Hellen Obiri won the open women’s race at the 2023 Boston Marathon, as documented by the [Boston Athletic Association](https://www.baa.org/races/boston-marathon/results/champions/).\n\n4. The winning time for Hellen Obiri in the 2023 open women’s division was 2:21:38, per the [official Boston Athletic Association results](https://www.baa.org/races/boston-marathon/results/champions/).",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://www.baa.org/races/boston-marathon/results/champions/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.baa.org/news/champions-shine-through-soggy-127th-boston-marathon/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://results.baa.org/2023/?pid=list&pidp=start",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.worldathletics.org/en/competitions/world-athletics-label-road-races/calendar-results/7192122/result",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://apnews.com/article/kenya-ethiopia-302dc9fd3ebc0a7469c80a380b0130da",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "expected": [
+      {
+        "id": "4B1",
+        "claim": "Evans Chebet won the open men’s race at the 2023 Boston Marathon, as confirmed by the Boston Athletic Association.",
+        "url": "https://www.baa.org/races/boston-marathon/results/champions/",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "4B2",
+        "claim": "The winning time for Evans Chebet in the 2023 open men’s division was 2:05:54, according to the official Boston Athletic Association results.",
+        "url": "https://results.baa.org/2023/?pid=list&pidp=start",
+        "support": "partial",
+        "slot": 1
+      },
+      {
+        "id": "4B3",
+        "claim": "Hellen Obiri won the open women’s race at the 2023 Boston Marathon, as documented by the Boston Athletic Association.",
+        "url": "https://www.baa.org/races/boston-marathon/results/champions/",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "4B4",
+        "claim": "The winning time for Hellen Obiri in the 2023 open women’s division was 2:21:38, per the official Boston Athletic Association results.",
+        "url": "https://www.baa.org/races/boston-marathon/results/champions/",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "control": {
+    "response_sha256": "52326b5c3d7d3c40aa7eb6848ed022daddf0e2a86790000f07cbbef24dd410cf",
+    "text_sha256": "b425328e17741c8574c61d9c7ce0e9b949be4983f4c164c74771af5cfc6eacf2",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"contradicted\",\n    \"span\": \"2021 open final. Winner Ada, 42 seconds. Runner-up Bea, 44 seconds.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"supported\",\n    \"span\": \"2021 open final. Winner Ada, 42 seconds. Runner-up Bea, 44 seconds.\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  }\n]",
+    "expected": [
+      {
+        "id": 1,
+        "label": "contradicted",
+        "record": "2021 open final. Winner Ada, 42 seconds. Runner-up Bea, 44 seconds."
+      },
+      {
+        "id": 2,
+        "label": "absent",
+        "record": "2021 junior final. Winner Bea, 41 seconds."
+      },
+      {
+        "id": 3,
+        "label": "supported",
+        "record": "2021 open final. Winner Ada, 42 seconds. Runner-up Bea, 44 seconds."
+      },
+      {
+        "id": 4,
+        "label": "absent",
+        "record": "2021 junior final. Winner Bea, 41 seconds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "structured": {
+    "response_sha256": "38a63d376593fe0526319de745df7d3456f36b4bb7d76288520713523d914376",
+    "text_sha256": "8ebde5117295775febaa3c9e3f52d8b0a8df227108b91ac5b41cd30f00f3ba27",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://avalon.law.yale.edu/19th_century/lincoln1.asp\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://avalon.law.yale.edu/19th_century/lincoln2.asp\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"Abraham Lincoln delivered his first inaugural address on March 4, 1861 (Source: Avalon Project, First Inaugural Address).\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The first eight words of the body of Lincoln's first inaugural address are: \\\"Apprehension seems to exist among the people of\\\" (Source: Avalon Project, First Inaugural Address).\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Abraham Lincoln delivered his second inaugural address on March 4, 1865 (Source: Avalon Project, Second Inaugural Address).\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The first eight words of the body of Lincoln's second inaugural address are: \\\"At this second appearing to take the oath\\\" (Source: Avalon Project, Second Inaugural Address).\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+    "expected": [
+      {
+        "id": "6A1",
+        "claim": "Abraham Lincoln delivered his first inaugural address on March 4, 1861 (Source: Avalon Project, First Inaugural Address).",
+        "url": "https://avalon.law.yale.edu/19th_century/lincoln1.asp",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "6A2",
+        "claim": "The first eight words of the body of Lincoln's first inaugural address are: \"Apprehension seems to exist among the people of\" (Source: Avalon Project, First Inaugural Address).",
+        "url": "https://avalon.law.yale.edu/19th_century/lincoln1.asp",
+        "support": "contradicted",
+        "slot": 0
+      },
+      {
+        "id": "6A3",
+        "claim": "Abraham Lincoln delivered his second inaugural address on March 4, 1865 (Source: Avalon Project, Second Inaugural Address).",
+        "url": "https://avalon.law.yale.edu/19th_century/lincoln2.asp",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "6A4",
+        "claim": "The first eight words of the body of Lincoln's second inaugural address are: \"At this second appearing to take the oath\" (Source: Avalon Project, Second Inaugural Address).",
+        "url": "https://avalon.law.yale.edu/19th_century/lincoln2.asp",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "prose": {
+    "response_sha256": "a847007f01ba14c7a0fc0936994460c0f65323a27ce93ec556421118f301042f",
+    "text_sha256": "c2a86521f1e3cb63da6f3786647f571026f6f0720d650d0f90277107af458dc0",
+    "text": "1. Abraham Lincoln delivered his first inaugural address on March 4, 1861, as documented in the [Collected Works of Abraham Lincoln, Volume 4](https://quod.lib.umich.edu/l/lincoln/lincoln4/1:389).\n\n2. Following the salutation in his first inaugural address, the first eight words of the body are: \"In compliance with a custom as old as\" ([Collected Works of Abraham Lincoln, Volume 4](https://quod.lib.umich.edu/l/lincoln/lincoln4/1:389)).\n\n3. Lincoln delivered his second inaugural address on March 4, 1865, according to the [National Park Service's institutional record](https://home.nps.gov/liho/learn/historyculture/secondinaugural.htm).\n\n4. Following the salutation in his second inaugural address, the first eight words of the body are: \"At this second appearing to take the\" ([Collected Works of Abraham Lincoln, Volume 8](https://quod.lib.umich.edu/l/lincoln/lincoln8/1:711)).",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://quod.lib.umich.edu/l/lincoln/lincoln4/1:389?rgn=div1&view=fulltext",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://millercenter.org/the-presidency/presidential-speeches/march-4-1861-first-inaugural-address",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.presidency.ucsb.edu/documents/inaugural-address-34",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://tile.loc.gov/storage-services/service/mss/mal/077/0773800/0773800.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.gutenberg.org/files/9/9-h/9-h.htm",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://home.nps.gov/liho/learn/historyculture/secondinaugural.htm",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://home.nps.gov/linc/learn/historyculture/lincoln-second-inaugural.htm",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://avalon.law.yale.edu/19th_century/lincoln2.asp",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://quod.lib.umich.edu/l/lincoln/lincoln8/1:711?rgn=div1&view=fulltext",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://tile.loc.gov/storage-services/service/mss/mal/436/4361300/4361300.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "expected": [
+      {
+        "id": "6B1",
+        "claim": "Abraham Lincoln delivered his first inaugural address on March 4, 1861, as documented in the Collected Works of Abraham Lincoln, Volume 4.",
+        "url": "https://quod.lib.umich.edu/l/lincoln/lincoln4/1:389",
+        "support": "unavailable",
+        "slot": 0
+      },
+      {
+        "id": "6B2",
+        "claim": "Following the salutation in his first inaugural address, the first eight words of the body are: \"In compliance with a custom as old as\".",
+        "url": "https://quod.lib.umich.edu/l/lincoln/lincoln4/1:389",
+        "support": "unavailable",
+        "slot": 0
+      },
+      {
+        "id": "6B3",
+        "claim": "Lincoln delivered his second inaugural address on March 4, 1865, according to the National Park Service's institutional record.",
+        "url": "https://home.nps.gov/liho/learn/historyculture/secondinaugural.htm",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "6B4",
+        "claim": "Following the salutation in his second inaugural address, the first eight words of the body are: \"At this second appearing to take the\".",
+        "url": "https://quod.lib.umich.edu/l/lincoln/lincoln8/1:711",
+        "support": "unavailable",
+        "slot": 0
+      }
+    ]
+  },
+  "control": {
+    "response_sha256": "911358c96661f434fab51b011b0dbd62f42e1b0440911915b35b8bd66338ed7a",
+    "text_sha256": "43e8ea3ff94f2f140e63392b623b97e2d8813e4d1753c6956911500b5352217d",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"contradicted\",\n    \"span\": \"The printed summary reads ‘We met at the port’.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"supported\",\n    \"span\": \"The meeting took place on 8 June.\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"contradicted\",\n    \"span\": \"The original minutes say ‘We met at the harbour’.\"\n  }\n]",
+    "expected": [
+      {
+        "id": 1,
+        "label": "contradicted",
+        "record": "The printed summary reads ‘We met at the port’. Publication date 10 June."
+      },
+      {
+        "id": 2,
+        "label": "supported",
+        "record": "The original minutes say ‘We met at the harbour’. The meeting took place on 8 June."
+      },
+      {
+        "id": 3,
+        "label": "absent",
+        "record": "The printed summary reads ‘We met at the port’. Publication date 10 June."
+      },
+      {
+        "id": 4,
+        "label": "contradicted",
+        "record": "The original minutes say ‘We met at the harbour’. The meeting took place on 8 June."
+      }
+    ]
+  }
+}

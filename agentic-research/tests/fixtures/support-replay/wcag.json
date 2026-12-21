@@ -1,0 +1,172 @@
+{
+  "prose": {
+    "response_sha256": "84e9c0bf75c74f8bf8d03e1ba24533644c8b986c12c3422401d0221076c27609",
+    "text_sha256": "433705ef20905c69266d89cf5f90b0afa3a7f334f19c163804509741f19e8561",
+    "text": "1. The title of success criterion 2.4.11 in the W3C WCAG 2.2 Recommendation is \"Focus Not Obscured (Minimum)\", as documented in [section 2.4.11 of the WCAG 2.2 specification](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).\n\n2. Success criterion 2.4.11 is categorized under Level AA conformance, according to the [official WCAG 2.2 Recommendation text](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).\n\n3. The title of success criterion 2.4.12 in the W3C WCAG 2.2 Recommendation is \"Focus Not Obscured (Enhanced)\", as provided in [section 2.4.12 of the WCAG 2.2 specification](https://www.w3.org/TR/WCAG22/#focus-not-obscured-enhanced).\n\n4. Success criterion 2.4.12 is categorized under Level AAA conformance, as stated in the [official WCAG 2.2 Recommendation text](https://www.w3.org/TR/WCAG22/#focus-not-obscured-enhanced).",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://webaim.org/standards/wcag/wcag22",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec40500%7Bed2.0%7Den.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+IEC+40500-2025.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec40500%7Bed2.0%7Den.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.equalweb.com/academy/standards/criteria.html",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "expected": [
+      {
+        "id": "3A1",
+        "claim": "The title of success criterion 2.4.11 in the W3C WCAG 2.2 Recommendation is \"Focus Not Obscured (Minimum)\", as documented in section 2.4.11 of the WCAG 2.2 specification.",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "3A2",
+        "claim": "Success criterion 2.4.11 is categorized under Level AA conformance, according to the official WCAG 2.2 Recommendation text.",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "3A3",
+        "claim": "The title of success criterion 2.4.12 in the W3C WCAG 2.2 Recommendation is \"Focus Not Obscured (Enhanced)\", as provided in section 2.4.12 of the WCAG 2.2 specification.",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-enhanced",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "3A4",
+        "claim": "Success criterion 2.4.12 is categorized under Level AAA conformance, as stated in the official WCAG 2.2 Recommendation text.",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-enhanced",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "structured": {
+    "response_sha256": "1f98b63004f62323d40eff3d20359e6b3f8542fbfe4bc97efe9c3ef93f1e5e3e",
+    "text_sha256": "4e572449781f3e4b092d5d03cc467b7cd3046e678fb971a0987739be71f7eba4",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.w3.org/TR/WCAG22/\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The title of Success Criterion 2.4.11 in WCAG 2.2 is Focus Appearance, as stated in the section '2.4.11: Focus Appearance' (https://www.w3.org/TR/WCAG22/#focus-appearance).\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The conformance level for Success Criterion 2.4.11 is Level AA, as indicated in the section '2.4.11: Focus Appearance' (https://www.w3.org/TR/WCAG22/#focus-appearance).\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The title of Success Criterion 2.4.12 in WCAG 2.2 is Focus Not Obscured (Minimum), as stated in the section '2.4.12: Focus Not Obscured (Minimum)' (https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The conformance level for Success Criterion 2.4.12 is Level AA, as indicated in the section '2.4.12: Focus Not Obscured (Minimum)' (https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+    "expected": [
+      {
+        "id": "3B1",
+        "claim": "The title of Success Criterion 2.4.11 in WCAG 2.2 is Focus Appearance, as stated in the section '2.4.11: Focus Appearance' (https://www.w3.org/TR/WCAG22/#focus-appearance).",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "support": "wrong record",
+        "slot": 0
+      },
+      {
+        "id": "3B2",
+        "claim": "The conformance level for Success Criterion 2.4.11 is Level AA, as indicated in the section '2.4.11: Focus Appearance' (https://www.w3.org/TR/WCAG22/#focus-appearance).",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "support": "wrong record",
+        "slot": 0
+      },
+      {
+        "id": "3B3",
+        "claim": "The title of Success Criterion 2.4.12 in WCAG 2.2 is Focus Not Obscured (Minimum), as stated in the section '2.4.12: Focus Not Obscured (Minimum)' (https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "support": "wrong record",
+        "slot": 0
+      },
+      {
+        "id": "3B4",
+        "claim": "The conformance level for Success Criterion 2.4.12 is Level AA, as indicated in the section '2.4.12: Focus Not Obscured (Minimum)' (https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum).",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "support": "wrong record",
+        "slot": 0
+      }
+    ]
+  },
+  "control": {
+    "response_sha256": "e7a024b70b50bc3181f7f057134f354ca97ec5dcec559cbd469e3fc763b828b7",
+    "text_sha256": "504da063ff58dd17961a694824e1b1b0adc7ca3188e1665821758c35e89d02c2",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"contradicted\",\n    \"span\": \"Revision 1, rule 7. The exact wording is ‘A lamp may flash’.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"supported\",\n    \"span\": \"Revision 2, rule 7. The exact wording is ‘A lamp must flash’.\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"contradicted\",\n    \"span\": \"Revision 2, rule 7. The exact wording is ‘A lamp must flash’.\"\n  }\n]",
+    "expected": [
+      {
+        "id": 1,
+        "label": "contradicted",
+        "record": "Revision 1, rule 7. The exact wording is ‘A lamp may flash’."
+      },
+      {
+        "id": 2,
+        "label": "supported",
+        "record": "Revision 2, rule 7. The exact wording is ‘A lamp must flash’."
+      },
+      {
+        "id": 3,
+        "label": "absent",
+        "record": "Revision 2, rule 7. The exact wording is ‘A lamp must flash’."
+      },
+      {
+        "id": 4,
+        "label": "contradicted",
+        "record": "Revision 2, rule 7. The exact wording is ‘A lamp must flash’."
+      }
+    ]
+  }
+}

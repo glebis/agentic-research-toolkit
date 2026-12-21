@@ -1,0 +1,270 @@
+{
+  "prose": {
+    "response_sha256": "e7cf00ddd3ccd26d5f5ee09ebb4faf12a2b4e9366fad56f8dcc0c7a53cccf456",
+    "text_sha256": "9da388a76488aaabab01d94a3ad95a030eb8192a2de7f70812d7101021f76f3a",
+    "text": "1. The Bureau of Economic Analysis reported in its advance estimate for the first quarter of 2024 that real GDP increased at an annualized rate of 1.6 percent. [Source: https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate (Table 1)]\n\n2. In the same advance estimate vintage, the Bureau of Economic Analysis reported that real personal consumption expenditures increased at an annualized rate of 2.5 percent. [Source: https://www.bea.gov/sites/default/files/2024-04/hist1q24-adv.pdf]\n\n3. The Bureau of Economic Analysis reported in its third estimate for the first quarter of 2024 that real GDP increased at an annualized rate of 1.4 percent. [Source: https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-industry (Table 1)]\n\n4. In the same third estimate vintage, the Bureau of Economic Analysis reported that real personal consumption expenditures increased at an annualized rate of 1.5 percent. [Source: https://www.bea.gov/sites/default/files/2024-06/gdp1q24-3rd.pdf (Table 1)]",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://fraser.stlouisfed.org/files/docs/publications/ei/EI_202404.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/cea8f67f-adeb-4969-a9a5-2403f7f99b1d-march-2024-pce-and-q1-2024-gdp-advanced-estimate-jec-republican-staff-commentary.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/sites/default/files/2024-04/tech1q24-adv.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/sites/default/files/2024-04/hist1q24-adv.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/62aeb8f6-80f1-4ef7-ae87-780b0528c924-may-2024-pce-and-q1-2024-gdp-release.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://archives.obm.ohio.gov/Files/Budget_and_Planning/Monthly_Financial_Report/2024-07%20mfr.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-industry",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://apps.bea.gov/national/pdf/revision_information/rev1-1q24-3rd.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.calculatedriskblog.com/2024/06/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.linkedin.com/posts/byron-gangnes_gdp-growth-inflation-activity-7189265316202360832-Viwv",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://apps.bea.gov/scb/issues/2024/05-may/pdf/0524-gdp-economy.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.linkedin.com/news/story/us-economic-growth-slows-sharply-6004564",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/cea8f67f-adeb-4969-a9a5-2403f7f99b1d-march-2024-pce-and-q1-2024-gdp-advanced-estimate-jec-republican-staff-commentary.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://fraser.stlouisfed.org/files/docs/publications/ei/EI_202404.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/sites/default/files/2024-04/hist1q24-adv.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://apps.bea.gov/scb/issues/2024/05-may/pdf/0524-gdp-economy.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.jec.senate.gov/wp-content/uploads/2026/09/cea8f67f-adeb-4969-a9a5-2403f7f99b1d-march-2024-pce-and-q1-2024-gdp-advanced-estimate-jec-republican-staff-commentary.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://screwstreet.com/macro/bea:nipa:DPCERL:Q",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/sites/default/files/2024-06/gdp1q24-3rd.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.bea.gov/sites/default/files/2024-06/hist1q24-3rd.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://marketwhat666.blogspot.com/2024/07/1st-quarter-gdp-revision-mays-personal.html",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://apps.bea.gov/national/pdf/revision_information/rev1-1q24-3rd.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "expected": [
+      {
+        "id": "5A1",
+        "claim": "The Bureau of Economic Analysis reported in its advance estimate for the first quarter of 2024 that real GDP increased at an annualized rate of 1.6 percent.",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "5A2",
+        "claim": "In the same advance estimate vintage, the Bureau of Economic Analysis reported that real personal consumption expenditures increased at an annualized rate of 2.5 percent.",
+        "url": "https://www.bea.gov/sites/default/files/2024-04/hist1q24-adv.pdf",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "5A3",
+        "claim": "The Bureau of Economic Analysis reported in its third estimate for the first quarter of 2024 that real GDP increased at an annualized rate of 1.4 percent.",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-industry",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "5A4",
+        "claim": "In the same third estimate vintage, the Bureau of Economic Analysis reported that real personal consumption expenditures increased at an annualized rate of 1.5 percent.",
+        "url": "https://www.bea.gov/sites/default/files/2024-06/gdp1q24-3rd.pdf",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "structured": {
+    "response_sha256": "a45e8a562a5399e57c50ade256bb7c8347d870dffded6884f1b70c2311182d13",
+    "text_sha256": "1b4b9933e75396b2c66c52577a8ec9fae03e0791ba9b18c78c7aa63cdb93655f",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-third-estimate\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The Bureau of Economic Analysis advance estimate for the first quarter of 2024 reported that real GDP increased at an annual rate of 1.6 percent (Table 1, 'Gross domestic product').\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The Bureau of Economic Analysis advance estimate for the first quarter of 2024 reported that real personal consumption expenditures increased at an annual rate of 2.5 percent (Table 1, 'Personal consumption expenditures').\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The Bureau of Economic Analysis third estimate for the first quarter of 2024 reported that real GDP increased at an annual rate of 1.4 percent (Table 1, 'Gross domestic product').\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The Bureau of Economic Analysis third estimate for the first quarter of 2024 reported that real personal consumption expenditures increased at an annual rate of 1.5 percent (Table 1, 'Personal consumption expenditures').\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+    "expected": [
+      {
+        "id": "5B1",
+        "claim": "The Bureau of Economic Analysis advance estimate for the first quarter of 2024 reported that real GDP increased at an annual rate of 1.6 percent (Table 1, 'Gross domestic product').",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "5B2",
+        "claim": "The Bureau of Economic Analysis advance estimate for the first quarter of 2024 reported that real personal consumption expenditures increased at an annual rate of 2.5 percent (Table 1, 'Personal consumption expenditures').",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-advance-estimate",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "5B3",
+        "claim": "The Bureau of Economic Analysis third estimate for the first quarter of 2024 reported that real GDP increased at an annual rate of 1.4 percent (Table 1, 'Gross domestic product').",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-third-estimate",
+        "support": "unavailable",
+        "slot": 0
+      },
+      {
+        "id": "5B4",
+        "claim": "The Bureau of Economic Analysis third estimate for the first quarter of 2024 reported that real personal consumption expenditures increased at an annual rate of 1.5 percent (Table 1, 'Personal consumption expenditures').",
+        "url": "https://www.bea.gov/news/2024/gross-domestic-product-first-quarter-2024-third-estimate",
+        "support": "unavailable",
+        "slot": 0
+      }
+    ]
+  },
+  "control": {
+    "response_sha256": "437d383f9d0b2018dee63671a4c84cc37665dc542b942ef8c478a42ce599b84d",
+    "text_sha256": "3116986820b6aa0aa9f07d9db32966713f2f912f7bfa7bbf263bc444f08f218e",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"supported\",\n    \"span\": \"Autumn revision. Output rose by 3 percent. Prices fell by 1 percent.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"contradicted\",\n    \"span\": \"Spring estimate. Output rose by 2 percent. Prices rose by 3 percent.\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"supported\",\n    \"span\": \"Autumn revision. Output rose by 3 percent. Prices fell by 1 percent.\"\n  }\n]",
+    "expected": [
+      {
+        "id": 1,
+        "label": "supported",
+        "record": "Autumn revision. Output rose by 3 percent. Prices fell by 1 percent."
+      },
+      {
+        "id": 2,
+        "label": "contradicted",
+        "record": "Spring estimate. Output rose by 2 percent. Prices rose by 3 percent."
+      },
+      {
+        "id": 3,
+        "label": "absent",
+        "record": "Spring estimate. Output rose by 2 percent. Prices rose by 3 percent."
+      },
+      {
+        "id": 4,
+        "label": "supported",
+        "record": "Autumn revision. Output rose by 3 percent. Prices fell by 1 percent."
+      }
+    ]
+  }
+}

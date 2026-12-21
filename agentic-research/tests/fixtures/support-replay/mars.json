@@ -1,0 +1,172 @@
+{
+  "prose": {
+    "response_sha256": "309597bf7c91b332b3f2c65a3485e5289fe044c4dbeab60af1f5c6aa78d730a5",
+    "text_sha256": "15cfea8eda4e6fd7cc255f4bc31f9ea4412b819ab2c52f0ffc02b2182ea1596f",
+    "text": "1. The Mars Science Laboratory mission carrying the Curiosity rover launched from Cape Canaveral Air Force Station on November 26, 2011, according to [NASA's Mars Science Laboratory Fact Sheet](https://mars.nasa.gov/system/downloadable_items/44743_MSL_Fact_Sheet.pdf).\n\n2. The Curiosity rover successfully landed on the floor of Mars' Gale Crater on August 6, 2012, in Universal Time, as documented in [NASA's Mars Science Laboratory Fact Sheet](https://mars.nasa.gov/system/downloadable_items/44743_MSL_Fact_Sheet.pdf).\n\n3. The Mars 2020 spacecraft carrying the Perseverance rover launched on July 30, 2020, at 11:50 UTC, as stated in the [NASA National Space Science Data Center (NSSDC) mission record](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A).\n\n4. The Perseverance rover landed on Mars on February 18, 2021, at 20:55 UTC, according to the [NASA National Space Science Data Center (NSSDC) mission record](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A).",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://www.jpl.nasa.gov/missions/mars-science-laboratory-curiosity-rover-msl/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://science.nasa.gov/mission/msl-curiosity/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://pds.nasa.gov/data/pds3/releases/latest/zzmission/MARS_SCIENCE_LABORATORY.CAT",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://mars.nasa.gov/system/downloadable_items/44743_MSL_Fact_Sheet.pdf",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2011-070A",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.nasa.gov/news-release/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "expected": [
+      {
+        "id": "1B1",
+        "claim": "The Mars Science Laboratory mission carrying the Curiosity rover launched from Cape Canaveral Air Force Station on November 26, 2011, according to NASA's Mars Science Laboratory Fact Sheet.",
+        "url": "https://mars.nasa.gov/system/downloadable_items/44743_MSL_Fact_Sheet.pdf",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "1B2",
+        "claim": "The Curiosity rover successfully landed on the floor of Mars' Gale Crater on August 6, 2012, in Universal Time, as documented in NASA's Mars Science Laboratory Fact Sheet.",
+        "url": "https://mars.nasa.gov/system/downloadable_items/44743_MSL_Fact_Sheet.pdf",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "1B3",
+        "claim": "The Mars 2020 spacecraft carrying the Perseverance rover launched on July 30, 2020, at 11:50 UTC, as stated in the NASA National Space Science Data Center (NSSDC) mission record.",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "1B4",
+        "claim": "The Perseverance rover landed on Mars on February 18, 2021, at 20:55 UTC, according to the NASA National Space Science Data Center (NSSDC) mission record.",
+        "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A",
+        "support": "partial",
+        "slot": 1
+      }
+    ]
+  },
+  "structured": {
+    "response_sha256": "bf8bfd91faeefbdfd80d60c0c3f86b7295546c0b43407fe5eb1295cc40763fb5",
+    "text_sha256": "4df4295a5600b249eebc3aeb1a1754e546a259ab7cb97553be16ea2a00114e45",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://mars.nasa.gov/msl/mission/overview/\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://mars.nasa.gov/mars2020/mission/overview/\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The Curiosity rover (Mars Science Laboratory) launched on November 26, 2011, according to its mission overview [S1].\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The Curiosity rover landed on Mars on August 6, 2012, as documented in the mission overview [S1].\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The Perseverance rover (Mars 2020) launched on July 30, 2020, as stated in its mission overview [S2].\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The Perseverance rover landed on Mars on February 18, 2021, according to the mission overview [S2].\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+    "expected": [
+      {
+        "id": "1A1",
+        "claim": "The Curiosity rover (Mars Science Laboratory) launched on November 26, 2011, according to its mission overview [S1].",
+        "url": "https://mars.nasa.gov/msl/mission/overview/",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "1A2",
+        "claim": "The Curiosity rover landed on Mars on August 6, 2012, as documented in the mission overview [S1].",
+        "url": "https://mars.nasa.gov/msl/mission/overview/",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "1A3",
+        "claim": "The Perseverance rover (Mars 2020) launched on July 30, 2020, as stated in its mission overview [S2].",
+        "url": "https://mars.nasa.gov/mars2020/mission/overview/",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "1A4",
+        "claim": "The Perseverance rover landed on Mars on February 18, 2021, according to the mission overview [S2].",
+        "url": "https://mars.nasa.gov/mars2020/mission/overview/",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "control": {
+    "response_sha256": "08a75be7b0eaca9cd6e061a5bcce02e4498b797acbe5b7e76b3711b46f76baef",
+    "text_sha256": "ecefa8b3040885d152457a8ea453adc2a7be696223fe4a2799139ea604f46ac0",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"contradicted\",\n    \"span\": \"The Lark probe launched on 4 May. It landed on 9 May.\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"supported\",\n    \"span\": \"The Wren probe launched on 9 May. Its landing site was Vale.\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  }\n]",
+    "expected": [
+      {
+        "id": 1,
+        "label": "absent",
+        "record": "The Wren probe launched on 9 May. Its landing site was Vale."
+      },
+      {
+        "id": 2,
+        "label": "contradicted",
+        "record": "The Lark probe launched on 4 May. It landed on 9 May."
+      },
+      {
+        "id": 3,
+        "label": "supported",
+        "record": "The Wren probe launched on 9 May. Its landing site was Vale."
+      },
+      {
+        "id": 4,
+        "label": "absent",
+        "record": "The Lark probe launched on 4 May. It landed on 9 May."
+      }
+    ]
+  }
+}

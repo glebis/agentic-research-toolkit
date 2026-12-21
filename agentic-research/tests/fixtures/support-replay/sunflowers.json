@@ -1,0 +1,172 @@
+{
+  "structured": {
+    "response_sha256": "06d35cb7225690dcb85586094bb19912b984b204d7e77eda420560d259324205",
+    "text_sha256": "4b62cfaf7b1590256e3ab839d0daef56c1f3ba98b7e64323ab79d06b697c4861",
+    "text": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://www.vangoghmuseum.nl/en/collection/s0031V1962\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"The National Gallery, London, identifies its version of Vincent van Gogh’s Sunflowers with the collection identifier NG3863.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The National Gallery, London, states the creation date for its Sunflowers painting as 1888.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The Van Gogh Museum, Amsterdam, identifies its version of Vincent van Gogh’s Sunflowers with the collection identifier s0031V1962.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The Van Gogh Museum, Amsterdam, states the creation date for its Sunflowers painting as January 1889.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+    "expected": [
+      {
+        "id": "2B1",
+        "claim": "The National Gallery, London, identifies its version of Vincent van Gogh’s Sunflowers with the collection identifier NG3863.",
+        "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "2B2",
+        "claim": "The National Gallery, London, states the creation date for its Sunflowers painting as 1888.",
+        "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "2B3",
+        "claim": "The Van Gogh Museum, Amsterdam, identifies its version of Vincent van Gogh’s Sunflowers with the collection identifier s0031V1962.",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "2B4",
+        "claim": "The Van Gogh Museum, Amsterdam, states the creation date for its Sunflowers painting as January 1889.",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "prose": {
+    "response_sha256": "d0d859aac38568cf011211edcfa380860896d107876bb8a7365161dbc22151ac",
+    "text_sha256": "c2174e3f3c212b7ca0c7e2a579663f3c8fc049c57d039cb2e8bbc628e6a2393e",
+    "text": "1. The collection identifier for the version of *Sunflowers* held by the National Gallery in London is [NG3863](https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers).\n\n2. The National Gallery in London states the creation date for its version of *Sunflowers* is [1888](https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers).\n\n3. The collection identifier for the version of *Sunflowers* held by the Van Gogh Museum in Amsterdam is [s0031V1962](https://www.vangoghmuseum.nl/en/collection/s0031V1962).\n\n4. The Van Gogh Museum in Amsterdam states the creation date for its version of *Sunflowers* is [January 1889](https://www.vangoghmuseum.nl/en/collection/s0031V1962).",
+    "model": "google/gemini-3.1-flash-lite",
+    "annotations": [
+      {
+        "type": "url_citation",
+        "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://cima.ng-london.org.uk/collection/search.php?crop=false&sortby=ObjectAlphaSort&sqllimit=+AND+FileGroup_id+in+%2814%29+&val=2303&what=details&whichdb=externalIIP&whichtable=Image",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.nationalgallery.org.uk/research/publications/exhibition-catalogues/fruits-of-the-spirit-art-from-the-heart/joy",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://artsandculture.google.com/asset/sunflowers-vincent-van-gogh/sgFYo56eujP-qQ?hl=en",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_(1888,_National_Gallery_London).jpg",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.wikidata.org/wiki/Q18689440",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://www.vggallery.com/painting/p_0458.htm",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_-_VGM_F458.jpg",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://artsandculture.google.com/asset/sunflowers-vincent-van-gogh/hwEGmsM-FoHAwA",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      },
+      {
+        "type": "url_citation",
+        "url": "https://museumwalker.com/museums/van-gogh-museum-amsterdam/works/van-gogh-sunflowers",
+        "start_index": 0,
+        "end_index": 0,
+        "uncited": true
+      }
+    ],
+    "expected": [
+      {
+        "id": "2A1",
+        "claim": "The collection identifier for the version of *Sunflowers* held by the National Gallery in London is NG3863.",
+        "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "2A2",
+        "claim": "The National Gallery in London states the creation date for its version of *Sunflowers* is 1888.",
+        "url": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "2A3",
+        "claim": "The collection identifier for the version of *Sunflowers* held by the Van Gogh Museum in Amsterdam is s0031V1962.",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+        "support": "supported",
+        "slot": 1
+      },
+      {
+        "id": "2A4",
+        "claim": "The Van Gogh Museum in Amsterdam states the creation date for its version of *Sunflowers* is January 1889.",
+        "url": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+        "support": "supported",
+        "slot": 1
+      }
+    ]
+  },
+  "control": {
+    "response_sha256": "e4d3c79841b0b6923330e648dd95c6012735ae0cff0dd3d77ee1bccfb256803c",
+    "text_sha256": "68e5982186b37c2c0da828b816f7e3425f981743292b79669c1fa181de41c837",
+    "text": "[\n  {\n    \"id\": 1,\n    \"label\": \"supported\",\n    \"span\": \"Blue Sky, South Museum, S-18. Acquired in 1911.\"\n  },\n  {\n    \"id\": 2,\n    \"label\": \"absent\",\n    \"span\": \"\"\n  },\n  {\n    \"id\": 3,\n    \"label\": \"contradicted\",\n    \"span\": \"The North Museum catalogues Blue Sky as N-18, painted in 1911.\"\n  },\n  {\n    \"id\": 4,\n    \"label\": \"supported\",\n    \"span\": \"The North Museum catalogues Blue Sky as N-18, painted in 1911.\"\n  }\n]",
+    "expected": [
+      {
+        "id": 1,
+        "label": "supported",
+        "record": "Blue Sky, South Museum, S-18. Acquired in 1911."
+      },
+      {
+        "id": 2,
+        "label": "absent",
+        "record": "Blue Sky, South Museum, S-18. Acquired in 1911."
+      },
+      {
+        "id": 3,
+        "label": "contradicted",
+        "record": "The North Museum catalogues Blue Sky as N-18, painted in 1911."
+      },
+      {
+        "id": 4,
+        "label": "supported",
+        "record": "The North Museum catalogues Blue Sky as N-18, painted in 1911."
+      }
+    ]
+  }
+}

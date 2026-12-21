@@ -147,6 +147,13 @@ URL_PATTERN = r"https?://(?:[^()\s]|\([^()\s]*\))+"  # one level of balanced par
 LINK = re.compile(rf"(?<!!)\[([^\]]*)\]\(({URL_PATTERN})\)")
 PAREN_LINK = re.compile(rf"\(\s*{LINK.pattern}\s*\)")
 MARKER_LABEL = re.compile(r"^\s*(?:\d+|source|link|ref|citation)\s*$", re.I)
+# Match the entire aside so sentence attribution starts at '[' and the
+# closing bracket never becomes part of a URL. Keep the optional locator.
+SOURCE_ASIDE = re.compile(
+    r"(?<![!\\])\[source:\s*(https?://(?:[^()\s\[\]]|\([^()\s\[\]]*\))+)"
+    r"(?:\s+\(([^()\[\]\n]+)\))?\s*\](?!\()", re.I)
+YEAR_LABEL = re.compile(r"[12]\d{3}")
+YEAR_CONTEXT = re.compile(r"\b(?:is|was|in|from|until|since|dated|year)\s+$", re.I)
 LIST_URL = re.compile(r"^\s*\d+\.\s+<?(https?://\S+?)>?\s*$")
 BARE_URL = re.compile(URL_PATTERN)
 URL_ASIDE = re.compile(r"(?<!\])\(\s*https?://[^)]*\)")  # "(https://…, Author, 2026)": the bare-URL citation style of chat reports
@@ -174,8 +181,15 @@ def strip_links(line):
 
 def claim_text(line):
     """Sentence for a line with links: parenthesised citations vanish, in-sentence link labels stay."""
+    def visible_label(match):
+        label = match[1]
+        if YEAR_LABEL.fullmatch(label) and YEAR_CONTEXT.search(match.string[:match.start()]):
+            return label
+        return "" if MARKER_LABEL.match(label) else label
+
+    line = SOURCE_ASIDE.sub("", line)
     line = PAREN_LINK.sub("", line)
-    line = LINK.sub(lambda m: "" if MARKER_LABEL.match(m.group(1)) else m.group(1), line)
+    line = LINK.sub(visible_label, line)
     line = re.sub(r"(?<!\w)\(\s*\)", "", line.replace("**", ""))
     return re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s{2,}", " ", line)).strip(" -*\t()")
 
@@ -206,6 +220,12 @@ def line_citations(line):
         clean, quote = split_text_fragment(m.group(2))
         found.append((m.start(), m.end(), clean, m.group(1), quote))
         taken.append((m.start(), m.end()))
+    for m in SOURCE_ASIDE.finditer(line):
+        if any(a <= m.start() < b for a, b in taken):
+            continue
+        clean, quote = split_text_fragment(m[1].rstrip(".,;:"))
+        found.append((m.start(), m.end(), clean, m[2] or "", quote))
+        taken.append(m.span())
     for m in BARE_URL.finditer(line):
         if any(a <= m.start() < b for a, b in taken):
             continue
@@ -267,7 +287,15 @@ def segment_occurrences(line, n, lead=""):
     groups = {}
     for c in cites:
         k = next(i for i, (a, b) in enumerate(spans) if a <= c[0] <= b or i == len(spans) - 1)
-        if k and not line[spans[k][0]:c[0]].strip():  # the sentence starts with this citation
+        prefix = line[spans[k][0]:c[0]].strip()
+        aside = SOURCE_ASIDE.match(line, c[0])
+        if aside:
+            prefix = SOURCE_ASIDE.sub("", prefix).strip()
+        if not k and not prefix and aside:
+            # A leading source note has no preceding claim in this cell.
+            out.append(dict(line=n, claim="", url=safe_url(c[2]), label=c[3], quote=c[4]))
+            continue
+        if k and not prefix:  # the sentence starts with this citation
             k -= 1
         groups.setdefault(k, []).append(c)
     for k, group in sorted(groups.items()):
@@ -439,7 +467,9 @@ def expand_references(part, definitions, aliases):
                 clean = destination(target)
                 if clean:
                     kinds[clean] = "alias" if key in aliases else kind
-                    links.append(f"[{key if kind == 'numbered' else 'ref'}]({safe_url(target)})")
+                    # Expanded references are markers even when the key looks like a year.
+                    label = key if kind == "numbered" and not YEAR_LABEL.fullmatch(key) else "ref"
+                    links.append(f"[{label}]({safe_url(target)})")
         return " ".join(links) or match[0]
 
     def doi_link(match):

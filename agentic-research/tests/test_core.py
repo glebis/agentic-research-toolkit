@@ -138,6 +138,27 @@ class GateTests(unittest.TestCase):
         with self.assertRaisesRegex(gates.GateError, "unknown criteria"):
             gates.evaluate({"id": "a", "observations": {"z": {}}}, {"x": {"id": "x", "min": 1}}, self.claims)
 
+    def test_boolean_domain_and_display(self):
+        for bound, expected in [({"min": 1}, 1), ({"max": 0}, 0)]:
+            rule = dict(bound, unit="boolean")
+            gates.check_criterion(rule)
+            for value in (True, False, 0, 1, 0.0, 1.0):
+                self.assertEqual(self.run_gate(rule, value), "eligible" if value == expected else "excluded")
+                self.assertEqual(shortlist.show(value, rule), "Yes" if value else "No")
+            for value in (2, 1.5, -1, "1", float("inf")):
+                for claim in ("guess", "ok"):
+                    with self.subTest(value=value, claim=claim), self.assertRaises(gates.GateError):
+                        self.run_gate(rule, value, claim)
+
+    def test_boolean_bounds(self):
+        for bit in (0, 1):
+            rule = dict(unit="boolean", min=bit, max=bit)
+            self.assertEqual(self.run_gate(rule, bit), "eligible")
+            self.assertEqual(self.run_gate(rule, 1 - bit), "excluded")
+        for bound in ({"min": 0}, {"max": 1}, {"min": True}, {"min": 2}, {"max": -1}, {"min": 1, "max": 0}):
+            with self.subTest(bound=bound), self.assertRaises(gates.GateError):
+                gates.check_criterion(dict(bound, unit="boolean"))
+
     def test_boolean_values(self):
         self.assertEqual(self.run_gate({"unit": "boolean", "min": 1}, True), "eligible")
         self.assertEqual(self.run_gate({"unit": "boolean", "min": 1}, False), "excluded")

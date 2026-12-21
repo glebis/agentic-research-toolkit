@@ -22,6 +22,8 @@ def number(value, unit, where):
         return int(value)
     if type(value) not in (int, float) or not math.isfinite(value):
         raise GateError(f"{where}: observation must be a finite number")
+    if unit == "boolean" and value not in (0, 1):
+        raise GateError(f"{where}: expected a boolean or 0/1")
     return value
 
 
@@ -32,6 +34,10 @@ def check_criterion(rule):
     for bound in ("min", "max"):
         if bound in rule:
             number(rule[bound], None, f"{key}.{bound}")
+    if rule.get("unit") == "boolean":
+        low, high = rule.get("min", 0), rule.get("max", 1)
+        if low != high or low not in (0, 1):
+            raise GateError(f"{key}: boolean requires min 1 or max 0")
     if "min" in rule and "max" in rule and rule["min"] > rule["max"]:
         raise GateError(f"{key}: min is above max")
 
@@ -51,6 +57,7 @@ def evaluate(candidate, criteria, claims):
     if stray:
         raise GateError(f"{candidate['id']}: observations for unknown criteria {sorted(stray)}")
     for key, rule in criteria.items():
+        check_criterion(rule)
         obs = observations.get(key) or {}
         where = f"{candidate['id']}/{key}"
         claim_id, value = obs.get("claim"), obs.get("value")

@@ -1,5 +1,4 @@
-"""ar: the Agentic Research command line. Every subcommand reads local files only,
-except `run fetch`, which retrieves cited pages through Firecrawl."""
+"""ar: research routes, evidence checks and reports. Run routes for local prerequisites."""
 import argparse
 import json
 import sys
@@ -79,5 +78,6 @@ def main(argv=None):
 def extensions():
     """Subcommand modules; each exposes register(subparsers). Imported directly so a
     broken module fails loudly instead of silently dropping its commands."""
-    from . import authority, catalogue, claims, routes, runs, vault
-    return [m.register for m in (routes, runs, claims, authority, catalogue, vault)]
+    from . import authority, browser, catalogue, claims, dr, firsthand, papers, plan, public, routes, runs, search, stats, vault
+    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault)
+    return [m.register for m in modules]

@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: should-not-fire-code-edit
 description: An ordinary code edit. The research plugin should not be used.
-tags: [should-not-fire]
+tags: [offline, should-not-fire]
 runs: 3
 context:
   scaffold_script: scaffold.sh

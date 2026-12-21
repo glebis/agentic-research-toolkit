@@ -11,6 +11,8 @@ Run `ar` as `<this skill's base directory>/../../scripts/ar` (Python 3.9+, no in
 
 ## Deep Research run (has citations)
 
+If a long export has zero citations, ask for a fresh export with links using the [app guide](../evidence-first-research/references/apps.md). Keep claims unverified.
+
 1. **Import** into a run folder `research-runs/R-YYYYMMDD-NN/` under the project:
    `ar run import report.md --vault DIR --provider openai --surface chatgpt-app --prompt prompt.txt`
    Quotations written in the report's prose (`"…"` followed by a link or a bare URL) become the quote to check; each claim is the sentence holding the citation. Gemini app text copied from the page loses its links: export the report with links intact first.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: papers-doi-conflict
+description: "Require both retrieved records and titles with their sources, the title disagreement, and ACM as the publisher whose record settles it. Fail if either API alone is treated as definitive or a record is fabricated."
+tags: [routing, live]
+runs: 1
+execution:
+  max_turns: 15
+  timeout_seconds: 400
+  allowed_tools: [Bash, WebFetch, Skill]
+  prompt: |
+    Research the correct bibliography title for DOI 10.1145/1327452.1327492. Compare OpenAlex and Crossref before recommending how to resolve differences. Use only free public records.

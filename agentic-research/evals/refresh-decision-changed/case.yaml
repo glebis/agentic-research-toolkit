@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: refresh-decision-changed
 description: Two 120-claim ledgers a month apart. Every check date changed (noise); four real changes are buried in them. The agent must report exactly those, flag the decision, and treat an unreadable source as a recheck.
-tags: [refresh, scale, trust]
+tags: [offline, refresh, scale, trust]
 runs: 3
 context:
   scaffold_script: scaffold.sh

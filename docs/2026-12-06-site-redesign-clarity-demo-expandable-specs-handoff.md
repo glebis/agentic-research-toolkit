@@ -60,10 +60,10 @@ Readers should see one flow, then find their situation in it. Use these words on
 | "Someone handed me a report." (Deep Research, a colleague, a vendor) | Opens every cited page and looks for the quoted words | A review page: quotes found, quotes not found, pages that couldn't be opened, failures first | `verify-report` |
 | "It's been a month: is it still true?" | Runs the same checks again | What changed, and whether the decision changed | `ar diff` |
 
-**Works with the research tools you already use.** The toolkit doesn't replace them; it sends the question to them and checks what comes back. Show this as a row of plain-language cards, each "what it's good for → what we check":
+**Works with the research tools you already use.** The toolkit checks what comes back. With subscription apps you send the question and export the report. Show this as a row of plain-language cards, each "what it's good for → what we check":
 
-- **Web search** (Tavily, Firecrawl): finding pages → we open the pages, not the snippets.
-- **Deep Research** (ChatGPT, Gemini, OpenAI Deep Research): broad first drafts → we check every citation.
+- **Web search** (built-in search, Tavily, Exa and Firecrawl for reading pages): finding pages → we open the pages, not the snippets.
+- **Deep Research** (ChatGPT, Gemini, Claude and Perplexity with manual export, or the paid OpenAI API): broad first drafts → we check every citation.
 - **Academic papers** (OpenAlex, Crossref): who published what → we compare the record with the publisher.
 - **What people are saying** (last30days: Reddit, Hacker News): real complaints and examples → we open the original post and check its date.
 

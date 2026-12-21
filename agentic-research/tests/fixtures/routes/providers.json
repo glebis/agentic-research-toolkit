@@ -1,0 +1,7 @@
+{
+  "oa":{"id":"https://openalex.org/W42","doi":"https://doi.org/10.1234/abc","title":"Paper","publication_year":2025,"primary_location":{"source":{"display_name":"Journal"}},"authorships":[{"author":{"display_name":"A B"}}],"cited_by_count":0},
+  "cr":{"message":{"DOI":"10.1234/abc","title":["Paper extended"],"published":{"date-parts":[[2025]]},"container-title":["Journal"],"author":[{"given":"A","family":"B"}]}},
+  "tavily":{"usage":{"credits":1},"results":[{"title":"Page","url":"https://example.org","content":"Lead"}]},
+  "exa":{"results":[{"title":"Page","url":"https://example.org","text":"Lead","publishedDate":"2025-01-02"}]},
+  "posts":{"schema_version":"1.4","query":"Tools","results":[{"title":"My experience","source":"reddit","url":"https://example.org/post","published_at":"2026-01-02"},{"title":"No link","url":""}]}
+}

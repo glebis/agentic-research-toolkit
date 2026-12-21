@@ -370,6 +370,10 @@ def cmd_import(a):
             urls.append(o["url"])
     list_only = [u for u in (safe_url(split_text_fragment(x)[0]) for x in listed) if u not in urls]
     urls += list_only
+    if a.adapter == "markdown" and not urls and len(content.split()) > 300:
+        print("Warning: this long report has no citations. Its export probably lost links. "
+              "Re-export as Markdown with links and import again. For Gemini use Docs → Download → Markdown.",
+              file=sys.stderr)
     cid = {u: f"C-{i:03d}" for i, u in enumerate(urls, 1)}
     counts = {u: sum(1 for o in occ if o["url"] == u) for u in urls}
     cit_rows = [{"ID": cid[u], "URL": u, "Domain": urlsplit(u).netloc, "Occurrences": counts[u] or "list only",

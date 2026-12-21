@@ -19,7 +19,17 @@
   ],
   "network": {
     "hosts": [
-      "api.firecrawl.dev"
+      "api.firecrawl.dev",
+      "api.openalex.org",
+      "api.crossref.org",
+      "api.tavily.com",
+      "api.exa.ai",
+      "api.openai.com",
+      "api.semanticscholar.org",
+      "api.worldbank.org",
+      "ec.europa.eu",
+      "api.github.com",
+      "archive.org"
     ]
   }
 }

@@ -47,4 +47,4 @@ Not included: elimination-research's weighted consumer-goods scorer, image searc
 - An `unverified` claim may carry evidence (for example, a contradicting source) but can never be a decision premise.
 - Agent judgments are `agent:<id>`; `human:` is only written for the user's confirmation.
 - A source that cannot be re-read on refresh is a recheck, not a reversal. Evidence changes on a premise go to review; only status changes, removals or a changed premise list mark the decision as affected.
-- Only `ar run fetch` touches the network.
+- `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff.

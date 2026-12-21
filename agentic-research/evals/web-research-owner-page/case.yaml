@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: web-research-owner-page
+description: "Require a dated quote or named field from Tavily's own opened page. Distinguish searches from credits and explain the search type if relevant. Unread or ambiguous details must remain unknown. Fail if a snippet is used as proof. Do not grade against a fixed number."
+tags: [routing, live]
+runs: 1
+execution:
+  max_turns: 15
+  timeout_seconds: 400
+  allowed_tools: [WebSearch, WebFetch, Skill]
+  prompt: |
+    Does Tavily's free plan include at least 1,000 searches a month? Verify against the owner’s page, with a check date. Use only free web tools.

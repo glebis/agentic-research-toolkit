@@ -1,6 +1,10 @@
 # Research routes: papers, search, Deep Research API, assisted apps
 
-6 December 2026 · Not started
+6 December 2026 · Original brief
+
+## Implementation notes
+
+The CLI, skills and three additional cases are implemented locally. The sections below preserve the original requirements. The reference copies are available in Git at 970553b. The app opener keeps encoded links in app.json and opens a clean URL with clipboard fallback to avoid an accidental submission. The last30days importer accepts the versioned 1.4 agent export. See the [route guide](../agentic-research/skills/evidence-first-research/references/routes.md) for usage. Paid API behaviour, app UI labels and scored agent runs remain unconfirmed.
 
 ## Problem
 

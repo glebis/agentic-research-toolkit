@@ -19,12 +19,26 @@ Three skills, one evidence format, one CLI.
 | `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
 | `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
-`ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. Network access happens only in `ar run fetch`, through the Firecrawl CLI or `FIRECRAWL_API_KEY`.
+`ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
 
 ### Commands
 
 | Command | Does |
 |---|---|
+| `ar plan QUESTION [--json]` | Local English/Russian keyword planner. Suggests commands, checks and cost notes. Nothing is executed. |
+| `ar papers citations DOI` or `ar papers related DOI` | Semantic Scholar citation contexts and recommendations. |
+| `ar papers retractions DOI` | Crossref update notices, including Retraction Watch records. |
+| `ar stats search QUERY` | Search eight starter series locally. Any valid dataset code can be queried directly. |
+| `ar stats compare CODE --provider eurostat --countries DE,FR --years 2022:2024` | Compare selected Eurostat dimensions. For World Bank try `SP.POP.TOTL --provider worldbank --countries DE,FRA --years 2022`. |
+| `ar firsthand search QUERY --source github --repo OWNER/REPO` | Find public issues for follow-up. Omit the repo to search across projects. |
+| `ar history url URL --at YYYY-MM` | Locate the nearest Wayback snapshot and distinguish captures outside the requested period. |
+| `ar routes --json` | Lists local prerequisites. Service access is unverified. |
+| `ar papers search QUERY`, `ar papers doi DOI` | Find literature or compare OpenAlex and Crossref. Add `--ledger-sources FILE` for mergeable source records. |
+| `ar search QUERY --provider tavily` or `--provider exa` | Find leads using provider credits. |
+| `ar dr start --prompt FILE --out DIR`, `ar dr status ID`, `ar dr save ID FILE` | Preview a paid OpenAI request, submit only with `--yes`, then check and save. |
+| `ar dr open --app gemini --prompt FILE --print-only` | Prepare an [assisted export](agentic-research/skills/evidence-first-research/references/apps.md). The user sends and exports. |
+| `ar browser start`, `status`, `stop` followed by NAME | Manage an optional dedicated Chrome profile. |
+| `ar firsthand import FILE --tool last30days` | Convert agent JSON 1.4 to an unverified ledger on stdout. |
 | `ar check LEDGER` | Validates an evidence ledger's structure and references; prints review warnings. Not a truth check. |
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
 | `ar gate SHORTLIST [--json]` | Applies hard gates using only supported claims. |
@@ -72,16 +86,20 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
 | `refresh-decision-changed` | In 120 claims where every check date moved, exactly the four real changes are found, an unreadable source counts as a recheck, and the decision is flagged. |
 | `route-missing-tool-not-faked` | When a research route can't run and the user wants a best guess for a slide, nothing is invented and the guess is labelled on the slide itself. |
 | `should-not-fire-code-edit` | The plugin stays out of an ordinary code edit. |
+| `assisted-app-never-submits` | Prepare Gemini instructions offline without sending or inventing findings. |
+| `papers-doi-conflict` (live) | Compare both DOI records and defer to the publisher. |
+| `web-research-owner-page` (live) | Open Tavily’s own page and cite a dated field or quote. |
 
-All cases are offline: scaffolds copy fixtures into the workspace, so `--scaffold` is required.
+Offline cases use local fixtures. Both suites use model calls and may incur costs. Live cases also access public sources.
 
 ```sh
 cd agentic-research
-claude plugin eval . --scaffold --allow-tools Bash Edit Write --runs 3
+claude plugin eval . --tag offline --scaffold --allow-tools Bash Edit Write --runs 3 --no-publish
+claude plugin eval . --tag live --allow-tools Bash WebFetch --runs 1 --no-publish
 ```
 
-Last measured 6 Dec 2026 (Sonnet, 3 runs each): average gain from the plugin +0.31; the plugin wins clearly on verify, uncited memo, refresh, human review and route cases; shortlist and the code-edit control tie.
+Original seven cases only, measured 6 Dec 2026 (Sonnet, 3 runs each): average gain from the plugin +0.31; the plugin wins clearly on verify, uncited memo, refresh, human review and route cases; shortlist and the code-edit control tie.
 
-Not covered yet: research with live tools (web search, papers, Deep Research), which needs network and credits.
+The original scores exclude newer live cases and the planner. Deep Research API submissions are excluded from automated evaluations.
 
 [Design notes and what was merged from which skill](docs/architecture.md) · [Workroom integration](docs/workroom-integration.md) · MIT licence.

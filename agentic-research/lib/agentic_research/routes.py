@@ -34,8 +34,14 @@ ROUTES = [
     ("fetch-firecrawl", "page fetch", "Firecrawl (fetch cited pages: ar run fetch)", "about 1 credit per page"),
     ("papers-openalex", "papers", "OpenAlex scholarly API", "free, no key"),
     ("papers-crossref", "papers", "Crossref DOI metadata", "free, no key"),
+    ("papers-semantic", "papers", "Semantic Scholar", "public quota"),
+    ("papers-retractions", "papers", "Crossref / Retraction Watch", "public quota"),
+    ("stats-eurostat", "statistics", "Eurostat", "free"),
+    ("stats-worldbank", "statistics", "World Bank", "free"),
+    ("history-wayback", "history", "Wayback Machine", "public quota"),
     ("dr-openai-api", "deep research", "OpenAI Deep Research API", "paid per run"),
 ] + [(f"dr-app-{k}", "deep research", v[0], "your subscription") for k, v in APPS.items()] + [
+    ("firsthand-github", "firsthand accounts", "GitHub public issues", "public quota"),
     ("firsthand-last30days", "firsthand accounts", "last30days (Reddit, Hacker News, more)", "free; some sources need keys"),
 ]
 
@@ -64,7 +70,13 @@ def status_of(rid, env, which, home):
     if rid == "web-builtin":
         return "built-in", "Claude's WebSearch and WebFetch tools; snippets are leads, open the page"
     if rid.startswith("papers-"):
-        return "ready", "public API, no key; the agent queries it with WebFetch"
+        return "ready", "public API, no key; use ar papers"
+    if rid.startswith("stats-"):
+        return "ready", "ar stats compare --provider " + rid[6:]
+    if rid == "history-wayback":
+        return "ready", "ar history url URL --at YYYY-MM"
+    if rid == "firsthand-github":
+        return "ready", "ar firsthand search QUERY --source github"
     if rid in KEYS:
         k = KEYS[rid]
         return ("ready", f"{k} is set") if has_key(env, k) else ("needs-key", f"set {k}")

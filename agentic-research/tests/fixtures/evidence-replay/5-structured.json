@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.rfc-editor.org/rfc/rfc9309.html\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In RFC 9309 Section 2.2.1, the status range for an Unavailable status is 500, 502, 503, or 504.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In RFC 9309 Section 2.2.1, the first eight words are «If the robots.txt file cannot be fetched».\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In RFC 9309 Section 2.2.2, the status range for an Unreachable status is 404 or 410.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In RFC 9309 Section 2.2.2, the first eight words are «If the robots.txt file cannot be found».\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+  "claims": [
+    {
+      "id": "R10",
+      "claim": "In RFC 9309 Section 2.2.1, the status range for an Unavailable status is 500, 502, 503, or 504.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "supported": false
+    },
+    {
+      "id": "R45",
+      "claim": "In RFC 9309 Section 2.2.1, the first eight words are «If the robots.txt file cannot be fetched».",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "supported": false
+    },
+    {
+      "id": "R26",
+      "claim": "In RFC 9309 Section 2.2.2, the status range for an Unreachable status is 404 or 410.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "supported": false
+    },
+    {
+      "id": "R32",
+      "claim": "In RFC 9309 Section 2.2.2, the first eight words are «If the robots.txt file cannot be found».",
+      "url": "https://www.rfc-editor.org/rfc/rfc9309.html",
+      "supported": false
+    }
+  ]
+}

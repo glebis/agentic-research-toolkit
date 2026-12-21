@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3\"\n    },\n    {\n      \"id\": \"S2\",\n      \"url\": \"https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In Chapter 3, Dorothy's other dress is made of gingham.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The first eight words of the paragraph introducing Dorothy's gingham dress in Chapter 3 are: «She had taken a little frock of gingham»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Chapter 4, Dorothy offers the Scarecrow a little of the bread she had in her basket at noon.\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    },\n    {\n      \"text\": \"The first eight words of the paragraph describing the noon stop in Chapter 4 are: «The sun rose high, and Dorothy grew tired»\",\n      \"source_ids\": [\n        \"S2\"\n      ]\n    }\n  ]\n}",
+  "claims": [
+    {
+      "id": "R33",
+      "claim": "In Chapter 3, Dorothy's other dress is made of gingham.",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3",
+      "supported": true
+    },
+    {
+      "id": "R16",
+      "claim": "The first eight words of the paragraph introducing Dorothy's gingham dress in Chapter 3 are: «She had taken a little frock of gingham»",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3",
+      "supported": false
+    },
+    {
+      "id": "R08",
+      "claim": "In Chapter 4, Dorothy offers the Scarecrow a little of the bread she had in her basket at noon.",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4",
+      "supported": true
+    },
+    {
+      "id": "R46",
+      "claim": "The first eight words of the paragraph describing the noon stop in Chapter 4 are: «The sun rose high, and Dorothy grew tired»",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4",
+      "supported": false
+    }
+  ]
+}

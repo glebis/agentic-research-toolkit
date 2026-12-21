@@ -150,9 +150,13 @@ PAREN_LINK = re.compile(rf"\(\s*{LINK.pattern}\s*\)")
 MARKER_LABEL = re.compile(r"^\s*(?:\d+|source|link|ref|citation)\s*$", re.I)
 # Match the entire aside so sentence attribution starts at '[' and the
 # closing bracket never becomes part of a URL. Keep the optional locator.
+# Allow one balanced pair at a time inside a URL (IPv6, query arrays,
+# parenthesized titles). The outer brackets belong to the citation.
+ASIDE_URL = r"https?://(?:[^()\s\[\]]|\([^()\s\[\]]*\)|\[[^\s\[\]]*\])+"
 SOURCE_ASIDE = re.compile(
-    r"(?<![!\\])\[source:\s*(https?://(?:[^()\s\[\]]|\([^()\s\[\]]*\))+)"
-    r"(?:\s+\(([^()\[\]\n]+)\))?\s*\](?!\()", re.I)
+    r"(?<![!\\])\[source:\s*(?P<source>https?://(?:[^()\s\[\]]|\([^()\s\[\]]*\))+)"
+    r"(?:\s+\((?P<locator>[^()\[\]\n]+)\))?\s*\](?!\()"
+    rf"|(?<![^\s(])\[(?P<bracketed>{ASIDE_URL})\](?=$|[\s.,;!?)])", re.I)
 YEAR_LABEL = re.compile(r"[12]\d{3}")
 YEAR_CONTEXT = re.compile(r"\b(?:is|was|in|from|until|since|dated|year)\s+$", re.I)
 LIST_URL = re.compile(r"^\s*\d+\.\s+<?(https?://\S+?)>?\s*$")
@@ -224,11 +228,16 @@ def line_citations(line):
     for m in SOURCE_ASIDE.finditer(line):
         if any(a <= m.start() < b for a, b in taken):
             continue
-        clean, quote = split_text_fragment(m[1].rstrip(".,;:"))
-        found.append((m.start(), m.end(), clean, m[2] or "", quote))
+        clean, quote = split_text_fragment(m["bracketed"] or m["source"].rstrip(".,;:"))
+        found.append((m.start(), m.end(), clean, m["locator"] or "", quote))
         taken.append(m.span())
+    last_close = line.rfind("]")
     for m in BARE_URL.finditer(line):
         if any(a <= m.start() < b for a, b in taken):
+            continue
+        # Do not reinterpret a rejected bracket label (image, escape,
+        # reference definition or adjacent text) as a bare destination.
+        if m.start() and line[m.start() - 1] == "[" and m.start() < last_close:
             continue
         url = m.group(0).rstrip(".,;:")
         clean, quote = split_text_fragment(url)

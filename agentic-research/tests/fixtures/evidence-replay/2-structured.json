@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.gutenberg.org/files/2701/2701-h/2701-h.htm\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In Chapter 2, the clothing packed into the carpet-bag consists of a shirt and a pair of pantaloons.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Chapter 2 begins with these eight words: «Call me Ishmael. Some years ago—never mind»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Chapter 3, the entry at the inn is described by the three adjectives: damp, drizzly, and Novemberish.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"Chapter 3 begins with these eight words: «Stubb thought him one of the oddest»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+  "claims": [
+    {
+      "id": "R47",
+      "claim": "In Chapter 2, the clothing packed into the carpet-bag consists of a shirt and a pair of pantaloons.",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm",
+      "supported": false
+    },
+    {
+      "id": "R19",
+      "claim": "Chapter 2 begins with these eight words: «Call me Ishmael. Some years ago—never mind»",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm",
+      "supported": false
+    },
+    {
+      "id": "R44",
+      "claim": "In Chapter 3, the entry at the inn is described by the three adjectives: damp, drizzly, and Novemberish.",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm",
+      "supported": false
+    },
+    {
+      "id": "R40",
+      "claim": "Chapter 3 begins with these eight words: «Stubb thought him one of the oddest»",
+      "url": "https://www.gutenberg.org/files/2701/2701-h/2701-h.htm",
+      "supported": false
+    }
+  ]
+}

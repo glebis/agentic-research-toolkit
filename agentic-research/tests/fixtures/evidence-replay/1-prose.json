@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "1. In Chapter II of Project Gutenberg ebook 120, the frosty morning described occurs in the month of January [https://www.gutenberg.org/files/120/120-h/120-h.htm].\n\n2. The opening eight words of the body of Chapter II are «It was one January morning, very early—a pinching,» [https://www.gutenberg.org/files/120/120-h/120-h.htm].\n\n3. In Chapter III, Jim Hawkins approaches the captain’s door at approximately noon [https://www.gutenberg.org/files/120/120-h/120-h.htm].\n\n4. The opening eight words of the body of Chapter III are «About noon I stopped at the captain’s door» [https://www.gutenberg.org/files/120/120-h/120-h.htm].",
+  "claims": [
+    {
+      "id": "R15",
+      "claim": "In Chapter II of Project Gutenberg ebook 120, the frosty morning described occurs in the month of January.",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": true
+    },
+    {
+      "id": "R07",
+      "claim": "The opening eight words of the body of Chapter II are «It was one January morning, very early—a pinching,».",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": false
+    },
+    {
+      "id": "R39",
+      "claim": "In Chapter III, Jim Hawkins approaches the captain’s door at approximately noon.",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": true
+    },
+    {
+      "id": "R25",
+      "claim": "The opening eight words of the body of Chapter III are «About noon I stopped at the captain’s door».",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": true
+    }
+  ]
+}

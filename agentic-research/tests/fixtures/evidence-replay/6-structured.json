@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.rfc-editor.org/rfc/rfc9535.html\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In section 2.4.4.1, the match() function requires that the entire candidate string must match the provided regular expression.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"As noted in section 2.4.4.1, the function provides «The match() function returns true if the» result.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In section 2.4.4.2, the search() function does not require the entire candidate string to match, as it only checks for a substring match.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"As described in section 2.4.4.2, the function provides «The search() function returns true if the» result.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+  "claims": [
+    {
+      "id": "R21",
+      "claim": "In section 2.4.4.1, the match() function requires that the entire candidate string must match the provided regular expression.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html",
+      "supported": false
+    },
+    {
+      "id": "R38",
+      "claim": "As noted in section 2.4.4.1, the function provides «The match() function returns true if the» result.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html",
+      "supported": false
+    },
+    {
+      "id": "R17",
+      "claim": "In section 2.4.4.2, the search() function does not require the entire candidate string to match, as it only checks for a substring match.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html",
+      "supported": false
+    },
+    {
+      "id": "R13",
+      "claim": "As described in section 2.4.4.2, the function provides «The search() function returns true if the» result.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html",
+      "supported": false
+    }
+  ]
+}

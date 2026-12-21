@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://datatracker.ietf.org/doc/html/rfc7946\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In section 3.1.3 of RFC 7946, the MultiPoint coordinates member is an array of positions.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The MultiPoint body in section 3.1.3 begins with «A GeoJSON object with the type \\\"MultiPoint\\\"».\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"According to section 3.1.4 of RFC 7946, a LineString must have at least two positions.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"The LineString body in section 3.1.4 begins with «A GeoJSON object with the type \\\"LineString\\\"».\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+  "claims": [
+    {
+      "id": "R14",
+      "claim": "In section 3.1.3 of RFC 7946, the MultiPoint coordinates member is an array of positions.",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7946",
+      "supported": true
+    },
+    {
+      "id": "R29",
+      "claim": "The MultiPoint body in section 3.1.3 begins with «A GeoJSON object with the type \"MultiPoint\"».",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7946",
+      "supported": false
+    },
+    {
+      "id": "R36",
+      "claim": "According to section 3.1.4 of RFC 7946, a LineString must have at least two positions.",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7946",
+      "supported": true
+    },
+    {
+      "id": "R20",
+      "claim": "The LineString body in section 3.1.4 begins with «A GeoJSON object with the type \"LineString\"».",
+      "url": "https://datatracker.ietf.org/doc/html/rfc7946",
+      "supported": false
+    }
+  ]
+}

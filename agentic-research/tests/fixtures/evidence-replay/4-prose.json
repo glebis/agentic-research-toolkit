@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "1. According to section 3.1.3 of [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.3), the MultiPoint geometry type defines its coordinates as an array of positions.\n\n2. The body of section 3.1.3 begins with the phrase «For type \"MultiPoint\", the \"coordinates\" member is» as stated in [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.3).\n\n3. Per section 3.1.4 of [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.4), a LineString geometry must contain a minimum of two positions.\n\n4. The body of section 3.1.4 begins with the phrase «For type \"LineString\", the \"coordinates\" member is» as stated in [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.4).",
+  "claims": [
+    {
+      "id": "R27",
+      "claim": "According to section 3.1.3 of RFC 7946, the MultiPoint geometry type defines its coordinates as an array of positions.",
+      "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.3",
+      "supported": true
+    },
+    {
+      "id": "R09",
+      "claim": "The body of section 3.1.3 begins with the phrase «For type \"MultiPoint\", the \"coordinates\" member is» as stated in RFC 7946.",
+      "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.3",
+      "supported": false
+    },
+    {
+      "id": "R31",
+      "claim": "Per section 3.1.4 of RFC 7946, a LineString geometry must contain a minimum of two positions.",
+      "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.4",
+      "supported": true
+    },
+    {
+      "id": "R34",
+      "claim": "The body of section 3.1.4 begins with the phrase «For type \"LineString\", the \"coordinates\" member is» as stated in RFC 7946.",
+      "url": "https://www.rfc-editor.org/rfc/rfc7946.html#section-3.1.4",
+      "supported": false
+    }
+  ]
+}

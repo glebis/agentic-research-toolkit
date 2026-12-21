@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "1. In Chapter III of the 1900 edition of The Wonderful Wizard of Oz, the fabric of Dorothy’s other dress is identified as gingham. [https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3](https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3)\n\n2. In Chapter III, the paragraph introducing the dress begins with the words «Dorothy had only one other dress, but that». [https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3](https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3)\n\n3. In Chapter IV, when they stop at noon, Dorothy offers the Scarecrow a piece of bread. [https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4](https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4)\n\n4. In Chapter IV, the paragraph describing the noon stop begins with the words «At noon they sat down by the». [https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4](https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4)",
+  "claims": [
+    {
+      "id": "R03",
+      "claim": "In Chapter III of the 1900 edition of The Wonderful Wizard of Oz, the fabric of Dorothy’s other dress is identified as gingham.",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3",
+      "supported": true
+    },
+    {
+      "id": "R06",
+      "claim": "In Chapter III, the paragraph introducing the dress begins with the words «Dorothy had only one other dress, but that».",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_3",
+      "supported": true
+    },
+    {
+      "id": "R02",
+      "claim": "In Chapter IV, when they stop at noon, Dorothy offers the Scarecrow a piece of bread.",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4",
+      "supported": true
+    },
+    {
+      "id": "R22",
+      "claim": "In Chapter IV, the paragraph describing the noon stop begins with the words «At noon they sat down by the».",
+      "url": "https://en.wikisource.org/wiki/The_Wonderful_Wizard_of_Oz/Chapter_4",
+      "supported": false
+    }
+  ]
+}

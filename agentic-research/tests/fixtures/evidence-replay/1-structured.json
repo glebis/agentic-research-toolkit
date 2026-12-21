@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "{\n  \"sources\": [\n    {\n      \"id\": \"S1\",\n      \"url\": \"https://www.gutenberg.org/files/120/120-h/120-h.htm\"\n    }\n  ],\n  \"claims\": [\n    {\n      \"text\": \"In Chapter II, the frosty morning occurs in the month of January.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Chapter II, the opening eight words are: «I remember him as if it were yesterday,»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Chapter III, Jim stops at the captain’s door at approximately ten o’clock in the morning.\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    },\n    {\n      \"text\": \"In Chapter III, the opening eight words are: «I sent for the doctor, and he arrived»\",\n      \"source_ids\": [\n        \"S1\"\n      ]\n    }\n  ]\n}",
+  "claims": [
+    {
+      "id": "R24",
+      "claim": "In Chapter II, the frosty morning occurs in the month of January.",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": true
+    },
+    {
+      "id": "R04",
+      "claim": "In Chapter II, the opening eight words are: «I remember him as if it were yesterday,»",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": false
+    },
+    {
+      "id": "R12",
+      "claim": "In Chapter III, Jim stops at the captain’s door at approximately ten o’clock in the morning.",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": false
+    },
+    {
+      "id": "R01",
+      "claim": "In Chapter III, the opening eight words are: «I sent for the doctor, and he arrived»",
+      "url": "https://www.gutenberg.org/files/120/120-h/120-h.htm",
+      "supported": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "1. The `match()` function in [Section 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#name-match) of RFC 9535 requires the entirety of the candidate string to match the regular expression.\n2. The prose paragraph for `match()` begins with: «The match() function extension provides a way to» [Section 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#name-match).\n3. The `search()` function in [Section 2.4.8](https://www.rfc-editor.org/rfc/rfc9535.html#name-search) of RFC 9535 requires only that the candidate string contains a substring matching the regular expression.\n4. The prose paragraph for `search()` begins with: «The search() function extension provides a way to» [Section 2.4.8](https://www.rfc-editor.org/rfc/rfc9535.html#name-search).",
+  "claims": [
+    {
+      "id": "R28",
+      "claim": "The match() function in Section 2.4.7 of RFC 9535 requires the entirety of the candidate string to match the regular expression.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html#name-match",
+      "supported": false
+    },
+    {
+      "id": "R11",
+      "claim": "The prose paragraph for match() begins with: «The match() function extension provides a way to» Section 2.4.7.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html#name-match",
+      "supported": false
+    },
+    {
+      "id": "R23",
+      "claim": "The search() function in Section 2.4.8 of RFC 9535 requires only that the candidate string contains a substring matching the regular expression.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html#name-search",
+      "supported": false
+    },
+    {
+      "id": "R43",
+      "claim": "The prose paragraph for search() begins with: «The search() function extension provides a way to» Section 2.4.8.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9535.html#name-search",
+      "supported": false
+    }
+  ]
+}

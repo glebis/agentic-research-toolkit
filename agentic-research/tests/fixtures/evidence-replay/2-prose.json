@@ -1,0 +1,30 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "answer": "1. In Chapter 2, Ishmael packs a shirt or two into his carpet-bag [https://www.gutenberg.org/files/2701/2701-0.txt].\n\n2. The opening eight words of the body of Chapter 2 are «I stuffed a shirt or two into my» [https://www.gutenberg.org/files/2701/2701-0.txt].\n\n3. In Chapter 3, the entry at the inn is described as wide, low, and straggling [https://www.gutenberg.org/files/2701/2701-0.txt].\n\n4. The opening eight words of the body of Chapter 3 are «Entering that gable-ended Spouter-Inn, you found yourself in» [https://www.gutenberg.org/files/2701/2701-0.txt].",
+  "claims": [
+    {
+      "id": "R30",
+      "claim": "In Chapter 2, Ishmael packs a shirt or two into his carpet-bag.",
+      "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+      "supported": true
+    },
+    {
+      "id": "R18",
+      "claim": "The opening eight words of the body of Chapter 2 are «I stuffed a shirt or two into my».",
+      "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+      "supported": true
+    },
+    {
+      "id": "R42",
+      "claim": "In Chapter 3, the entry at the inn is described as wide, low, and straggling.",
+      "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+      "supported": true
+    },
+    {
+      "id": "R35",
+      "claim": "The opening eight words of the body of Chapter 3 are «Entering that gable-ended Spouter-Inn, you found yourself in».",
+      "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+      "supported": true
+    }
+  ]
+}

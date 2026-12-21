@@ -38,7 +38,7 @@
 
   /* Lazy-load the report frame when it scrolls near */
   var frames = document.querySelectorAll("iframe[data-src]");
-  if ("IntersectionObserver" in window) {
+  if (typeof window.IntersectionObserver === "function") {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -115,7 +115,8 @@
     var timed = Array.prototype.slice.call(demo.querySelectorAll("[data-at]"));
     var typed = Array.prototype.slice.call(demo.querySelectorAll("[data-type]"));
     var t = 0, last = null, raf = null;
-    var userPaused = false, hovered = false, focused = false, onScreen = true;
+    var userPaused = false, hovered = false, focused = false;
+    var onScreen = typeof window.IntersectionObserver !== "function";
 
     function render(time) {
       timed.forEach(function (el) {
@@ -134,7 +135,7 @@
       timed.forEach(function (el) { el.classList.remove("is-off"); });
       typed.forEach(function (el) { el.textContent = el.getAttribute("data-type"); el.classList.remove("is-typing"); });
     }
-    function running() { return !userPaused && !hovered && !focused && onScreen && !(reduce && reduce.matches); }
+    function running() { return !userPaused && !hovered && !focused && onScreen && !document.hidden && !(reduce && reduce.matches); }
     function frame(now) {
       if (last !== null) t = (t + Math.min(now - last, 100)) % LOOP;
       last = now;
@@ -156,7 +157,6 @@
     if (reduce && reduce.matches) {
       showFinal();
       toggle.hidden = true;
-      return;
     }
     if (reduce && reduce.addEventListener) {
       reduce.addEventListener("change", function () {
@@ -176,15 +176,15 @@
     stage.addEventListener("mouseleave", function () { hovered = false; update(); });
     demo.addEventListener("focusin", function (e) { focused = e.target !== toggle; update(); });
     demo.addEventListener("focusout", function (e) { if (!demo.contains(e.relatedTarget) || e.relatedTarget === toggle) { focused = false; update(); } });
-    document.addEventListener("visibilitychange", function () { onScreen = !document.hidden; update(); });
-    if ("IntersectionObserver" in window) {
+    document.addEventListener("visibilitychange", update);
+    if (typeof window.IntersectionObserver === "function") {
       new IntersectionObserver(function (entries) {
-        onScreen = entries[0].isIntersecting && !document.hidden;
+        onScreen = entries[entries.length - 1].isIntersecting;
         update();
       }, { threshold: 0.15 }).observe(demo);
     }
     setLabel();
-    render(0);
+    if (!(reduce && reduce.matches)) render(0);
     update();
   })();
 })();

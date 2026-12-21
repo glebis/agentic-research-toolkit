@@ -75,6 +75,13 @@ cd agentic-research
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
 ```
 
+From the repository root, run the offline CLI checks and the site demo tests. The demo tests use Node.js 18 or later.
+
+```sh
+python3 -B -m unittest discover -s proofs
+node --test proofs/test_demo.js
+```
+
 ### Behaviour evals
 
 `agentic-research/evals/` holds `claude plugin eval` cases. Each runs Claude with and without the plugin and scores what it produces. The unit tests check the code; the evals check how an agent behaves with the skills.

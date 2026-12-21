@@ -562,6 +562,7 @@ def run_project(run):
     cpath, opath = runs.run_files(str(run))
     cits = {c['ID']: c for c in runs.parse_table(runs.read(cpath), 'citations', runs.CIT_COLS)}
     occs = runs.parse_table(runs.read(opath), 'claims', runs.CLM_COLS)
+    warnings = runs.source_warnings(run.resolve(), cits, occs)
     meta = runs.read(str(run / 'run.md'))
     title = runs.front(meta, 'title') or run.name
     items = []
@@ -572,20 +573,23 @@ def run_project(run):
             check = 'unreachable'
         url = cit.get('URL', '')
         safe = url if url and check_url(url, https_only=True) is None else None
+        advisory = ("Catalogue page. Check the full text for this passage."
+                    if o['ID'] in warnings else "")
         number = int(re.sub(r'\D', '', o['ID']) or 0)
         items.append({
-            'id': o['ID'].lower(), 'name': o['Claim'], 'status': check, 'severity': SEVERITY.get(check, len(SEVERITY)),
+            'id': o['ID'].lower(), 'name': o['Claim'], 'status': check, 'severity': -1 if advisory else SEVERITY.get(check, len(SEVERITY)),
             'position': number, 'checked': (cit.get('Retrieved') or '')[:10] or None, 'url': safe,
             'sourceLinks': f"[{o['Cites']}]({safe})" if safe else f"{o['Cites']} {url}".strip(),
             'domain': cit.get('Domain') or 'unknown', 'quote': o['Quote'] or '—',
             'evidence': (f"“{o['Quote']}” · {cit.get('Domain') or 'unknown source'}" if o['Quote']
                          else cit.get('Domain') or 'unknown source'),
-            'meaning': STATUS_MEANING.get(check, ''), 'verdict': o['Verdict'] or 'unjudged',
+            'meaning': STATUS_MEANING.get(check, ''), 'adequacy': advisory, 'verdict': o['Verdict'] or 'unjudged',
             'judgedBy': o['Judged by'] or '—', 'note': o['Note'] or '', 'line': o['Line'],
         })
     count = {value: sum(1 for i in items if i['status'] == value) for value, _, _ in RUN_STATUSES}
     plural = lambda n, one, many: f"{n} {one if n == 1 else many}"
     tally = ' · '.join(filter(None, [
+        warnings and plural(len(warnings), 'catalogue citation', 'catalogue citations'),
         plural(count['quote-elsewhere'], 'quote in another section', 'quotes in other sections'),
         plural(count['quote-missing'], 'quote not found', 'quotes not found'),
         count['unreachable'] and plural(count['unreachable'], 'page not retrieved', 'pages not retrieved'),
@@ -594,7 +598,7 @@ def run_project(run):
         count['not-checked'] and plural(count['not-checked'], 'quote waiting for its page', 'quotes waiting for their pages'),
         plural(count['no-quote'], 'citation with no quote', 'citations with no quote'),
     ]))
-    rows = [{'label': 'Quote', 'field': 'quote'}, {'label': 'What this means', 'field': 'meaning'},
+    rows = [{'label': 'Source review', 'field': 'adequacy'}, {'label': 'Quote', 'field': 'quote'}, {'label': 'What this means', 'field': 'meaning'},
             {'label': 'Verdict', 'field': 'verdict'}, {'label': 'Judged by', 'field': 'judgedBy'},
             {'label': 'Report line', 'field': 'line'}, {'label': 'Note', 'field': 'note'}]
     catalogue = {

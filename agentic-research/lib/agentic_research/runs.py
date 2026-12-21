@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urlunsplit
 
-from . import ledger, proposals, quotes, retrieval, sections, structure
+from . import adequacy, ledger, proposals, quotes, retrieval, sections, structure
 from .urls import check_url
 
 PRODUCER = "agentic-research/runs"
@@ -840,6 +840,46 @@ def update_status(run):
     return block
 
 
+def _snapshot(root, c, check):
+    """Validate the saved bytes before any mechanical evidence checks."""
+    if c.get("Status") != "retrieved" or not c.get("Snapshot"):
+        return None
+    try:
+        path = (root / c["Snapshot"]).resolve()
+        if root not in path.parents:
+            check["reason"] = "invalid-snapshot"
+            return None
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        check["snapshot_sha256"] = digest
+        if not c.get("SHA-256"):
+            check["reason"] = "missing-hash"
+            return None
+        if digest != c["SHA-256"]:
+            check["reason"] = "snapshot-changed"
+            return None
+        page = raw.decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        check["reason"] = "unreadable"
+        return None
+    return path, page
+
+
+def source_warnings(root, cits, rows):
+    by_source = {}
+    for row in rows:
+        by_source.setdefault(row["Cites"], []).append(row)
+    warnings = {}
+    for cid, claims in by_source.items():
+        citation = cits.get(cid, {})
+        saved = _snapshot(root, citation, {})
+        if saved is None:
+            continue
+        for oid, warning in adequacy.assess(saved[1], claims):
+            warnings[oid] = dict(warning, citation=cid, snapshot_sha256=citation["SHA-256"])
+    return warnings
+
+
 def cmd_locate(a):
     cpath, opath = run_files(a.run)
     cits = {r["ID"]: r for r in parse_table(read(cpath), "citations", CIT_COLS)}
@@ -859,26 +899,10 @@ def cmd_locate(a):
         check = dict(status="not-checked", reason="no-snapshot", spans=[])
         checks[r["ID"]] = check
         r["Quote check"] = "not-checked"
-        if c.get("Status") != "retrieved" or not c.get("Snapshot"):
+        saved = _snapshot(root, c, check)
+        if saved is None:
             continue
-        try:
-            path = (root / c["Snapshot"]).resolve()
-            if root not in path.parents:
-                check["reason"] = "invalid-snapshot"
-                continue
-            raw = path.read_bytes()
-            digest = hashlib.sha256(raw).hexdigest()
-            check["snapshot_sha256"] = digest
-            if not c.get("SHA-256"):
-                check["reason"] = "missing-hash"
-                continue
-            if digest != c["SHA-256"]:
-                check["reason"] = "snapshot-changed"
-                continue
-            page = raw.decode("utf-8")
-        except (OSError, UnicodeDecodeError):
-            check["reason"] = "unreadable"
-            continue
+        path, page = saved
         start = r["Quote"]
         end = None
         if " … " in start:
@@ -907,6 +931,11 @@ def cmd_locate(a):
             if "span" in location and "source" not in location:
                 check["spans"] = [location.pop("span")]
         r["Quote check"] = check["status"]
+    warnings = source_warnings(root, cits, rows)
+    (root / "source-adequacy.json").write_text(
+        json.dumps(warnings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if warnings:
+        print("Catalogue citations needing full text: " + ", ".join(warnings))
     (root / "quote-checks.json").write_text(
         json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_table(opath, "claims", CLM_COLS, rows)

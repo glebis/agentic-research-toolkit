@@ -2,6 +2,7 @@
 import hashlib
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import tempfile
@@ -102,7 +103,12 @@ def _write(path, text):
     # Replace the directory entry, never follow an existing destination symlink.
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         staged = Path(tmp) / "snapshot"
-        staged.write_bytes(text.encode("utf-8"))
+        with staged.open("wb") as stream:
+            stream.write(text.encode("utf-8"))
+            if path.is_file() and not path.is_symlink():
+                staged.chmod(path.stat().st_mode & 0o777)
+            stream.flush()
+            os.fsync(stream.fileno())
         staged.replace(path)
 
 

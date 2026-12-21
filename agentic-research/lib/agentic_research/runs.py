@@ -23,6 +23,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 import time
 import unicodedata
@@ -114,7 +115,7 @@ def norm(text):
 
 
 def esc(cell):
-    return str(cell if cell is not None else "").replace("\n", " ").replace("|", "\\|").strip()
+    return " ".join(str(cell if cell is not None else "").splitlines()).replace("|", "\\|").strip()
 
 
 def render_table(cols, rows):
@@ -138,8 +139,7 @@ def write_table(path, name, cols, rows):
     text = read(path)
     block = f"<!-- table:{name} -->\n{render_table(cols, rows)}\n<!-- /table:{name} -->"
     text = re.sub(rf"<!-- table:{name} -->\n.*?\n<!-- /table:{name} -->", lambda _: block, text, flags=re.S)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+    retrieval._write(Path(path), text)
 
 
 # --- Adapters ---------------------------------------------------------------------
@@ -672,18 +672,40 @@ def next_run_id(vault):
     base = os.path.join(vault, "research-runs")
     os.makedirs(base, exist_ok=True)
     day = datetime.date.today().strftime("%Y%m%d")
-    n = 1 + sum(1 for d in os.listdir(base) if d.startswith(f"R-{day}-") and os.path.isdir(os.path.join(base, d)))
+    pattern = re.compile(rf"(?:R-{day}-(\d+)|\.R-{day}-(\d+)\.partial)")
+    suffixes = (int(m[1] or m[2]) for name in os.listdir(base) if (m := pattern.fullmatch(name)))
+    n = 1 + max(suffixes, default=0)
     return f"R-{day}-{n:02d}", base
 
 
 def cmd_import(a):
     if not os.path.isdir(a.vault):
         fail(f"vault not found: {a.vault}")
-    run_id, base = next_run_id(a.vault)
-    final = os.path.join(base, run_id)
-    run = os.path.join(base, f".{run_id}.partial")  # renamed into place only on success
-    if os.path.exists(run):
-        shutil.rmtree(run)
+    while True:
+        run_id, base = next_run_id(a.vault)
+        final = os.path.join(base, run_id)
+        reservation = os.path.join(base, f".{run_id}.partial")
+        try:
+            os.mkdir(reservation)
+        except FileExistsError:
+            continue
+        try:
+            # A competing writer may have published between listing and mkdir.
+            if os.path.lexists(final):
+                continue
+            with tempfile.TemporaryDirectory(dir=reservation) as stage:
+                run = os.path.join(stage, run_id)
+                _populate_run(a, run_id, run)
+                if os.path.lexists(final):
+                    continue
+                os.rename(run, final)
+            break
+        finally:
+            os.rmdir(reservation)
+    print(final)
+
+
+def _populate_run(a, run_id, run):
     raw = os.path.join(run, "raw")
     os.makedirs(os.path.join(raw, "sources"))
 
@@ -808,8 +830,6 @@ Imported from `{os.path.basename(a.source)}` with the `{a.adapter}` adapter. A d
             f.write(f"---\ntype: ResearchRun{title}\ntitle: {title} for {run_id}\nstatus: draft\n{gen}\n---\n\n"
                     f"# {title}\n\n{note}\n\n<!-- table:{name} -->\n{render_table(cols, rows)}\n<!-- /table:{name} -->\n")
     update_status(run)
-    os.rename(run, final)
-    print(final)
 
 
 def run_files(run):
@@ -835,8 +855,7 @@ def update_status(run):
     ipath = os.path.join(run, "run.md")
     text = read(ipath)
     text = re.sub(r"<!-- status -->.*?<!-- /status -->", lambda _: block, text, flags=re.S)
-    with open(ipath, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    retrieval._write(Path(ipath), text)
     return block
 
 
@@ -932,12 +951,12 @@ def cmd_locate(a):
                 check["spans"] = [location.pop("span")]
         r["Quote check"] = check["status"]
     warnings = source_warnings(root, cits, rows)
-    (root / "source-adequacy.json").write_text(
-        json.dumps(warnings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    retrieval._write(root / "source-adequacy.json",
+        json.dumps(warnings, ensure_ascii=False, indent=2) + "\n")
     if warnings:
         print("Catalogue citations needing full text: " + ", ".join(warnings))
-    (root / "quote-checks.json").write_text(
-        json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    retrieval._write(root / "quote-checks.json",
+        json.dumps(checks, ensure_ascii=False, indent=2) + "\n")
     write_table(opath, "claims", CLM_COLS, rows)
     print(update_status(a.run))
 
@@ -1173,7 +1192,7 @@ def build_ledger(run, question=None):
 
 def cmd_to_ledger(a):
     data = build_ledger(a.run, a.question)
-    Path(a.out).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    retrieval._write(Path(a.out), json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     print(a.out)
 
 

@@ -53,6 +53,93 @@ class RunTests(unittest.TestCase):
     def fetch(self):
         runs.fetch_run(str(self.run), 20, fetcher=fake_fetcher, pace=0)
 
+    def test_run_id_gaps_and_busy_staging(self):
+        prefix = self.run.name[:-2]
+        self.run.rename(self.run.parent / (prefix + "02"))
+        busy = self.run.parent / ("." + prefix + "03.partial")
+        busy.mkdir()
+        (busy / "marker").write_text("another import")
+        new = Path(run_cmd("import", FIX / "report.md", "--vault", self.vault).strip())
+        self.assertEqual(new.name, prefix + "04")
+        self.assertEqual((busy / "marker").read_text(), "another import")
+
+    def test_concurrent_imports(self):
+        import subprocess
+        cli = Path(__file__).resolve().parents[1] / "lib" / "ar.py"
+        cmd = [sys.executable, "-B", str(cli), "run", "import", str(FIX / "report.md"),
+               "--vault", str(self.vault)]
+        workers = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                   for _ in range(4)]
+        results = [worker.communicate(timeout=30) for worker in workers]
+        paths = {Path(out.strip()) for out, _ in results}
+        self.assertEqual([w.returncode for w in workers], [0] * 4, results)
+        self.assertEqual(len(paths), 4)
+        for path in paths:
+            self.assertIn("run_id: " + path.name, (path / "run.md").read_text())
+
+    def test_import_retries_late_collision(self):
+        update = runs.update_status
+        collision = self.run.parent / (self.run.name[:-2] + "02")
+
+        def compete(path):
+            update(path)
+            if not collision.exists():
+                collision.mkdir()
+                (collision / "owner").write_text("another writer")
+
+        with mock.patch.object(runs, "update_status", side_effect=compete):
+            new = Path(run_cmd("import", FIX / "report.md", "--vault", self.vault).strip())
+        self.assertTrue(new.name.endswith("-03"))
+        self.assertEqual((collision / "owner").read_text(), "another writer")
+
+    def test_atomic_writes_preserve_mode_and_table_boundaries(self):
+        path = self.run / "claims.md"
+        path.chmod(0o600)
+        run_cmd("judge", self.run, "O-001", "partial", "--by", "agent:a",
+                "--note", "first\rsecond\u2028third\u2029fourth")
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(self.occs()[0]["Note"], "first second third fourth")
+        self.assertEqual(len(self.occs()), 6)
+
+    def test_interrupted_json_writes_preserve_previous_artifacts(self):
+        run_cmd("locate", self.run)
+        ledger_path = self.tmp / "ledger.json"
+        run_cmd("to-ledger", self.run, ledger_path)
+        replace = Path.replace
+        for path in (self.run / "source-adequacy.json", self.run / "quote-checks.json", ledger_path):
+            previous = path.read_bytes()
+
+            def interrupted(staged, dest):
+                if dest.resolve() == path.resolve():
+                    raise OSError("interrupted")
+                return replace(staged, dest)
+
+            with mock.patch.object(Path, "replace", interrupted), self.assertRaisesRegex(OSError, "interrupted"):
+                if path == ledger_path:
+                    run_cmd("to-ledger", self.run, path, "--question", "changed")
+                else:
+                    run_cmd("locate", self.run)
+            self.assertEqual(path.read_bytes(), previous)
+
+    def test_failed_import_cleans_only_own_stage(self):
+        other = self.run.parent / ("." + self.run.name[:-2] + "02.partial")
+        other.mkdir()
+        with self.assertRaises(FileNotFoundError):
+            run_cmd("import", self.tmp / "absent", "--vault", self.vault)
+        self.assertEqual(set(self.run.parent.iterdir()), {self.run, other})
+
+    def test_interrupted_table_and_status_writes(self):
+        for filename, operation in (
+            ("claims.md", lambda: runs.write_table(self.run / "claims.md", "claims", runs.CLM_COLS, [])),
+            ("run.md", lambda: runs.update_status(self.run)),
+        ):
+            path = self.run / filename
+            original = path.read_bytes()
+            with mock.patch.object(Path, "replace", side_effect=OSError("interrupted")):
+                with self.assertRaisesRegex(OSError, "interrupted"):
+                    operation()
+            self.assertEqual(path.read_bytes(), original)
+
     def test_import_parses_citations_and_quotes(self):
         cits, occs = self.cits(), self.occs()
         self.assertEqual(len(occs), 6)

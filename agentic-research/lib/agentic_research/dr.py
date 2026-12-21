@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 
-from . import apps, transport
+from . import apps, openrouter, transport
 
 API = "https://api.openai.com/v1/responses"
 
@@ -18,6 +18,10 @@ def start(a):
     prompt = a.prompt.read_text(encoding="utf-8")
     if not prompt.strip():
         raise ValueError("empty prompt")
+    if a.provider == "openrouter":
+        return openrouter.start(a, prompt)
+    if a.profile:
+        raise ValueError("--profile requires --provider openrouter")
     model = os.getenv("DEEP_RESEARCH_MODEL", "").strip() or "gpt-5.6-sol"
     if not a.yes:
         print(f"{model}, {len(prompt)} characters. Paid OpenAI request. Nothing sent. Use --yes to submit.")
@@ -64,6 +68,8 @@ def register(sub):
         dest="action", required=True
     )
     p = ops.add_parser("start", help="preview a paid request")
+    p.add_argument("--provider", choices=("openai", "openrouter"), default="openai")
+    p.add_argument("--profile", choices=tuple(openrouter.PROFILES), help="OpenRouter only (default: standard)")
     p.add_argument("--prompt", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--yes", action="store_true", help="submit a billable request")

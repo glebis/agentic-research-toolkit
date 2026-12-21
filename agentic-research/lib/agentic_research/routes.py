@@ -40,12 +40,14 @@ ROUTES = [
     ("stats-worldbank", "statistics", "World Bank", "free"),
     ("history-wayback", "history", "Wayback Machine", "public quota"),
     ("dr-openai-api", "deep research", "OpenAI Deep Research API", "paid per run"),
+    ("dr-openrouter-api", "deep research", "OpenRouter research API", "paid inference and search"),
 ] + [(f"dr-app-{k}", "deep research", v[0], "your subscription") for k, v in APPS.items()] + [
     ("firsthand-github", "firsthand accounts", "GitHub public issues", "public quota"),
     ("firsthand-last30days", "firsthand accounts", "last30days (Reddit, Hacker News, more)", "free; some sources need keys"),
 ]
 
-KEYS = {"search-tavily": "TAVILY_API_KEY", "search-exa": "EXA_API_KEY", "dr-openai-api": "OPENAI_API_KEY"}
+KEYS = {"search-tavily": "TAVILY_API_KEY", "search-exa": "EXA_API_KEY", "dr-openai-api": "OPENAI_API_KEY",
+        "dr-openrouter-api": "OPENROUTER_API_KEY"}
 SKILL_DIRS = (".claude/skills", ".agents/skills")
 
 

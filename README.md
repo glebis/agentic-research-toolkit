@@ -21,6 +21,8 @@ Three skills, one evidence format, one CLI.
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
 
+Optional [OpenRouter research](agentic-research/skills/evidence-first-research/references/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
+
 ### Commands
 
 | Command | Does |

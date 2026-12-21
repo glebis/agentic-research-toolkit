@@ -139,6 +139,9 @@ def build(question):
             "BRIEF.txt",
             "--print-only",
         )
+        if catalogue["dr-openrouter-api"]["status"] == "ready":
+            add("dr-openrouter-api", "Preview optional paid research. Verify the cited originals.",
+                "dr", "start", "--provider", "openrouter", "--prompt", "BRIEF.txt", "--out", "job")
     if matches(r"archive|histor|previous|changed|last year|архив|раньше|изменил|прошл|истори") or (
         url and year
     ):

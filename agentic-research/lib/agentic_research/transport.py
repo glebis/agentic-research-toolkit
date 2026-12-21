@@ -19,7 +19,7 @@ def key(name):
     return os.environ[name].strip()
 
 
-def request(url, body=None, headers=None, *, expect_list=False):
+def request(url, body=None, headers=None, *, expect_list=False, timeout=60, snapshot=None):
     data = None if body is None else json.dumps(body).encode()
     req = http.Request(
         url, data, {"User-Agent": "agentic-research/0.1", "Accept": "application/json", **(headers or {})}
@@ -27,10 +27,12 @@ def request(url, body=None, headers=None, *, expect_list=False):
     if data:
         req.add_header("Content-Type", "application/json")
     try:
-        with http.build_opener(NoRedirect).open(req, timeout=60) as response:
+        with http.build_opener(NoRedirect).open(req, timeout=timeout) as response:
             raw = response.read() if req.host == "api.openai.com" else response.read(8_000_001)
             if req.host != "api.openai.com" and len(raw) > 8_000_000:
                 raise OverflowError
+            if snapshot is not None:
+                snapshot.write(raw)
             result = json.loads(raw)
     except OverflowError:
         raise ValueError("response exceeds 8 MB, narrow the request") from None

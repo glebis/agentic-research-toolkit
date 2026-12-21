@@ -3,7 +3,7 @@
 A run folder (research-runs/R-YYYYMMDD-NN/) holds:
   run.md        type: ResearchRun, provider metadata, counts
   index.md      plain listing (OKF reserves index.md)
-  report.md     derived report text (openai-json only)
+  report.md     derived report text (JSON adapters)
   prompt.md     the submitted prompt, or "unknown"
   raw/          immutable report bytes, provider JSON, retrieved source snapshots
   citations.md  one row per cited URL (retrieval status, snapshot, hash)
@@ -320,6 +320,67 @@ def adapt_openai_json(data):
     return meta, occurrences, [], {"consulted": consulted, "report": "\n\n".join(report)}
 
 
+def adapt_openrouter_json(data):
+    """Normalize completed Responses payloads without assigning ungrounded citations."""
+    if not isinstance(data, dict) or data.get("status") != "completed" or data.get("error"):
+        raise ValueError("expected a completed OpenRouter response")
+    if not isinstance(data.get("output"), list):
+        raise ValueError("expected OpenRouter Responses API output")
+    try:
+        return _normalize_openrouter(data)
+    except (AttributeError, TypeError, OverflowError, OSError) as exc:
+        raise ValueError("malformed OpenRouter response") from exc
+
+
+def _normalize_openrouter(data):
+    listed, consulted, output = [], [], []
+    for item in data["output"]:
+        if not isinstance(item, dict):
+            raise ValueError("invalid OpenRouter output item")
+        if item.get("type") == "web_search_call":
+            output.append(item)
+        if item.get("type") != "message":
+            continue
+        parts = []
+        for part in item.get("content") or []:
+            if part.get("type") != "output_text":
+                continue
+            text = part.get("text")
+            if not isinstance(text, str):
+                raise ValueError("invalid OpenRouter output text")
+            cited = []
+            for ann in part.get("annotations") or []:
+                if ann.get("type") != "url_citation":
+                    continue
+                url = ann.get("url")
+                if not isinstance(url, str) or not url.strip():
+                    raise ValueError("missing OpenRouter citation URL")
+                start, end = ann.get("start_index"), ann.get("end_index")
+                if ann.get("uncited"):
+                    consulted.append({"url": url})
+                elif type(start) is int and type(end) is int and 0 <= start < end <= len(text):
+                    cited.append(ann)
+                else:
+                    clean = safe_url(split_text_fragment(url)[0])
+                    if clean not in listed:
+                        listed.append(clean)
+            parts.append(dict(text=text, annotations=cited))
+        output.append(dict(type="message", content=parts))
+    meta, occ, _, extra = adapt_openai_json(dict(data, output=output))
+    if not extra["report"].strip():
+        raise ValueError("OpenRouter response contains no report text")
+    activity = extra["consulted"] + consulted
+    if any(not isinstance(url, str) for url in consulted_urls(activity)):
+        raise ValueError("invalid consulted URL")
+    extra["consulted"] = activity or None
+    if not occ:
+        print("Warning: no usable citation spans. Check the original report before judging claims.", file=sys.stderr)
+    return meta, occ, listed, extra
+
+
+JSON_ADAPTERS = {"openai-json": adapt_openai_json, "openrouter-json": adapt_openrouter_json}
+
+
 # --- Commands -----------------------------------------------------------------------
 
 
@@ -352,12 +413,14 @@ def cmd_import(a):
     raw = os.path.join(run, "raw")
     os.makedirs(os.path.join(raw, "sources"))
 
-    ext = ".json.raw" if a.adapter == "openai-json" else ".md.raw"
+    ext = ".json.raw" if a.adapter in JSON_ADAPTERS else ".md.raw"
     raw_report = os.path.join(raw, f"report{ext}")
     shutil.copyfile(a.source, raw_report)  # exact original bytes
-    content = read(a.source)
-    if a.adapter == "openai-json":
-        meta, occ, listed, extra = adapt_openai_json(json.loads(content))
+    content = read(raw_report)
+    if a.adapter in JSON_ADAPTERS:
+        meta, occ, listed, extra = JSON_ADAPTERS[a.adapter](json.loads(content))
+        if a.adapter == "openrouter-json" and a.provider == "unknown":
+            a.provider = "openrouter"
         derived_report = extra["report"]  # written as report.md below; the JSON stays canonical
         consulted = extra["consulted"]
     else:
@@ -424,7 +487,7 @@ Imported from `{os.path.basename(a.source)}` with the `{a.adapter}` adapter. A d
 - [Prompt](prompt.md)
 {"- [Report text](report.md): derived from the provider JSON" + chr(10) if derived_report else ""}- [Citations](citations.md): one row per cited URL
 - [Claims](claims.md): one row per citation occurrence
-{"- Consulted (" + ("step log" if a.adapter == "openai-json" else "list in the report") + "): [raw/consulted.json](raw/consulted.json)" if consulted is not None else "- Consulted sources: unknown. This surface has no step log, so consulted-but-not-cited sources cannot be seen."}
+{"- Consulted (" + ("reported activity" if a.adapter in JSON_ADAPTERS else "list in the report") + "): [raw/consulted.json](raw/consulted.json)" if consulted is not None else "- Consulted sources: unknown. This surface has no step log, so consulted-but-not-cited sources cannot be seen."}
 
 ## Status
 
@@ -721,7 +784,7 @@ def register(sub):
     i = rs.add_parser("import", help="import a report as a ResearchRun folder")
     i.add_argument("source")
     i.add_argument("--vault", required=True)
-    i.add_argument("--adapter", choices=["markdown", "openai-json"], default="markdown")
+    i.add_argument("--adapter", choices=["markdown", *JSON_ADAPTERS], default="markdown")
     i.add_argument("--provider", default="unknown")
     i.add_argument("--surface", default="unknown")
     i.add_argument("--model")

@@ -3,6 +3,8 @@ import re
 from dataclasses import dataclass
 
 HEADING = re.compile(r"(?:primary\s+)?(?:sources|references|bibliography|works cited)", re.I)
+# Restrict exits to explicit report headings. Publishers and bold titles remain references.
+RESUME = re.compile(r"(?:\d+(?:\.\d+)*[.)]?\s+)?(?:findings|results|discussion|conclusions?|recommendations)", re.I)
 CAPTION = re.compile(r"(?:cited (?:paper|study|article)|(?:citation|reference) for .+)", re.I)
 NUMBER = re.compile(r"^\s*(?:[-*+]\s+)?(?:\[(\d+)\]:?|(\d+)[.)])\s+")
 # Only unambiguous source-list headings, e.g. "Versioned Source List" or "Sources and Notes".
@@ -35,7 +37,8 @@ def blocks(text):
     """Classify before link extraction. An adjacent source caption belongs to its quotation."""
     result = []
     section, fence, listing = "body", None, False
-    for n, raw in enumerate(text.splitlines(), 1):
+    lines = text.splitlines()
+    for n, raw in enumerate(lines, 1):
         marker = re.match(r"^\s*(`{3,}|~{3,})(.*)$", raw)
         if fence:
             if marker and marker[1].startswith(fence) and not marker[2].strip():
@@ -51,7 +54,21 @@ def blocks(text):
             result.append(Block(n, inline[2], "caption"))
             section, listing = "body", False
             continue
-        if raw.startswith("#") or re.fullmatch(r"\s*(\*\*|__)[^*_\n]+\1:?\s*", raw):
+        bold = re.fullmatch(r"\s*(\*\*|__)[^*_\n]+\1:?\s*", raw)
+        if (bold and raw == raw.lstrip() and section in ("references", "unused")
+                and RESUME.fullmatch(heading)):
+            # An ambiguous title followed by another reference stays in the list.
+            j = n
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            following = lines[j] if j < len(lines) else ""
+            if (following and not NUMBER.match(following) and not AUTHOR.match(following)
+                    and not DECORATED.match(following) and not following.lstrip().startswith(
+                        ("[", "http://", "https://", "**", "__"))):
+                section, listing = "body", False
+                result.append(Block(n, "", section))
+                continue
+        if raw.startswith("#") or bold:
             listing = bool(LISTING.fullmatch(heading))
             if listing:
                 section = "body"

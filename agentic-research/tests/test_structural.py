@@ -85,6 +85,20 @@ class StructuralTests(unittest.TestCase):
                 with self.subTest(name=name, noise=noise):
                     self.assertEqual((actual, correct), (expected, expected))
 
+    def test_bold_body_after_bibliography(self):
+        for heading in ("**Findings**", "__Results:__", "**Conclusions**:", "**2.1 Discussion**"):
+            text = f"Sources:\n[1] Publisher https://sample.example/one\n\n{heading}\nA cited claim [1]."
+            rows, _ = runs.recover_references(text)
+            self.assertEqual([(r["claim"], r["url"]) for r in rows],
+                             [("A cited claim.", "https://sample.example/one")])
+        for heading in ("**Journal of Biology**", "**Findings of Smith**", "**[1]**", "  **Results**"):
+            text = f"References:\n{heading}\nVolume 4 [1].\n[1] Title https://sample.example/one"
+            self.assertFalse(runs.recover_references(text)[0])
+        text = "References:\n**Results**\n[1] Publisher https://sample.example/one"
+        self.assertEqual(runs.structure.blocks(text)[-1].kind, "references")
+        text = "Further reading\n**Results**\nA finding [source](https://sample.example/one)."
+        self.assertEqual(len(runs.recover_references(text)[0]), 1)
+
     def test_fence_is_a_boundary(self):
         text = '> "A quote without a source."\n~~~text\nhttps://sample.example/a\n~~~\n(Source: https://other.example/b)'
         rows, _ = runs.recover_references(text)

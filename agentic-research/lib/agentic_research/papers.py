@@ -6,7 +6,7 @@ import os
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, unquote, urlencode
 
 from . import public, transport
 
@@ -30,11 +30,11 @@ def openalex(row):
 
 
 def crossref(row):
-    if not isinstance(row, dict) or not row.get("DOI"):
-        raise ValueError("missing Crossref DOI")
+    if not isinstance(row, dict) or not (row.get("DOI") or row.get("title")):
+        raise ValueError("missing Crossref record")
     return dict(
         title=(row.get("title") or [None])[0],
-        doi=row["DOI"],
+        doi=row.get("DOI"),
         year=((row.get("published") or row.get("issued") or {}).get("date-parts") or [[None]])[0][0],
         venue=(row.get("container-title") or [None])[0],
         authors=[
@@ -59,6 +59,30 @@ def source(url, locator, record):
     )
 
 
+def bare_doi(value):
+    text = value.strip()
+    prefix = re.match(r"https?://(?:dx\.)?doi\.org/", text, re.I)
+    if prefix:
+        path = text[prefix.end():]
+        if re.search(r"%(?![0-9a-fA-F]{2})", path):
+            raise ValueError("invalid DOI URL encoding")
+        return unquote(path, errors="strict")
+    return re.sub(r"^doi:\s*", "", text, flags=re.I)
+
+
+def doi_check(requested, record):
+    value = record["doi"]
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return "missing"
+    if not isinstance(value, str):
+        return "invalid"
+    try:
+        actual = bare_doi(value)
+    except ValueError:
+        return "invalid"
+    return "match" if actual.lower() == requested.lower() else "mismatch"
+
+
 def papers(a):
     if a.operation == "search":
         if not 1 <= a.rows <= 100:
@@ -75,7 +99,7 @@ def papers(a):
         result = [openalex(row) for row in rows]
         sources = [source(url, f"results[{i}].title", record) for i, record in enumerate(result)]
     else:
-        doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", a.doi.strip(), flags=re.I)
+        doi = bare_doi(a.doi)
         if not re.fullmatch(r"10\.\d{4,9}/\S+", doi) or ".." in doi.split("/"):
             raise ValueError("expected DOI 10.xxxx/...")
         path = quote(doi)
@@ -85,13 +109,23 @@ def papers(a):
         right = crossref(
             transport.request(cr + ("?" + urlencode({"mailto": contact}) if contact else "")).get("message")
         )
+        checks = dict(openalex=doi_check(doi, left), crossref=doi_check(doi, right))
+        differences = [k for k in ("title", "year", "venue", "authors") if left[k] != right[k]]
+        if any(state != "match" for state in checks.values()):
+            differences.insert(0, "doi")
         result = dict(
+            requested_doi=doi,
+            doi_checks=checks,
             openalex=left,
             crossref=right,
-            disagreements=[k for k in ("title", "year", "venue", "authors") if left[k] != right[k]],
+            disagreements=differences,
             next_step="Check the publisher's record. Neither index settles a conflict. Authors limited to the first three.",
         )
         sources = [source(oa, "title", left), source(cr, "message.title[0]", right)]
+        for provider, item in zip(("openalex", "crossref"), sources):
+            item["doi_check"] = checks[provider]
+            if checks[provider] != "match":
+                item["status"] = "missing"
     if a.ledger_sources:
         with a.ledger_sources.open("x", encoding="utf-8") as file:
             json.dump(sources, file, indent=2, ensure_ascii=False)

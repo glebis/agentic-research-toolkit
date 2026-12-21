@@ -39,6 +39,35 @@ class ResearchCLI(unittest.TestCase):
         self.assertEqual(result, code, self.err)
         return out.getvalue().strip()
 
+    def test_doi_identity_against_request(self):
+        for i, (oa, cr, expected) in enumerate([
+            ("https://doi.org/10.1234/ABC", "10.1234/abc", ("match", "match")),
+            ("doi: 10.1234/abc", "https://doi.org/10.1234%2Fabc", ("match", "match")),
+            ("  ", "10.1234/abc", ("missing", "match")),
+            ("https://doi.org/10.1234/%FF", "10.1234/abc", ("invalid", "match")),
+            ("https://doi.org/10.1234/%ZZ", "10.1234/abc", ("invalid", "match")),
+            (42, "10.1234/abc", ("invalid", "match")),
+            ("10.1234/x", "10.1234/y", ("mismatch", "mismatch")),
+            ("10.1234/x", "10.1234/x", ("mismatch", "mismatch")),
+            (None, "10.1234/abc", ("missing", "match")),
+            ("10.1234/abc", None, ("match", "missing")),
+        ]):
+            with self.subTest(oa=oa, cr=cr):
+                self.api.side_effect = [dict(DATA["oa"], doi=oa),
+                                        {"message": dict(DATA["cr"]["message"], DOI=cr, title=["Paper"])}]
+                dest = self.root / str(i)
+                result = json.loads(self.call("papers", "doi", "https://dx.doi.org/10.1234/ABC",
+                                              "--ledger-sources", dest))
+                self.assertEqual(result["disagreements"], [] if expected == ("match", "match") else ["doi"])
+                self.assertEqual(result["doi_checks"], dict(zip(("openalex", "crossref"), expected)))
+                self.assertEqual([s["status"] for s in json.loads(dest.read_text())],
+                                 ["read" if state == "match" else "missing" for state in expected])
+
+    def test_identity_and_metadata_disagreements(self):
+        self.api.side_effect = [dict(DATA["oa"], doi="10.1234/other"), DATA["cr"]]
+        result = json.loads(self.call("papers", "doi", "10.1234/abc"))
+        self.assertEqual(result["disagreements"], ["doi", "title"])
+
     def test_papers(self):
         self.api.return_value = {"results": [DATA["oa"]]}
         hit = json.loads(self.call("papers", "search", "A B", "--from-year", 2024))[0]

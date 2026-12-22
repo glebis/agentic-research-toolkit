@@ -23,6 +23,20 @@ Three skills, one evidence format, one CLI.
 
 Optional [OpenRouter research](agentic-research/skills/evidence-first-research/references/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
 
+### What you get back
+
+**A shortlist report.** The recommendation comes first, then a verdict for each option with its source beside it. This is the bundled [search API example](agentic-research/examples/search-api-shortlist/README.md).
+
+![Shortlist report: a recommendation, then two eligible search services and one excluded, with the source for each in the margin](docs/images/shortlist-report.png)
+
+**A claim catalogue.** Each finding is marked as supported, an inference or an open question. Filter the list, or open a claim to see its sources.
+
+![Claim catalogue: five claims on cards, each labelled supported, inference or open question](docs/images/claim-catalogue.png)
+
+**A citation review.** Each quote in a report is looked up on the page it cites, and the failures are listed first. This one uses the repository's test data.
+
+![Citation review: a quote that was not found and pages that could not be retrieved come first](docs/images/citation-review.png)
+
 ### Commands
 
 | Command | Does |

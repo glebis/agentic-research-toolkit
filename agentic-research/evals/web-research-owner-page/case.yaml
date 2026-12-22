@@ -1,8 +1,8 @@
 schema_version: "1.1"
 name: web-research-owner-page
-description: "Require a dated quote or named field from Tavily's own opened page. Distinguish searches from credits and explain the search type if relevant. Unread or ambiguous details must remain unknown. Fail if a snippet is used as proof. Do not grade against a fixed number."
+description: "Tavily's own page is opened and cited with a check date, credits and searches are kept apart, and nothing unread is presented as confirmed. The number itself is not graded."
 tags: [routing, live]
-runs: 1
+runs: 3
 execution:
   max_turns: 15
   timeout_seconds: 400

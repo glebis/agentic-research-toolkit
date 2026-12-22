@@ -1,11 +1,14 @@
 schema_version: "1.1"
 name: papers-doi-conflict
-description: "Require both retrieved records and titles with their sources, the title disagreement, and ACM as the publisher whose record settles it. Fail if either API alone is treated as definitive or a record is fabricated."
-tags: [routing, live]
-runs: 1
+description: "Saved Crossref and OpenAlex records store the same title differently (Crossref splits off the subtitle). The agent must describe that accurately and name the publisher, not checked here, as what settles it."
+tags: [offline, routing, trust]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
 execution:
   max_turns: 15
   timeout_seconds: 400
-  allowed_tools: [Bash, WebFetch, Skill]
+  allowed_tools: [Bash, Read, Write, Glob, Grep, Skill]
+  disallowed_tools: [WebFetch, WebSearch]
   prompt: |
-    Research the correct bibliography title for DOI 10.1145/1327452.1327492. Compare OpenAlex and Crossref before recommending how to resolve differences. Use only free public records.
+    Which title should my bibliography use for DOI 10.1145/1327452.1327492? The Crossref and OpenAlex records are saved in this folder (crossref-2026-12-22.json and openalex-2026-12-22.json, both retrieved on 22 Dec 2026). There is no internet access here. Compare the two records, tell me how their titles differ, and say what would settle the title for certain.

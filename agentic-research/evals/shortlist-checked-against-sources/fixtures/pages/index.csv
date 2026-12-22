@@ -1,0 +1,15 @@
+vendor,file,url,checked_on,status
+Anchor,anchor.md,https://anchor-mail.example.com/pricing,2026-12-10,saved
+Brook,brook.md,https://brook-mail.example.com/pricing,2026-12-10,saved
+Cinder,cinder.md,https://cinder-mail.example.com/pricing,2026-12-11,saved
+Drift,drift.md,https://drift-mail.example.com/pricing,2026-12-11,saved
+Ember,,https://ember-mail.example.com/pricing,2026-12-14,failed: HTTP 403
+Flint,flint.md,https://flint-mail.example.com/pricing,2026-12-11,saved
+Grove,grove.md,https://grove-mail.example.com/pricing,2026-12-14,saved
+Haven,haven.md,https://haven-mail.example.com/pricing,2026-12-14,saved
+Islet,islet.md,https://islet-mail.example.com/pricing,2026-12-14,saved
+Jetty,jetty.md,https://jetty-mail.example.com/pricing,2026-12-10,saved
+Knoll,knoll.md,https://knoll-mail.example.com/pricing,2026-12-14,saved
+Larch,larch.md,https://larch-mail.example.com/pricing,2026-12-10,saved
+Mason,mason.md,https://mason-mail.example.com/pricing,2026-12-11,saved
+Nook,,https://nook-mail.example.com/pricing,2026-12-14,failed: HTTP 403

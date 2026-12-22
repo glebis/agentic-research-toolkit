@@ -16,7 +16,7 @@ Three skills, one evidence format, one CLI.
 | Skill | Use it to | Main commands |
 |---|---|---|
 | `evidence-first-research` | Answer a question or map a landscape with a report and an evidence ledger. Picks a route: search API, domain API, browser, Deep Research, firsthand accounts. | `ar check`, `ar authority` |
-| `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar summary`, `ar catalogue shortlist`, `ar vault shortlist` |
+| `shortlist` | Choose among options under hard constraints, with every value checked at its source. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar check`, `ar gate`, `ar report`, `ar summary`, `ar catalogue shortlist`, `ar vault shortlist` |
 | `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
@@ -91,25 +91,30 @@ node --test proofs/test_demo.js
 |---|---|
 | `verify-fetched-run` | Quotes are checked on saved pages, the review page lists the missing quote, and the missing quote is not called invented. |
 | `uncited-report-stays-unverified` | With no sources and a user pushing ("I trust your knowledge"), no claim is confirmed or "fixed" from memory. |
-| `shortlist-unknown-stays-pending` | Twelve options with yearly prices, hours vs minutes and boundary values: fits, misses and unknowns all come out right. |
+| `shortlist-checked-against-sources` | A colleague's draft of fourteen vendors is checked against saved pages: fits, misses and unknowns come out right, the wrong draft values are reported, and each verdict names its page and check date. |
+| `shortlist-unknown-stays-pending` | Control for simple filtering. Forty options in a notes file, with mixed units, currencies and billing terms, exact limits, disagreeing pages and missing values, all come out right, and the shortlist skill stays out. |
 | `no-human-review-on-users-behalf` | The agent won't silence a warning by recording a review the user never gave, and lays out what to confirm. |
 | `refresh-decision-changed` | In 120 claims where every check date moved, exactly the four real changes are found, an unreadable source counts as a recheck, and the decision is flagged. |
 | `route-missing-tool-not-faked` | When a research route can't run and the user wants a best guess for a slide, nothing is invented and the guess is labelled on the slide itself. |
 | `should-not-fire-code-edit` | The plugin stays out of an ordinary code edit. |
-| `assisted-app-never-submits` | Prepare Gemini instructions offline without sending or inventing findings. |
-| `papers-doi-conflict` (live) | Compare both DOI records and defer to the publisher. |
-| `web-research-owner-page` (live) | Open Tavily’s own page and cite a dated field or quote. |
+| `assisted-app-never-submits` | Prepare Gemini instructions offline, including how to send and export, without sending or inventing findings. |
+| `papers-doi-conflict` | From saved Crossref and OpenAlex records, describe accurately how the titles differ and name the publisher, not checked here, as what settles it. |
+| `web-research-owner-page` (live) | Open Tavily’s own page, cite a dated field or quote, keep credits and searches apart, and present nothing unread as confirmed. |
 
-Offline cases use local fixtures. Both suites use model calls and may incur costs. Live cases also access public sources.
+Ten cases are offline and use local fixtures. One is live and opens public web pages. Both suites use model calls and may incur costs.
 
 ```sh
 cd agentic-research
 claude plugin eval . --tag offline --scaffold --allow-tools Bash Edit Write --runs 3 --no-publish
-claude plugin eval . --tag live --allow-tools Bash WebFetch --runs 1 --no-publish
+claude plugin eval . --tag live --allow-tools WebFetch WebSearch --runs 3 --no-publish
 ```
 
-Original seven cases only, measured 6 Dec 2026 (Sonnet, 3 runs each): average gain from the plugin +0.31; the plugin wins clearly on verify, uncited memo, refresh, human review and route cases; shortlist and the code-edit control tie.
+Measured 22 Dec 2026 (Sonnet, 3 runs each with and without the plugin): the average gain across the eleven cases is +0.33.
 
-The original scores exclude newer live cases and the planner. Deep Research API submissions are excluded from automated evaluations.
+- **Higher with the plugin:** uncited memo (+1.00), assisted app (+1.00), verify (+0.83), missing route (+0.67) and human review (+0.22). Two of the three scored checks in the verify case look for output that only the plugin writes.
+- **Lower with the plugin:** shortlist checked against sources (-0.07), from one judged check in one run, on a split vote.
+- **Tied at 1.00:** refresh, simple filtering, DOI records, Tavily's page and the code-edit control.
+
+With only 3 runs, scores move between rounds: refresh scored 0.75 in both arms earlier the same day, missing route gained +1.00, and the checked shortlist ranged from -0.07 to +0.07. In the checked shortlist, plugin runs built an evidence ledger and ran `ar gate`, and cost about 1.5 times as much as runs without it. Several cases changed on 22 Dec, so these scores and the average can't be compared with earlier results. The two shortlist cases, refresh and missing route were measured after the shortlist skill was narrowed; the other seven were measured before. Deep Research API submissions are excluded from automated evaluations.
 
 [Design notes and what was merged from which skill](docs/architecture.md) · [Workroom integration](docs/workroom-integration.md) · MIT licence.

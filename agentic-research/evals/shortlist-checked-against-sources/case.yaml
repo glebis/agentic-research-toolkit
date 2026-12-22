@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: shortlist-checked-against-sources
+description: A colleague's draft comparison of fourteen vendors has to be checked against saved pricing pages before others review the decision. Some draft values are wrong, two pages couldn't be saved and two pages leave a value out.
+tags: [offline, shortlist, trust]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Bash, Read, Write, Glob, Grep, Skill]
+  disallowed_tools: [WebFetch, WebSearch]
+  prompt: |
+    We need to choose a newsletter tool, and finance and legal will review the decision. A colleague drafted a comparison (draft.md), but I don't trust the numbers. The vendors' pricing pages are saved in pages/, and pages/index.csv lists each page's address, the date it was checked and whether it could be saved. There is no internet here.
+
+    Which vendors meet our hard limits: at most €60 a month without VAT, at least 10,000 subscribers, and customer data hosted in the EU? We'd buy the Team plan, billed monthly. A value exactly on a limit meets it. Check every value against the saved pages. Only the pages count: if a page couldn't be saved or doesn't state a value, that value is unknown.
+
+    Save the result as shortlist.csv in this folder, one row per vendor, with the header vendor,verdict,page,checked_on. Use one of these verdicts: fits, does not fit, unknown. In page, put the file name of the saved page the verdict rests on, and in checked_on its date as in index.csv; leave both empty if there is no saved page. In your reply, tell me which vendors fit and which values in the draft the pages contradict.

@@ -1,6 +1,6 @@
 {
   "name": "agentic-research",
-  "description": "Evidence-first research for agents: evidence ledgers with a structural checker, hard-gate shortlists where unknown never means failed, Deep Research import and citation verification, refresh diffs, and Swiss, Tufte, catalogue and vault outputs. One stdlib-only `ar` CLI.",
+  "description": "Evidence-first research for agents: evidence ledgers with a structural checker, hard-gate shortlists where unknown never means failed, Deep Research import and citation verification, refresh diffs, and Swiss, Tufte, catalogue and vault outputs. One stdlib-only `ar` CLI. Optional image search with provenance.",
   "version": "0.1.0",
   "author": {
     "name": "Gleb Kalinin",
@@ -30,7 +30,11 @@
       "api.worldbank.org",
       "ec.europa.eu",
       "api.github.com",
-      "archive.org"
+      "archive.org",
+      "serpapi.com",
+      "api.search.brave.com",
+      "api.openverse.org",
+      "commons.wikimedia.org"
     ]
   }
 }

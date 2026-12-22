@@ -11,7 +11,7 @@ Site: <https://research.salient.community>
 
 ## What is in the plugin
 
-Three skills, one evidence format, one CLI.
+Four skills, one CLI. Image search is optional.
 
 | Skill | Use it to | Main commands |
 |---|---|---|
@@ -19,9 +19,16 @@ Three skills, one evidence format, one CLI.
 | `shortlist` | Choose among options under hard constraints. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
 | `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
 
+| `image-search` | Find or crawl images with original-page citations and explicit reuse-rights status. | `ar images search`, `ar images crawl`, `ar images cite` |
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
 
 Optional [OpenRouter research](agentic-research/skills/evidence-first-research/references/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
+
+### Image search with provenance
+
+Use `ar images search "query" --provider brave`, `firecrawl`, `serpapi`, `openverse`, or `commons`. For a known source, use `ar images crawl URL --pages 1` (Firecrawl). Save the JSON and use `ar images cite images.json --result 1` to retrieve a citation. A source URL is not permission to republish. License hints remain reported until reviewed; absent rights stay unknown. Search does not download assets. See the [skill](agentic-research/skills/image-search/SKILL.md) for keys and verbatim-quotation checks.
+
+The original [google-image-search](https://github.com/glebis/claude-skills/tree/main/google-image-search) install and CLI remain available for existing workflows.
 
 ### Commands
 

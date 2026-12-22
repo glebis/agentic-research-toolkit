@@ -31,6 +31,11 @@ ROUTES = [
     ("web-builtin", "web search", "Claude web search and fetch", "included in Claude"),
     ("search-tavily", "web search", "Tavily search API", "free tier, then paid"),
     ("search-exa", "web search", "Exa search API", "free tier, then paid"),
+    ("images-serpapi", "images", "SerpApi Google Images", "quota / metered"),
+    ("images-firecrawl", "images", "Firecrawl Images and page crawl", "quota / metered"),
+    ("images-brave", "images", "Brave Image Search", "requires image-enabled plan"),
+    ("images-openverse", "images", "Openverse images", "public quota"),
+    ("images-commons", "images", "Wikimedia Commons", "public quota"),
     ("fetch-firecrawl", "page fetch", "Firecrawl (fetch cited pages: ar run fetch)", "about 1 credit per page"),
     ("papers-openalex", "papers", "OpenAlex scholarly API", "free, no key"),
     ("papers-crossref", "papers", "Crossref DOI metadata", "free, no key"),
@@ -46,7 +51,8 @@ ROUTES = [
     ("firsthand-last30days", "firsthand accounts", "last30days (Reddit, Hacker News, more)", "free; some sources need keys"),
 ]
 
-KEYS = {"search-tavily": "TAVILY_API_KEY", "search-exa": "EXA_API_KEY", "dr-openai-api": "OPENAI_API_KEY",
+KEYS = {"images-serpapi": "SERPAPI_API_KEY", "images-firecrawl": "FIRECRAWL_API_KEY",
+        "images-brave": "BRAVE_SEARCH_API_KEY", "search-tavily": "TAVILY_API_KEY", "search-exa": "EXA_API_KEY", "dr-openai-api": "OPENAI_API_KEY",
         "dr-openrouter-api": "OPENROUTER_API_KEY"}
 SKILL_DIRS = (".claude/skills", ".agents/skills")
 
@@ -79,6 +85,8 @@ def status_of(rid, env, which, home):
         return "ready", "ar history url URL --at YYYY-MM"
     if rid == "firsthand-github":
         return "ready", "ar firsthand search QUERY --source github"
+    if rid in ("images-openverse", "images-commons"):
+        return "ready", "public API, no key"
     if rid in KEYS:
         k = KEYS[rid]
         return ("ready", f"{k} is set") if has_key(env, k) else ("needs-key", f"set {k}")

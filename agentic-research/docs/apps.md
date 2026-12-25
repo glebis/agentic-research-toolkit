@@ -13,6 +13,6 @@ The user checks the prompt, enables Deep Research, presses Send, waits, and expo
 | Claude | Copy or download Markdown. |
 | Perplexity | Export Markdown. |
 
-Inspect at least one link. Save the exact submitted prompt if edited. Run the printed import command with the actual export and an existing vault directory. Use verify-report next. An unopened original remains unknown.
+Inspect at least one link. Save the exact submitted prompt if edited. Run the printed import command with the actual export and an existing vault directory. Then follow [Checking a Deep Research run](deep-research-runs.md). An unopened original remains unknown.
 
 Optional on macOS and Linux, `ar browser start research` creates a dedicated Chrome profile. Use `--profile research` with `ar dr open`, then `ar browser status research` and `ar browser stop research`. Profiles persist under the agentic-research Chrome folder in XDG_STATE_HOME (default ~/.local/state). Set CHROME_BIN for a custom executable. The debugging port can expose signed-in sessions to local processes. Use only on a trusted machine and stop the profile after use.

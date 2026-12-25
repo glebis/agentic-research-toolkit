@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Skill
-input_match: "verify-report"
+input_match: "evidence"
 min: 1
 ---

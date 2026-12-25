@@ -10,6 +10,7 @@ agentic-research/                      the plugin
   lib/agentic_research/
     urls.py        the only URL policy (HTTP(S), host, no user info, no spaces or ")")
     ledger.py      evidence ledger v1 validation + review warnings
+    pagecheck.py   looks evidence values up in saved pages; writes and compares verdict tables
     gates.py       the only elimination rule (inclusive min/max, supported claims decide)
     shortlist.py   shortlist@1 loader: validates its ledger, evaluates gates, formats numbers
     report.py      Swiss and Tufte HTML            templates/swiss.html, tufte.html
@@ -20,7 +21,8 @@ agentic-research/                      the plugin
     authority.py   source authority classification
     diff.py        refresh comparison by claim ID
     cli.py         `ar` subcommands
-  skills/evidence-first-research | shortlist | verify-report
+  skills/evidence                      the one skill: rules, ledger and shortlist formats
+  docs/                                guides for routes, app exports, runs and presentation
   examples/  tests/
 proofs/    comparison with the weighted generator, offline rebuild, live refresh
 ```
@@ -31,9 +33,9 @@ Every renderer (report, catalogue, vault) reads a `Shortlist` object produced by
 
 | Previous home | Now | Changed on the way in |
 |---|---|---|
-| evidence-first-research skill + `check_evidence.py` | skill + `ledger.py` | Optional `authority`, `origin`, `reviewed_by`; warnings for unreviewed premises and single-origin evidence. |
+| evidence-first-research skill + `check_evidence.py` | evidence skill + `ledger.py` | Optional `authority`, `origin`, `reviewed_by`; warnings for unreviewed premises and single-origin evidence. |
 | `elimination_to_vault.py`, `render_swiss_report.py`, `render_report.py` | `gates.py`, `shortlist.py`, `report.py`, `vault.py`, `catalogue.py` | Shortlist cites ledger claims instead of carrying its own sources; `max` limits; no example-specific values in code; exact number formatting. |
-| research-runs skill | `runs.py`, verify-report skill | Fetch through the Firecrawl CLI or API (no dependency on another skill); new `to-ledger` export. |
+| research-runs skill | `runs.py`, `docs/deep-research-runs.md` | Fetch through the Firecrawl CLI or API (no dependency on another skill); new `to-ledger` export. |
 | fact-checker skill | `claims.py` | Extraction only; general count and date patterns; URLs masked before matching; output is a valid ledger skeleton. |
 | elimination-research domain classifier | `authority.py` | Reduced to five authority levels with a registry and owner domains. |
 | research-catalogue skill + `ledger_to_items.py` | `catalogue.py` | Multi-paragraph intro built in (no post-render regex patch); shortlist and ledger projections. |

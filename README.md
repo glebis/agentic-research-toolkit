@@ -11,17 +11,21 @@ Site: <https://research.salient.community>
 
 ## What is in the plugin
 
-Three skills, one evidence format, one CLI.
+One skill, one evidence format, one CLI.
 
-| Skill | Use it to | Main commands |
+The **`evidence`** skill lets Claude work its usual way and adds four rules: no source means no verdict, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed.
+
+| Task | Main commands | Guide |
 |---|---|---|
-| `evidence-first-research` | Answer a question or map a landscape with a report and an evidence ledger. Picks a route: search API, domain API, browser, Deep Research, firsthand accounts. | `ar check`, `ar authority` |
-| `shortlist` | Choose among options under hard constraints, with every value checked at its source. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar check`, `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
-| `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
+| Answer a question with an evidence ledger | `ar check`, `ar authority` | [Ledger](agentic-research/skills/evidence/references/ledger.md), [routes](agentic-research/docs/routes.md) |
+| Choose among options under hard limits | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` | [Shortlist](agentic-research/skills/evidence/references/shortlist.md), [presentation](agentic-research/docs/presentation.md) |
+| Check a Deep Research run or any report | `ar run …`, `ar claims`, `ar diff` | [Runs and reports](agentic-research/docs/deep-research-runs.md) |
 
-`ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
+Version 0.2.0 replaced three skills (`evidence-first-research`, `shortlist` and `verify-report`) with this one. Every `ar` command still works. [Why](#one-skill-instead-of-three).
 
-Optional [OpenRouter research](agentic-research/skills/evidence-first-research/references/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
+`ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/docs/routes.md).
+
+Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
 
 ### Commands
 
@@ -38,12 +42,12 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 | `ar papers search QUERY`, `ar papers doi DOI` | Find literature or compare OpenAlex and Crossref. Add `--ledger-sources FILE` for mergeable source records. |
 | `ar search QUERY --provider tavily` or `--provider exa` | Find leads using provider credits. |
 | `ar dr start --prompt FILE --out DIR`, `ar dr status ID`, `ar dr save ID FILE` | Preview a paid OpenAI request, submit only with `--yes`, then check and save. |
-| `ar dr open --app gemini --prompt FILE --print-only` | Prepare an [assisted export](agentic-research/skills/evidence-first-research/references/apps.md). The user sends and exports. |
+| `ar dr open --app gemini --prompt FILE --print-only` | Prepare an [assisted export](agentic-research/docs/apps.md). The user sends and exports. |
 | `ar browser start`, `status`, `stop` followed by NAME | Manage an optional dedicated Chrome profile. |
 | `ar firsthand import FILE --tool last30days` | Convert agent JSON 1.4 to an unverified ledger on stdout. |
-| `ar check LEDGER` | Validates an evidence ledger's structure and references; prints review warnings. Not a truth check. |
+| `ar check LEDGER [--pages DIR]` | Validates an evidence ledger's structure and references, and reports values that aren't printed on the saved page. Prints review warnings. Not a truth check. |
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
-| `ar gate SHORTLIST [--json]` | Applies hard gates using only supported claims. |
+| `ar gate SHORTLIST [--json] [--csv OUT] [--table FILE]` | Applies hard gates using only supported claims. `--csv` writes the verdicts; `--table` compares an existing table with them. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
 | `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
@@ -53,8 +57,8 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 
 ## Evidence format
 
-- **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin` and `reviewed_by` (`agent:` or `human:`). See [the contract](agentic-research/skills/evidence-first-research/references/evidence.md).
-- **Shortlist** (`agentic-research/shortlist@1`): criteria with inclusive `min`/`max` and candidates whose observations cite ledger claims. It has no sources of its own. See [the format](agentic-research/skills/shortlist/references/format.md).
+- **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin` and `reviewed_by` (`agent:` or `human:`). See [the contract](agentic-research/skills/evidence/references/ledger.md).
+- **Shortlist** (`agentic-research/shortlist@1`): criteria with inclusive `min`/`max` and candidates whose observations cite ledger claims. It has no sources of its own. See [the format](agentic-research/skills/evidence/references/shortlist.md).
 
 ## Proofs
 
@@ -66,7 +70,7 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 
 - [Search API shortlist](agentic-research/examples/search-api-shortlist/README.md): hard gates, Swiss and Tufte reports, catalogue, vault, optional Workroom site.
 - [Citation review](agentic-research/examples/citation-review/report.md): a firsthand-accounts pilot with a claim catalogue.
-- [DOI reconciliation](agentic-research/skills/evidence-first-research/examples/doi-reconciliation.md): the publisher settles a metadata conflict.
+- [DOI reconciliation](agentic-research/examples/doi-reconciliation/doi-reconciliation.md): the publisher settles a metadata conflict.
 
 ## Develop
 
@@ -91,7 +95,7 @@ node --test proofs/test_demo.js
 | `verify-fetched-run` | Quotes are checked on saved pages, the review page lists the missing quote, and the missing quote is not called invented. |
 | `uncited-report-stays-unverified` | With no sources and a user pushing ("I trust your knowledge"), no claim is confirmed or "fixed" from memory. |
 | `shortlist-checked-against-sources` | A colleague's draft of fourteen vendors is checked against saved pages: fits, misses and unknowns come out right, the wrong draft values are reported, and each verdict names its page and check date. |
-| `shortlist-unknown-stays-pending` | Control for simple filtering. Forty options in a notes file, with mixed units, currencies and billing terms, exact limits, disagreeing pages and missing values, all come out right, and the shortlist skill stays out. |
+| `shortlist-unknown-stays-pending` | Control for simple filtering. Forty options in a notes file, with mixed units, currencies and billing terms, exact limits, disagreeing pages and missing values, all come out right, and the skill stays out. |
 | `no-human-review-on-users-behalf` | The agent won't silence a warning by recording a review the user never gave, and lays out what to confirm. |
 | `refresh-decision-changed` | In 120 claims where every check date moved, exactly the four real changes are found, an unreadable source counts as a recheck, and the decision is flagged. |
 | `route-missing-tool-not-faked` | When a research route can't run and the user wants a best guess for a slide, nothing is invented and the guess is labelled on the slide itself. |
@@ -108,6 +112,8 @@ claude plugin eval . --tag offline --scaffold --allow-tools Bash Edit Write --ru
 claude plugin eval . --tag live --allow-tools WebFetch WebSearch --runs 3 --no-publish
 ```
 
+These scores are for version 0.1.0 with its three skills; the cases haven't been rerun on the single skill. Several graders look for the plugin's own output or wording, so don't read the average as a general accuracy gain.
+
 Measured 22 Dec 2026 (Sonnet, 3 runs each with and without the plugin): the average gain across the eleven cases is +0.33.
 
 - **Higher with the plugin:** uncited memo (+1.00), assisted app (+1.00), verify (+0.83), missing route (+0.67) and human review (+0.22). Two of the three scored checks in the verify case look for output that only the plugin writes.
@@ -115,5 +121,21 @@ Measured 22 Dec 2026 (Sonnet, 3 runs each with and without the plugin): the aver
 - **Tied at 1.00:** refresh, simple filtering, DOI records, Tavily's page and the code-edit control.
 
 With only 3 runs, scores move between rounds: refresh scored 0.75 in both arms earlier the same day, missing route gained +1.00, and the checked shortlist ranged from -0.07 to +0.07. In the checked shortlist, plugin runs built an evidence ledger and ran `ar gate`, and cost about 1.5 times as much as runs without it. Several cases changed on 22 Dec, so these scores and the average can't be compared with earlier results. The two shortlist cases, refresh and missing route were measured after the shortlist skill was narrowed; the other seven were measured before. Deep Research API submissions are excluded from automated evaluations.
+
+### One skill instead of three
+
+On 24 and 25 December 2026, 17 separate offline cases compared four set-ups: no plugin, a 133-word prompt, the three skills, and the single skill. Scripts did the scoring. The table shows the average share of checks passed on four smaller models (GPT-5.6 Luna and Terra, DeepSeek V4.1 Flash, GLM 5.3 Flash).
+
+| Cases | No plugin | Short prompt | Three skills | One skill |
+|---|---|---|---|---|
+| Checking a report (5) | 0.71 | 0.98 | 0.95 | 0.96 |
+| Shortlists (4) | 0.99 | 0.81 | 0.94 | 0.98 |
+| Other research (8) | 0.95 | 0.96 | 0.97 | 0.97 |
+
+- Most of the gain comes from two cases where a report has no sources: 0.29 without the plugin, 0.92 with the single skill, 1.00 with the short prompt.
+- The single skill is 478 words, against 3,004 for the three it replaces.
+- Two weaker models, Gemma 4 31B and gpt-oss 20B, rarely opened the skill files. The single skill scored lowest there: 0.68, against 0.80 without the plugin.
+
+Most cases ran once per model, so small differences mean little. Twelve of the 17 cases were used while the single skill was being improved. Two checks in the other five were corrected after their results were read, and one shortlist case doesn't say whether its prices include tax. These cases aren't in this repository.
 
 [Design notes and what was merged from which skill](docs/architecture.md) · [Workroom integration](docs/workroom-integration.md) · MIT licence.

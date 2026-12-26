@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "lib"))
 
-from agentic_research import brief, shortlist  # noqa: E402
+from agentic_research import brief, report, shortlist  # noqa: E402
 from agentic_research.cli import main  # noqa: E402
 
 PILOT = ROOT / "examples" / "search-api-shortlist"
@@ -108,19 +108,26 @@ class BriefTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "review_url"):
             brief.render(self.build(), "javascript:alert(1)")
 
+    def test_only_a_shortlist_without_pictures_makes_a_summary(self):
+        findings = report.load(ROOT / "examples" / "electricity-prices-europe" / "findings.json")
+        with self.assertRaisesRegex(ValueError, "findings render with"):
+            report.render(findings, "summary")
+        with self.assertRaisesRegex(ValueError, "takes no pictures"):
+            report.render(self.build(), "summary", pics=object())
+
     def test_command(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "summary.html"
             with redirect_stdout(io.StringIO()):
-                self.assertEqual(main(["summary", str(PILOT / "shortlist.json"), str(out)]), 0)
+                self.assertEqual(main(["report", str(PILOT / "shortlist.json"), str(out), "--style", "summary"]), 0)
             self.assertIn("Decision needed.", out.read_text(encoding="utf-8"))
             del self.data["brief"]
             bare = Path(tmp) / "bare.json"
             bare.write_text(json.dumps(self.data), encoding="utf-8")
             err = io.StringIO()
             with redirect_stderr(err):
-                self.assertEqual(main(["summary", str(bare), str(out)]), 1)
-            self.assertIn("ar summary: this shortlist has no brief", err.getvalue())
+                self.assertEqual(main(["report", str(bare), str(out), "--style", "summary"]), 1)
+            self.assertIn("ar report: this shortlist has no brief", err.getvalue())
 
 
 if __name__ == "__main__":

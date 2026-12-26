@@ -29,7 +29,7 @@
     "url": "https://research.salient.community/",
     "codeRepository": "https://github.com/glebis/agentic-research-toolkit",
     "author": { "@type": "Person", "name": "Gleb Kalinin", "url": "https://glebkalinin.com" },
-    "description": "Claude Code plugin that checks the quotes in an AI-assisted research report against the pages they cite and keeps unchecked values pending. Three skills (evidence-first-research, shortlist, verify-report) and one stdlib-only Python CLI, ar."
+    "description": "Claude Code plugin that checks the quotes in an AI-assisted research report against the pages they cite and keeps unchecked values pending. Two skills (evidence and delivery) and one stdlib-only Python CLI, ar."
   }
   </script>
 </head>
@@ -107,7 +107,7 @@
 
           <div class="tab-panel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
             <p class="panel-label">Give this to an agent</p>
-            <button class="install-command is-prose" type="button" data-copy="Add the Claude Code plugin marketplace glebis/agentic-research-toolkit (claude plugin marketplace add glebis/agentic-research-toolkit), then install the plugin agentic-research@agentic-research-toolkit (claude plugin install agentic-research@agentic-research-toolkit). After that, use the verify-report skill on my next Deep Research report: fetch the pages it cites, check each quote against its page, and show me what is still unchecked." aria-label="Copy the instruction for an agent"><span class="cmd">Install the agentic-research plugin from glebis/agentic-research-toolkit, then use the verify-report skill on my next Deep Research report: check each quote against its page and show me what is still unchecked.</span></button>
+            <button class="install-command is-prose" type="button" data-copy="Add the Claude Code plugin marketplace glebis/agentic-research-toolkit (claude plugin marketplace add glebis/agentic-research-toolkit), then install the plugin agentic-research@agentic-research-toolkit (claude plugin install agentic-research@agentic-research-toolkit). After that, use the evidence skill on my next Deep Research report: fetch the pages it cites, check each quote against its page, and show me what is still unchecked." aria-label="Copy the instruction for an agent"><span class="cmd">Install the agentic-research plugin from glebis/agentic-research-toolkit, then use the evidence skill on my next Deep Research report: check each quote against its page and show me what is still unchecked.</span></button>
           </div>
 
           <div class="tab-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli" hidden>
@@ -160,26 +160,23 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="h2" id="how-title">How it works</h2>
-          <p class="lede muted">Three steps, one skill each. Claude runs them; a small command-line tool, <code>ar</code>, runs the checks that must not depend on judgement.</p>
+          <p class="lede muted">Three steps, handled by the <code>evidence</code> skill. Claude runs them; a small command-line tool, <code>ar</code>, runs the checks that must not depend on judgement.</p>
         </div>
         <ol class="steps">
           <li class="step">
             <p class="step-n">1 · Ask</p>
-            <p class="skill-label">evidence-first-research</p>
             <p class="step-what">Ask a question. Claude answers with a report and an evidence ledger: a file that lists every page it read and the excerpt each claim rests on.</p>
             <p class="step-when"><b>When:</b> you owe a client a market map by Friday.</p>
             <p class="commands">ar check · ar authority</p>
           </li>
           <li class="step">
             <p class="step-n">2 · Read and cite</p>
-            <p class="skill-label">shortlist</p>
             <p class="step-what">Compare options against hard limits, such as a budget or a volume floor. Each value cites a page that was read; a value nobody could confirm stays pending.</p>
             <p class="step-when"><b>When:</b> you must shortlist three vendors under a fixed budget.</p>
             <p class="commands">ar gate · ar report · ar catalogue · ar vault</p>
           </li>
           <li class="step">
             <p class="step-n">3 · Check</p>
-            <p class="skill-label">verify-report</p>
             <p class="step-what">Import a Deep Research report from ChatGPT, Gemini, the OpenAI API or Markdown. <code>ar</code> fetches the cited pages, looks for each quote on its page and writes a review page, failures first. Rerun it later and see what changed.</p>
             <p class="step-when"><b>When:</b> a Gemini report is about to go into a client deck.</p>
             <p class="commands">ar run import · fetch · locate · judge · report · ar claims · ar diff</p>
@@ -429,7 +426,7 @@
         <div class="lg-6-12 install-again">
           <button class="install-command" type="button" data-copy="claude plugin marketplace add glebis/agentic-research-toolkit" aria-label="Copy: claude plugin marketplace add glebis/agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">marketplace</span> <span class="t">add</span> <span class="t">glebis/agentic-research-toolkit</span></span></button>
           <button class="install-command" type="button" data-copy="claude plugin install agentic-research@agentic-research-toolkit" aria-label="Copy: claude plugin install agentic-research@agentic-research-toolkit"><span class="cmd"><span class="t">claude</span> <span class="t">plugin</span> <span class="t">install</span> <span class="t">agentic-research@agentic-research-toolkit</span></span></button>
-          <p class="install-help">Add the marketplace, then install the plugin. The three skills and <code>ar</code> come with it.</p>
+          <p class="install-help">Add the marketplace, then install the plugin. The skill and <code>ar</code> come with it.</p>
         </div>
       </div>
     </section>

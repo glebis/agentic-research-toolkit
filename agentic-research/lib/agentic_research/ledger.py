@@ -4,9 +4,10 @@ Optional fields added without a version bump (older ledgers stay valid):
   source.authority   owner | independent | aggregator | community | unknown
   source.origin      groups mirrors or extractions of one evidence origin
   claim.reviewed_by  agent:<id> | human:<id>
+  claim.reviewed_at  when that review happened: ISO date, or datetime with a UTC offset
 """
 import re
-from datetime import date
+from datetime import date, datetime
 
 from .urls import check_url
 
@@ -19,6 +20,14 @@ REVIEWER = re.compile(r"(agent|human):[A-Za-z0-9._@-]+")
 
 class LedgerError(ValueError):
     pass
+
+
+class Wrong(str):
+    """A review line that is a clear error: strict checks and the finish hook act on it."""
+
+
+class Reminder(str):
+    """A review line that is expected in finished work, such as a missing human review."""
 
 
 def require(condition, message):
@@ -51,6 +60,25 @@ def iso_date(value):
     return True
 
 
+def review_time(value):
+    if iso_date(value):
+        return True
+    try:
+        # Python 3.9 needs the offset spelled out.
+        return "T" in value and datetime.fromisoformat(re.sub(r"Z$", "+00:00", value)).utcoffset() is not None
+    except (TypeError, ValueError):
+        return False
+
+
+def check_review(row, label):
+    if "reviewed_by" in row:
+        require(isinstance(row["reviewed_by"], str) and REVIEWER.fullmatch(row["reviewed_by"]),
+                f"{label}: reviewed_by must be agent:<id> or human:<id>")
+    if "reviewed_at" in row:
+        require("reviewed_by" in row, f"{label}: reviewed_at needs reviewed_by")
+        require(review_time(row["reviewed_at"]), f"{label}: reviewed_at must be an ISO date or a datetime with a UTC offset")
+
+
 def validate(data):
     """Raise LedgerError on a broken ledger; return a list of review warnings."""
     require(isinstance(data, dict) and type(data.get("schema_version")) is int
@@ -75,9 +103,7 @@ def validate(data):
         require(string(claim.get("statement")), f"{key}: statement required")
         require(status in CLAIM_STATUS, f"{key}: invalid claim status")
         require(isinstance(evidence, list), f"{key}: evidence must be a list")
-        if "reviewed_by" in claim:
-            require(isinstance(claim["reviewed_by"], str) and REVIEWER.fullmatch(claim["reviewed_by"]),
-                    f"{key}: reviewed_by must be agent:<id> or human:<id>")
+        check_review(claim, key)
         if status != "supported":
             require(string(claim.get("note")), f"{key}: explain {status} claims")
         if status != "unverified":
@@ -89,9 +115,7 @@ def validate(data):
             require(sources[row["source_id"]]["status"] == "read", f"{key}: unread source is not evidence")
             require(string(row.get("locator")) and (string(row.get("excerpt")) or string(row.get("value"))),
                     f"{key}: evidence needs a locator and excerpt or field value")
-            if "reviewed_by" in row:
-                require(isinstance(row["reviewed_by"], str) and REVIEWER.fullmatch(row["reviewed_by"]),
-                        f"{key}: invalid evidence reviewer")
+            check_review(row, f"{key} evidence")
             if "note" in row:
                 require(string(row["note"]), f"{key}: invalid evidence note")
             if status == "conflicting":
@@ -111,7 +135,7 @@ def validate(data):
         require(key not in seen, f"{key}: duplicate decision premise")
         seen.add(key)
         if not claims[key].get("reviewed_by", "").startswith("human:"):
-            warnings.append(f"{key}: decision premise has no human review yet")
+            warnings.append(Reminder(f"{key}: decision premise has no human review yet"))
     return warnings
 
 

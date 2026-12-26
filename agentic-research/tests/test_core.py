@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "lib"))
 from agentic_research import diff, gates, ledger, report, shortlist  # noqa: E402
 from agentic_research.cli import main  # noqa: E402
 
-DOI = ROOT / "skills" / "evidence-first-research" / "examples" / "doi-reconciliation.json"
+DOI = ROOT / "examples" / "doi-reconciliation" / "doi-reconciliation.json"
 PILOT = ROOT / "examples" / "search-api-shortlist"
 
 
@@ -246,7 +246,7 @@ class ChecksStripTests(unittest.TestCase):
         sl.warnings.append("<warning>")
         for style in report.STYLES:
             html = report.render(sl, style)
-            self.assertIn('class="checks checks-open"', html)
+            self.assertIn({"swiss": 'class="checks checks-open"', "tufte": 'class="alert"'}[style], html)
             self.assertIn("check the transcription", html)
             self.assertIn("&lt;warning&gt;", html)
 
@@ -272,10 +272,13 @@ class ChecksStripTests(unittest.TestCase):
         sl = self.pilot()
         for style in report.STYLES:
             html = report.render(sl, style, review_url="review.html")
-            self.assertIn('class="checks', html)
-            self.assertIn("0 of 2 deciding claims confirmed by a person", html)
-            self.assertIn("6 claims cited, 6 supported", html)
-            self.assertIn("3 sources, all read", html)
+            self.assertIn('aria-label="Evidence check"', html)
+            expected = {
+                "swiss": ("0 of 2 deciding claims confirmed by a person", "6 claims cited, 6 supported", "3 sources, all read"),
+                "tufte": ("Six claims from three sources, all supported.", "a person has yet to confirm them"),
+            }[style]
+            for words in expected:
+                self.assertIn(words, html)
             self.assertIn('href="review.html"', html)
             self.assertNotIn("${", html)
         self.assertNotIn("Review every citation", report.render(sl, "swiss"))

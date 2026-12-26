@@ -36,7 +36,7 @@ def main():
         work = Path(tmp)
         shutil.copytree(PLUGIN / "examples", work / "examples")
         shutil.copytree(PLUGIN / "tests" / "fixtures" / "runs", work / "fixture")
-        shutil.copy(PLUGIN / "skills/evidence-first-research/examples/doi-reconciliation.json", work / "doi.json")
+        shutil.copy(PLUGIN / "examples/doi-reconciliation/doi-reconciliation.json", work / "doi.json")
         ev = work / "examples/citation-review/evidence-review"
         sl = "examples/search-api-shortlist/shortlist.json"
 
@@ -66,7 +66,10 @@ def main():
         step("Gate: search-API pilot", ["gate", sl], contains="excluded  Firecrawl")
         step("Report: Swiss", ["report", sl, "swiss.html", "--style", "swiss"])
         step("Report: Tufte", ["report", sl, "tufte.html", "--style", "tufte"])
-        step("Summary: executive page from the brief", ["summary", sl, "summary.html"])
+        step("Report: executive summary", ["report", sl, "summary.html", "--style", "summary"])
+        for name in ("ai-adoption-europe", "electricity-prices-europe", "co2-observation"):
+            step(f"Ledger: {name}", ["check", f"examples/{name}/evidence.json"], contains="structure is valid")
+            step(f"Report with charts: {name}", ["report", f"examples/{name}/findings.json", f"{name}.html"])
         step("Catalogue: shortlist", ["catalogue", "shortlist", sl, "cat"])
         step("Catalogue: claims from ledger", ["catalogue", "ledger", "examples/citation-review/evidence.json",
                                                str(ev / "editorial.json"), str(ev), "claims.html"])

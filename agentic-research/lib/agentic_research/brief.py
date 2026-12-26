@@ -6,7 +6,6 @@ then renders one page for the decision maker with the evidence behind it.
 """
 from datetime import date
 from html import escape
-from pathlib import Path
 from string import Template
 
 from . import gates, ledger
@@ -94,7 +93,7 @@ def render(sl, review_url=None):
     number = {cid: n for n, cid in enumerate(cited, start=1)}
 
     def refs(ids):
-        return "".join(f' <a class="ref" href="#claim-{number[c]}" aria-label="Evidence {number[c]}">[{number[c]}]</a>'
+        return "".join(f'&nbsp;<a class="ref" href="#claim-{number[c]}" aria-label="Evidence {number[c]}">[{number[c]}]</a>'
                        for c in ids)
 
     def marks(ids):
@@ -164,18 +163,3 @@ def evidence(sl, cid, n):
     note = f'<p>{escape(claim["note"])}</p>' if claim.get("note") else ""
     return (f'<li id="claim-{n}"><h3>{escape(claim["statement"])}</h3>{"".join(rows)}{note}'
             f'<p class="source">{escape(claim["status"].capitalize())}, {who}</p></li>')
-
-
-def cmd_summary(a):
-    from . import shortlist
-    sl = shortlist.load(a.shortlist)
-    a.output.write_text(render(sl, a.review_url), encoding="utf-8")
-    print(a.output)
-
-
-def register(sub):
-    p = sub.add_parser("summary", help="render a shortlist's brief as a one-page executive summary with its evidence")
-    p.add_argument("shortlist", type=Path)
-    p.add_argument("output", type=Path)
-    p.add_argument("--review-url", help="link the evidence check to a review page (https URL or relative path)")
-    p.set_defaults(fn=cmd_summary)

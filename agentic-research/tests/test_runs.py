@@ -219,7 +219,7 @@ class RunTests(unittest.TestCase):
             self.assertEqual(self.occs()[0]["Verdict"], "supports")
 
     def test_documented_single_verdict_exports(self):
-        guide = Path(__file__).resolve().parents[1] / "skills/verify-report/SKILL.md"
+        guide = Path(__file__).resolve().parents[1] / "docs/deep-research-runs.md"
         text = guide.read_text(encoding="utf-8").split("### How judgments appear in the ledger", 1)[1]
         text = text.split("\n##", 1)[0]
         rows = re.findall(r"^\| `([-a-z]+)` \| `([a-z]+)` \| (Yes|No) \|", text, re.M)

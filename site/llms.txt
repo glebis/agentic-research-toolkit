@@ -2,7 +2,7 @@
 
 > A Claude Code plugin for the person who signs off an AI-assisted research deliverable (a client report, a vendor or competitor shortlist, a manuscript). It checks the quotes a decision rests on against the pages they cite, says which quotes are not on the page, and keeps anything unchecked visible as pending.
 
-Plugin `agentic-research`, marketplace `agentic-research-toolkit`, version 0.1.0, MIT licence.
+Plugin `agentic-research`, marketplace `agentic-research-toolkit`, version 0.2.0, MIT licence.
 Source: https://github.com/glebis/agentic-research-toolkit
 Site: https://research.salient.community/
 
@@ -20,9 +20,11 @@ Research leads and analysts, for example in consultancies, who already work with
 
 ## How it works
 
-1. Ask (skill evidence-first-research): answer a question or map a landscape with a report plus an evidence ledger, a JSON file listing every page read and the excerpt each claim rests on. Chooses a route: search API, domain API, browser, Deep Research or firsthand accounts. Commands: ar check, ar authority.
-2. Read and cite (skill shortlist): choose among options under hard limits (gates). Each value cites a page that was read. Limits are inclusive. Only a claim marked supported can pass or fail a gate; missing, inferred, conflicting or unverified values leave the candidate pending; a breach shown by the source excludes; eligible means eligible for a trial, not chosen. Commands: ar gate, ar report, ar catalogue shortlist, ar vault shortlist.
-3. Check (skill verify-report): import a Deep Research run (ChatGPT, Gemini, OpenAI API, Markdown), fetch cited originals via Firecrawl, locate quotes mechanically (quote-located, quote-weak, quote-missing, no-quote), record verdicts attributed to agent:<id> or human:<id>, write a review page with ar run report, export a ledger; extract checkable claims from reports that cite nothing; compare a refresh with ar diff (an unreadable source is a recheck, not a reversal). Commands: ar run import|fetch|locate|judge|status|report|to-ledger, ar claims, ar diff.
+The `evidence` skill covers three kinds of task, and `delivery` turns the result into a page. The long guides are in agentic-research/docs.
+
+1. Ask: answer a question or map a landscape with a report plus an evidence ledger, a JSON file listing every page read and the excerpt each claim rests on. Routes: search API, domain API, browser, Deep Research or firsthand accounts. Commands: ar check, ar authority.
+2. Read and cite: choose among options under hard limits (gates). Each value cites a page that was read. Limits are inclusive. Only a claim marked supported can pass or fail a gate; missing, inferred, conflicting or unverified values leave the candidate pending; a breach shown by the source excludes; eligible means eligible for a trial, not chosen. Commands: ar gate, ar report, ar catalogue shortlist, ar vault shortlist.
+3. Check: import a Deep Research run (ChatGPT, Gemini, OpenAI API, Markdown), fetch cited originals via Firecrawl, locate quotes mechanically (quote-located, quote-weak, quote-missing, no-quote), record verdicts attributed to agent:<id> or human:<id>, write a review page with ar run report, export a ledger; extract checkable claims from reports that cite nothing; compare a refresh with ar diff (an unreadable source is a recheck, not a reversal). Commands: ar run import|fetch|locate|judge|status|report|to-ledger, ar claims, ar diff.
 
 ## Five separate checks
 
@@ -64,6 +66,6 @@ One CLI, `ar`. Only `ar run fetch` uses the network.
 - Offline: 20 of 20 steps through the real CLI with no network and no API keys: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/offline.md
 - Live refresh of the search-API pilot, 6 December 2026: Tavily and Exa eligible, Firecrawl excluded (500 < 1,000 searches a month); decision not affected: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/live-refresh.md
 - Comparison with the weighted elimination generator: https://github.com/glebis/agentic-research-toolkit/blob/main/proofs/comparison.md
-- 89 unit tests in agentic-research/tests.
+- 268 unit tests in agentic-research/tests.
 
 Author: Gleb Kalinin, https://glebkalinin.com

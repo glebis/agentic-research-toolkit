@@ -1,0 +1,1107 @@
+{
+ "schema": "agentic-research/findings@1",
+ "title": "Where in the EU should an AI product launch first?",
+ "question": "Where in the EU should a company start rolling out an AI product for businesses?",
+ "scope": "Enterprises with 10 or more employees, all activities covered by the Eurostat survey except agriculture, mining and finance. The survey counts use of at least one AI technology. Spending, satisfaction and company size within each country were left out.",
+ "date": "2026-12-21",
+ "answer": "**Launch in Denmark, Finland and Sweden**, the three highest adoption rates in the EU, if the product assumes some AI experience. Prepare **Estonia and Lithuania as the second wave**: they are the only two countries that moved from below the EU average to above it between 2023 and 2025. Adoption says little about willingness to pay, so test the price with buyers in each country before committing.",
+ "ledger": "evidence.json",
+ "sections": [
+  {
+   "heading": "Where adoption is high",
+   "text": "Denmark reached 42.03% in 2025, **about twice the EU average** of 19.95%. Finland and Sweden follow. Romania, at 5.21%, has the lowest rate.",
+   "claims": [
+    "ai-dk",
+    "ai-eu",
+    "ai-ro"
+   ],
+   "charts": [
+    {
+     "id": "map",
+     "key": {
+      "series": "Denmark",
+      "period": "2025",
+      "suffix": "%"
+     },
+     "form": "tiles",
+     "title": "Adoption peaks in the north and thins out to the south-east",
+     "unit": "Percent of enterprises using AI, 2025",
+     "note": "Eurostat flags the Dutch 2025 figure as a break in series.",
+     "series": [
+      {
+       "name": "Belgium",
+       "claim": "ai-be",
+       "place": "BE",
+       "points": [
+        {
+         "period": "2025",
+         "value": 34.54
+        }
+       ]
+      },
+      {
+       "name": "Bulgaria",
+       "claim": "ai-bg",
+       "place": "BG",
+       "points": [
+        {
+         "period": "2025",
+         "value": 8.55
+        }
+       ]
+      },
+      {
+       "name": "Czechia",
+       "claim": "ai-cz",
+       "place": "CZ",
+       "points": [
+        {
+         "period": "2025",
+         "value": 17.6
+        }
+       ]
+      },
+      {
+       "name": "Denmark",
+       "claim": "ai-dk",
+       "place": "DK",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2025",
+         "value": 42.03
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "claim": "ai-de",
+       "place": "DE",
+       "points": [
+        {
+         "period": "2025",
+         "value": 25.97
+        }
+       ]
+      },
+      {
+       "name": "Estonia",
+       "claim": "ai-ee",
+       "place": "EE",
+       "points": [
+        {
+         "period": "2025",
+         "value": 23.4
+        }
+       ]
+      },
+      {
+       "name": "Ireland",
+       "claim": "ai-ie",
+       "place": "IE",
+       "points": [
+        {
+         "period": "2025",
+         "value": 19.64
+        }
+       ]
+      },
+      {
+       "name": "Greece",
+       "claim": "ai-el",
+       "place": "EL",
+       "points": [
+        {
+         "period": "2025",
+         "value": 8.93
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "claim": "ai-es",
+       "place": "ES",
+       "points": [
+        {
+         "period": "2025",
+         "value": 20.27
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "claim": "ai-fr",
+       "place": "FR",
+       "points": [
+        {
+         "period": "2025",
+         "value": 18.16
+        }
+       ]
+      },
+      {
+       "name": "Croatia",
+       "claim": "ai-hr",
+       "place": "HR",
+       "points": [
+        {
+         "period": "2025",
+         "value": 15.19
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "claim": "ai-it",
+       "place": "IT",
+       "points": [
+        {
+         "period": "2025",
+         "value": 16.4
+        }
+       ]
+      },
+      {
+       "name": "Cyprus",
+       "claim": "ai-cy",
+       "place": "CY",
+       "points": [
+        {
+         "period": "2025",
+         "value": 9.27
+        }
+       ]
+      },
+      {
+       "name": "Latvia",
+       "claim": "ai-lv",
+       "place": "LV",
+       "points": [
+        {
+         "period": "2025",
+         "value": 12.21
+        }
+       ]
+      },
+      {
+       "name": "Lithuania",
+       "claim": "ai-lt",
+       "place": "LT",
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.3
+        }
+       ]
+      },
+      {
+       "name": "Luxembourg",
+       "claim": "ai-lu",
+       "place": "LU",
+       "points": [
+        {
+         "period": "2025",
+         "value": 33.61
+        }
+       ]
+      },
+      {
+       "name": "Hungary",
+       "claim": "ai-hu",
+       "place": "HU",
+       "points": [
+        {
+         "period": "2025",
+         "value": 10.37
+        }
+       ]
+      },
+      {
+       "name": "Malta",
+       "claim": "ai-mt",
+       "place": "MT",
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.51
+        }
+       ]
+      },
+      {
+       "name": "Netherlands",
+       "claim": "ai-nl",
+       "place": "NL",
+       "points": [
+        {
+         "period": "2025",
+         "value": 33.21
+        }
+       ]
+      },
+      {
+       "name": "Austria",
+       "claim": "ai-at",
+       "place": "AT",
+       "points": [
+        {
+         "period": "2025",
+         "value": 29.95
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "claim": "ai-pl",
+       "place": "PL",
+       "points": [
+        {
+         "period": "2025",
+         "value": 8.36
+        }
+       ]
+      },
+      {
+       "name": "Portugal",
+       "claim": "ai-pt",
+       "place": "PT",
+       "points": [
+        {
+         "period": "2025",
+         "value": 11.54
+        }
+       ]
+      },
+      {
+       "name": "Romania",
+       "claim": "ai-ro",
+       "place": "RO",
+       "points": [
+        {
+         "period": "2025",
+         "value": 5.21
+        }
+       ]
+      },
+      {
+       "name": "Slovenia",
+       "claim": "ai-si",
+       "place": "SI",
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.61
+        }
+       ]
+      },
+      {
+       "name": "Slovakia",
+       "claim": "ai-sk",
+       "place": "SK",
+       "points": [
+        {
+         "period": "2025",
+         "value": 18.0
+        }
+       ]
+      },
+      {
+       "name": "Finland",
+       "claim": "ai-fi",
+       "place": "FI",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2025",
+         "value": 37.82
+        }
+       ]
+      },
+      {
+       "name": "Sweden",
+       "claim": "ai-se",
+       "place": "SE",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2025",
+         "value": 35.04
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Where it is moving",
+   "text": "**Estonia rose from 5.19% to 23.4%** in two years and Lithuania from 4.86% to 21.3%. Ireland started level with the EU average and stayed there.",
+   "claims": [
+    "ai-ee",
+    "ai-lt",
+    "ai-ie"
+   ],
+   "charts": [
+    {
+     "id": "crossing",
+     "key": {
+      "series": "Estonia",
+      "period": "2025",
+      "suffix": "%"
+     },
+     "form": "slope",
+     "title": "Estonia and Lithuania passed the EU average",
+     "unit": "Percent of enterprises using AI",
+     "series": [
+      {
+       "name": "EU average",
+       "claim": "ai-eu",
+       "points": [
+        {
+         "period": "2023",
+         "value": 8.06
+        },
+        {
+         "period": "2025",
+         "value": 19.95
+        }
+       ]
+      },
+      {
+       "name": "Estonia",
+       "claim": "ai-ee",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2023",
+         "value": 5.19
+        },
+        {
+         "period": "2025",
+         "value": 23.4
+        }
+       ]
+      },
+      {
+       "name": "Lithuania",
+       "claim": "ai-lt",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2023",
+         "value": 4.86
+        },
+        {
+         "period": "2025",
+         "value": 21.3
+        }
+       ]
+      },
+      {
+       "name": "Ireland",
+       "claim": "ai-ie",
+       "points": [
+        {
+         "period": "2023",
+         "value": 8.01
+        },
+        {
+         "period": "2025",
+         "value": 19.64
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "claim": "ai-es",
+       "points": [
+        {
+         "period": "2023",
+         "value": 9.18
+        },
+        {
+         "period": "2025",
+         "value": 20.27
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "claim": "ai-it",
+       "points": [
+        {
+         "period": "2023",
+         "value": 5.05
+        },
+        {
+         "period": "2025",
+         "value": 16.4
+        }
+       ]
+      },
+      {
+       "name": "Latvia",
+       "claim": "ai-lv",
+       "points": [
+        {
+         "period": "2023",
+         "value": 4.53
+        },
+        {
+         "period": "2025",
+         "value": 12.21
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "claim": "ai-pl",
+       "points": [
+        {
+         "period": "2023",
+         "value": 3.67
+        },
+        {
+         "period": "2025",
+         "value": 8.36
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "paths",
+     "key": {
+      "series": "Greece",
+      "period": "2025",
+      "suffix": "%"
+     },
+     "form": "sparklines",
+     "title": "Greece is the only country that slipped in the latest year",
+     "unit": "Percent of enterprises using AI; change in percentage points",
+     "note": "Eurostat published no 2022 figure in this table. It flags breaks in series for France and Sweden in 2023 and for the Netherlands in 2025, so their changes mix growth with a change of method.",
+     "series": [
+      {
+       "name": "Denmark",
+       "claim": "ai-dk",
+       "points": [
+        {
+         "period": "2021",
+         "value": 23.89
+        },
+        {
+         "period": "2023",
+         "value": 15.17
+        },
+        {
+         "period": "2024",
+         "value": 27.58
+        },
+        {
+         "period": "2025",
+         "value": 42.03
+        }
+       ]
+      },
+      {
+       "name": "Finland",
+       "claim": "ai-fi",
+       "points": [
+        {
+         "period": "2021",
+         "value": 15.79
+        },
+        {
+         "period": "2023",
+         "value": 15.1
+        },
+        {
+         "period": "2024",
+         "value": 24.37
+        },
+        {
+         "period": "2025",
+         "value": 37.82
+        }
+       ]
+      },
+      {
+       "name": "Sweden",
+       "claim": "ai-se",
+       "points": [
+        {
+         "period": "2021",
+         "value": 9.92
+        },
+        {
+         "period": "2023",
+         "value": 10.37
+        },
+        {
+         "period": "2024",
+         "value": 25.09
+        },
+        {
+         "period": "2025",
+         "value": 35.04
+        }
+       ]
+      },
+      {
+       "name": "Netherlands",
+       "claim": "ai-nl",
+       "points": [
+        {
+         "period": "2021",
+         "value": 13.1
+        },
+        {
+         "period": "2023",
+         "value": 14.1
+        },
+        {
+         "period": "2024",
+         "value": 23.06
+        },
+        {
+         "period": "2025",
+         "value": 33.21
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "claim": "ai-de",
+       "points": [
+        {
+         "period": "2021",
+         "value": 10.56
+        },
+        {
+         "period": "2023",
+         "value": 11.55
+        },
+        {
+         "period": "2024",
+         "value": 19.75
+        },
+        {
+         "period": "2025",
+         "value": 25.97
+        }
+       ]
+      },
+      {
+       "name": "Estonia",
+       "claim": "ai-ee",
+       "points": [
+        {
+         "period": "2021",
+         "value": 2.77
+        },
+        {
+         "period": "2023",
+         "value": 5.19
+        },
+        {
+         "period": "2024",
+         "value": 13.89
+        },
+        {
+         "period": "2025",
+         "value": 23.4
+        }
+       ]
+      },
+      {
+       "name": "Lithuania",
+       "claim": "ai-lt",
+       "points": [
+        {
+         "period": "2021",
+         "value": 4.45
+        },
+        {
+         "period": "2023",
+         "value": 4.86
+        },
+        {
+         "period": "2024",
+         "value": 8.76
+        },
+        {
+         "period": "2025",
+         "value": 21.3
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "claim": "ai-fr",
+       "points": [
+        {
+         "period": "2021",
+         "value": 6.67
+        },
+        {
+         "period": "2023",
+         "value": 5.88
+        },
+        {
+         "period": "2024",
+         "value": 9.91
+        },
+        {
+         "period": "2025",
+         "value": 18.16
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "claim": "ai-it",
+       "points": [
+        {
+         "period": "2021",
+         "value": 6.17
+        },
+        {
+         "period": "2023",
+         "value": 5.05
+        },
+        {
+         "period": "2024",
+         "value": 8.2
+        },
+        {
+         "period": "2025",
+         "value": 16.4
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "claim": "ai-pl",
+       "points": [
+        {
+         "period": "2021",
+         "value": 2.86
+        },
+        {
+         "period": "2023",
+         "value": 3.67
+        },
+        {
+         "period": "2024",
+         "value": 5.9
+        },
+        {
+         "period": "2025",
+         "value": 8.36
+        }
+       ]
+      },
+      {
+       "name": "Greece",
+       "claim": "ai-el",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2021",
+         "value": 2.61
+        },
+        {
+         "period": "2023",
+         "value": 3.98
+        },
+        {
+         "period": "2024",
+         "value": 9.81
+        },
+        {
+         "period": "2025",
+         "value": 8.93
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Whether specialists explain it",
+   "text": "Countries with more ICT specialists tend to report more AI use, and Denmark breaks the pattern: it leads on AI with 5.7% of its workforce in ICT, well below Sweden's 8.9%. **A shortage of specialists is therefore a weak reason to skip a market.**",
+   "claims": [
+    "ict-dk",
+    "ict-se"
+   ],
+   "charts": [
+    {
+     "id": "specialists",
+     "key": {
+      "series": "Denmark",
+      "against": true,
+      "suffix": "%"
+     },
+     "form": "scatter",
+     "title": "Denmark leads on AI with a modest share of ICT specialists",
+     "unit": "Percent of enterprises using AI, 2025",
+     "against": "ICT specialists, percent of employment, 2025",
+     "note": "Eurostat marks several ICT figures as estimates.",
+     "series": [
+      {
+       "name": "Belgium",
+       "emphasis": false,
+       "claim": "ai-be",
+       "against_claim": "ict-be",
+       "points": [
+        {
+         "period": "2025",
+         "value": 34.54,
+         "against": 5.9
+        }
+       ]
+      },
+      {
+       "name": "Bulgaria",
+       "emphasis": false,
+       "claim": "ai-bg",
+       "against_claim": "ict-bg",
+       "points": [
+        {
+         "period": "2025",
+         "value": 8.55,
+         "against": 4.8
+        }
+       ]
+      },
+      {
+       "name": "Czechia",
+       "emphasis": false,
+       "claim": "ai-cz",
+       "against_claim": "ict-cz",
+       "points": [
+        {
+         "period": "2025",
+         "value": 17.6,
+         "against": 4.7
+        }
+       ]
+      },
+      {
+       "name": "Denmark",
+       "emphasis": true,
+       "claim": "ai-dk",
+       "against_claim": "ict-dk",
+       "points": [
+        {
+         "period": "2025",
+         "value": 42.03,
+         "against": 5.7
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "emphasis": false,
+       "claim": "ai-de",
+       "against_claim": "ict-de",
+       "points": [
+        {
+         "period": "2025",
+         "value": 25.97,
+         "against": 5.5
+        }
+       ]
+      },
+      {
+       "name": "Estonia",
+       "emphasis": false,
+       "claim": "ai-ee",
+       "against_claim": "ict-ee",
+       "points": [
+        {
+         "period": "2025",
+         "value": 23.4,
+         "against": 6.8
+        }
+       ]
+      },
+      {
+       "name": "Ireland",
+       "emphasis": false,
+       "claim": "ai-ie",
+       "against_claim": "ict-ie",
+       "points": [
+        {
+         "period": "2025",
+         "value": 19.64,
+         "against": 6.2
+        }
+       ]
+      },
+      {
+       "name": "Greece",
+       "emphasis": false,
+       "claim": "ai-el",
+       "against_claim": "ict-el",
+       "points": [
+        {
+         "period": "2025",
+         "value": 8.93,
+         "against": 2.5
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "emphasis": false,
+       "claim": "ai-es",
+       "against_claim": "ict-es",
+       "points": [
+        {
+         "period": "2025",
+         "value": 20.27,
+         "against": 4.8
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "emphasis": false,
+       "claim": "ai-fr",
+       "against_claim": "ict-fr",
+       "points": [
+        {
+         "period": "2025",
+         "value": 18.16,
+         "against": 4.9
+        }
+       ]
+      },
+      {
+       "name": "Croatia",
+       "emphasis": false,
+       "claim": "ai-hr",
+       "against_claim": "ict-hr",
+       "points": [
+        {
+         "period": "2025",
+         "value": 15.19,
+         "against": 4.9
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "emphasis": false,
+       "claim": "ai-it",
+       "against_claim": "ict-it",
+       "points": [
+        {
+         "period": "2025",
+         "value": 16.4,
+         "against": 3.8
+        }
+       ]
+      },
+      {
+       "name": "Cyprus",
+       "emphasis": false,
+       "claim": "ai-cy",
+       "against_claim": "ict-cy",
+       "points": [
+        {
+         "period": "2025",
+         "value": 9.27,
+         "against": 4.9
+        }
+       ]
+      },
+      {
+       "name": "Latvia",
+       "emphasis": false,
+       "claim": "ai-lv",
+       "against_claim": "ict-lv",
+       "points": [
+        {
+         "period": "2025",
+         "value": 12.21,
+         "against": 4.5
+        }
+       ]
+      },
+      {
+       "name": "Lithuania",
+       "emphasis": false,
+       "claim": "ai-lt",
+       "against_claim": "ict-lt",
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.3,
+         "against": 5.7
+        }
+       ]
+      },
+      {
+       "name": "Luxembourg",
+       "emphasis": false,
+       "claim": "ai-lu",
+       "against_claim": "ict-lu",
+       "points": [
+        {
+         "period": "2025",
+         "value": 33.61,
+         "against": 8.7
+        }
+       ]
+      },
+      {
+       "name": "Hungary",
+       "emphasis": false,
+       "claim": "ai-hu",
+       "against_claim": "ict-hu",
+       "points": [
+        {
+         "period": "2025",
+         "value": 10.37,
+         "against": 4.6
+        }
+       ]
+      },
+      {
+       "name": "Malta",
+       "emphasis": false,
+       "claim": "ai-mt",
+       "against_claim": "ict-mt",
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.51,
+         "against": 4.8
+        }
+       ]
+      },
+      {
+       "name": "Netherlands",
+       "emphasis": false,
+       "claim": "ai-nl",
+       "against_claim": "ict-nl",
+       "points": [
+        {
+         "period": "2025",
+         "value": 33.21,
+         "against": 7.2
+        }
+       ]
+      },
+      {
+       "name": "Austria",
+       "emphasis": false,
+       "claim": "ai-at",
+       "against_claim": "ict-at",
+       "points": [
+        {
+         "period": "2025",
+         "value": 29.95,
+         "against": 5.4
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "emphasis": false,
+       "claim": "ai-pl",
+       "against_claim": "ict-pl",
+       "points": [
+        {
+         "period": "2025",
+         "value": 8.36,
+         "against": 4.5
+        }
+       ]
+      },
+      {
+       "name": "Portugal",
+       "emphasis": false,
+       "claim": "ai-pt",
+       "against_claim": "ict-pt",
+       "points": [
+        {
+         "period": "2025",
+         "value": 11.54,
+         "against": 5.4
+        }
+       ]
+      },
+      {
+       "name": "Romania",
+       "emphasis": true,
+       "claim": "ai-ro",
+       "against_claim": "ict-ro",
+       "points": [
+        {
+         "period": "2025",
+         "value": 5.21,
+         "against": 2.7
+        }
+       ]
+      },
+      {
+       "name": "Slovenia",
+       "emphasis": false,
+       "claim": "ai-si",
+       "against_claim": "ict-si",
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.61,
+         "against": 4.5
+        }
+       ]
+      },
+      {
+       "name": "Slovakia",
+       "emphasis": false,
+       "claim": "ai-sk",
+       "against_claim": "ict-sk",
+       "points": [
+        {
+         "period": "2025",
+         "value": 18.0,
+         "against": 4.4
+        }
+       ]
+      },
+      {
+       "name": "Finland",
+       "emphasis": false,
+       "claim": "ai-fi",
+       "against_claim": "ict-fi",
+       "points": [
+        {
+         "period": "2025",
+         "value": 37.82,
+         "against": 7.8
+        }
+       ]
+      },
+      {
+       "name": "Sweden",
+       "emphasis": true,
+       "claim": "ai-se",
+       "against_claim": "ict-se",
+       "points": [
+        {
+         "period": "2025",
+         "value": 35.04,
+         "against": 8.9
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

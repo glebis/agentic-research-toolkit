@@ -18,9 +18,13 @@ Tell the user the idea and the style in one line, then make the cover first. Dra
 
 ## 2. Choose a style
 
+Start with one of the two print styles, which you draw yourself as SVG. Take the patent drawing when the detail is an object or a technology, and the woodcut when it is a person, a place, money or a mood. Use one of them for the whole report.
+
 | Style | What makes it | Suits |
 |---|---|---|
-| Fine engraving | Tone from very fine lines that swell, taper and follow each surface, a full range from deep black to paper white, one light source, real materials with signs of use; needs Codex or Antigravity | Most reports; the default |
+| Patent drawing | Black line on light grey, two or three line weights, parallel shading on round parts, hatching where a part is cut through, parts shown apart or from two sides; no figure letters | Objects, devices, technology; a default |
+| Woodcut | A solid black field with a few white shapes cut out of it, slightly uneven edges, no greys, large empty areas | People, places, money, daily life; a default |
+| Fine engraving | Tone from very fine lines that swell, taper and follow each surface, a full range from deep black to paper white, one light source, real materials with signs of use; needs Codex or Antigravity | Scenes and materials that need depth |
 | Paper cut | Flat layers with soft edge shadows, a sky in bands, four to six greys | Light subjects, when Claude draws |
 | Near Twins engraving | One object on a dark plate, washes under broken cuts. Comes in daylight and lit from behind | A report with one telling object; pairs that contrast before and after, or off and on |
 | Line engraving | Parallel ink lines whose weight makes light and shade, white paper | History, science, long reads |
@@ -28,11 +32,13 @@ Tell the user the idea and the style in one line, then make the cover first. Dra
 | Halftone print | Two greys that overlap, halftone dots, slight grain | Culture, essays, informal reports |
 | Photographic | One real object, one light source, plain background; needs Codex or Antigravity | Products, places, materials |
 
+**For a print style, look at real prints first.** Find one to four from the subject's own field and time, open the scans, and borrow how they are drawn: how a coil is shaded, how a lamp becomes three white shapes. Patent sheets are on Google Patents. For woodcuts, start with Félix Vallotton's prints, in museum collections that mark works as public domain. Name the main one under `reference`. If you can't open any, say so instead of naming one.
+
 **When the user gives a source**, such as a painting or an old scientific plate, it sets the look. Name one relationship to borrow, such as "a low horizon under a very large sky", and one thing to leave behind. Make a new picture: never trace the source or copy its composition whole. Don't imitate a living artist by name; describe the qualities instead. Record the source under `reference`, with its licence if you know it. To put the source itself on the cover, its licence must allow it.
 
 ## 3. Make it
 
-Use the maker that the user or `report.pictures` named. Otherwise use Codex or Antigravity if one is installed, because fine tone and texture are beyond a drawn SVG. If neither is, draw it yourself and say that a generated picture would have more depth.
+Use the maker that the user or `report.pictures` named. Otherwise draw one of the print styles yourself. Use Codex or Antigravity for a style that needs fine tone and texture, which a drawn SVG can't give.
 
 **Draw it as an SVG.** Best for objects, landscapes, symbols and patterns. Write a short script that computes the shapes, so that lines meet and repeated parts match. Use a `viewBox` of `0 0 1800 900` for a cover and `-800 0 3200 640` for a section, with the subject between 0 and 1600 and only ground, or a line that runs through, on either side. Build from back to front, with a large quiet area and one focus. No `<text>`, scripts, web fonts or links to other files. Aim for under 200 KB.
 
@@ -64,11 +70,11 @@ Render the picture and open it, large and at 200 px wide. A picture that will be
 {
   "schema": "agentic-research/pictures@1",
   "idea": "One lit window at the end of a long power line: the report is about what that house pays.",
-  "style": "fine engraving",
-  "made_with": "Codex",
+  "style": "Woodcut, white cut out of solid black",
+  "made_with": "Claude",
   "reference": {"title": "…", "creator": "…", "licence": "Public domain", "url": "https://…", "borrowed": "the low horizon"},
-  "cover": {"file": "pictures/cover.jpg", "alt": "What the picture shows", "focus": "50% 84%"},
-  "sections": [{"section": "The section's exact heading", "file": "pictures/high-water.jpg", "alt": "…"}]
+  "cover": {"file": "pictures/cover.svg", "alt": "What the picture shows", "focus": "50% 84%"},
+  "sections": [{"section": "The section's exact heading", "file": "pictures/high-water.svg", "alt": "…"}]
 }
 ```
 

@@ -1,0 +1,29 @@
+{
+  "schema": "agentic-research/pictures@1",
+  "idea": "One line feeds the household's lamps, and the meter counts what they use.",
+  "style": "Patent drawing, black line on grey",
+  "made_with": "Claude",
+  "reference": {
+    "title": "Meter for Alternating Electric Currents, US patent 419,367 (1890)",
+    "creator": "Oliver B. Shallenberger",
+    "borrowed": "the meter and its line shading",
+    "url": "https://patents.google.com/patent/US419367"
+  },
+  "cover": {
+    "file": "pictures/patent-cover.svg",
+    "alt": "A line drawing of an early electricity meter with four dials and an oval coil, joined by two wires to a row of lamps",
+    "focus": "82% 8%"
+  },
+  "sections": [
+    {
+      "section": "The shock became the new level",
+      "file": "pictures/patent-ratchet.svg",
+      "alt": "A line drawing of a ratchet wheel held by a sprung catch, from the front and cut through"
+    },
+    {
+      "section": "What the price is made of",
+      "file": "pictures/patent-lamp.svg",
+      "alt": "A line drawing of an early light bulb taken apart into its glass, its filament and its stem"
+    }
+  ]
+}

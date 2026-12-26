@@ -68,13 +68,14 @@ li+li{margin-top:0.6em}
 .covered main{padding-top:0}
 .covered .cover{position:relative;width:100vw;margin:0 calc(50% - 50vw)}
 .covered .cover img{height:var(--tall);object-fit:cover}
-.cover figcaption{position:absolute;right:0;bottom:0;padding:.35rem .7rem;background:var(--paper);font-size:.75rem;color:var(--muted)}
+.cover figcaption{position:absolute;right:clamp(1.5rem,6vw,5.75rem);top:calc(100% + .4rem);font-size:.64rem;color:var(--muted)}
 .covered header{position:relative;width:var(--sheet);margin:calc(-1*var(--over)*var(--tall)) 0 0 calc(-1*var(--edge));padding:1.3rem var(--edge) 0;background:var(--paper)}
 .covered h1{font-size:clamp(2.3rem,4.6vw,4.1rem)}
 .credit{margin-top:1.4rem;font-size:.84em;color:var(--muted)}
 @media screen and (max-width:720px){
   .covered{--tall:66vw;--sheet:calc(100vw - 2*clamp(1.5rem,6vw,5.75rem) + 2*var(--edge));--over:.22;--edge:.9rem}
-  .cover figcaption{top:0;bottom:auto}
+  .cover figcaption{z-index:1;top:calc((1 - var(--over))*var(--tall) + .45rem)}
+  .covered header{padding-top:1.9rem}
 }
 @media print{
   .covered{--tall:88mm;--sheet:70%;--over:.38;--edge:5mm}

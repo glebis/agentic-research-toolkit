@@ -12,6 +12,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from . import quotes
+from .ledger import Wrong
 
 # A minus sign counts only when it starts the number: not in 10-15, 2026-12-01 or "- 15" in a list.
 NUMBER = re.compile(r"(?:(?<![\w%)\]])([-−–])[€$£]?)?(\d[\d,]*(?:\.\d+)?)")
@@ -97,7 +98,8 @@ def _other_unit(page, printed):
         others = sorted(set().union(*seen))
         if others or not claimed <= units(page):
             says = f"the page has {' or '.join(others)} there" if others else "the page never mentions it"
-            return f"the number is on the saved page, but not with {min(claimed)} ({says}): {printed.strip()}"
+            line = f"the number is on the saved page, but not with {min(claimed)} ({says}): {printed.strip()}"
+            return Wrong(line) if others else line
     return None
 
 
@@ -106,29 +108,38 @@ def _row(page, row):
     stated, on_page = numbers(printed), numbers(page)
     flipped = sorted(n for n in stated - on_page if -n in on_page)
     if flipped:
-        return f"opposite sign on the saved page: {', '.join(f'{n:g}' for n in flipped)}"
+        return Wrong(f"opposite sign on the saved page: {', '.join(f'{n:g}' for n in flipped)}")
     if quotes.verify(page, printed)["status"] == "quote-missing":
         missing = sorted(stated - on_page)
         if not missing and stated:
             unit = _other_unit(page, printed)
             if unit:
                 return unit
-        if missing or not stated:
-            return f"not on the saved page: {', '.join(f'{n:g}' for n in missing) or printed.strip()}"
+        if missing:
+            return Wrong(f"not on the saved page: {', '.join(f'{n:g}' for n in missing)}")
+        if not stated:  # wording may be a fair summary, so a person should look
+            return f"not on the saved page: {printed.strip()}"
     return f"calculated value, check the arithmetic: {row.get('excerpt') or row['value']}" if computed else None
 
 
-def check(ledger, base, pages=None):
-    """Return (checked, problems). A source names its copy in `saved`, or `pages` holds <source id>.*"""
+def within(root, path):
+    return Path(path).resolve().is_relative_to(Path(root).resolve())
+
+
+def check(ledger, base, pages=None, root=None):
+    """Return (checked, problems). A source names its copy in `saved`, or `pages` holds <source id>.*
+    Clear errors are `Wrong`. With `root`, copies outside that folder are reported and never opened."""
     base, found, problems, checked, skipped = Path(base), {}, [], 0, []
     for source in ledger["sources"]:
         path = base / source["saved"] if source.get("saved") else None
         if path is None and pages:
             path = next(iter(sorted(Path(pages).glob(source["id"] + ".*"))), None)
-        if path is not None and path.is_file():
+        if path is not None and root is not None and not within(root, path):
+            problems.append(f"{source['id']}: saved copy is outside the project, so it was not opened")
+        elif path is not None and path.is_file():
             found[source["id"]] = text(path)
         elif source.get("saved"):
-            problems.append(f"{source['id']}: saved copy {source['saved']} is missing")
+            problems.append(Wrong(f"{source['id']}: saved copy {source['saved']} is missing"))
     absent = {s["id"] for s in ledger["sources"] if s.get("saved")} - set(found)
     for claim in ledger["claims"]:
         for row in claim["evidence"]:
@@ -136,7 +147,7 @@ def check(ledger, base, pages=None):
                 checked += 1
                 problem = _row(found[row["source_id"]], row)
                 if problem:
-                    problems.append(f"{claim['id']}: {problem}")
+                    problems.append(type(problem)(f"{claim['id']}: {problem}"))
             elif row["source_id"] not in absent:
                 skipped.append(row["source_id"])
     if skipped:
@@ -162,8 +173,8 @@ def table(path, standings):
             verdicts = {WORDS[c.strip().casefold()] for c in cells[1:] if c.strip().casefold() in WORDS}
             seen.add(name)
             if verdicts != {want[name]}:
-                problems.append(f"{cells[0]}: the table says {', '.join(sorted(verdicts)) or 'nothing'}, the gate says {want[name]}")
-    return problems + [f"{name}: missing from the table" for name in sorted(set(want) - seen)]
+                problems.append(Wrong(f"{cells[0]}: the table says {', '.join(sorted(verdicts)) or 'nothing'}, the gate says {want[name]}"))
+    return problems + [Wrong(f"{name}: missing from the table") for name in sorted(set(want) - seen)]
 
 
 LABEL = {"eligible": "fits", "excluded": "does not fit", "pending": "unknown"}

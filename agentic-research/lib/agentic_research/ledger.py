@@ -22,6 +22,14 @@ class LedgerError(ValueError):
     pass
 
 
+class Wrong(str):
+    """A review line that is a clear error: strict checks and the finish hook act on it."""
+
+
+class Reminder(str):
+    """A review line that is expected in finished work, such as a missing human review."""
+
+
 def require(condition, message):
     if not condition:
         raise LedgerError(message)
@@ -127,7 +135,7 @@ def validate(data):
         require(key not in seen, f"{key}: duplicate decision premise")
         seen.add(key)
         if not claims[key].get("reviewed_by", "").startswith("human:"):
-            warnings.append(f"{key}: decision premise has no human review yet")
+            warnings.append(Reminder(f"{key}: decision premise has no human review yet"))
     return warnings
 
 

@@ -1,6 +1,12 @@
 ---
 name: evidence
-description: Keep research checkable and reusable. Use when facts or a comparison must be verified at their sources, when someone will review, repeat or refresh the result later, or when asked to fact-check a memo or report before it is shared. Not for editing text, or for sorting a list the user already trusts.
+description: Keep research checkable and reusable. Use when facts or a comparison must be verified at their sources, when someone will review, repeat or refresh the result later, or when asked to fact-check a memo or report before it is shared. Also for setting up or changing this plugin's settings. Not for editing text, or for sorting a list the user already trusts.
+hooks:
+  Stop:
+    - hooks:
+        - type: command
+          command: sh "${CLAUDE_PLUGIN_ROOT}/scripts/ar" hook
+          timeout: 30
 ---
 
 # Evidence
@@ -32,4 +38,8 @@ For more than a few items, let one script read the pages and write both files, t
 - `ar diff old/evidence.json new/evidence.json` shows what changed in a refresh.
 - `ar run --help` imports a finished report, fetches the pages it cites and locates its quotes.
 
-Fix or explain every `review:` line. The tool proves that a value is printed on the page, not that it means what the claim says. Read the sentence around each deciding value for conditions such as plan, period, region or tax.
+In Claude Code a hook repeats the first two checks when you finish. Fix or explain every `review:` line. The tool proves that a value is printed on the page, not that it means what the claim says. Read the sentence around each deciding value for conditions such as plan, period, region or tax.
+
+## Setup
+
+When the user asks to set up this plugin or change how it behaves, follow [setup.md](references/setup.md). Otherwise use the defaults and don't bring setup up.

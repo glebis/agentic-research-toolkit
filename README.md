@@ -31,9 +31,9 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 ### What you get back
 
-**A shortlist report.** The recommendation comes first, then a verdict for each option with its source beside it. This is the bundled [search API example](agentic-research/examples/search-api-shortlist/README.md).
+**A shortlist report.** The answer comes first, then a chart of the limit and a verdict for each option with its source beside it. This is the bundled [search API example](agentic-research/examples/search-api-shortlist/README.md).
 
-![Shortlist report: a recommendation, then two eligible search services and one excluded, with the source for each in the margin](docs/images/shortlist-report.png)
+![Shortlist report: the answer, a chart where Firecrawl falls below the limit of 1,000 searches, then a verdict and source for each service](docs/images/shortlist-report.png)
 
 **A claim catalogue.** Each finding is marked as supported, an inference or an open question. Filter the list, or open a claim to see its sources.
 

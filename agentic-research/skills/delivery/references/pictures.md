@@ -34,7 +34,7 @@ Tell the user the idea and the style in one line, then make the cover first. Dra
 
 Use the maker that the user or `report.pictures` named. Otherwise use Codex or Antigravity if one is installed, because fine tone and texture are beyond a drawn SVG. If neither is, draw it yourself and say that a generated picture would have more depth.
 
-**Draw it as an SVG.** Best for objects, landscapes, symbols and patterns. Write a short script that computes the shapes, so that lines meet and repeated parts match. Use a `viewBox` of `0 0 1800 900` for a cover and `0 0 1600 640` for a section. Build from back to front, with a large quiet area and one focus. No `<text>`, scripts, web fonts or links to other files. Aim for under 200 KB.
+**Draw it as an SVG.** Best for objects, landscapes, symbols and patterns. Write a short script that computes the shapes, so that lines meet and repeated parts match. Use a `viewBox` of `0 0 1800 900` for a cover and `-800 0 3200 640` for a section, with the subject between 0 and 1600 and only ground, or a line that runs through, on either side. Build from back to front, with a large quiet area and one focus. No `<text>`, scripts, web fonts or links to other files. Aim for under 200 KB.
 
 **Near Twins engraving.** Draw one object as an SVG with a transparent background, clean edges and good midtones: gradients from dark to light grey, highlights near white. Leave room around it. Grey becomes warm ink, and a coloured part keeps its colour as a second pigment, so tint one thing at most; in a report that colour becomes grey. Then:
 
@@ -76,6 +76,6 @@ Render the picture and open it, large and at 200 px wide. A picture that will be
 sh "$AR" report findings.json out.html --pictures pictures.json
 ```
 
-`reference`, `cover`, `sections` and `focus` are optional. `focus` is the point that must survive cropping, since the cover is cropped to about 2:1 and a section picture to 5:2. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
+`reference`, `cover`, `sections` and `focus` are optional. `focus` is the point that must survive cropping, since the cover is cropped to about 2:1 and a section picture to between 5:2 and 5:1. A section picture spans the page and takes the place of the rule above its section, so its ground, and any line that leaves the subject, must reach both edges. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
 
 Then check the layout again. On a phone, the answer must still begin on the first screen, and on every width the sheet must leave the subject in view.

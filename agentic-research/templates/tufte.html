@@ -109,7 +109,9 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
 .data{font-size:.81rem;color:var(--muted);margin-top:.45rem}
 .data summary{cursor:pointer;width:max-content;padding-block:.25rem;text-decoration:underline;text-underline-offset:.16em}
 .data summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.scroll{overflow-x:auto}
+/* A table wider than the text column runs into the margin below the source note, then scrolls. */
+.plate{container-type:inline-size}
+.scroll{overflow-x:auto;width:max-content;max-width:100%;max-width:100cqw}
 .data table{border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
 .data th,.data td{font-weight:400;text-align:right;padding:.24rem .7rem;white-space:nowrap}
 .data tbody tr:nth-child(odd){background:var(--stripe)}
@@ -165,19 +167,23 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
 .covered main{padding-top:0}
 .covered .cover{position:relative;width:100vw;margin:0 calc(50% - 50vw)}
 .covered .cover img{height:var(--tall);object-fit:cover}
-.cover figcaption{position:absolute;right:0;bottom:0;padding:.35rem .7rem;background:var(--paper);font:0.65rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.cover figcaption{position:absolute;right:clamp(1.1rem,6vw,4.2rem);top:calc(100% + .4rem);font:0.56rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
 .covered header,.covered .answer .lede{position:relative;width:var(--sheet);max-width:none;margin-left:calc(-1*var(--edge));padding-inline:var(--edge);background:var(--paper)}
 .covered header{margin-top:calc(-1*var(--over)*var(--tall));padding-top:1.3rem}
 .covered h1{font-size:clamp(2.3rem,4.4vw,3.5rem);margin-bottom:0;padding-bottom:.4em}
 .covered .answer .result{grid-template-columns:calc(var(--sheet) - var(--edge)) minmax(0,16rem)}
 .covered .answer .sidenote{align-self:end}
-.scene{max-width:37rem;margin:0 0 1.1rem}
-.scene img{aspect-ratio:5/2;object-fit:cover}
+/* A section picture spans the page and replaces the rule above its section. */
+section:has(>.scene){border-top:0;padding-top:0}
+body:has(.scene){overflow-x:clip}
+.scene{width:100vw;margin:0 calc(50% - 50vw) 1.4rem}
+.scene img{height:min(40vw,26rem);object-fit:cover}
 .credit{margin-top:1.2rem;font-size:.84rem;line-height:1.42;color:var(--muted)}
 @media screen and (max-width:720px){
   .covered{--tall:66vw;--sheet:calc(100vw - 2*clamp(1.1rem,6vw,4.2rem) + 2*var(--edge));--over:.22;--edge:.8rem}
   .covered .answer .result{grid-template-columns:1fr}
-  .cover figcaption{top:0;bottom:auto}
+  .cover figcaption{z-index:1;top:calc((1 - var(--over))*var(--tall) + .45rem)}
+  .covered header{padding-top:1.9rem}
 }
 @media print{
   .covered{--tall:92mm;--sheet:70%;--over:.34;--edge:5mm}
@@ -185,7 +191,9 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
   .covered header,.covered .answer .lede{margin-left:0;padding-left:0}
   .covered .answer .lede{width:auto}
   .covered .answer .result{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
-  .scene{max-width:65%;break-inside:avoid;break-after:avoid;margin-bottom:8pt}
+  .cover figcaption{right:0}
+  .scene{width:auto;margin-inline:0;break-inside:avoid;break-after:avoid;margin-bottom:8pt}
+  .scene img{height:45mm}
 }
 </style>
 </head>

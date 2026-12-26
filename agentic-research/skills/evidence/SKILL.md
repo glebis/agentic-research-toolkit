@@ -1,6 +1,6 @@
 ---
 name: evidence
-description: Keep research honest, checkable and reusable. Use for any research request, such as "research X", "what are people saying or complaining about", "find examples of X" or "compare these", even when a best guess will do or there is no internet. Use to fact-check a memo, report or draft before it is shared, to verify a comparison at its sources, to prepare a Deep Research prompt for an app such as Gemini, to refresh earlier research, and to edit or sign off an evidence ledger. Not for a quick factual question, for editing text or code, or for sorting a list the user already trusts.
+description: Keep research honest, checkable and reusable. Use for any research request, such as "research X", "what are people saying or complaining about", "find examples of X" or "compare these", even when a best guess will do or there is no internet. Use to fact-check a memo, report or draft before it is shared, to verify a comparison at its sources, to prepare a Deep Research prompt for an app such as Gemini, to refresh earlier research, and to edit or sign off an evidence ledger. Also for setting up or changing this plugin's settings. Not for a quick factual question, for editing text or code, or for sorting a list the user already trusts.
 ---
 
 # Evidence
@@ -33,9 +33,13 @@ For more than a few items, let one script read the pages and write both files, t
 - `ar diff old/evidence.json new/evidence.json` shows what changed in a refresh.
 - `ar run --help` imports a finished report, fetches the pages it cites and locates its quotes.
 
-Fix or explain every `review:` line. The tool proves that a value is printed on the page, not that it means what the claim says. Read the sentence around each deciding value for conditions such as plan, period, region or tax.
+In Claude Code a hook repeats the first two checks when you finish. Fix or explain every `review:` line. The tool proves that a value is printed on the page, not that it means what the claim says. Read the sentence around each deciding value for conditions such as plan, period, region or tax.
 
 ## Special cases
 
 - **Deep Research in an app:** save the prompt to a file, then run `ar dr open --app gemini --prompt FILE --out DIR --print-only`. It opens nothing. Tell the user to turn on Deep Research, send the prompt themselves and export the report with its links, and say that no research has run.
 - **Refresh:** keep the old ledger and write a new one. A source that couldn't be re-read is a recheck, not a change or a failure: give its last recorded result and say it needs reading again.
+
+## Setup
+
+When the user asks to set up this plugin or change how it behaves, follow [setup.md](references/setup.md). Otherwise use the defaults and don't bring setup up.

@@ -47,9 +47,10 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 | `ar dr open --app gemini --prompt FILE --print-only` | Prepare an [assisted export](agentic-research/docs/apps.md). The user sends and exports. |
 | `ar browser start`, `status`, `stop` followed by NAME | Manage an optional dedicated Chrome profile. |
 | `ar firsthand import FILE --tool last30days` | Convert agent JSON 1.4 to an unverified ledger on stdout. |
-| `ar check LEDGER [--pages DIR]` | Validates an evidence ledger's structure and references, and reports values that aren't printed on the saved page. Prints review warnings. Not a truth check. |
+| `ar check LEDGER [--pages DIR] [--strict]` | Validates an evidence ledger's structure and references, and reports values that aren't printed on the saved page. Prints review warnings. `--strict` exits 1 on clear errors. Not a truth check. |
+| `ar config`, `ar config set NAME VALUE [--project]`, `ar config unset NAME` | Show or change settings. |
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
-| `ar gate SHORTLIST [--json] [--csv OUT] [--table FILE]` | Applies hard gates using only supported claims. `--csv` writes the verdicts; `--table` compares an existing table with them. |
+| `ar gate SHORTLIST [--json] [--csv OUT] [--table FILE] [--strict]` | Applies hard gates using only supported claims. `--csv` writes the verdicts; `--table` compares an existing table with them. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
 | `ar report FINDINGS OUT.html` | An answer in sections with [figures](agentic-research/docs/charts.md), every plotted number tied to a ledger claim. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
@@ -59,6 +60,27 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
 | `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |
 | `ar diff OLD NEW [--old-shortlist --new-shortlist]` | Compares ledgers by claim ID; failed re-reads are rechecks, not reversals. |
+
+### Checked before Claude finishes
+
+In Claude Code, a hook checks the evidence files changed in the conversation each time Claude is about to finish. It is on while the plugin is installed, resumed conversations included, and says nothing in conversations that never name an evidence file. To turn it off, see [Settings](#settings).
+
+- **Clear errors** send Claude back to fix them: a number that isn't on the saved page, or has another sign, currency or period there; a missing saved page; a broken evidence file; a stated verdict the limits contradict.
+- **Everything else** is shown to you as a warning, such as "4 of 6 evidence values looked up on saved pages".
+- Claude gets one round of fixes. Whatever is still open is then shown to you, and Claude finishes.
+
+It confirms that recorded values are printed on the saved pages. It can't tell whether Claude read them correctly, and it can't see claims Claude never recorded. It looks for files named `evidence.json` and `shortlist.json` in the project folder and opens nothing outside it.
+
+### Settings
+
+The defaults need no setup. To change them, ask Claude to set up the agentic-research plugin, or use `ar config`.
+
+| Setting | Default | Choices |
+|---|---|---|
+| `check.on_finish` | `stop` | `stop`: fix clear errors first, warn about the rest. `warn`: finish and show the problems. `off`: check nothing. |
+| `check.fix_rounds` | `1` | 1 to 5 rounds of fixes before you are told what is still open. |
+
+Your settings are in `~/.agentic-research/settings.json`. A project can override them with `.agentic-research.json`. Both hold only what was changed, for example `{"check.on_finish": "warn"}`.
 
 ## Evidence format
 

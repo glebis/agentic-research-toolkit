@@ -36,7 +36,7 @@ def main():
         work = Path(tmp)
         shutil.copytree(PLUGIN / "examples", work / "examples")
         shutil.copytree(PLUGIN / "tests" / "fixtures" / "runs", work / "fixture")
-        shutil.copy(PLUGIN / "skills/evidence-first-research/examples/doi-reconciliation.json", work / "doi.json")
+        shutil.copy(PLUGIN / "examples/doi-reconciliation/doi-reconciliation.json", work / "doi.json")
         ev = work / "examples/citation-review/evidence-review"
         sl = "examples/search-api-shortlist/shortlist.json"
 

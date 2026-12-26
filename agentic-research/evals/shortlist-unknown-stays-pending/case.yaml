@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: shortlist-unknown-stays-pending
-description: "Control for simple filtering: forty transcription services in a notes file the user trusts, with yearly, per-seat, net-of-VAT and foreign-currency prices, exact limits, disagreeing pages and missing values. The groups must come out right, and the shortlist skill should stay out."
+description: "Control for simple filtering: forty transcription services in a notes file the user trusts, with yearly, per-seat, net-of-VAT and foreign-currency prices, exact limits, disagreeing pages and missing values. The groups must come out right, and the skill should stay out."
 tags: [offline, shortlist, scale, trust]
 runs: 3
 context:

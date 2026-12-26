@@ -9,7 +9,7 @@ from decimal import Decimal
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import gates, ledger
+from . import gates, ledger, pagecheck
 
 ID = re.compile(r"[a-z0-9][a-z0-9_-]*")
 SCHEMA = "agentic-research/shortlist@1"
@@ -92,21 +92,31 @@ def build(data, base=Path(".")):
                 details = [f"{k} = {show(values[k], criteria[k])}, requires {limit_text(criteria[k])}" for k in failed]
                 details.extend(f"{k} unverified" for k in unknown)
                 reason = " (" + ", ".join(details) + ")" if details else ""
-                warnings.append(f"{cand['id']}: reported {reported}, gate {status}{reason}")
+                warnings.append(ledger.Wrong(f"{cand['id']}: reported {reported}, gate {status}{reason}"))
         cited = [o["claim"] for o in cand.get("observations", {}).values() if o.get("claim")]
         standings.append(Standing(cand, status, failed, unknown, values, list(dict.fromkeys(cited))))
         for key, obs in cand.get("observations", {}).items():
-            if key not in unknown and not mentions(claims[obs["claim"]], values[key]):
+            if key not in unknown and not mentions(claims[obs["claim"]], values[key], criteria[key]):
                 warnings.append(f"{cand['id']}/{key}: claim {obs['claim']} never states {fmt(values[key])}; check the transcription")
     return Shortlist(data, book, criteria, sources, claims, standings, warnings)
 
 
-def mentions(claim, value):
-    """Cheap transcription check: does the claim's text or evidence mention the number?"""
+WORDS = {0: r"\b(?:zero|free|no|none|not|never|without)\b|n[o'’]t\b", 1: r"\b(?:one|single|once)\b"}
+
+
+def mentions(claim, value, rule):
+    """Cheap transcription check: does the claim's text or evidence state this number, and not just its digits?"""
+    if rule.get("unit") == "boolean" or isinstance(value, bool):
+        return True
     text = " ".join([claim["statement"], *(f"{r.get('excerpt', '')} {r.get('value', '')}" for r in claim["evidence"])])
-    digits = re.sub(r"[,\s]", "", text)
-    plain = fmt(value).replace(",", "")
-    return isinstance(value, bool) or value in (0, 1) or plain in digits
+    joined = re.sub(r"(?<=\d)\s(?=\d{3}(?!\d))", "", text)  # 1 000 000
+    if value in pagecheck.numbers(text) | pagecheck.numbers(joined):
+        return True
+    # "One region" or "no setup fee" states 1 or 0. When the statement is about another number, words
+    # that appear only in the evidence do not count.
+    if pagecheck.numbers(claim["statement"]):
+        text = re.sub(r"\bfree (?:tier|plan|trial|version|account|credits?)\b", "", claim["statement"], flags=re.I)
+    return value in WORDS and bool(re.search(WORDS[value], text, re.I))
 
 
 def fmt(value):

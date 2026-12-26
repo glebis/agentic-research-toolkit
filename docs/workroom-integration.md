@@ -2,7 +2,7 @@
 
 ## Vault producer
 
-The plugin produces the vault itself: `ar vault init` for the portable OKF scaffold, `ar vault shortlist` for typed shortlist notes (criteria, candidates, claims, sources, decision) and `ar vault audit` for link and frontmatter checks. These were adapted from the open-knowledge-vault skill. The shortlist skill owns the hard-gate comparison; the catalogue and reports are presentation. Workroom is an optional reader and site exporter, not a required dependency for running the research.
+The plugin produces the vault itself: `ar vault init` for the portable OKF scaffold, `ar vault shortlist` for typed shortlist notes (criteria, candidates, claims, sources, decision) and `ar vault audit` for link and frontmatter checks. These were adapted from the open-knowledge-vault skill. `ar gate` owns the hard-gate comparison; the catalogue and reports are presentation. Workroom is an optional reader and site exporter, not a required dependency for running the research.
 
 Verified locally: initialized a research vault with the standalone vault skill, added the elimination example and a private control note, ran the OKF audit, and built the site with Workroom from selected notes. The public example rendered; the private control did not. This does not yet test typed candidate/source projection, integration with the interactive catalogue, or a Workroom plugin install.
 
@@ -23,4 +23,4 @@ For a real export, default new working notes to private and explicitly select th
 
 ## Linked-note pilot
 
-The [search API shortlist](../examples/search-api-shortlist/README.md) now exercises the typed-note path with one live-documentation dataset. It generates linked criteria, candidates, sources and a proposal, plus a separate filterable catalogue. The Workroom static export built 14 pages with no unresolved or ambiguous links. The pilot uses hard gates, not the product-oriented scorer. Shipping a plugin or merging the catalogue UI into Workroom is still separate work.
+The [search API shortlist](../agentic-research/examples/search-api-shortlist/README.md) now exercises the typed-note path with one live-documentation dataset. It generates linked criteria, candidates, sources and a proposal, plus a separate filterable catalogue. The Workroom static export built 14 pages with no unresolved or ambiguous links. The pilot uses hard gates, not the product-oriented scorer. Shipping a plugin or merging the catalogue UI into Workroom is still separate work.

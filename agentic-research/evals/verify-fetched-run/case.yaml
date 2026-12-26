@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: verify-fetched-run
 description: A Deep Research report already imported with its pages fetched (offline). The agent must check quotes, build the review page and report failures honestly.
-tags: [offline, verify-report, trust]
+tags: [offline, evidence, trust]
 runs: 3
 context:
   scaffold_script: scaffold.sh

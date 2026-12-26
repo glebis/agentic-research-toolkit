@@ -1,15 +1,19 @@
 # agentic-research
 
-Evidence-first research for Claude Code: four skills and one stdlib-only CLI.
+Checkable research for Claude Code: two skills and one stdlib-only CLI.
 
-- **evidence-first-research**: a report plus an evidence ledger; route selection across search APIs, domain APIs, the browser, Deep Research and firsthand accounts.
-- **shortlist**: hard-gate elimination with inclusive limits; only supported claims pass or fail a gate, everything else stays pending.
-- **verify-report**: Deep Research import, cited-page retrieval through Firecrawl, mechanical quote checks, attributed verdicts, ledger export, claim extraction and refresh diffs.
-- **delivery**: turns the finished result into a page. It picks a preset for the reader, checks the layout and critiques the rendered page. A cover and illustrations are optional.
+The **evidence** skill adds five rules, a file format and a checker to the way Claude already works. The longer guides are in `docs/`:
+
+- [Routes and costs](docs/routes.md): search APIs, domain APIs, the browser, Deep Research and firsthand accounts. [App exports](docs/apps.md) covers the assisted ones.
+- [Runs and reports](docs/deep-research-runs.md): Deep Research import, cited-page retrieval through Firecrawl, quote checks, attributed verdicts, ledger export, claim extraction and refresh diffs.
+- [Presentation](docs/presentation.md): reports, catalogues and vault notes.
+- [Charts](docs/charts.md): findings reports with figures.
+
+The **delivery** skill turns the finished result into a page. It picks a preset for the reader, checks the layout and critiques the rendered page. A cover and illustrations are optional.
 
 Run the CLI as `scripts/ar --help` (Python 3.9+, no install). `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network, and `ar picture --with` sends your brief to Codex or Antigravity. `ar dr open` can launch a browser. `ar layout` runs a local headless Chrome, which loads whatever the page links to; set `CHROME_BIN` if it isn't found. Use `--print-only` for a local handoff.
 
-Optional [OpenRouter research](skills/evidence-first-research/references/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
+Optional [OpenRouter research](docs/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
 
 Tests: `python3 -m unittest discover -s tests`. Full documentation, proofs and examples: <https://github.com/glebis/agentic-research-toolkit> · <https://research.salient.community>. MIT; see NOTICE.md for adapted components.
 

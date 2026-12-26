@@ -1,0 +1,16 @@
+{
+  "description": "Checks evidence files changed in the conversation before Claude finishes. Turn it off with: ar config set check.on_finish off",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v python3 >/dev/null; then sh \"${CLAUDE_PLUGIN_ROOT}/scripts/ar\" hook; fi",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

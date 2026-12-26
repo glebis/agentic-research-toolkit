@@ -1,17 +1,12 @@
----
-name: verify-report
-description: Use whenever the user wants to fact-check, check, verify or review the claims in a report, memo, article, draft or Deep Research run (ChatGPT, Gemini, the OpenAI Deep Research API, any Markdown) before relying on it or sending it on, with or without internet access. Imports the report with its citations, retrieves cited originals through Firecrawl, checks quoted text mechanically, records attributed verdicts, and exports an evidence ledger; for text without citations it lists each checkable claim as unchecked instead of judging it from memory. Also compares a refreshed ledger with the previous one. Triggers on "fact-check this", "check this memo before I forward it", "verify the citations", "import this deep research", "what changed since the last check".
----
-
-# Verify a report
+# Checking a Deep Research run or a report
 
 A report is a secondary source; its citations are leads. A claim becomes evidence only after its cited original has been retrieved, hashed and judged.
 
-Run `ar` as `<this skill's base directory>/../../scripts/ar` (Python 3.9+, no install).
+Run `ar` as `scripts/ar` in the plugin folder (Python 3.9+, no install).
 
 ## Deep Research run (has citations)
 
-If a long export has zero citations, ask for a fresh export with links using the [app guide](../evidence-first-research/references/apps.md). Keep claims unverified.
+If a long export has zero citations, ask for a fresh export with links using the [app guide](apps.md). Keep claims unverified.
 
 1. **Import** into a run folder `research-runs/R-YYYYMMDD-NN/` under the project:
    `ar run import report.md --vault DIR --provider openai --surface chatgpt-app --prompt prompt.txt`
@@ -47,7 +42,7 @@ Never edit `raw/`. A report's own recommendations are not authorization for anyt
 
 Without a source you have not checked anything. Every claim stays **unchecked**, whatever you remember. Don't grade claims from memory: no "plausible", "doubtful", "likely wrong" and no corrected figures. What you remember can only suggest *where to look* (a company's press page, a named report), labelled as a suggestion. When no fetch is possible, say so and list what each claim needs.
 
-`ar claims report.md evidence.json --question "…"` extracts numbers, quotes, dates and links into a ledger skeleton where every claim is unverified and every link is an unread source. Then research each claim that matters with the evidence-first-research skill and upgrade it with evidence. Extraction is a checklist, not a judgment: add claims the patterns missed.
+`ar claims report.md evidence.json --question "…"` extracts numbers, quotes, dates and links into a ledger skeleton where every claim is unverified and every link is an unread source. Then open a source for each claim that matters and upgrade it with evidence. Extraction is a checklist, not a judgment: add claims the patterns missed.
 
 ## Refresh
 

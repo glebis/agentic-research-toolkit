@@ -13,12 +13,13 @@ from pathlib import Path
 
 from . import quotes
 
-# A minus sign counts only when it starts the number: not in 10-15, 2026-12-01 or "- 15" in a list.
-NUMBER = re.compile(r"(?:(?<![\w%)\]])([-−–])[€$£]?)?(\d[\d,]*(?:\.\d+)?)")
-PERIODS = {"hour": r"hours?|hourly|hr", "day": r"days?|daily", "week": r"weeks?|weekly|wk",
-           "month": r"months?|monthly|mo", "quarter": r"quarters?|quarterly",
-           "year": r"years?|yearly|yr|annual|annually|annum"}
-CURRENCIES = {"EUR": r"€|\bEUR\b", "USD": r"\$|\bUSD\b", "GBP": r"£|\bGBP\b"}
+# A minus sign counts only when it starts the number: not in 10-15, 2026-12-01, --15 or "- 15" in a list.
+NUMBER = re.compile(r"(?:(?<![\w%)\]-])([-−–])[€$£]?)?(\d[\d,]*(?:\.\d+)?)")
+RANGE = re.compile(r"\d[%€$£]? $")  # "10 –15" may be a range or two table cells
+PERIODS = {"hour": r"hours?|hourly|hr|stunden?", "day": r"days?|daily|täglich|pro tag",
+           "week": r"weeks?|weekly|wk|wochen?|wöchentlich", "month": r"months?|monthly|mo|monate?|monatlich",
+           "quarter": r"quarters?|quarterly|quartale?", "year": r"years?|yearly|yr|annual|annually|annum|jahre?|jährlich"}
+CURRENCIES = {"EUR": r"€|\bEUR\b|\beuros?\b", "USD": r"\$|\bUSD\b|\bdollars?\b", "GBP": r"£|\bGBP\b|\bpounds?\b"}
 # "/month", "per year", "per user per month": wording that ties a period to the number before it.
 TIED = re.compile(r"\s*(?:[A-Z]{3}\s*)?(?:(?:/|per\b)\s*[a-z]+\s*)?(?:/|\b(?:per|an?|each|every)\b)\s*([a-z]+)", re.I)
 SKIP = {"script", "style", "noscript", "template", "svg"}
@@ -57,7 +58,13 @@ def _float(match):
 
 
 def numbers(value):
-    return {_float(m) for m in NUMBER.finditer(value)}
+    """Signed numbers in a text. Where a dash may be a range or a minus, both signs count."""
+    out = set()
+    for m in NUMBER.finditer(value):
+        out.add(_float(m))
+        if m[1] and RANGE.search(value[max(0, m.start() - 3):m.start()]):
+            out.add(-_float(m))
+    return out
 
 
 def periods(text):
@@ -74,7 +81,7 @@ def _period_near(before, after):
 
 
 def _currency_near(before, after):
-    return currencies(before[-5:]) | currencies(after[:5])
+    return currencies(before[-5:]) | currencies(after[:9])
 
 
 def _other_unit(page, printed):
@@ -82,7 +89,7 @@ def _other_unit(page, printed):
     wanted, found = numbers(printed), list(NUMBER.finditer(page))
     places = []
     for i, m in enumerate(found):
-        if _float(m) in wanted:
+        if {_float(m), -_float(m)} & wanted:
             start = max(found[i - 1].end() if i else 0, m.start() - 40)
             end = min(found[i + 1].start() if i + 1 < len(found) else len(page), m.end() + 40)
             # The currency sign may sit inside the match, after a minus.

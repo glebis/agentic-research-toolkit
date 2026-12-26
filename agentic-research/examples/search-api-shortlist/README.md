@@ -10,6 +10,7 @@ From `agentic-research/` (set `WORKROOM` to an existing local Workroom folder on
 mkdir -p ../preview
 scripts/ar gate examples/search-api-shortlist/shortlist.json
 scripts/ar report examples/search-api-shortlist/shortlist.json ../preview/search-api-report.html
+scripts/ar report examples/search-api-shortlist/shortlist.json ../preview/search-api-summary.html --style summary
 scripts/ar vault shortlist examples/search-api-shortlist/shortlist.json ../preview/search-api-shortlist/vault
 scripts/ar catalogue shortlist examples/search-api-shortlist/shortlist.json ../preview/search-api-shortlist
 python3 "$WORKROOM/src/runtime/site.py" build \

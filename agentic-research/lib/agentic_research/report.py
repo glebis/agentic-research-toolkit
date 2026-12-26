@@ -1,16 +1,16 @@
-"""Render a checked shortlist (Swiss or Tufte) or findings with charts (Tufte) as standalone HTML."""
+"""Render a checked shortlist (Swiss, Tufte or executive summary) or findings with charts (Tufte) as standalone HTML."""
 import re
 from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
 
-from . import charts, findings, pictures, shortlist
+from . import brief, charts, findings, pictures, shortlist
 from .shortlist import limit_text, show
 from .urls import check_url
 
 TEMPLATES = Path(__file__).resolve().parents[2] / "templates"
-STYLES = ("swiss", "tufte")
+STYLES = ("swiss", "tufte")  # and "summary", which needs a brief and is rendered by brief.py
 STATES = {"eligible": "Eligible for trial", "excluded": "Excluded for this trial", "pending": "Pending evidence"}
 
 
@@ -136,10 +136,14 @@ def key_findings(doc):
 def render(sl, style=None, review_url=None, pics=None):
     is_findings = isinstance(sl, findings.Findings)
     style = style or ("tufte" if is_findings else "swiss")
-    if style not in STYLES:
-        raise ValueError(f"style must be one of {STYLES}")
+    if style not in (*STYLES, "summary"):
+        raise ValueError(f"style must be one of {(*STYLES, 'summary')}")
     if is_findings and style != "tufte":
         raise ValueError("findings render with --style tufte")
+    if style == "summary":
+        if pics:
+            raise ValueError("an executive summary takes no pictures; use swiss or tufte")
+        return brief.render(sl, review_url)
     if review_url and check_url(review_url, https_only=True) is not None and not RELATIVE.fullmatch(review_url):
         raise ValueError("review_url must be an https URL or a relative path")
     if pics:

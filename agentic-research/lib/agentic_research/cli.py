@@ -81,7 +81,7 @@ def main(argv=None):
     r = sub.add_parser("report", help="render a shortlist, or findings with charts, as standalone HTML")
     r.add_argument("document", type=Path, help="shortlist.json or findings.json")
     r.add_argument("output", type=Path)
-    r.add_argument("--style", choices=report.STYLES, help="default: swiss for a shortlist, tufte for findings")
+    r.add_argument("--style", choices=(*report.STYLES, "summary"), help="default: swiss for a shortlist, tufte for findings; summary needs a brief in the shortlist")
     r.add_argument("--review-url", help="link the evidence check to a review page (https URL or relative path)")
     r.add_argument("--pictures", type=Path, help="pictures.json with an optional cover and section illustrations")
     r.set_defaults(fn=cmd_report)

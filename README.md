@@ -52,6 +52,7 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
 | `ar gate SHORTLIST [--json] [--csv OUT] [--table FILE] [--strict]` | Applies hard gates using only supported claims. `--csv` writes the verdicts; `--table` compares an existing table with them. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
+| `ar report SHORTLIST OUT.html --style summary` | Executive summary for the person who decides: the ask, options, reasons, cost and risks on one page, then the evidence. Needs a [`brief`](agentic-research/skills/evidence/references/shortlist.md#executive-summary-brief) in the shortlist. |
 | `ar report FINDINGS OUT.html` | An answer in sections with [figures](agentic-research/docs/charts.md), every plotted number tied to a ledger claim. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
 | `ar report … --pictures pictures.json` | Adds an optional cover and section illustrations, embedded and labelled as illustrations. |
@@ -82,7 +83,7 @@ The defaults need no setup. To change them, ask Claude to set up the agentic-res
 |---|---|---|
 | `check.on_finish` | `stop` | `stop`: fix clear errors first, warn about the rest. `warn`: finish and show the problems. `off`: check nothing. |
 | `check.fix_rounds` | `1` | 1 to 5 rounds of fixes before you are told what is still open. |
-| `report.preset` | `auto` | `auto`: Claude picks what fits. `swiss`, `tufte` or `catalogue`: use that one when it can show the research. |
+| `report.preset` | `auto` | `auto`: Claude picks what fits. `swiss`, `tufte`, `summary` or `catalogue`: use that one when it can show the research. |
 | `report.pictures` | `off` | `off`: pictures only when you ask. `claude`, `codex` or `antigravity`: add a cover made that way. |
 | `report.layout_check` | `errors` | `errors`: fix layout faults first. `warn`: list them. `off`: Claude skips the check. |
 | `report.critique` | `true` | `true`: Claude looks at the finished page and improves it once. `false`: it doesn't. |

@@ -20,6 +20,7 @@ Ask what the reader has to do with the page. If the user named a style, use it. 
 | The reader has to | Preset | Command |
 |---|---|---|
 | Decide between a few options with fixed limits | Swiss: large type, answer first | `ar report shortlist.json out.html --style swiss` |
+| Approve what a shortlist recommends (a CEO, CTO, budget owner or client) | Executive summary: one page with the ask first, then the evidence | `ar report shortlist.json out.html --style summary`; write its [`brief`](../evidence/references/shortlist.md#executive-summary-brief) first |
 | Understand findings that rest on numbers | Tufte with charts: answer, key numbers, figures, sources in the margin | `ar report findings.json out.html`, see [charts.md](../../docs/charts.md) |
 | Read the reasoning beside a shortlist's evidence | Tufte: the same page, with each numeric limit drawn | `ar report shortlist.json out.html --style tufte` |
 | Browse, filter and compare many options | Catalogue: cards and a table | `ar catalogue shortlist shortlist.json outdir` |

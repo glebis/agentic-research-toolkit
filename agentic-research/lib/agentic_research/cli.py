@@ -16,8 +16,8 @@ def cmd_check(a):
     warnings = ledger.validate(book)
     checked, problems = pagecheck.check(book, a.ledger.parent, a.pages)
     warnings += problems
-    if checked:
-        print(f"Looked up {checked} evidence values in saved pages.")
+    total = sum(len(c["evidence"]) for c in book["claims"])
+    print(f"Looked up {checked} of {total} evidence values in saved pages.")
     for w in warnings:
         print(f"review: {w}", file=sys.stderr)
     print("Evidence ledger structure is valid. Source meaning still needs review.")

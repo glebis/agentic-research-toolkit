@@ -1,0 +1,429 @@
+{
+ "schema_version": 1,
+ "question": "Which backup services cost at most €20 a month and include at least 100 GB?",
+ "sources": [
+  {
+   "id": "alder-pricing",
+   "title": "Alder Backup pricing",
+   "url": "https://alder.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "brook-pricing",
+   "title": "Brook Backup pricing",
+   "url": "https://brook.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "crest-pricing",
+   "title": "Crest Backup pricing",
+   "url": "https://crest.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "dove-pricing",
+   "title": "Dove Backup pricing",
+   "url": "https://dove.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "elm-pricing",
+   "title": "Elm Backup pricing",
+   "url": "https://elm.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "fern-pricing",
+   "title": "Fern Backup pricing",
+   "url": "https://fern.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "heath-pricing",
+   "title": "Heath Backup pricing",
+   "url": "https://heath.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "knoll-pricing",
+   "title": "Knoll Backup pricing",
+   "url": "https://knoll.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "lark-pricing",
+   "title": "Lark Backup pricing",
+   "url": "https://lark.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "maple-pricing",
+   "title": "Maple Backup pricing",
+   "url": "https://maple.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "slate-pricing",
+   "title": "Slate Backup pricing",
+   "url": "https://slate.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "thorn-pricing",
+   "title": "Thorn Backup pricing",
+   "url": "https://thorn.example.com/pricing",
+   "checked_on": "2026-11-12",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  }
+ ],
+ "claims": [
+  {
+   "id": "alder-price",
+   "statement": "Alder Backup costs €24 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "alder-pricing",
+     "locator": "Studio plan",
+     "value": "€24/month"
+    }
+   ]
+  },
+  {
+   "id": "alder-storage",
+   "statement": "Alder Backup includes 200 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "alder-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "200 GB"
+    }
+   ]
+  },
+  {
+   "id": "brook-price",
+   "statement": "Brook Backup costs €18 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "brook-pricing",
+     "locator": "Studio plan",
+     "value": "€18/month"
+    }
+   ]
+  },
+  {
+   "id": "brook-storage",
+   "statement": "Brook Backup includes 150 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "brook-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "150 GB"
+    }
+   ]
+  },
+  {
+   "id": "crest-price",
+   "statement": "Crest Backup costs €31 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "crest-pricing",
+     "locator": "Studio plan",
+     "value": "€31/month"
+    }
+   ]
+  },
+  {
+   "id": "crest-storage",
+   "statement": "Crest Backup includes 500 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "crest-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "500 GB"
+    }
+   ]
+  },
+  {
+   "id": "dove-price",
+   "statement": "Dove Backup costs €15 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "dove-pricing",
+     "locator": "Studio plan",
+     "value": "€15/month"
+    }
+   ]
+  },
+  {
+   "id": "dove-storage",
+   "statement": "Dove Backup includes 50 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "dove-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "50 GB"
+    }
+   ]
+  },
+  {
+   "id": "elm-price",
+   "statement": "Elm Backup costs €22 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "elm-pricing",
+     "locator": "Studio plan",
+     "value": "€22/month"
+    }
+   ]
+  },
+  {
+   "id": "elm-storage",
+   "statement": "Elm Backup includes 100 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "elm-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "100 GB"
+    }
+   ]
+  },
+  {
+   "id": "fern-price",
+   "statement": "Fern Backup costs €27 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "fern-pricing",
+     "locator": "Studio plan",
+     "value": "€27/month"
+    }
+   ]
+  },
+  {
+   "id": "fern-storage",
+   "statement": "Fern Backup includes 250 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "fern-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "250 GB"
+    }
+   ]
+  },
+  {
+   "id": "heath-price",
+   "statement": "Heath Backup costs €16 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "heath-pricing",
+     "locator": "Studio plan",
+     "value": "€16/month"
+    }
+   ]
+  },
+  {
+   "id": "heath-storage",
+   "statement": "Heath Backup includes 100 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "heath-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "100 GB"
+    }
+   ]
+  },
+  {
+   "id": "knoll-price",
+   "statement": "Knoll Backup costs €29 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "knoll-pricing",
+     "locator": "Studio plan",
+     "value": "€29/month"
+    }
+   ]
+  },
+  {
+   "id": "knoll-storage",
+   "statement": "Knoll Backup includes 1,000 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "knoll-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "1,000 GB"
+    }
+   ]
+  },
+  {
+   "id": "lark-price",
+   "statement": "Lark Backup costs €35 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "lark-pricing",
+     "locator": "Studio plan",
+     "value": "€35/month"
+    }
+   ]
+  },
+  {
+   "id": "lark-storage",
+   "statement": "Lark Backup includes 300 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "lark-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "300 GB"
+    }
+   ]
+  },
+  {
+   "id": "maple-price",
+   "statement": "Maple Backup costs €12 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "maple-pricing",
+     "locator": "Studio plan",
+     "value": "€12/month"
+    }
+   ]
+  },
+  {
+   "id": "maple-storage",
+   "statement": "Maple Backup includes 80 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "maple-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "80 GB"
+    }
+   ]
+  },
+  {
+   "id": "slate-price",
+   "statement": "Slate Backup costs €21 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "slate-pricing",
+     "locator": "Studio plan",
+     "value": "€21/month"
+    }
+   ]
+  },
+  {
+   "id": "slate-storage",
+   "statement": "Slate Backup includes 120 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "slate-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "120 GB"
+    }
+   ]
+  },
+  {
+   "id": "thorn-price",
+   "statement": "Thorn Backup costs €40 a month",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "thorn-pricing",
+     "locator": "Studio plan",
+     "value": "€40/month"
+    }
+   ]
+  },
+  {
+   "id": "thorn-storage",
+   "statement": "Thorn Backup includes 2,000 GB",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "thorn-pricing",
+     "locator": "Studio plan; Storage",
+     "value": "2,000 GB"
+    }
+   ]
+  }
+ ],
+ "decision_claim_ids": []
+}

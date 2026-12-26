@@ -7,7 +7,7 @@
     {
       "name": "agentic-research",
       "description": "Evidence ledgers, hard-gate shortlists, Deep Research verification, refresh diffs and report outputs behind one stdlib-only CLI.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {"name": "Gleb Kalinin", "url": "https://github.com/glebis"},
       "source": "./agentic-research",
       "category": "research",

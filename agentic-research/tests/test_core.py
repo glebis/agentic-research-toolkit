@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "lib"))
 from agentic_research import diff, gates, ledger, report, shortlist  # noqa: E402
 from agentic_research.cli import main  # noqa: E402
 
-DOI = ROOT / "skills" / "evidence-first-research" / "examples" / "doi-reconciliation.json"
+DOI = ROOT / "examples" / "doi-reconciliation" / "doi-reconciliation.json"
 PILOT = ROOT / "examples" / "search-api-shortlist"
 
 

@@ -77,7 +77,7 @@ class VaultShortlist(unittest.TestCase):
             cand = (out / "candidates/beta.md").read_text(encoding="utf-8")
             self.assertIn('standing: "excluded"', cand)
             self.assertIn("../claims/b-price.md", cand)
-            self.assertTrue((out / "index.md").read_text().startswith('---\nokf_version: "0.2"\n---'))
+            self.assertTrue((out / "index.md").read_text().startswith('---\nokf_version: "0.3"\ntitle: '))
 
     def test_refuses_existing_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -120,7 +120,63 @@ class VaultShortlist(unittest.TestCase):
                 vault.write_shortlist(write(tmp, data), Path(tmp) / "vault")
 
 
+    def test_review_time_becomes_a_verified_event(self):
+        data = grinders()
+        data["ledger"]["claims"][0]["reviewed_at"] = "2026-01-11"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "vault"
+            vault.write_shortlist(write(tmp, data), out)
+            dated = (out / "claims/a-price.md").read_text(encoding="utf-8")
+            self.assertIn('verified: [{"by": "human:tester", "at": "2026-01-11"}]', dated)
+            # Without a time the review stays visible but earns no trust tier.
+            undated = (out / "claims/b-price.md").read_text(encoding="utf-8")
+            self.assertNotIn("verified:", undated)
+            self.assertIn('reviewed_by: "human:tester"', undated)
+
+
+class VaultLedger(unittest.TestCase):
+    def test_every_claim_and_source_with_the_basis_on_the_index(self):
+        book = grinders()["ledger"]
+        book["decision_claim_ids"] = ["a-price"]
+        book["claims"].append({"id": "loose", "statement": "Gamma is quiet", "status": "unverified",
+                               "note": "No source opened.", "evidence": []})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "evidence.json"
+            path.write_text(json.dumps(book), encoding="utf-8")
+            out = Path(tmp) / "vault"
+            info = vault.write_ledger(path, out)
+            self.assertEqual((info["claims"], info["sources"]), (5, 1))
+            self.assertEqual(vault.audit(out), [])
+            index = (out / "index.md").read_text(encoding="utf-8")
+            self.assertIn("rests on\n\n- [Alpha costs 300 EUR](claims/a-price.md)", index)
+            self.assertIn('claim_status: "unverified"', (out / "claims/loose.md").read_text(encoding="utf-8"))
+            self.assertIn('resource: "https://example.com/grinders"', (out / "sources/s1.md").read_text(encoding="utf-8"))
+            with self.assertRaises(ValueError):
+                vault.write_ledger(path, out)
+
+
 class VaultAudit(unittest.TestCase):
+    def root(self, tmp, head):
+        (Path(tmp) / "index.md").write_text(f"---\n{head}\n---\n\n# T\n", encoding="utf-8")
+        return vault.audit(tmp)
+
+    def test_versions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self.root(tmp, 'okf_version: "0.2"'), [])
+            self.assertEqual(self.root(tmp, 'okf_version: "0.3"\ntitle: T\nlicense: MIT'), [])
+            self.assertIn("allows only", self.root(tmp, 'okf_version: "0.2"\ntitle: T')[0])
+            self.assertIn("should be one of", self.root(tmp, 'okf_version: "0.9"')[0])
+
+    def test_dates_and_verified_events(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def audit(line):
+                (Path(tmp) / "a.md").write_text(f"---\ntype: Claim\n{line}\n---\n", encoding="utf-8")
+                return vault.audit(tmp)
+            self.assertEqual(audit('stale_after: "2027-01-01"'), [])
+            self.assertTrue(audit('stale_after: "2027-01-01T00:00:00"'))
+            self.assertEqual(audit('verified: {"by": "human:a", "at": "2026-01-01T00:00:00Z"}'), [])
+            self.assertTrue(audit('verified: [{"by": "human:a"}]'))
+
     def test_init_is_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             made = vault.init(Path(tmp) / "v", "Title")

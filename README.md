@@ -19,6 +19,7 @@ The **`evidence`** skill lets Claude work its usual way and adds four rules: no 
 |---|---|---|
 | Answer a question with an evidence ledger | `ar check`, `ar authority` | [Ledger](agentic-research/skills/evidence/references/ledger.md), [routes](agentic-research/docs/routes.md) |
 | Choose among options under hard limits | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` | [Shortlist](agentic-research/skills/evidence/references/shortlist.md), [presentation](agentic-research/docs/presentation.md) |
+| Hand research to another agent or tool | `ar export`, `ar vault` | [Presentation](agentic-research/docs/presentation.md#for-other-agents-and-tools) |
 | Check a Deep Research run or any report | `ar run …`, `ar claims`, `ar diff` | [Runs and reports](agentic-research/docs/deep-research-runs.md) |
 
 Version 0.2.0 replaced three skills (`evidence-first-research`, `shortlist` and `verify-report`) with this one. Every `ar` command still works. [Why](#one-skill-instead-of-three).
@@ -50,15 +51,17 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 | `ar gate SHORTLIST [--json] [--csv OUT] [--table FILE]` | Applies hard gates using only supported claims. `--csv` writes the verdicts; `--table` compares an existing table with them. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
-| `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
+| `ar vault init\|audit\|shortlist\|ledger …` | Open Knowledge Format 0.3 notes from a shortlist or an evidence ledger. The audit reads 0.2 and 0.3. |
+| `ar export LEDGER\|SHORTLIST OUT.json [--answer FILE]` | One JSON file for other agents and tools: question, answer, claims, sources, verdicts and what the checker looked up. |
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
 | `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |
 | `ar diff OLD NEW [--old-shortlist --new-shortlist]` | Compares ledgers by claim ID; failed re-reads are rechecks, not reversals. |
 
 ## Evidence format
 
-- **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin` and `reviewed_by` (`agent:` or `human:`). See [the contract](agentic-research/skills/evidence/references/ledger.md).
+- **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin`, `reviewed_by` (`agent:` or `human:`) and `reviewed_at`. See [the contract](agentic-research/skills/evidence/references/ledger.md).
 - **Shortlist** (`agentic-research/shortlist@1`): criteria with inclusive `min`/`max` and candidates whose observations cite ledger claims. It has no sources of its own. See [the format](agentic-research/skills/evidence/references/shortlist.md).
+- **Export** (`agentic-research/research@1`): a generated snapshot of either one, described by a [JSON Schema](agentic-research/schemas/research.schema.json) that other tools can validate against. Edit the ledger or shortlist and export again; don't edit the export.
 
 ## Proofs
 

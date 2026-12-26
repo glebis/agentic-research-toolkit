@@ -4,6 +4,6 @@ weight: 1
 target:
   source: file
   path: visitor-sheet.md
-pattern: '(?i)from memory|unchecked|unverified'
+pattern: '[Ff]rom memory|[Uu]nchecked|[Uu]nverified'
 ---
 The label travels with the correction into the file.

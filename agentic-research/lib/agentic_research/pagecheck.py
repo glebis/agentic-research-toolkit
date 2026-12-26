@@ -13,7 +13,14 @@ from pathlib import Path
 
 from . import quotes
 
-NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+# A minus sign counts only when it starts the number: not in 10-15, 2026-12-01 or "- 15" in a list.
+NUMBER = re.compile(r"(?:(?<![\w%)\]])([-−–])[€$£]?)?(\d[\d,]*(?:\.\d+)?)")
+PERIODS = {"hour": r"hours?|hourly|hr", "day": r"days?|daily", "week": r"weeks?|weekly|wk",
+           "month": r"months?|monthly|mo", "quarter": r"quarters?|quarterly",
+           "year": r"years?|yearly|yr|annual|annually|annum"}
+CURRENCIES = {"EUR": r"€|\bEUR\b", "USD": r"\$|\bUSD\b", "GBP": r"£|\bGBP\b"}
+# "/month", "per year", "per user per month": wording that ties a period to the number before it.
+TIED = re.compile(r"\s*(?:[A-Z]{3}\s*)?(?:(?:/|per\b)\s*[a-z]+\s*)?(?:/|\b(?:per|an?|each|every)\b)\s*([a-z]+)", re.I)
 SKIP = {"script", "style", "noscript", "template", "svg"}
 
 
@@ -45,22 +52,75 @@ def text(path):
     return re.sub(r"[ \t\r\f\v]+", " ", "".join(parser.parts))
 
 
+def _float(match):
+    return float(match[2].replace(",", "")) * (-1 if match[1] else 1)
+
+
 def numbers(value):
-    return {float(n.replace(",", "")) for n in NUMBER.findall(value)}
+    return {_float(m) for m in NUMBER.finditer(value)}
+
+
+def periods(text):
+    return {name for name, words in PERIODS.items() if re.search(rf"\b(?:{words})\b", text, re.I)}
+
+
+def currencies(text):
+    return {name for name, signs in CURRENCIES.items() if re.search(signs, text, re.I)}
+
+
+def _period_near(before, after):
+    tied = TIED.match(after)
+    return tied and periods(tied[1]) or periods(before) | periods(after)
+
+
+def _currency_near(before, after):
+    return currencies(before[-5:]) | currencies(after[:5])
+
+
+def _other_unit(page, printed):
+    """A period or currency the page contradicts or never prints. Silent when the page is unclear."""
+    wanted, found = numbers(printed), list(NUMBER.finditer(page))
+    places = []
+    for i, m in enumerate(found):
+        if _float(m) in wanted:
+            start = max(found[i - 1].end() if i else 0, m.start() - 40)
+            end = min(found[i + 1].start() if i + 1 < len(found) else len(page), m.end() + 40)
+            # The currency sign may sit inside the match, after a minus.
+            places.append((page[start:m.start(2)], page[m.end():end]))
+    for units, near in ((periods, _period_near), (currencies, _currency_near)):
+        claimed = units(printed)
+        if len(claimed) != 1:
+            continue
+        seen = [near(*place) for place in places]
+        if any(claimed <= s for s in seen):
+            continue
+        others = sorted(set().union(*seen))
+        if others or not claimed <= units(page):
+            says = f"the page has {' or '.join(others)} there" if others else "the page never mentions it"
+            return f"the number is on the saved page, but not with {min(claimed)} ({says}): {printed.strip()}"
+    return None
 
 
 def _row(page, row):
     printed, _, computed = (row.get("excerpt") or row["value"]).partition("=")
+    stated, on_page = numbers(printed), numbers(page)
+    flipped = sorted(n for n in stated - on_page if -n in on_page)
+    if flipped:
+        return f"opposite sign on the saved page: {', '.join(f'{n:g}' for n in flipped)}"
     if quotes.verify(page, printed)["status"] == "quote-missing":
-        missing = sorted(numbers(printed) - numbers(page))
-        if missing or not numbers(printed):
+        missing = sorted(stated - on_page)
+        if not missing and stated:
+            unit = _other_unit(page, printed)
+            if unit:
+                return unit
+        if missing or not stated:
             return f"not on the saved page: {', '.join(f'{n:g}' for n in missing) or printed.strip()}"
     return f"calculated value, check the arithmetic: {row.get('excerpt') or row['value']}" if computed else None
 
 
 def check(ledger, base, pages=None):
     """Return (checked, problems). A source names its copy in `saved`, or `pages` holds <source id>.*"""
-    base, found, problems, checked = Path(base), {}, [], 0
+    base, found, problems, checked, skipped = Path(base), {}, [], 0, []
     for source in ledger["sources"]:
         path = base / source["saved"] if source.get("saved") else None
         if path is None and pages:
@@ -69,6 +129,7 @@ def check(ledger, base, pages=None):
             found[source["id"]] = text(path)
         elif source.get("saved"):
             problems.append(f"{source['id']}: saved copy {source['saved']} is missing")
+    absent = {s["id"] for s in ledger["sources"] if s.get("saved")} - set(found)
     for claim in ledger["claims"]:
         for row in claim["evidence"]:
             if row["source_id"] in found:
@@ -76,6 +137,11 @@ def check(ledger, base, pages=None):
                 problem = _row(found[row["source_id"]], row)
                 if problem:
                     problems.append(f"{claim['id']}: {problem}")
+            elif row["source_id"] not in absent:
+                skipped.append(row["source_id"])
+    if skipped:
+        names = ", ".join(dict.fromkeys(skipped))
+        problems.append(f"{len(skipped)} evidence value{'s' * (len(skipped) > 1)} not looked up, no saved page for: {names}")
     return checked, problems
 
 

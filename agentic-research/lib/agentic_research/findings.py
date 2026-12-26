@@ -48,6 +48,11 @@ class Findings:
                 out += chart.claim_ids
         return list(dict.fromkeys(out))
 
+    @property
+    def figures(self):
+        """Every chart in reading order; the lead figure comes first."""
+        return sorted((c for s in self.sections for c in s.charts), key=lambda c: c.id != self.data.get("lead"))
+
 
 def load(path):
     path = Path(path)
@@ -84,4 +89,8 @@ def build(data, base=Path(".")):
         require(body or drawn, f"{name}: section is empty")
         require(not body or cited or drawn, f"{name}: text without a cited claim or chart")
         sections.append(Section(name, body, cited, drawn))
+    lead = data.get("lead")
+    require(lead is None or (isinstance(lead, str) and lead in seen), "lead must be the ID of a chart in a section")
+    for section in sections:
+        require(section.paragraphs or [c.id for c in section.charts] != [lead], f"{section.heading}: the lead figure leaves this section empty")
     return Findings(data, book, sources, claims, sections, warnings)

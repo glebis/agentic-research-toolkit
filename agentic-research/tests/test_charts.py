@@ -256,6 +256,17 @@ class FindingsReport(unittest.TestCase):
             with self.assertRaises(ValueError):
                 findings.build(doc(spec(key=bad)))
 
+    def test_a_lead_figure_stands_beside_the_answer_and_leaves_its_section(self):
+        path = ROOT / "examples" / "ai-adoption-europe" / "findings.json"
+        doc = report.load(path)
+        page = report.render(doc)
+        self.assertEqual(page.count('id="fig-map"'), 1)
+        self.assertLess(page.index('id="fig-map"'), page.index('class="findings"'))
+        self.assertEqual(re.findall(r"Figure (\d)\.", page), [str(n) for n in range(1, len(doc.figures) + 1)])
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        with self.assertRaisesRegex(ValueError, "lead must be"):
+            findings.build({**raw, "lead": "nothing"}, base=path.parent)
+
     def test_evidence_note_says_who_checked(self):
         base = {"claims": {"supported": 3}, "cited": 3, "premises": 2, "by_person": 0, "by_agent_only": 2, "unreviewed": 0,
                 "sources": 1, "sources_read": 1, "warnings": 0, "warning_details": []}

@@ -92,6 +92,6 @@ def main(argv=None):
 def extensions():
     """Subcommand modules; each exposes register(subparsers). Imported directly so a
     broken module fails loudly instead of silently dropping its commands."""
-    from . import authority, browser, catalogue, claims, dr, firsthand, layout, papers, plan, public, routes, runs, search, stats, vault
-    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault, layout)
+    from . import authority, browser, catalogue, claims, dr, exchange, firsthand, layout, papers, plan, public, routes, runs, search, stats, vault
+    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault, exchange, layout)
     return [m.register for m in modules]

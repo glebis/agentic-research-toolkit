@@ -645,8 +645,19 @@ def draw_multiples(chart, width):
     return width, lines * (panel_height + head + 26) - (20 if lines > 1 else 0), body
 
 
+def turns(chart, series):
+    """The highest and lowest value of a series, where they fall between its first and last point."""
+    points = [p for p in series.points if chart.drawn(p)]
+    if len(points) < 3:
+        return None, None
+    ends = {points[0][1], points[-1][1]}
+    high, low = max(points, key=lambda p: p[1]), min(points, key=lambda p: p[1])
+    return (high if high[1] not in ends else None), (low if low[1] not in ends else None)
+
+
 def draw_sparklines(chart, width):
-    """A table row per series: first value, shape, last value, change. Each line has its own scale."""
+    """A table row per series: first value, shape, last value, change. Each line has its own scale.
+    An emphasised row also prints its peak and trough, since the title is usually about one of them."""
     wide = width == WIDE
     periods = chart.periods
     figures = max(width_of(chart.show(v)) for v in values(chart)) + 6
@@ -659,12 +670,16 @@ def draw_sparklines(chart, width):
         body.append(text(width, 15, "change", "mute", "end"))
     body.append(line(0, 22, width, 22, "guide"))
     times = [when(p) for p in periods]
-    for n, series in enumerate(chart.series):
-        mid = top + step * (n + 0.5)
+    at = top
+    for series in chart.series:
+        high, low = turns(chart, series) if series.emphasis else (None, None)
+        above, below = (14 if high else 0), (14 if low else 0)
+        mid, row = at + above + step / 2, step + above + below
         cls = tone(series) or "ink"
         have = {p[0]: p for p in series.points if chart.drawn(p)}
         if series.emphasis:
-            body.insert(0, wash(0, mid - step / 2 + 1, width, step - 2))
+            body.insert(0, wash(0, at + 1, width, row - 2))
+        at += row
         body.append(text(0, mid + 5, series.name, cls))
         if not have:
             body.append(text(start, mid + 5, "not verified", "mute"))
@@ -678,6 +693,12 @@ def draw_sparklines(chart, width):
             mark = "" if chart.solid(p) else dot(x(when(p[0])), y(p[1]), 2.5, "open", tone(series))
             reach = max(3, min(12, (stop - start) / len(times) / 2))
             body.append(hot(x(when(p[0])), y(p[1]), f"{p[0]}: {chart.show(p[1])}", width, mark, reach))
+        for p, dy in ((high, -7), (low, 16)):
+            if p:
+                label = f"{p[0]}: {chart.show(p[1])}"
+                half, cx = width_of(label) / 2, x(when(p[0]))
+                body += [dot(cx, y(p[1]), 3, "" if chart.solid(p) else "open", "hi"),
+                         text(min(max(cx, start + half), stop - half), y(p[1]) + dy, label, "hi small", "middle")]
         if last:
             body.append(dot(x(times[-1]), y(last[1]), 3, "" if chart.solid(last) else "open", tone(series)))
         body.append(text(width - change_width, mid + 5, chart.show(last[1]) if last else "none", cls, "end"))
@@ -685,7 +706,7 @@ def draw_sparklines(chart, width):
             places = max(len(shortlist.fmt(p[1]).partition(".")[2]) for p in (first, last))
             moved = round(last[1] - first[1], places)
             body.append(text(width, mid + 5, ("+" if moved > 0 else "") + chart.show(moved), cls, "end"))
-    return width, top + step * len(chart.series), body
+    return width, at, body
 
 
 def draw_strip(chart, width):
@@ -779,6 +800,19 @@ def draw_shares(chart, width):
     return width, top + 58 * len(chart.series) - 10, body
 
 
+def luminance(rgb):
+    return sum(k * (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+               for k, c in zip((0.2126, 0.7152, 0.0722), (c / 255 for c in rgb)))
+
+
+def ink_on(rgb):
+    """Class for a label on a coloured tile: white, the page's ink, or black where neither reaches 4.5:1."""
+    behind = luminance(rgb)
+    if 1.05 / (behind + 0.05) >= 4.5:
+        return "on-dark"
+    return "ink" if (behind + 0.05) / (luminance((0x1A, 0x1A, 0x1A)) + 0.05) >= 4.5 else "on-mid"
+
+
 def draw_tiles(chart, width):
     """Equal squares placed like a map, so a large country gets no extra ink."""
     have = {s.place: s for s in chart.series}
@@ -793,8 +827,9 @@ def draw_tiles(chart, width):
         point = series.points[0]
         known = chart.drawn(point)
         weight = place(point[1]) if known else 0
-        shade = "#" + "".join(f"{round(a + (b - a) * weight):02x}" for a, b in ((0xF3, 0x93), (0xE8, 0x2C), (0xDC, 0x24)))
-        ink = "on-dark" if known and weight > 0.45 else "ink"
+        rgb = [round(a + (b - a) * weight) for a, b in ((0xF3, 0x93), (0xE8, 0x2C), (0xDC, 0x24))]
+        shade = "#" + "".join(f"{c:02x}" for c in rgb)
+        ink = ink_on(rgb) if known else "ink"
         mark = (f'<rect class="tile{" picked" if series.emphasis else ""}" x="{cx + 1:.1f}" y="{cy + 1:.1f}" width="{size - 2:.1f}" height="{size - 2:.1f}" '
                 f'style="fill:{shade if known else "none"}"/>')
         shown = chart.show(point[1]) + ("" if chart.solid(point) else "?") if known else "none"

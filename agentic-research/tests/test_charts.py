@@ -162,6 +162,27 @@ class ChartRules(unittest.TestCase):
         self.assertEqual(len(marks(charts.load(raw, known), "rect", "tile")), 6)
         self.assertEqual(len(set(charts.EUROPE.values())), len(charts.EUROPE))
 
+    def test_tile_labels_stay_readable_on_every_shade(self):
+        inks = {"on-dark": (255, 255, 255), "ink": (26, 26, 26), "on-mid": (0, 0, 0)}
+        used = set()
+        for n in range(101):
+            rgb = [round(a + (b - a) * n / 100) for a, b in ((0xF3, 0x93), (0xE8, 0x2C), (0xDC, 0x24))]
+            name = charts.ink_on(rgb)
+            low, high = sorted((charts.luminance(rgb), charts.luminance(inks[name])))
+            self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5, (n, name))
+            used.add(name)
+        self.assertEqual(used, set(inks))
+
+    def test_sparklines_print_the_turning_point_of_an_emphasised_row(self):
+        raw = {"id": "c", "form": "sparklines", "title": "B slipped at the end", "unit": "Percent", "series": [
+            {"name": n, "claim": n, "emphasis": n == "b", "points": [{"period": p, "value": v} for p, v in rows]}
+            for n, rows in (("a", [("2021", 1), ("2023", 9), ("2025", 8)]), ("b", [("2021", 2), ("2023", 7), ("2025", 6)]))]}
+        known = {c: {"id": c, "statement": c, "status": "supported", "evidence": [{"source_id": "s", "value": v}]}
+                 for c, v in (("a", "2021: 1; 2023: 9; 2025: 8"), ("b", "2021: 2; 2023: 7; 2025: 6"))}
+        chart = charts.load(raw, known)
+        self.assertEqual([e.text for e in marks(chart, "text", "hi") if e.text.startswith("20")], ["2023: 7"])
+        self.assertEqual(charts.turns(chart, chart.series[0])[1], None)
+
     def test_interval_must_be_named_and_contain_its_value(self):
         raw = spec("dots", ["2025"], interval="95% confidence interval")
         raw["series"][0]["points"][0].update(low=10.5, high=20)

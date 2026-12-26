@@ -1,0 +1,30 @@
+{
+  "schema": "agentic-research/pictures@1",
+  "idea": "The wire from the meter ends above the kitchen table, where the bill lies open.",
+  "style": "Woodcut, white cut out of solid black",
+  "made_with": "Claude",
+  "reference": {
+    "title": "Money (L'Argent), plate five of Intimacies (1898)",
+    "creator": "Félix Vallotton",
+    "licence": "Public domain",
+    "borrowed": "the solid black field with a few white shapes",
+    "url": "https://www.artic.edu/artworks/62162/money-plate-five-from-intimacies"
+  },
+  "cover": {
+    "file": "pictures/woodcut-cover.svg",
+    "alt": "White shapes on black: a meter on a brick wall, a wire to a hanging lamp, and a table with an open bill and a cup",
+    "focus": "88% 12%"
+  },
+  "sections": [
+    {
+      "section": "The shock became the new level",
+      "file": "pictures/woodcut-ratchet.svg",
+      "alt": "A white ratchet wheel on black, held by a catch"
+    },
+    {
+      "section": "What the price is made of",
+      "file": "pictures/woodcut-lamp.svg",
+      "alt": "A white light bulb on black, taken apart into its glass, its filament and its screw cap"
+    }
+  ]
+}

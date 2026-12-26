@@ -7,12 +7,14 @@
 <style>
 :root{color-scheme:light;--ink:#1a1a1a;--muted:#494640;--paper:#fffff8;--rule:#aaa69b;--accent:#932c24;--wash:#f1d5ca;--stripe:#f4f1e6;--serif:"EB Garamond",Palatino,"Palatino Linotype",Georgia,serif;--mono:"Monaspace Argon",ui-monospace,Menlo,monospace}
 *,*::before,*::after{box-sizing:border-box}
+/* Space alone separates: --near inside a group, --gap between groups, --far between sections. */
+:root{--near:.5rem;--gap:1.5rem;--far:3rem}
 html{background:var(--paper);color:var(--ink);font:18px/1.53 var(--serif)}
 body{margin:0}
 main{width:min(100%,68rem);margin-inline:auto;padding:clamp(1.25rem,5vw,4rem) clamp(1.1rem,6vw,4.2rem) 4rem}
 header,.reading{max-width:37rem}
 .edition,.status{font:0.65rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
-.edition{text-transform:uppercase;letter-spacing:.14em;margin:0 0 2.2rem}
+.edition{text-transform:uppercase;letter-spacing:.14em;margin:0 0 var(--gap)}
 h1,h2,h3{font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.4rem,5.25vw,4.2rem);letter-spacing:-.045em;margin:.2em 0 .26em}
 h2{font-size:1.85rem;font-variant:small-caps;margin-bottom:.3em}
@@ -23,24 +25,24 @@ p+p{margin-top:.55em}
 .lede{font-size:1.42rem;line-height:1.38;text-wrap:pretty}
 .lede .refs{font-size:.5em}
 .answer{margin-top:0}
-.answer .result{padding-block:0 1.5rem}
+.answer .result{padding-block:0}
+.answer .result+.intro{margin-top:var(--gap)}
 .unseen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
 mark{color:inherit;background:linear-gradient(transparent 58%,var(--wash) 58%,var(--wash) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .alert{color:var(--accent)}
-.findings{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.5rem;border-top:1px solid var(--rule);font-size:1rem}
+.findings{list-style:none;padding:0;margin:var(--far) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);font-size:1rem}
 /* Up to five share one row, and the number, its label and the finding line up across it. */
 .findings:not(:has(li:nth-child(6))){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .findings li,.findings a{display:grid;grid-row:span 3;grid-template-rows:subgrid;margin:0}
-.findings a{text-decoration:none;padding:.9rem 0 .3rem}
+.findings a{text-decoration:none;gap:0}
 .findings span{display:block}
 .number{font-size:clamp(2rem,3.7vw,2.9rem);line-height:1;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:lining-nums}
 .findings li:first-child .number{color:var(--accent)}
 .number small{font-size:.36em;letter-spacing:0;color:var(--muted);margin-left:.4em}
-.of{font-size:.8rem;line-height:1.3;color:var(--muted);margin:.4rem 0 .5rem}
+.of{font-size:.8rem;line-height:1.3;color:var(--muted);margin:var(--near) 0 .3rem}
 .finding{line-height:1.28;text-wrap:pretty}
 .findings a:hover .finding{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
-section{margin-top:2rem}
-.shortlist{border-top:1px solid var(--rule);padding-top:.8rem}
+section{margin-top:calc(1.5*var(--far))}
 .result{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;padding-block:.72rem}
 .result+.result{border-top:1px solid var(--rule)}
 .metric{font-variant-numeric:tabular-nums}
@@ -55,9 +57,8 @@ ol{font-size:.84rem;margin:0;padding-left:1.5rem}
 li{overflow-wrap:anywhere}
 li+li{margin-top:.32rem}
 .source-url{display:block;color:var(--muted);font:0.75em/1.5 var(--mono)}
-.part{border-top:1px solid var(--rule);padding-top:.8rem}
 .part .result{padding-block:0}
-.plate{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;margin-block:1.1rem 1.6rem}
+.plate{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;margin-block:var(--gap) var(--far)}
 figure{margin:0;min-width:0}
 figcaption{margin-bottom:.7rem}
 figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;text-wrap:balance}
@@ -123,6 +124,7 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
 .data thead>tr>*{border-bottom:1px solid var(--rule)}
 @media(hover:hover){.hot:hover .tip{display:block} .data tbody tr:hover{background:var(--wash)}}
 @media(max-width:720px){
+  :root{--far:2.4rem}
   .plate{grid-template-columns:1fr;gap:.6rem}
   .wide{display:none}
   .lede{font-size:1.24rem}
@@ -145,14 +147,14 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
 @page{size:A4;margin:13mm 16mm}
 @media print{
   :root{--ink:#111;--paper:#fff;--muted:#333;--accent:#222;--stripe:#f2f2f2}
+  :root{--near:3pt;--gap:9pt;--far:16pt}
   html{font-size:11pt;line-height:1.34}
   main{width:auto;margin:0;padding:0}
-  h1{font-size:34pt;margin-block:0 6pt}.edition{margin-bottom:12pt}
+  h1{font-size:34pt;margin-block:0 6pt}
   h2{font-size:19pt}
   h3{font-size:15pt}
   h1,h2,h3{break-after:avoid}
-  section{margin-top:13pt}
-  .shortlist{padding-top:5pt}
+  section{margin-top:18pt}
   .result{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12pt;padding-block:6pt;break-inside:avoid}
   .sidenote{margin:.28rem 0 0;padding-inline-start:7pt;font-size:9pt}
   li{break-inside:avoid}
@@ -161,7 +163,7 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
   .narrow,.data{display:none}
   .lede{font-size:15pt}
   .number{font-size:19pt}
-  .findings{gap:0 1rem}
+  .findings{gap:var(--gap) 1rem}
   .findings li{break-inside:avoid}
   .reading,header{max-width:none}
 }
@@ -174,12 +176,11 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
 .covered .cover img{height:var(--tall);object-fit:cover}
 .cover figcaption{position:absolute;right:clamp(1.1rem,6vw,4.2rem);top:calc(100% + .4rem);font:0.56rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
 .covered header,.covered .answer .lede{position:relative;width:var(--sheet);max-width:none;margin-left:calc(-1*var(--edge));padding-inline:var(--edge);background:var(--paper)}
-.covered header{margin-top:calc(-1*var(--over)*var(--tall));padding-top:1.3rem}
-.covered h1{font-size:clamp(2.3rem,4.4vw,3.5rem);margin-bottom:0;padding-bottom:.26em}.covered .edition{margin-bottom:0;padding-bottom:1.5rem}
+.covered header{margin-top:calc(-1*var(--over)*var(--tall));padding-top:var(--gap)}
+.covered h1{font-size:clamp(2.3rem,4.4vw,3.5rem);margin-bottom:0;padding-bottom:.26em}.covered .edition{margin-bottom:0;padding-bottom:var(--gap)}
 .covered .answer .result{grid-template-columns:calc(var(--sheet) - var(--edge)) minmax(0,16rem)}
 .covered .answer .sidenote{align-self:end}
-/* A section picture spans the page and replaces the rule above its section. */
-section:has(>.scene){border-top:0;padding-top:0}
+/* A section picture spans the page. */
 body:has(.scene){overflow-x:clip}
 .scene{width:100vw;margin:0 calc(50% - 50vw) 1.4rem}
 .scene img{height:min(40vw,26rem);object-fit:cover}
@@ -203,11 +204,11 @@ body:has(.scene){overflow-x:clip}
 /* One colour and white: the picture's black lets the colour through. */
 .tinted{--print:grayscale(1) contrast(1.2)}
 .tinted .sheet{background:var(--tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.tinted .ink{mix-blend-mode:screen}
+.tinted .sheet .ink{mix-blend-mode:screen}
 @media screen{.toned,.toned .chart{--accent:var(--tint);--wash:color-mix(in srgb,var(--tint) 20%,var(--paper))}}
 .sheet{overflow:hidden;isolation:isolate}
-.ink{position:relative}
-.ink img+img{position:absolute;inset:0}
+.sheet .ink{position:relative}
+.sheet .ink img+img{position:absolute;inset:0}
 /* Layers of a drawing drift apart a little as the page scrolls. Without support, in print and with
    reduced motion the picture stands still. */
 @supports (animation-timeline:view()){

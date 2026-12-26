@@ -48,7 +48,10 @@ def cmd_gate(a):
 
 
 def cmd_report(a):
-    a.output.write_text(report.render(shortlist.load(a.shortlist), a.style, a.review_url), encoding="utf-8")
+    doc = report.load(a.document)
+    a.output.write_text(report.render(doc, a.style, a.review_url), encoding="utf-8")
+    for w in doc.warnings:
+        print(f"review: {w}", file=sys.stderr)
     print(a.output)
 
 
@@ -75,10 +78,10 @@ def main(argv=None):
     g.add_argument("--csv", type=Path, help="write name,verdict (fits, does not fit, unknown) for every candidate")
     g.add_argument("--table", type=Path, help="compare a delivered CSV of verdicts with the gate")
     g.set_defaults(fn=cmd_gate)
-    r = sub.add_parser("report", help="render a shortlist as standalone HTML")
-    r.add_argument("shortlist", type=Path)
+    r = sub.add_parser("report", help="render a shortlist, or findings with charts, as standalone HTML")
+    r.add_argument("document", type=Path, help="shortlist.json or findings.json")
     r.add_argument("output", type=Path)
-    r.add_argument("--style", choices=report.STYLES, default="swiss")
+    r.add_argument("--style", choices=report.STYLES, help="default: swiss for a shortlist, tufte for findings")
     r.add_argument("--review-url", help="link the evidence check to a review page (https URL or relative path)")
     r.set_defaults(fn=cmd_report)
     d = sub.add_parser("diff", help="compare two ledgers by claim ID")
@@ -101,6 +104,6 @@ def main(argv=None):
 def extensions():
     """Subcommand modules; each exposes register(subparsers). Imported directly so a
     broken module fails loudly instead of silently dropping its commands."""
-    from . import authority, browser, catalogue, claims, dr, exchange, firsthand, hook, papers, plan, public, routes, runs, search, settings, stats, vault
-    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault, exchange, settings, hook)
+    from . import authority, browser, catalogue, claims, dr, exchange, firsthand, hook, layout, papers, plan, public, routes, runs, search, settings, stats, vault
+    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault, exchange, layout, hook, settings)
     return [m.register for m in modules]

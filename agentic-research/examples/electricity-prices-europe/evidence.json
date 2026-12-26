@@ -1,0 +1,499 @@
+{
+ "schema_version": 1,
+ "question": "What price per kilowatt-hour should a household in the EU budget for?",
+ "sources": [
+  {
+   "id": "eurostat-price",
+   "title": "Eurostat nrg_pc_204, household electricity prices",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=EN&sinceTimePeriod=2019-S1&nrg_cons=KWH2500-4999&tax=I_TAX&currency=EUR&unit=KWH",
+   "checked_on": "2026-12-21",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  },
+  {
+   "id": "eurostat-parts",
+   "title": "Eurostat nrg_pc_204_c, household price components",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204_c?lang=EN&sinceTimePeriod=2025&nrg_cons=KWH2500-4999&currency=EUR&geo=EU27_2020&geo=DE&geo=DK&geo=IE&geo=FR&geo=NL&geo=PL&geo=ES&geo=IT",
+   "checked_on": "2026-12-21",
+   "status": "read",
+   "route": "browser",
+   "authority": "owner"
+  }
+ ],
+ "claims": [
+  {
+   "id": "price-eu",
+   "statement": "Household electricity price in EU average, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "EU average (EU27_2020)",
+     "value": "2019-S1: 0.2168; 2019-S2: 0.2169; 2020-S1: 0.2139; 2020-S2: 0.2153; 2021-S1: 0.2203; 2021-S2: 0.2415; 2022-S1: 0.249; 2022-S2: 0.2768; 2023-S1: 0.2887; 2023-S2: 0.2847; 2024-S1: 0.2916; 2024-S2: 0.2887; 2025-S1: 0.2879; 2025-S2: 0.2896; 2026-S1: 0.2832"
+    }
+   ]
+  },
+  {
+   "id": "price-be",
+   "statement": "Household electricity price in Belgium, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Belgium (BE)",
+     "value": "2019-S1: 0.2839; 2019-S2: 0.286; 2020-S1: 0.2792; 2020-S2: 0.2702; 2021-S1: 0.2702; 2021-S2: 0.2994; 2022-S1: 0.3437; 2022-S2: 0.4489; 2023-S1: 0.435; 2023-S2: 0.3778; 2024-S1: 0.3354; 2024-S2: 0.3313; 2025-S1: 0.3571; 2025-S2: 0.3499; 2026-S1: 0.3575"
+    }
+   ]
+  },
+  {
+   "id": "price-bg",
+   "statement": "Household electricity price in Bulgaria, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Bulgaria (BG)",
+     "value": "2019-S1: 0.0997; 2019-S2: 0.0958; 2020-S1: 0.0997; 2020-S2: 0.0982; 2021-S1: 0.1024; 2021-S2: 0.1091; 2022-S1: 0.1093; 2022-S2: 0.1147; 2023-S1: 0.1138; 2023-S2: 0.1192; 2024-S1: 0.1187; 2024-S2: 0.1217; 2025-S1: 0.13; 2025-S2: 0.1355; 2026-S1: 0.1341"
+    }
+   ]
+  },
+  {
+   "id": "price-cz",
+   "statement": "Household electricity price in Czechia, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Czechia (CZ)",
+     "value": "2019-S1: 0.1748; 2019-S2: 0.177; 2020-S1: 0.1841; 2020-S2: 0.1795; 2021-S1: 0.1802; 2021-S2: 0.1883; 2022-S1: 0.2445; 2022-S2: 0.1721; 2023-S1: 0.319; 2023-S2: 0.3151; 2024-S1: 0.3381; 2024-S2: 0.3302; 2025-S1: 0.3179; 2025-S2: 0.3217; 2026-S1: 0.2884"
+    }
+   ]
+  },
+  {
+   "id": "price-dk",
+   "statement": "Household electricity price in Denmark, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Denmark (DK)",
+     "value": "2019-S1: 0.2984; 2019-S2: 0.2924; 2020-S1: 0.2833; 2020-S2: 0.2819; 2021-S1: 0.29; 2021-S2: 0.3448; 2022-S1: 0.4559; 2022-S2: 0.5871; 2023-S1: 0.3811; 2023-S2: 0.3554; 2024-S1: 0.3708; 2024-S2: 0.3763; 2025-S1: 0.3485; 2025-S2: 0.3312; 2026-S1: 0.2375"
+    }
+   ]
+  },
+  {
+   "id": "price-de",
+   "statement": "Household electricity price in Germany, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Germany (DE)",
+     "value": "2019-S1: 0.3088; 2019-S2: 0.2878; 2020-S1: 0.3043; 2020-S2: 0.3006; 2021-S1: 0.3193; 2021-S2: 0.3234; 2022-S1: 0.3279; 2022-S2: 0.3357; 2023-S1: 0.4125; 2023-S2: 0.402; 2024-S1: 0.3951; 2024-S2: 0.3943; 2025-S1: 0.3835; 2025-S2: 0.3869; 2026-S1: 0.3618"
+    }
+   ]
+  },
+  {
+   "id": "price-ee",
+   "statement": "Household electricity price in Estonia, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Estonia (EE)",
+     "value": "2019-S1: 0.1357; 2019-S2: 0.1411; 2020-S1: 0.1236; 2020-S2: 0.1291; 2021-S1: 0.1324; 2021-S2: 0.1939; 2022-S1: 0.2056; 2022-S2: 0.265; 2023-S1: 0.216; 2023-S2: 0.2339; 2024-S1: 0.23; 2024-S2: 0.2214; 2025-S1: 0.2298; 2025-S2: 0.2303; 2026-S1: 0.2118"
+    }
+   ]
+  },
+  {
+   "id": "price-ie",
+   "statement": "Household electricity price in Ireland, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Ireland (IE)",
+     "value": "2019-S1: 0.2423; 2019-S2: 0.2546; 2020-S1: 0.2409; 2020-S2: 0.2616; 2021-S1: 0.2555; 2021-S2: 0.2974; 2022-S1: 0.2324; 2022-S2: 0.3225; 2023-S1: 0.2735; 2023-S2: 0.3794; 2024-S1: 0.259; 2024-S2: 0.3046; 2025-S1: 0.3231; 2025-S2: 0.4042; 2026-S1: 0.3871"
+    }
+   ]
+  },
+  {
+   "id": "price-el",
+   "statement": "Household electricity price in Greece, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Greece (EL)",
+     "value": "2019-S1: 0.1595; 2019-S2: 0.1551; 2020-S1: 0.1674; 2020-S2: 0.1641; 2021-S1: 0.168; 2021-S2: 0.1974; 2022-S1: 0.2101; 2022-S2: 0.2438; 2023-S1: 0.2327; 2023-S2: 0.2309; 2024-S1: 0.2218; 2024-S2: 0.2311; 2025-S1: 0.2305; 2025-S2: 0.2381; 2026-S1: 0.2401"
+    }
+   ]
+  },
+  {
+   "id": "price-es",
+   "statement": "Household electricity price in Spain, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Spain (ES)",
+     "value": "2019-S1: 0.2403; 2019-S2: 0.2394; 2020-S1: 0.2239; 2020-S2: 0.2298; 2021-S1: 0.2323; 2021-S2: 0.2816; 2022-S1: 0.3071; 2022-S2: 0.335; 2023-S1: 0.2454; 2023-S2: 0.2347; 2024-S1: 0.2436; 2024-S2: 0.2408; 2025-S1: 0.2612; 2025-S2: 0.2669; 2026-S1: 0.2509"
+    }
+   ]
+  },
+  {
+   "id": "price-fr",
+   "statement": "Household electricity price in France, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "France (FR)",
+     "value": "2019-S1: 0.1778; 2019-S2: 0.1913; 2020-S1: 0.1893; 2020-S2: 0.1958; 2021-S1: 0.1946; 2021-S2: 0.2022; 2022-S1: 0.2092; 2022-S2: 0.2204; 2023-S1: 0.23; 2023-S2: 0.2591; 2024-S1: 0.2847; 2024-S2: 0.2926; 2025-S1: 0.2671; 2025-S2: 0.2561; 2026-S1: 0.2485"
+    }
+   ]
+  },
+  {
+   "id": "price-hr",
+   "statement": "Household electricity price in Croatia, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Croatia (HR)",
+     "value": "2019-S1: 0.1321; 2019-S2: 0.1324; 2020-S1: 0.1301; 2020-S2: 0.1307; 2021-S1: 0.1291; 2021-S2: 0.1313; 2022-S1: 0.1354; 2022-S2: 0.1479; 2023-S1: 0.148; 2023-S2: 0.148; 2024-S1: 0.1472; 2024-S2: 0.1483; 2025-S1: 0.1618; 2025-S2: 0.1652; 2026-S1: 0.1816"
+    }
+   ]
+  },
+  {
+   "id": "price-it",
+   "statement": "Household electricity price in Italy, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Italy (IT)",
+     "value": "2019-S1: 0.2301; 2019-S2: 0.2341; 2020-S1: 0.2226; 2020-S2: 0.2153; 2021-S1: 0.2259; 2021-S2: 0.236; 2022-S1: 0.3115; 2022-S2: 0.3641; 2023-S1: 0.3782; 2023-S2: 0.3347; 2024-S1: 0.3274; 2024-S2: 0.3111; 2025-S1: 0.3291; 2025-S2: 0.2966; 2026-S1: 0.3142"
+    }
+   ]
+  },
+  {
+   "id": "price-cy",
+   "statement": "Household electricity price in Cyprus, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Cyprus (CY)",
+     "value": "2019-S1: 0.2203; 2019-S2: 0.2236; 2020-S1: 0.2133; 2020-S2: 0.1698; 2021-S1: 0.1976; 2021-S2: 0.2304; 2022-S1: 0.2607; 2022-S2: 0.3261; 2023-S1: 0.3739; 2023-S2: 0.3452; 2024-S1: 0.3241; 2024-S2: 0.3251; 2025-S1: 0.2932; 2025-S2: 0.2774; 2026-S1: 0.2688"
+    }
+   ]
+  },
+  {
+   "id": "price-lv",
+   "statement": "Household electricity price in Latvia, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Latvia (LV)",
+     "value": "2019-S1: 0.1629; 2019-S2: 0.164; 2020-S1: 0.142; 2020-S2: 0.1432; 2021-S1: 0.1403; 2021-S2: 0.1886; 2022-S1: 0.1759; 2022-S2: 0.2992; 2023-S1: 0.3054; 2023-S2: 0.2774; 2024-S1: 0.2546; 2024-S2: 0.2408; 2025-S1: 0.244; 2025-S2: 0.2452; 2026-S1: 0.2415"
+    }
+   ]
+  },
+  {
+   "id": "price-lt",
+   "statement": "Household electricity price in Lithuania, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Lithuania (LT)",
+     "value": "2019-S1: 0.1255; 2019-S2: 0.1254; 2020-S1: 0.1426; 2020-S2: 0.1321; 2021-S1: 0.1348; 2021-S2: 0.1477; 2022-S1: 0.1497; 2022-S2: 0.2429; 2023-S1: 0.282; 2023-S2: 0.2223; 2024-S1: 0.2315; 2024-S2: 0.2144; 2025-S1: 0.2109; 2025-S2: 0.1955; 2026-S1: 0.2162"
+    }
+   ]
+  },
+  {
+   "id": "price-lu",
+   "statement": "Household electricity price in Luxembourg, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Luxembourg (LU)",
+     "value": "2019-S1: 0.1798; 2019-S2: 0.1799; 2020-S1: 0.1986; 2020-S2: 0.1985; 2021-S1: 0.1988; 2021-S2: 0.1989; 2022-S1: 0.2017; 2022-S2: 0.2042; 2023-S1: 0.2008; 2023-S2: 0.2015; 2024-S1: 0.2029; 2024-S2: 0.2024; 2025-S1: 0.2665; 2025-S2: 0.2665; 2026-S1: 0.2023"
+    }
+   ]
+  },
+  {
+   "id": "price-hu",
+   "statement": "Household electricity price in Hungary, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Hungary (HU)",
+     "value": "2019-S1: 0.112; 2019-S2: 0.1097; 2020-S1: 0.1031; 2020-S2: 0.1009; 2021-S1: 0.101; 2021-S2: 0.1003; 2022-S1: 0.0948; 2022-S2: 0.1084; 2023-S1: 0.1157; 2023-S2: 0.1132; 2024-S1: 0.1094; 2024-S2: 0.1032; 2025-S1: 0.104; 2025-S2: 0.1082; 2026-S1: 0.1139"
+    }
+   ]
+  },
+  {
+   "id": "price-mt",
+   "statement": "Household electricity price in Malta, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Malta (MT)",
+     "value": "2019-S1: 0.129; 2019-S2: 0.1304; 2020-S1: 0.1284; 2020-S2: 0.1301; 2021-S1: 0.1285; 2021-S2: 0.1318; 2022-S1: 0.1298; 2022-S2: 0.1284; 2023-S1: 0.1261; 2023-S2: 0.1279; 2024-S1: 0.1272; 2024-S2: 0.1303; 2025-S1: 0.1261; 2025-S2: 0.1296; 2026-S1: 0.1268 (provisional)"
+    }
+   ]
+  },
+  {
+   "id": "price-nl",
+   "statement": "Household electricity price in Netherlands, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Netherlands (NL)",
+     "value": "2019-S1: 0.206; 2019-S2: 0.205; 2020-S1: 0.1433; 2020-S2: 0.1351; 2021-S1: 0.1284; 2021-S2: 0.1436; 2022-S1: 0.0336; 2022-S2: 0.1418; 2023-S1: 0.3572; 2023-S2: 0.2486; 2024-S1: 0.2529; 2024-S2: 0.2177; 2025-S1: 0.2385; 2025-S2: 0.2551; 2026-S1: 0.244"
+    }
+   ]
+  },
+  {
+   "id": "price-at",
+   "statement": "Household electricity price in Austria, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Austria (AT)",
+     "value": "2019-S1: 0.2034; 2019-S2: 0.2074; 2020-S1: 0.2111; 2020-S2: 0.2167; 2021-S1: 0.2216; 2021-S2: 0.2285; 2022-S1: 0.2249; 2022-S2: 0.237 (estimated); 2023-S1: 0.2653 (estimated); 2023-S2: 0.2748 (estimated); 2024-S1: 0.2731 (estimated); 2024-S2: 0.2437 (estimated); 2025-S1: 0.2905 (estimated); 2025-S2: 0.3272 (estimated); 2026-S1: 0.326"
+    }
+   ]
+  },
+  {
+   "id": "price-pl",
+   "statement": "Household electricity price in Poland, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Poland (PL)",
+     "value": "2019-S1: 0.1343; 2019-S2: 0.1376; 2020-S1: 0.1475; 2020-S2: 0.151; 2021-S1: 0.1548; 2021-S2: 0.1574; 2022-S1: 0.1464; 2022-S2: 0.1604; 2023-S1: 0.1769; 2023-S2: 0.2162; 2024-S1: 0.209; 2024-S2: 0.2477; 2025-S1: 0.2559; 2025-S2: 0.2709; 2026-S1: 0.2999 (provisional)"
+    }
+   ]
+  },
+  {
+   "id": "price-pt",
+   "statement": "Household electricity price in Portugal, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Portugal (PT)",
+     "value": "2019-S1: 0.215; 2019-S2: 0.2181; 2020-S1: 0.212; 2020-S2: 0.2133; 2021-S1: 0.2089; 2021-S2: 0.217; 2022-S1: 0.2199; 2022-S2: 0.2222; 2023-S1: 0.2071; 2023-S2: 0.2299; 2024-S1: 0.2426; 2024-S2: 0.2626; 2025-S1: 0.239; 2025-S2: 0.2435; 2026-S1: 0.2367"
+    }
+   ]
+  },
+  {
+   "id": "price-ro",
+   "statement": "Household electricity price in Romania, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Romania (RO)",
+     "value": "2019-S1: 0.1358; 2019-S2: 0.1421; 2020-S1: 0.1459; 2020-S2: 0.1449; 2021-S1: 0.1536; 2021-S2: 0.1602; 2022-S1: 0.2362 (definition differs); 2022-S2: 0.3411 (definition differs); 2023-S1: 0.1892; 2023-S2: 0.191; 2024-S1: 0.1883; 2024-S2: 0.1863; 2025-S1: 0.1918; 2025-S2: 0.2893; 2026-S1: 0.2836"
+    }
+   ]
+  },
+  {
+   "id": "price-si",
+   "statement": "Household electricity price in Slovenia, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Slovenia (SI)",
+     "value": "2019-S1: 0.1634; 2019-S2: 0.1666; 2020-S1: 0.1448; 2020-S2: 0.1694; 2021-S1: 0.1662; 2021-S2: 0.1711; 2022-S1: 0.139; 2022-S2: 0.1956; 2023-S1: 0.1917; 2023-S2: 0.2113; 2024-S1: 0.2084; 2024-S2: 0.2006; 2025-S1: 0.181; 2025-S2: 0.2121; 2026-S1: 0.2118"
+    }
+   ]
+  },
+  {
+   "id": "price-sk",
+   "statement": "Household electricity price in Slovakia, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Slovakia (SK)",
+     "value": "2019-S1: 0.1577; 2019-S2: 0.1585; 2020-S1: 0.1686; 2020-S2: 0.1724; 2021-S1: 0.1668; 2021-S2: 0.1624; 2022-S1: 0.1796; 2022-S2: 0.1884; 2023-S1: 0.1892; 2023-S2: 0.1943; 2024-S1: 0.1806; 2024-S2: 0.177; 2025-S1: 0.1887; 2025-S2: 0.1853; 2026-S1: 0.1985"
+    }
+   ]
+  },
+  {
+   "id": "price-fi",
+   "statement": "Household electricity price in Finland, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Finland (FI)",
+     "value": "2019-S1: 0.1734; 2019-S2: 0.1783; 2020-S1: 0.174; 2020-S2: 0.1773; 2021-S1: 0.1767; 2021-S2: 0.184; 2022-S1: 0.1934; 2022-S2: 0.2474 (estimated); 2023-S1: 0.2557; 2023-S2: 0.2403; 2024-S1: 0.2489; 2024-S2: 0.2319; 2025-S1: 0.2276; 2025-S2: 0.2254; 2026-S1: 0.2694"
+    }
+   ]
+  },
+  {
+   "id": "price-se",
+   "statement": "Household electricity price in Sweden, euro per kWh with all taxes, by half-year",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-price",
+     "locator": "Sweden (SE)",
+     "value": "2019-S1: 0.2033 (estimated); 2019-S2: 0.2052 (estimated); 2020-S1: 0.1914; 2020-S2: 0.2017; 2021-S1: 0.2114; 2021-S2: 0.2604; 2022-S1: 0.2278; 2022-S2: 0.274; 2023-S1: 0.2662; 2023-S2: 0.2181; 2024-S1: 0.2434; 2024-S2: 0.2351; 2025-S1: 0.2654; 2025-S2: 0.2711; 2026-S1: 0.3062"
+    }
+   ]
+  },
+  {
+   "id": "parts-eu",
+   "statement": "Components of the 2025 household price, EU average, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "EU average (EU27_2020), 2025",
+     "value": "Energy: 0.1246; Network: 0.0815; Taxes: 0.0826"
+    }
+   ]
+  },
+  {
+   "id": "parts-dk",
+   "statement": "Components of the 2025 household price, Denmark, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "Denmark (DK), 2025",
+     "value": "Energy: 0.0964; Network: 0.079; Taxes: 0.1659"
+    }
+   ]
+  },
+  {
+   "id": "parts-de",
+   "statement": "Components of the 2025 household price, Germany, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "Germany (DE), 2025",
+     "value": "Energy: 0.1481; Network: 0.113; Taxes: 0.1241"
+    }
+   ]
+  },
+  {
+   "id": "parts-es",
+   "statement": "Components of the 2025 household price, Spain, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "Spain (ES), 2025",
+     "value": "Energy: 0.1108; Network: 0.0712; Taxes: 0.0818"
+    }
+   ]
+  },
+  {
+   "id": "parts-fr",
+   "statement": "Components of the 2025 household price, France, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "France (FR), 2025",
+     "value": "Energy: 0.1088; Network: 0.0759; Taxes: 0.0773"
+    }
+   ]
+  },
+  {
+   "id": "parts-it",
+   "statement": "Components of the 2025 household price, Italy, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "Italy (IT), 2025",
+     "value": "Energy: 0.18; Network: 0.0444; Taxes: 0.0888"
+    }
+   ]
+  },
+  {
+   "id": "parts-pl",
+   "statement": "Components of the 2025 household price, Poland, euro per kWh",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "Poland (PL), 2025",
+     "value": "Energy: 0.0772; Network: 0.0725; Taxes: 0.1129"
+    }
+   ]
+  },
+  {
+   "id": "parts-negative",
+   "statement": "Net taxes were negative in Ireland and the Netherlands in 2025",
+   "status": "supported",
+   "reviewed_by": "agent:claude",
+   "evidence": [
+    {
+     "source_id": "eurostat-parts",
+     "locator": "nrg_prc=TAX_FEE_LEV_CHRG, 2025",
+     "value": "Ireland -0.0159; Netherlands -0.0136"
+    }
+   ]
+  }
+ ],
+ "decision_claim_ids": [
+  "price-eu",
+  "price-ie",
+  "price-hu"
+ ]
+}

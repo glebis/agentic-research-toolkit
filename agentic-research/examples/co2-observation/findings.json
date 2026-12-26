@@ -1,0 +1,400 @@
+{
+ "schema": "agentic-research/findings@1",
+ "title": "Is the rise in carbon dioxide slowing?",
+ "question": "Is the rise in atmospheric carbon dioxide slowing down?",
+ "scope": "Annual means at one long-running station, Mauna Loa in Hawaii, from 1959 to 2025. This describes concentration in the air. Emissions, sinks and causes were left out.",
+ "date": "2026-12-21",
+ "answer": "**The record shows no slowdown.** The ten years to 2025 added 26.34 ppm, more than any of the five decades before it. Check again when the 2026 annual mean is published; one year can shift the pace without changing the direction.",
+ "ledger": "evidence.json",
+ "sections": [
+  {
+   "heading": "The long record",
+   "text": "The annual mean rose from 315.98 ppm in 1959 to 427.35 ppm in 2025, and **every year was higher than the one before**.",
+   "claims": [
+    "annual-mean",
+    "site-move"
+   ],
+   "charts": [
+    {
+     "id": "record",
+     "key": {
+      "series": "Mauna Loa",
+      "period": "2025",
+      "suffix": " ppm"
+     },
+     "form": "trend",
+     "title": "Every year has been higher than the one before",
+     "unit": "CO2 at Mauna Loa, annual mean, parts per million",
+     "note": "Part of 2022 and 2023 was measured at Maunakea after an eruption closed the station. NOAA may still revise the latest year.",
+     "series": [
+      {
+       "name": "Mauna Loa",
+       "claim": "annual-mean",
+       "points": [
+        {
+         "period": "1959",
+         "value": 315.98
+        },
+        {
+         "period": "1960",
+         "value": 316.91
+        },
+        {
+         "period": "1961",
+         "value": 317.64
+        },
+        {
+         "period": "1962",
+         "value": 318.45
+        },
+        {
+         "period": "1963",
+         "value": 318.99
+        },
+        {
+         "period": "1964",
+         "value": 319.62
+        },
+        {
+         "period": "1965",
+         "value": 320.04
+        },
+        {
+         "period": "1966",
+         "value": 321.37
+        },
+        {
+         "period": "1967",
+         "value": 322.18
+        },
+        {
+         "period": "1968",
+         "value": 323.05
+        },
+        {
+         "period": "1969",
+         "value": 324.62
+        },
+        {
+         "period": "1970",
+         "value": 325.68
+        },
+        {
+         "period": "1971",
+         "value": 326.32
+        },
+        {
+         "period": "1972",
+         "value": 327.46
+        },
+        {
+         "period": "1973",
+         "value": 329.68
+        },
+        {
+         "period": "1974",
+         "value": 330.19
+        },
+        {
+         "period": "1975",
+         "value": 331.13
+        },
+        {
+         "period": "1976",
+         "value": 332.03
+        },
+        {
+         "period": "1977",
+         "value": 333.84
+        },
+        {
+         "period": "1978",
+         "value": 335.41
+        },
+        {
+         "period": "1979",
+         "value": 336.83
+        },
+        {
+         "period": "1980",
+         "value": 338.76
+        },
+        {
+         "period": "1981",
+         "value": 340.12
+        },
+        {
+         "period": "1982",
+         "value": 341.48
+        },
+        {
+         "period": "1983",
+         "value": 343.15
+        },
+        {
+         "period": "1984",
+         "value": 344.87
+        },
+        {
+         "period": "1985",
+         "value": 346.35
+        },
+        {
+         "period": "1986",
+         "value": 347.61
+        },
+        {
+         "period": "1987",
+         "value": 349.31
+        },
+        {
+         "period": "1988",
+         "value": 351.69
+        },
+        {
+         "period": "1989",
+         "value": 353.2
+        },
+        {
+         "period": "1990",
+         "value": 354.45
+        },
+        {
+         "period": "1991",
+         "value": 355.7
+        },
+        {
+         "period": "1992",
+         "value": 356.54
+        },
+        {
+         "period": "1993",
+         "value": 357.21
+        },
+        {
+         "period": "1994",
+         "value": 358.96
+        },
+        {
+         "period": "1995",
+         "value": 360.97
+        },
+        {
+         "period": "1996",
+         "value": 362.74
+        },
+        {
+         "period": "1997",
+         "value": 363.88
+        },
+        {
+         "period": "1998",
+         "value": 366.84
+        },
+        {
+         "period": "1999",
+         "value": 368.54
+        },
+        {
+         "period": "2000",
+         "value": 369.71
+        },
+        {
+         "period": "2001",
+         "value": 371.32
+        },
+        {
+         "period": "2002",
+         "value": 373.45
+        },
+        {
+         "period": "2003",
+         "value": 375.98
+        },
+        {
+         "period": "2004",
+         "value": 377.7
+        },
+        {
+         "period": "2005",
+         "value": 379.98
+        },
+        {
+         "period": "2006",
+         "value": 382.09
+        },
+        {
+         "period": "2007",
+         "value": 384.02
+        },
+        {
+         "period": "2008",
+         "value": 385.83
+        },
+        {
+         "period": "2009",
+         "value": 387.64
+        },
+        {
+         "period": "2010",
+         "value": 390.1
+        },
+        {
+         "period": "2011",
+         "value": 391.85
+        },
+        {
+         "period": "2012",
+         "value": 394.06
+        },
+        {
+         "period": "2013",
+         "value": 396.74
+        },
+        {
+         "period": "2014",
+         "value": 398.81
+        },
+        {
+         "period": "2015",
+         "value": 401.01
+        },
+        {
+         "period": "2016",
+         "value": 404.41
+        },
+        {
+         "period": "2017",
+         "value": 406.76
+        },
+        {
+         "period": "2018",
+         "value": 408.72
+        },
+        {
+         "period": "2019",
+         "value": 411.65
+        },
+        {
+         "period": "2020",
+         "value": 414.21
+        },
+        {
+         "period": "2021",
+         "value": 416.41
+        },
+        {
+         "period": "2022",
+         "value": 418.53
+        },
+        {
+         "period": "2023",
+         "value": 421.08
+        },
+        {
+         "period": "2024",
+         "value": 424.61
+        },
+        {
+         "period": "2025",
+         "value": 427.35
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The pace",
+   "text": "**The increase per decade went from 11.09 ppm to 26.34 ppm.** The ten years to 1995 were the one pause: they added slightly less than the ten before.",
+   "claims": [
+    "rise-1975",
+    "rise-1995",
+    "rise-2025"
+   ],
+   "charts": [
+    {
+     "id": "pace",
+     "key": {
+      "series": "2015 to 2025",
+      "suffix": " ppm",
+      "prefix": "+"
+     },
+     "form": "bars",
+     "ordered": true,
+     "title": "The latest decade added the most",
+     "unit": "Increase in annual mean over ten years, parts per million",
+     "series": [
+      {
+       "name": "1965 to 1975",
+       "claim": "rise-1975",
+       "emphasis": false,
+       "points": [
+        {
+         "period": "2025",
+         "value": 11.09
+        }
+       ]
+      },
+      {
+       "name": "1975 to 1985",
+       "claim": "rise-1985",
+       "emphasis": false,
+       "points": [
+        {
+         "period": "2025",
+         "value": 15.22
+        }
+       ]
+      },
+      {
+       "name": "1985 to 1995",
+       "claim": "rise-1995",
+       "emphasis": false,
+       "points": [
+        {
+         "period": "2025",
+         "value": 14.62
+        }
+       ]
+      },
+      {
+       "name": "1995 to 2005",
+       "claim": "rise-2005",
+       "emphasis": false,
+       "points": [
+        {
+         "period": "2025",
+         "value": 19.01
+        }
+       ]
+      },
+      {
+       "name": "2005 to 2015",
+       "claim": "rise-2015",
+       "emphasis": false,
+       "points": [
+        {
+         "period": "2025",
+         "value": 21.03
+        }
+       ]
+      },
+      {
+       "name": "2015 to 2025",
+       "claim": "rise-2025",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2025",
+         "value": 26.34
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -20,7 +20,7 @@ Research leads and analysts, for example in consultancies, who already work with
 
 ## How it works
 
-One skill, `evidence`, covers three kinds of task. The long guides are in agentic-research/docs.
+The `evidence` skill covers three kinds of task, and `delivery` turns the result into a page. The long guides are in agentic-research/docs.
 
 1. Ask: answer a question or map a landscape with a report plus an evidence ledger, a JSON file listing every page read and the excerpt each claim rests on. Routes: search API, domain API, browser, Deep Research or firsthand accounts. Commands: ar check, ar authority.
 2. Read and cite: choose among options under hard limits (gates). Each value cites a page that was read. Limits are inclusive. Only a claim marked supported can pass or fail a gate; missing, inferred, conflicting or unverified values leave the candidate pending; a breach shown by the source excludes; eligible means eligible for a trial, not chosen. Commands: ar gate, ar report, ar catalogue shortlist, ar vault shortlist.

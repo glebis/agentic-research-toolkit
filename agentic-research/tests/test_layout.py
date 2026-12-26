@@ -120,6 +120,11 @@ class ChromeTests(unittest.TestCase):
             self.assertEqual(json.loads(out.getvalue())[0]["kind"], "dead link")
             self.assertEqual(sorted(p.name for p in (Path(tmp) / "shots").iterdir()),
                              ["page-desktop-1.png", "page-phone-1.png", "page-print.pdf"])
+            with mock.patch.object(layout.settings, "get", return_value="warn"), \
+                    contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(main(["layout", str(path)]), 0)
+            self.assertIn("review: 1 layout fault to fix", err.getvalue())
+            self.assertNotIn("No layout faults", out.getvalue())
             path.write_text(page("<p>Fine</p>"), encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main(["layout", str(path)]), 0)

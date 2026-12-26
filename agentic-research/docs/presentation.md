@@ -5,6 +5,7 @@ Render only after checking the facts, interpretation, and unresolved items. A re
 | Command | Input | Output |
 |---|---|---|
 | `ar report SHORTLIST OUT.html --style swiss` | shortlist + its ledger | Single-column brief, oversized headings, numbered source links. No scripts or web fonts. |
+| `ar report SHORTLIST OUT.html --style summary` | shortlist with a `brief` + its ledger | Executive summary for the person who decides: the ask, options, reasons, cost, risks, unknowns and what would reverse the advice. Evidence follows, on a new page in print. |
 | `ar report SHORTLIST OUT.html --style tufte` | shortlist + its ledger | Serif editorial page; the ledger's excerpts and locators sit in the margin beside each candidate, below it on small screens. Every numeric limit is drawn as dots against its line. |
 | `ar report FINDINGS OUT.html` | findings + its ledger | The same Tufte page for a question answered in sections, with figures: dots, bars, shares, slope, trend, small multiples, sparkline table, strip plot, scatterplot, tile map of Europe. Format and method: [charts.md](charts.md). |
 | `ar catalogue shortlist SHORTLIST OUTDIR` | shortlist + its ledger | Filterable card/table catalogue with eligible, excluded and pending statuses. |

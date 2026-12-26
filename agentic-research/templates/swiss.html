@@ -60,11 +60,35 @@ li+li{margin-top:0.6em}
   li+li{margin-top:3pt}
 }
 .checks{margin:1.5rem 0 0;padding:.9rem 1rem;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent);max-width:58ch;font-size:.9rem}.checks-open{border-left-color:var(--accent)}.checks-title{margin:0 0 .35rem;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.checks ul{margin:0;padding:0;list-style:none}.checks li+li{margin-top:.2rem}.checks-link{display:inline-block;margin-top:.5rem}
+/* An optional cover: wide and black and white. The header lies over its lower left on a white sheet,
+   which hides less than 30% of it: --sheet of its width times --over of its height. */
+.cover{margin:0}
+.cover img{display:block;width:100%;height:auto;filter:grayscale(1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.covered{overflow-x:clip;--tall:min(50vw,36rem);--sheet:min(44rem,66vw);--over:.42;--edge:1.5rem}
+.covered main{padding-top:0}
+.covered .cover{position:relative;width:100vw;margin:0 calc(50% - 50vw)}
+.covered .cover img{height:var(--tall);object-fit:cover}
+.cover figcaption{position:absolute;right:0;bottom:0;padding:.35rem .7rem;background:var(--paper);font-size:.75rem;color:var(--muted)}
+.covered header{position:relative;width:var(--sheet);margin:calc(-1*var(--over)*var(--tall)) 0 0 calc(-1*var(--edge));padding:1.3rem var(--edge) 0;background:var(--paper)}
+.covered h1{font-size:clamp(2.3rem,4.6vw,4.1rem)}
+.credit{margin-top:1.4rem;font-size:.84em;color:var(--muted)}
+@media screen and (max-width:720px){
+  .covered{--tall:66vw;--sheet:calc(100vw - 2*clamp(1.5rem,6vw,5.75rem) + 2*var(--edge));--over:.22;--edge:.9rem}
+  .cover figcaption{top:0;bottom:auto}
+}
+@media print{
+  .covered{--tall:88mm;--sheet:70%;--over:.38;--edge:5mm}
+  .covered .cover{width:auto;margin:0}
+  .covered header{width:auto;margin-left:0;padding:0;background:none}
+  .covered .edition,.covered h1{width:var(--sheet);max-width:none;margin:0 0 0 -2px;padding-inline:2px var(--edge);background:var(--paper)}
+  .covered .edition{padding-top:9pt}
+  .covered h1{font-size:30pt;padding-block:7pt 10pt}
+}
 </style>
 </head>
-<body>
+<body${layout}>
 <main>
-<header>
+${cover}<header>
 <p class="edition">Research brief · ${edition}</p>
 <h1>${title}</h1>
 <div class="intro"><p><b>The task.</b> ${question}</p><p><b>Scope.</b> ${scope}</p></div>
@@ -89,7 +113,7 @@ ${results}
 <div class="section-index" aria-hidden="true">03</div>
 <h2 id="sources">Sources</h2>
 </div>
-<ol>${sources}</ol>
+<ol>${sources}</ol>${credit}
 </section>
 </main>
 </body>

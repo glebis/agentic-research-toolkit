@@ -1,0 +1,23 @@
+{
+  "schema": "agentic-research/pictures@1",
+  "idea": "One lit window at the end of a long power line: the report is about what that house pays.",
+  "style": "paper cut",
+  "made_with": "Claude",
+  "cover": {
+    "file": "pictures/cover.svg",
+    "alt": "A line of electricity pylons crosses low hills at dusk, above one small house with a lit window",
+    "focus": "50% 84%"
+  },
+  "sections": [
+    {
+      "section": "The shock became the new level",
+      "file": "pictures/high-water.svg",
+      "alt": "High water stands calm around the pylons after a storm, while the house sits dry on a rise"
+    },
+    {
+      "section": "What the price is made of",
+      "file": "pictures/kitchen-table.svg",
+      "alt": "A lamp lights an opened bill on a kitchen table, with pylons outside the window"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "agentic-research/pictures@1",
+  "idea": "The meter is where a household and the price meet, so the pictures are pieces of household hardware.",
+  "style": "Near Twins engraving",
+  "made_with": "Claude",
+  "reference": {
+    "title": "Comparative Magnitudes of the Planets",
+    "creator": "John Emslie",
+    "borrowed": "the dark plate and the hand-tinted cuts",
+    "url": "https://archive.org/details/dr_comparative-magnitudes-of-the-planets-drawn-and-engraved-by-john-emslie-l-3432017"
+  },
+  "cover": {
+    "file": "pictures/meter.jpg",
+    "alt": "An old electricity meter with a glass front, four unlabelled dials and a spinning disc, engraved on a dark plate",
+    "focus": "50% 34%"
+  },
+  "sections": [
+    {
+      "section": "The shock became the new level",
+      "file": "pictures/ratchet.jpg",
+      "alt": "A toothed wheel that turns one way, with a sprung catch resting against a tooth so that it can't slip back"
+    },
+    {
+      "section": "What the price is made of",
+      "file": "pictures/lamp.jpg",
+      "alt": "A light bulb taken apart into its glass, its filament on a stem and its screw cap"
+    }
+  ]
+}

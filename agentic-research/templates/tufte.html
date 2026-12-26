@@ -158,11 +158,40 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
   .findings li{break-inside:avoid}
   .reading,header{max-width:none}
 }
+/* Optional pictures: wide and black and white. The title and answer lie over the lower left of the cover
+   on a sheet of paper, which hides less than 30% of it: --sheet of its width times --over of its height. */
+.cover img,.scene img{display:block;width:100%;height:auto;filter:grayscale(1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.covered{overflow-x:clip;--tall:min(50vw,36rem);--sheet:min(40rem,66vw);--over:.42;--edge:1.7rem}
+.covered main{padding-top:0}
+.covered .cover{position:relative;width:100vw;margin:0 calc(50% - 50vw)}
+.covered .cover img{height:var(--tall);object-fit:cover}
+.cover figcaption{position:absolute;right:0;bottom:0;padding:.35rem .7rem;background:var(--paper);font:0.65rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.covered header,.covered .answer .lede{position:relative;width:var(--sheet);max-width:none;margin-left:calc(-1*var(--edge));padding-inline:var(--edge);background:var(--paper)}
+.covered header{margin-top:calc(-1*var(--over)*var(--tall));padding-top:1.3rem}
+.covered h1{font-size:clamp(2.3rem,4.4vw,3.5rem);margin-bottom:0;padding-bottom:.4em}
+.covered .answer .result{grid-template-columns:calc(var(--sheet) - var(--edge)) minmax(0,16rem)}
+.covered .answer .sidenote{align-self:end}
+.scene{max-width:37rem;margin:0 0 1.1rem}
+.scene img{aspect-ratio:5/2;object-fit:cover}
+.credit{margin-top:1.2rem;font-size:.84rem;line-height:1.42;color:var(--muted)}
+@media screen and (max-width:720px){
+  .covered{--tall:66vw;--sheet:calc(100vw - 2*clamp(1.1rem,6vw,4.2rem) + 2*var(--edge));--over:.22;--edge:.8rem}
+  .covered .answer .result{grid-template-columns:1fr}
+  .cover figcaption{top:0;bottom:auto}
+}
+@media print{
+  .covered{--tall:92mm;--sheet:70%;--over:.34;--edge:5mm}
+  .covered .cover{width:auto;margin:0}
+  .covered header,.covered .answer .lede{margin-left:0;padding-left:0}
+  .covered .answer .lede{width:auto}
+  .covered .answer .result{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+  .scene{max-width:65%;break-inside:avoid;break-after:avoid;margin-bottom:8pt}
+}
 </style>
 </head>
-<body>
+<body${layout}>
 <main>
-<header>
+${cover}<header>
 <p class="edition">Research brief · ${edition}</p>
 <h1>${title}</h1>
 </header>
@@ -175,7 +204,7 @@ ${findings}
 ${results}
 <section class="reading" aria-labelledby="sources">
 <h2 id="sources">Sources</h2>
-<ol>${sources}</ol>
+<ol>${sources}</ol>${credit}
 </section>
 </main>
 </body>

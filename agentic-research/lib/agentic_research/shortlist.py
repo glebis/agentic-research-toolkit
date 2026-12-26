@@ -9,7 +9,7 @@ from decimal import Decimal
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import gates, ledger, pagecheck
+from . import brief, gates, ledger, pagecheck
 
 ID = re.compile(r"[a-z0-9][a-z0-9_-]*")
 SCHEMA = "agentic-research/shortlist@1"
@@ -98,6 +98,8 @@ def build(data, base=Path(".")):
         for key, obs in cand.get("observations", {}).items():
             if key not in unknown and not mentions(claims[obs["claim"]], values[key], criteria[key]):
                 warnings.append(f"{cand['id']}/{key}: claim {obs['claim']} never states {fmt(values[key])}; check the transcription")
+    if "brief" in data:
+        warnings.extend(brief.validate(data["brief"], claims, standings))
     return Shortlist(data, book, criteria, sources, claims, standings, warnings)
 
 

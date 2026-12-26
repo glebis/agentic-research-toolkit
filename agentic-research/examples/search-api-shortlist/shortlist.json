@@ -10,6 +10,23 @@
   "scope": "A provisional screening threshold for the discovery stage only. Use advertised basic or Lite search allowances, not extraction, premium search or paid overages. Search relevance and total workflow cost were not measured.",
   "date": "2026-12-05",
   "decision": "Trial Exa Lite and Tavily Basic first. Exa has more advertised search-only headroom; Tavily is the second baseline. Do not select a default until a matched query test checks source relevance and usable text. Keep Firecrawl as a separate extraction candidate.",
+  "brief": {
+    "headline": "Trial Exa and Tavily before choosing a default",
+    "ask": "Approve a trial that sends the same queries to both services and compares the sources they return.",
+    "recommends": ["exa", "tavily"],
+    "reasons": [
+      {"text": "Both free plans cover the monthly minimum.", "claims": ["exa-monthly-calls", "tavily-monthly-calls"]},
+      {"text": "Neither asks for a payment card at signup.", "claims": ["exa-no-card", "tavily-no-card"]},
+      {"text": "Firecrawl's free plan falls short for search. It stays a candidate for reading full pages.", "claims": ["firecrawl-monthly-calls"]}
+    ],
+    "cost": ["No subscription while the trial stays within the free plans. Staff time has not been estimated."],
+    "risks": [
+      {"text": "Tavily's free plan sits exactly on the minimum, so heavier use would exceed it.", "claims": ["tavily-monthly-calls"]},
+      "Providers can change their terms."
+    ],
+    "unknowns": ["Whether either service finds good sources for our questions. No searches were run."],
+    "reverse_if": ["A free plan drops below the minimum.", "A provider starts asking for a card.", "One service clearly wins the trial."]
+  },
   "criteria": [
     {
       "id": "no_card",

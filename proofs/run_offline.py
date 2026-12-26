@@ -66,6 +66,7 @@ def main():
         step("Gate: search-API pilot", ["gate", sl], contains="excluded  Firecrawl")
         step("Report: Swiss", ["report", sl, "swiss.html", "--style", "swiss"])
         step("Report: Tufte", ["report", sl, "tufte.html", "--style", "tufte"])
+        step("Report: executive summary", ["report", sl, "summary.html", "--style", "summary"])
         for name in ("ai-adoption-europe", "electricity-prices-europe", "co2-observation"):
             step(f"Ledger: {name}", ["check", f"examples/{name}/evidence.json"], contains="structure is valid")
             step(f"Report with charts: {name}", ["report", f"examples/{name}/findings.json", f"{name}.html"])

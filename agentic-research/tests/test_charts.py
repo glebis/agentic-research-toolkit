@@ -248,7 +248,11 @@ class FindingsReport(unittest.TestCase):
         self.assertIn("<mark>Go</mark> &lt;now&gt;.", html)
         self.assertIn('<span class="number">20.0%</span><span class="of">A, 2025</span>', html)
         self.assertLess(html.index("<mark>"), html.index("Scope."))
-        for bad in ({"series": "Z"}, {"series": "A", "period": "2022"}, {"value": 3}):
+        raw["sections"][0]["charts"][0]["key"].update(unit="/kWh", digits=0, finding="Short <one>")
+        html = report.render(findings.build(raw))
+        self.assertIn('<span class="number">20%<small>/kWh</small></span>', html)
+        self.assertIn('<span class="finding">Short &lt;one&gt;</span>', html)
+        for bad in ({"series": "Z"}, {"series": "A", "period": "2022"}, {"value": 3}, {"series": "A", "digits": -1}, {"series": "A", "unit": 5}):
             with self.assertRaises(ValueError):
                 findings.build(doc(spec(key=bad)))
 

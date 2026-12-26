@@ -2,7 +2,7 @@
 
 Pictures are optional. Add them when the user asks, or offer a cover once when the report is for other people. A picture sets the subject and the mood. It never carries a fact, and the report must be just as clear without it.
 
-Every picture is horizontal and black and white. The page removes colour, and it lays the title and the answer over the lower left of the cover, on a sheet of paper that leaves at least 70% of the picture visible. So keep the subject in the upper right two thirds, and the lower left quiet.
+Every picture is horizontal and black and white, or one colour and white. The page removes other colour, and it lays the title and the answer over the lower left of the cover, on a sheet of paper that leaves at least 70% of the picture visible. So keep the subject in the upper right two thirds, and the lower left quiet.
 
 ## 1. Write the brief
 
@@ -82,6 +82,10 @@ Render the picture and open it, large and at 200 px wide. A picture that will be
 sh "$AR" report findings.json out.html --pictures pictures.json
 ```
 
-`reference`, `cover`, `sections` and `focus` are optional. `focus` is the point that must survive cropping, since the cover is cropped to about 2:1 and a section picture to between 5:2 and 5:1. A section picture spans the page and takes the place of the rule above its section, so its ground, and any line that leaves the subject, must reach both edges. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
+`reference`, `cover`, `sections`, `focus` and `colour` are optional. `"colour": "#c32c1c"` prints the pictures in that colour and white: it takes the place of all black, and of the page's accent when text in it stays readable. Draw in black and white all the same, and check that no black shape needs a black ground to be seen.
+
+For a slight parallax, end the SVG with top-level groups from back to front, each with `data-drift="ACROSS DOWN"`: how far it moves while the picture scrolls by, in percent of its size, 12 at most. Distant things drift down (`0 10`), near ones up (`0 -2`). Shapes that touch belong in one group, and the drawing must also look right standing still, as it does in print, with reduced motion and in browsers without scroll timelines. See `examples/electricity-prices-europe/pictures/woodcut-cover.svg`.
+
+ `focus` is the point that must survive cropping, since the cover is cropped to about 2:1 and a section picture to between 5:2 and 5:1. A section picture spans the page and takes the place of the rule above its section, so its ground, and any line that leaves the subject, must reach both edges. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
 
 Then check the layout again. On a phone, the answer must still begin on the first screen, and on every width the sheet must leave the subject in view.

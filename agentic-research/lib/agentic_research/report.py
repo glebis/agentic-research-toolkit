@@ -126,10 +126,13 @@ def key_findings(doc):
     drawn = [c for s in doc.sections for c in s.charts]
     if len(drawn) < 2:
         return ""
+    def unit(key):
+        return f'<small>{escape(key["unit"])}</small>' if key["unit"] else ""
+
     items = "".join(
         f'<li><a href="#fig-{c.id}">'
-        + (f'<span class="number">{escape(c.key["value"])}</span><span class="of">{escape(c.key["label"])}</span>' if c.key else "")
-        + f'<span class="finding">{escape(c.title)}</span></a></li>' for c in drawn)
+        + (f'<span class="number">{escape(c.key["value"])}{unit(c.key)}</span><span class="of">{escape(c.key["label"])}</span>' if c.key else "")
+        + f'<span class="finding">{escape(c.key.get("finding") or c.title)}</span></a></li>' for c in drawn)
     return f'<ol class="findings" aria-label="Key findings">{items}</ol>'
 
 
@@ -179,7 +182,7 @@ def render(sl, style=None, review_url=None, pics=None):
         checks=(checks_note if style == "tufte" else checks_html)(checks(sl), review_url),
         findings=key_findings(sl) if is_findings else "",
         cover=pictures.cover_html(pics), credit=pictures.credit_html(pics),
-        layout=' class="covered"' if pics and pics.cover else "",
+        layout=pictures.body_attributes(pics),
     )
 
 

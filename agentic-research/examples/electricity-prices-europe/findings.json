@@ -1,10 +1,10 @@
 {
  "schema": "agentic-research/findings@1",
- "title": "Will household electricity get cheap again?",
+ "title": "What should a household budget for electricity?",
  "question": "What price per kilowatt-hour should a household in the EU budget for?",
  "scope": "Households using 2,500 to 4,999 kWh a year, all taxes and levies included, in euro at current prices. Inflation, income and individual tariffs were left out, so this sets a planning figure and leaves the choice of contract open.",
  "date": "2026-12-21",
- "answer": "**Plan with today's price.** The EU average has stayed between 0.28 and 0.30 euro per kWh since 2023, and the first half of 2026 was still **31% above the first half of 2019**. Use the national figure wherever you can: Ireland paid 3.4 times as much as Hungary.",
+ "answer": "**Plan with €0.28 per kilowatt-hour**, the EU average in the first half of 2026. The average has stayed between 0.28 and 0.30 euro per kWh since 2023, and is still **31% above the first half of 2019**. Use the national figure wherever you can: Ireland paid 3.4 times as much as Hungary.",
  "ledger": "evidence.json",
  "sections": [
   {
@@ -1344,8 +1344,8 @@
    ]
   },
   {
-   "heading": "What a government can change",
-   "text": "**Taxes made up nearly half of the Danish price** in 2025, against about a quarter to a third in most of the others shown. That is the part a policy decision can move quickly.",
+   "heading": "What the price is made of",
+   "text": "**Taxes made up nearly half of the Danish price** in 2025, against about a quarter to a third in most of the others shown.",
    "claims": [
     "parts-dk"
    ],
@@ -1357,7 +1357,7 @@
       "part": "Taxes"
      },
      "form": "shares",
-     "title": "Tax weighs most in Denmark",
+     "title": "Of the six countries shown, tax weighs most in Denmark",
      "unit": "Share of the 2025 household price, with the price in euro per kWh",
      "parts": [
       "Energy",

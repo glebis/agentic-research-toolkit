@@ -11,6 +11,8 @@ Render only after checking the facts, interpretation, and unresolved items. A re
 | `ar catalogue ledger LEDGER EDITORIAL PROJECT OUT.html` | ledger + editorial order/copy | Claim catalogue for answering a question rather than choosing an option. |
 | `ar vault shortlist SHORTLIST OUTDIR` | shortlist + its ledger | Linked Open Knowledge Format notes: criteria, candidates, claims, sources, decision. Refuses an existing folder. |
 
+Run `ar layout OUT.html --shots DIR` on the finished page to measure its layout at desktop, phone and print width. It needs Chrome.
+
 Open the HTML directly or print it to A4 from the browser. Check that the question comes before the conclusion, eligibility is unchanged, and the sources link correctly. Review audience permissions before sharing; margin notes and collapsed catalogue fields are embedded in the file.
 
 A vault can optionally be published as a site with Workroom's site builder; select only notes cleared for that audience.

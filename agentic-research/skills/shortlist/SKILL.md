@@ -53,7 +53,7 @@ State no verdict, not even a provisional one, until steps 2 to 4 are done. The l
    python3 build.py
    ```
 
-5. **Decide and present.** Copy every verdict from the gate's output, then write `decision`. For each verdict give the deciding value, its source and its check date, and say which figures in a draft were wrong. A draft figure is contradicted only when its source states a different value; if the source leaves the value out, report it as unknown, not contradicted. Render with `ar report shortlist.json out.html --style swiss|tufte`, `ar catalogue shortlist shortlist.json OUTDIR`, or `ar vault shortlist shortlist.json OUTDIR` when a page is wanted.
+5. **Decide and present.** Copy every verdict from the gate's output, then write `decision`. For each verdict give the deciding value, its source and its check date, and say which figures in a draft were wrong. A draft figure is contradicted only when its source states a different value; if the source leaves the value out, report it as unknown, not contradicted. Render with `ar report shortlist.json out.html --style swiss|tufte` (Tufte also draws each numeric limit), `ar catalogue shortlist shortlist.json OUTDIR`, or `ar vault shortlist shortlist.json OUTDIR` when a page is wanted.
 6. **Refresh** in a new folder: re-check sources into a new ledger, copy the shortlist, then `ar diff old/evidence.json new/evidence.json --old-shortlist old/shortlist.json --new-shortlist new/shortlist.json`. A source that could not be re-read is a recheck, not a reversal.
 
 ## Weighted scoring

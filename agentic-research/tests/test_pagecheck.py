@@ -67,7 +67,8 @@ class PageCheckTests(unittest.TestCase):
                             ("Growth -15%", "15%"), ("Result -€15", "€15")):
             self.assertIn("opposite sign", self.on_page(page, value)[0], (page, value))
         for page, value in (("Growth −15%", "-15%"), ("Growth – 15%", "15%"), ("Ages 10-15", "15"),
-                            ("On 2026-12-15", "15"), ("- 15 seats", "15 seats"), ("Result -€15", "−€15")):
+                            ("On 2026-12-15", "15"), ("- 15 seats", "15 seats"), ("Result -€15", "−€15"),
+                            ("Seats 10 –15", "15 seats"), ("Year 2025 -15%", "-15%"), ("ar --15", "15")):
             self.assertEqual(self.on_page(page, value), [], (page, value))
 
     def test_wrong_period_or_currency_is_reported(self):
@@ -83,7 +84,8 @@ class PageCheckTests(unittest.TestCase):
         for page, value in (("€15 / mo", "€15 per month"), ("EUR 15 billed monthly", "€15/month"),
                             ("€15 per month, or €150 per year", "€150/year"),
                             ("Price per month. " + "Plans and features. " * 9 + "Team €15", "€15 per month"),
-                            ("€15 per user per month", "€15/month")):
+                            ("€15 per user per month", "€15/month"), ("15 euros a month", "€15 per month"),
+                            ("Price: 15 dollars", "$15"), ("15 € pro Monat", "€15 per month")):
             self.assertEqual(self.on_page(page, value), [], (page, value))
 
     def test_pages_folder_matches_source_ids(self):
@@ -112,6 +114,9 @@ class TranscriptionTests(unittest.TestCase):
         for text, value in (("1,000 calls", 1), ("10,000 calls", 1000), ("€12.50", 2.5), ("€20 a month", 0),
                             ("Down −5%", 5)):
             self.assertFalse(states(text, value), (text, value))
+        self.assertTrue(states("No setup fee on the €20 plan", 0))
+        self.assertTrue(states("One region, up to 5 users", 1))
+        self.assertFalse(states("1,000 calls on the free tier", 0))
         self.assertTrue(states("No card needed", 1, "boolean"))
 
 

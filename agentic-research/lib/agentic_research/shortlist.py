@@ -112,8 +112,11 @@ def mentions(claim, value, rule):
     joined = re.sub(r"(?<=\d)\s(?=\d{3}(?!\d))", "", text)  # 1 000 000
     if value in pagecheck.numbers(text) | pagecheck.numbers(joined):
         return True
-    # "One seat" or "free" may state 1 or 0, but not in a claim that is about another number.
-    return value in WORDS and not pagecheck.numbers(claim["statement"]) and bool(re.search(WORDS[value], text, re.I))
+    # "One region" or "no setup fee" states 1 or 0. When the statement is about another number, words
+    # that appear only in the evidence do not count.
+    if pagecheck.numbers(claim["statement"]):
+        text = re.sub(r"\bfree (?:tier|plan|trial|version|account|credits?)\b", "", claim["statement"], flags=re.I)
+    return value in WORDS and bool(re.search(WORDS[value], text, re.I))
 
 
 def fmt(value):

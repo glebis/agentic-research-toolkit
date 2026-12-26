@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import diff, gates, ledger, report, shortlist
+from . import diff, gates, ledger, pictures, report, shortlist
 
 
 def dump(value):
@@ -32,7 +32,7 @@ def cmd_gate(a):
 
 def cmd_report(a):
     doc = report.load(a.document)
-    a.output.write_text(report.render(doc, a.style, a.review_url), encoding="utf-8")
+    a.output.write_text(report.render(doc, a.style, a.review_url, pictures.load(a.pictures) if a.pictures else None), encoding="utf-8")
     for w in doc.warnings:
         print(f"review: {w}", file=sys.stderr)
     print(a.output)
@@ -60,6 +60,7 @@ def main(argv=None):
     r.add_argument("output", type=Path)
     r.add_argument("--style", choices=report.STYLES, help="default: swiss for a shortlist, tufte for findings")
     r.add_argument("--review-url", help="link the evidence check to a review page (https URL or relative path)")
+    r.add_argument("--pictures", type=Path, help="pictures.json with an optional cover and section illustrations")
     r.set_defaults(fn=cmd_report)
     d = sub.add_parser("diff", help="compare two ledgers by claim ID")
     d.add_argument("old", type=Path)
@@ -81,6 +82,6 @@ def main(argv=None):
 def extensions():
     """Subcommand modules; each exposes register(subparsers). Imported directly so a
     broken module fails loudly instead of silently dropping its commands."""
-    from . import authority, browser, catalogue, claims, dr, firsthand, layout, papers, plan, public, routes, runs, search, stats, vault
-    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault, layout)
+    from . import authority, browser, catalogue, claims, dr, firsthand, layout, papers, pictures, plan, public, routes, runs, search, stats, vault
+    modules = (routes, plan, public, stats, papers, search, dr, browser, firsthand, runs, claims, authority, catalogue, vault, layout, pictures)
     return [m.register for m in modules]

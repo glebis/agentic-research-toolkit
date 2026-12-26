@@ -158,11 +158,36 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
   .findings li{break-inside:avoid}
   .reading,header{max-width:none}
 }
+/* Optional pictures. On a phone the cover is a band, so that the answer stays on the first screen. */
+.cover img,.scene img{display:block;width:100%;height:auto}
+.cover figcaption{margin:.4rem 0 0;font:0.65rem/1.45 var(--mono);letter-spacing:.07em;color:var(--muted)}
+.covered .cover{float:right;width:min(41%,24rem);margin:0 0 1.6rem 2.6rem}
+.covered header,.covered .answer .lede{max-width:none}
+.covered h1{font-size:clamp(2.4rem,4.4vw,3.6rem)}
+.covered .answer .result{display:block}
+.covered .answer .sidenote{margin-top:1.2rem}
+.covered .findings,.covered .intro{clear:both}
+.scene{margin:0 0 1.1rem}
+.credit{margin-top:1.2rem;font-size:.84rem;line-height:1.42;color:var(--muted)}
+.cover img,.scene img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen and (max-width:720px){
+  .covered main{padding-top:0}
+  .covered .cover{float:none;width:auto;margin:0 calc(-1*clamp(1.1rem,6vw,4.2rem)) 1.2rem}
+  .covered .cover img{aspect-ratio:2/1;object-fit:cover}
+  .covered .cover figcaption{padding-inline:clamp(1.1rem,6vw,4.2rem)}
+}
+@media print{
+  .covered .cover{float:none;width:auto;margin:0 0 10pt}
+  .covered .cover img{height:165mm;object-fit:cover}
+  .covered .answer .result{break-after:page}
+  .scene{break-inside:avoid;break-after:avoid;margin-bottom:8pt}
+  .scene img{max-height:55mm;object-fit:cover}
+}
 </style>
 </head>
-<body>
+<body${layout}>
 <main>
-<header>
+${cover}<header>
 <p class="edition">Research brief · ${edition}</p>
 <h1>${title}</h1>
 </header>
@@ -175,7 +200,7 @@ ${findings}
 ${results}
 <section class="reading" aria-labelledby="sources">
 <h2 id="sources">Sources</h2>
-<ol>${sources}</ol>
+<ol>${sources}</ol>${credit}
 </section>
 </main>
 </body>

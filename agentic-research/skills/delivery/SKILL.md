@@ -1,6 +1,6 @@
 ---
 name: delivery
-description: Turn finished research into a page people want to read. Use when findings, a comparison or a shortlist must be shown, sent or printed as a designed report, brief or catalogue, or when an existing research page needs a design critique or layout check. Not for doing the research, slides, or app interfaces.
+description: Turn finished research into a page people want to read. Use when findings, a comparison or a shortlist must be shown, sent or printed as a designed report, brief or catalogue, when a report needs a cover or illustrations, or when an existing research page needs a design critique or layout check. Not for doing the research, slides, or app interfaces.
 ---
 
 # Delivery
@@ -29,7 +29,11 @@ Name the one comparison a reader must see to believe the answer. One or two numb
 
 If the `humane` plugin is installed, use `humane:data-visualisation` when the right chart is unclear.
 
-## 3. Check the layout
+## 3. Add a cover or illustrations, if wanted
+
+Off unless the user asks. For a report that goes to other people, you may offer a cover once. [pictures.md](references/pictures.md) covers the brief, the styles, and three ways to make a picture: draw it yourself as an SVG, or have Codex or Antigravity generate it. Add the result with `ar report … --pictures pictures.json`.
+
+## 4. Check the layout
 
 ```sh
 sh "$AR" layout out.html --shots shots
@@ -37,12 +41,12 @@ sh "$AR" layout out.html --shots shots
 
 It measures the page at desktop, phone and print width in the local Chrome, and saves what a reader would see: numbered pictures from top to bottom for desktop and phone, and the printed pages as a PDF. The grey strip beside a phone picture is outside the page. Fix every `error:`. For each `review:` line, fix it or say why it stays. If Chrome is missing, tell the user that the layout was not checked.
 
-## 4. Critique the page
+## 5. Critique the page
 
-Open the pictures and the PDF, then follow [critique.md](references/critique.md). Make the most useful change, render again and repeat step 3. One round is enough unless the first read is still wrong.
+Open the pictures and the PDF, then follow [critique.md](references/critique.md). Make the most useful change, render again and repeat step 4. One round is enough unless the first read is still wrong.
 
 To solve a design problem, change wording, order, chart form or template. Leave the ledger alone.
 
-## 5. Hand over
+## 6. Hand over
 
 Give the user the file. Say which preset you used, what you changed after looking at it, and what you did not check. Pass on any `review:` line that says no person has confirmed a deciding claim. Your critique is one opinion, so offer matters of taste as choices.

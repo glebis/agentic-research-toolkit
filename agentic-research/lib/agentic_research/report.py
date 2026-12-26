@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from . import charts, findings, shortlist
+from . import charts, findings, pictures, shortlist
 from .shortlist import limit_text, show
 from .urls import check_url
 
@@ -133,7 +133,7 @@ def key_findings(doc):
     return f'<ol class="findings" aria-label="Key findings">{items}</ol>'
 
 
-def render(sl, style=None, review_url=None):
+def render(sl, style=None, review_url=None, pics=None):
     is_findings = isinstance(sl, findings.Findings)
     style = style or ("tufte" if is_findings else "swiss")
     if style not in STYLES:
@@ -142,10 +142,15 @@ def render(sl, style=None, review_url=None):
         raise ValueError("findings render with --style tufte")
     if review_url and check_url(review_url, https_only=True) is not None and not RELATIVE.fullmatch(review_url):
         raise ValueError("review_url must be an https URL or a relative path")
+    if pics:
+        headings = [part.heading for part in sl.sections] if is_findings else []
+        for heading in pics.sections:
+            if heading not in headings:
+                raise ValueError(f"pictures: no section is called {heading!r}" if is_findings else "pictures: a shortlist takes a cover only")
     cited = source_ids(sl, sl.claim_ids if is_findings else [cid for s in sl.standings for cid in s.claim_ids])
     numbered = {sid: n for n, sid in enumerate(cited, start=1)}
     if is_findings:
-        body = "\n".join(section(sl, part, n, numbered) for n, part in enumerate(sl.sections, start=1))
+        body = "\n".join(section(sl, part, n, numbered, pics) for n, part in enumerate(sl.sections, start=1))
     else:
         body = "\n".join(article(sl, s, numbered, sidenotes=style == "tufte") for s in sl.standings)
         if style == "tufte":
@@ -169,6 +174,8 @@ def render(sl, style=None, review_url=None):
         decision_heading="Answer" if is_findings else "Recommendation", results=body, sources="\n".join(lines), 
         checks=(checks_note if style == "tufte" else checks_html)(checks(sl), review_url),
         findings=key_findings(sl) if is_findings else "",
+        cover=pictures.cover_html(pics), credit=pictures.credit_html(pics),
+        layout=' class="covered"' if pics and pics.cover else "",
     )
 
 
@@ -218,14 +225,14 @@ def plate(doc, chart, label, numbered):
     return f'<div class="plate">{drawing}{margin(doc, chart.claim_ids, numbered, quotes=False)}</div>'
 
 
-def section(doc, part, n, numbered):
+def section(doc, part, n, numbered, pics=None):
     figures = [c.id for s in doc.sections for c in s.charts]
     links = refs(source_ids(doc, part.claim_ids), numbered)
     prose = "".join(f"<p>{rich(p)}{links if i == len(part.paragraphs) else ''}</p>"
                     for i, p in enumerate(part.paragraphs, start=1))
     copy = f'<div class="result-copy"><h2 id="part-{n}">{escape(part.heading)}</h2>{prose}</div>'
     drawn = "".join(plate(doc, c, f"Figure {figures.index(c.id) + 1}. ", numbered) for c in part.charts)
-    return (f'<section class="part" aria-labelledby="part-{n}"><div class="result">{copy}'
+    return (f'<section class="part" aria-labelledby="part-{n}">{pictures.section_html(pics, part.heading)}<div class="result">{copy}'
             f"{margin(doc, part.claim_ids, numbered)}</div>{drawn}</section>")
 
 

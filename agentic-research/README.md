@@ -9,9 +9,9 @@ The **evidence** skill adds five rules, a file format and a checker to the way C
 - [Presentation](docs/presentation.md): reports, catalogues and vault notes.
 - [Charts](docs/charts.md): findings reports with figures.
 
-The **delivery** skill turns the finished result into a page. It picks a preset for the reader, checks the layout and critiques the rendered page.
+The **delivery** skill turns the finished result into a page. It picks a preset for the reader, checks the layout and critiques the rendered page. A cover and illustrations are optional.
 
-Run the CLI as `scripts/ar --help` (Python 3.9+, no install). `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. `ar layout` runs a local headless Chrome, which loads whatever the page links to; set `CHROME_BIN` if it isn't found. Use `--print-only` for a local handoff.
+Run the CLI as `scripts/ar --help` (Python 3.9+, no install). `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network, and `ar picture --with` sends your brief to Codex or Antigravity. `ar dr open` can launch a browser. `ar layout` runs a local headless Chrome, which loads whatever the page links to; set `CHROME_BIN` if it isn't found. Use `--print-only` for a local handoff.
 
 Optional [OpenRouter research](docs/routes.md#openrouter) supports quick, standard and deep profiles. Preview locally with `ar dr start --provider openrouter --prompt brief.txt --out job`. Only a paid submission needs `OPENROUTER_API_KEY` and `--yes`. Import completed reports with `ar run import job/response.json --adapter openrouter-json --vault . --prompt brief.txt`.
 

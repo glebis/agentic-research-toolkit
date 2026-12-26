@@ -15,9 +15,11 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
+from . import settings
 from .browser import _chrome
 
 PROBE = Path(__file__).resolve().parents[2] / "templates" / "layout-probe.js"
@@ -160,8 +162,11 @@ def cmd_layout(a):
             print(f"Pictures: {a.shots}")
     errors = sum(r["level"] == "error" for r in rows)
     if errors:
-        raise LayoutError(f"{errors} layout fault{'s' if errors > 1 else ''} to fix")
-    if not a.json:
+        found = f"{errors} layout fault{'s' if errors > 1 else ''} to fix"
+        if settings.get("report.layout_check", a.page.parent) == "errors":
+            raise LayoutError(found)
+        print(f"review: {found}", file=sys.stderr)
+    elif not a.json:
         print("No measurable layout faults." if not rows else "No layout faults; look at the review lines.",
               "This says nothing about design quality or content.")
 

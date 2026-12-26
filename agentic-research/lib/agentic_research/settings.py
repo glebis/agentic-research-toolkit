@@ -54,6 +54,25 @@ SETTINGS = {
     "check.fix_rounds": Setting(
         1, "How many times Claude is sent back to fix clear errors before you are told what is still open.",
         low=1, high=5),
+    "report.preset": Setting(
+        "auto", "How a finished report looks when you don't name a style.",
+        choices={"auto": "Claude picks what fits the research and the reader",
+                 "swiss": "large type with the answer first",
+                 "tufte": "text with charts, and sources in the margin",
+                 "catalogue": "cards and a table to browse and filter"}, ask=True),
+    "report.pictures": Setting(
+        "off", "Who makes a cover and illustrations for a report.",
+        choices={"off": "no pictures unless you ask for them",
+                 "claude": "Claude draws them",
+                 "codex": "Codex makes them with your own sign-in",
+                 "antigravity": "Antigravity makes them with your own sign-in"}, ask=True),
+    "report.layout_check": Setting(
+        "errors", "What happens when the layout check of a finished page finds faults.",
+        choices={"errors": "Claude has to fix the faults",
+                 "warn": "faults are listed, and the page can go out",
+                 "off": "Claude skips the check"}),
+    "report.critique": Setting(
+        True, "Claude looks at the finished page and improves it once before you get it."),
 }
 
 

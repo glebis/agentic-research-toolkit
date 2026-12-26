@@ -1,0 +1,78 @@
+# Covers and illustrations
+
+Pictures are optional. Add them when the user asks, or offer a cover once when the report is for other people. A picture sets the subject and the mood. It never carries a fact, and the report must be just as clear without it.
+
+## 1. Write the brief
+
+1. **Reader and decision.** Who opens this, and what do they have to decide?
+2. **The detail.** Find one concrete thing in the research that belongs to this subject only: an object, a place, a tool, a moment. "Energy" is a topic; a lit window at the end of a long power line is a detail. Skip light bulbs for ideas, handshakes, robots, glowing networks and city skylines.
+3. **The idea, in one sentence.** It must predict a visible choice: "The report is about what one house pays, so one small house stands under the whole line."
+4. **The look.** One named style for the whole set, or a source the user gives.
+5. **Keep and avoid.** Three things every picture shares, such as palette, light and horizon. Then what must not appear: words, numbers, logos, real people's faces, and anything that looks like a chart or a map. A row of houses of rising height reads as data.
+
+Tell the user the idea and the style in one line, then make the cover first. Draw the others only when the cover works.
+
+**Section pictures.** One per section at most, and only where a scene explains the heading. High water that stays after a storm suits "The shock became the new level". Two in a report are usually enough. Repeat one object from the cover so that they read as a set.
+
+## 2. Choose a style
+
+| Style | What makes it | Suits |
+|---|---|---|
+| Paper cut | Flat layers with soft edge shadows, a sky in bands, four to six colours | Most reports; the default |
+| Near Twins engraving | One object on a dark plate, hand-tinted washes under broken cuts, cream paper around it. Comes in daylight and lit from behind | A report with one telling object; pairs that contrast before and after, or off and on |
+| Line engraving | Parallel ink lines whose weight makes light and shade, cream paper, one red accent | History, science, long reads |
+| Poster | Three or four flat colours, large geometric shapes, one object cropped or oversized | Swiss pages, short briefs |
+| Two-colour print | Two inks that overlap, halftone dots, slight grain | Culture, essays, informal reports |
+| Photographic | One real object, one light source, plain background; needs Codex or Antigravity | Products, places, materials |
+
+**When the user gives a source**, such as a painting or an old scientific plate, it sets the look. Name one relationship to borrow, such as "a low horizon under a very large sky", and one thing to leave behind. Make a new picture: never trace the source or copy its composition whole. Don't imitate a living artist by name; describe the qualities instead. Record the source under `reference`, with its licence if you know it. To put the source itself on the cover, its licence must allow it.
+
+## 3. Make it
+
+Use the maker that the user or the project named. Otherwise draw it yourself, which works everywhere.
+
+**Draw it as an SVG.** Best for objects, landscapes, symbols and patterns. Write a short script that computes the shapes, so that lines meet and repeated parts match. Use a `viewBox` of `0 0 900 1200` for a cover and `0 0 1600 640` for a section. Build from back to front, with a large quiet area and one focus. No `<text>`, scripts, web fonts or links to other files. Aim for under 200 KB.
+
+**Near Twins engraving.** Draw one object as an SVG with a transparent background, clean edges and good midtones: gradients from dark to light grey, highlights near white. Leave room around it. Grey becomes warm ink, and a coloured part keeps its colour as a second pigment, so tint one thing at most. Then:
+
+```sh
+sh "$AR" picture meter.svg pictures/cover --engrave both --no-paper
+```
+
+It writes `cover-daylight.jpg` and `cover-backlit.jpg` with every shape in the same place. `--no-paper` leaves out the cream border, because the report page is the paper; keep the border for a plate shown by itself. Use one as the cover. For a section, draw another object of the same kind on a wide, low canvas, about 12 by 5. Judge the plate, not the drawing, and add midtones if it looks flat. A picture made elsewhere works too, if its background is transparent. The effect comes from Gleb Kalinin's *The Near Twins*, after John Emslie's *Comparative Magnitudes of the Planets*; credit Emslie under `reference`.
+
+**Codex or Antigravity.** Best for photographic scenes, materials and light. `ar picture` lists which are installed. Write the brief to a text file: purpose and proportions, subject and scene, composition and light, palette, what to avoid. Then:
+
+```sh
+sh "$AR" picture brief.txt pictures/cover --with codex
+```
+
+It uses the user's own sign-in, never an API key, and counts against their plan's limits, so ask for one picture at a time. Codex can write only to a temporary folder. Antigravity may make more than one picture and use more of the limit. The command prints the saved path. It takes a minute or two.
+
+If neither fits, give the user the brief to use elsewhere.
+
+## 4. Look at it
+
+Render the picture and open it, large and at 200 px wide. Check that the subject is recognisable, lines join, nothing floats, no stray letters appear, and it can't be read as data. Fix it and look again; a first drawing is rarely right.
+
+## 5. Put it in the report
+
+```json
+{
+  "schema": "agentic-research/pictures@1",
+  "idea": "One lit window at the end of a long power line: the report is about what that house pays.",
+  "style": "paper cut",
+  "made_with": "Claude",
+  "reference": {"title": "…", "creator": "…", "licence": "Public domain", "url": "https://…", "borrowed": "the low horizon"},
+  "cover": {"file": "pictures/cover.svg", "alt": "What the picture shows", "focus": "50% 84%"},
+  "sections": [{"section": "The section's exact heading", "file": "pictures/high-water.svg", "alt": "…"}]
+}
+```
+
+```sh
+sh "$AR" report findings.json out.html --pictures pictures.json
+```
+
+`reference`, `cover`, `sections` and `focus` are optional. `focus` is the point that must survive cropping, since a phone shows the cover as a band. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
+
+Then check the layout again. On a phone, the answer must still begin on the first screen.

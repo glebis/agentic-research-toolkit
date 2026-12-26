@@ -1,6 +1,6 @@
 ---
 name: delivery
-description: Turn finished research into a page people want to read. Use when findings, a comparison or a shortlist must be shown, sent or printed as a designed report, brief or catalogue, or when an existing research page needs a design critique or layout check. Not for doing the research, slides, or app interfaces.
+description: Turn finished research into a page people want to read. Use when findings, a comparison or a shortlist must be shown, sent or printed as a designed report, brief or catalogue, when a report needs a cover or illustrations, or when an existing research page needs a design critique or layout check. Not for doing the research, slides, or app interfaces.
 ---
 
 # Delivery
@@ -9,7 +9,11 @@ The facts are settled before this skill starts. It chooses how to show them, loo
 
 `AR=<this skill's base directory>/../../scripts/ar`, run with `sh "$AR"`. Save the page beside the research files, and the check's pictures in a temporary folder.
 
+`sh "$AR" config` shows the user's `report.*` settings. Follow them, except where the user asks for something else now. Don't change them yourself.
+
 ## 1. Choose a preset
+
+`report.preset` names the preset to use if it can show this file; `auto` leaves the choice to you.
 
 Ask what the reader has to do with the page. If the user named a style, use it. Otherwise choose, and say which you chose and why in one sentence.
 
@@ -29,7 +33,13 @@ Name the one comparison a reader must see to believe the answer. One or two numb
 
 If the `humane` plugin is installed, use `humane:data-visualisation` when the right chart is unclear.
 
-## 3. Check the layout
+## 3. Add a cover or illustrations, if wanted
+
+With `report.pictures` at `off`, add pictures only when the user asks; for a report that goes to other people, you may offer a cover once. With `claude`, `codex` or `antigravity`, add a cover made that way, and a section picture only where it helps the reader. [pictures.md](references/pictures.md) covers the brief, the styles, and how to make a picture: draw it as an SVG, engrave a drawing in the Near Twins style, or have Codex or Antigravity generate it. Add the result with `ar report … --pictures pictures.json`.
+
+## 4. Check the layout
+
+Skip this if `report.layout_check` is `off`, and say so when you hand over.
 
 ```sh
 sh "$AR" layout out.html --shots shots
@@ -37,12 +47,14 @@ sh "$AR" layout out.html --shots shots
 
 It measures the page at desktop, phone and print width in the local Chrome, and saves what a reader would see: numbered pictures from top to bottom for desktop and phone, and the printed pages as a PDF. The grey strip beside a phone picture is outside the page. Fix every `error:`. For each `review:` line, fix it or say why it stays. If Chrome is missing, tell the user that the layout was not checked.
 
-## 4. Critique the page
+## 5. Critique the page
 
-Open the pictures and the PDF, then follow [critique.md](references/critique.md). Make the most useful change, render again and repeat step 3. One round is enough unless the first read is still wrong.
+Skip this if `report.critique` is `false`.
+
+Open the pictures and the PDF, then follow [critique.md](references/critique.md). Make the most useful change, render again and repeat step 4. One round is enough unless the first read is still wrong.
 
 To solve a design problem, change wording, order, chart form or template. Leave the ledger alone.
 
-## 5. Hand over
+## 6. Hand over
 
 Give the user the file. Say which preset you used, what you changed after looking at it, and what you did not check. Pass on any `review:` line that says no person has confirmed a deciding claim. Your critique is one opinion, so offer matters of taste as choices.

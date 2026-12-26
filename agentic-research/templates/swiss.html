@@ -60,11 +60,29 @@ li+li{margin-top:0.6em}
   li+li{margin-top:3pt}
 }
 .checks{margin:1.5rem 0 0;padding:.9rem 1rem;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent);max-width:58ch;font-size:.9rem}.checks-open{border-left-color:var(--accent)}.checks-title{margin:0 0 .35rem;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.checks ul{margin:0;padding:0;list-style:none}.checks li+li{margin-top:.2rem}.checks-link{display:inline-block;margin-top:.5rem}
+/* An optional cover. On a phone it is a band, so that the title and task stay on the first screen. */
+.cover{margin:0}
+.cover img{display:block;width:100%;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover figcaption{margin-top:.45rem;font-size:.75rem;color:var(--muted)}
+.covered .cover{float:right;width:min(40%,25rem);margin:.75rem 0 2rem 2.5rem}
+.covered h1{font-size:clamp(2.9rem,5.4vw,4.9rem)}
+.covered section{clear:both}
+.credit{margin-top:1.4rem;font-size:.84em;color:var(--muted)}
+@media screen and (max-width:720px){
+  .covered main{padding-top:0}
+  .covered .cover{float:none;width:auto;margin:0 calc(-1*clamp(1.5rem,6vw,5.75rem)) 1rem}
+  .covered .cover img{aspect-ratio:2/1;object-fit:cover}
+  .covered .cover figcaption{padding-inline:clamp(1.5rem,6vw,5.75rem)}
+}
+@media print{
+  .covered .cover{float:none;width:auto;margin:0 0 8pt}
+  .covered .cover img{height:110mm;object-fit:cover}
+}
 </style>
 </head>
-<body>
+<body${layout}>
 <main>
-<header>
+${cover}<header>
 <p class="edition">Research brief · ${edition}</p>
 <h1>${title}</h1>
 <div class="intro"><p><b>The task.</b> ${question}</p><p><b>Scope.</b> ${scope}</p></div>
@@ -89,7 +107,7 @@ ${results}
 <div class="section-index" aria-hidden="true">03</div>
 <h2 id="sources">Sources</h2>
 </div>
-<ol>${sources}</ol>
+<ol>${sources}</ol>${credit}
 </section>
 </main>
 </body>

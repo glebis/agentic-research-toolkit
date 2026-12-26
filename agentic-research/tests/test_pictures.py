@@ -73,7 +73,7 @@ class RenderTests(Base):
         doc = report.load(EXAMPLE / "findings.json")
         page = report.render(doc, pics=pictures.load(EXAMPLE / "pictures.json"))
         self.assertEqual(page.count("<img "), 3)
-        self.assertIn("Illustration: Claude", page)
+        self.assertIn("Illustration: Codex", page)
         self.assertIn("hold no data", page)
         plain = report.render(doc)
         self.assertNotIn("<img ", plain)

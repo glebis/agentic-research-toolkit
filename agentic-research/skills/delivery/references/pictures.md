@@ -36,10 +36,10 @@ Use the maker that the user or the project named. Otherwise draw it yourself, wh
 **Near Twins engraving.** Draw one object as an SVG with a transparent background, clean edges and good midtones: gradients from dark to light grey, highlights near white. Leave room around it. Grey becomes warm ink, and a coloured part keeps its colour as a second pigment, so tint one thing at most. Then:
 
 ```sh
-sh "$AR" picture meter.svg pictures/cover --engrave both
+sh "$AR" picture meter.svg pictures/cover --engrave both --no-paper
 ```
 
-It writes `cover-daylight.jpg` and `cover-backlit.jpg` with every shape in the same place. Use one as the cover. Judge the plate, not the drawing, and add midtones if it looks flat. A picture made elsewhere works too, if its background is transparent. The effect comes from Gleb Kalinin's *The Near Twins*, after John Emslie's *Comparative Magnitudes of the Planets*; credit Emslie under `reference`.
+It writes `cover-daylight.jpg` and `cover-backlit.jpg` with every shape in the same place. `--no-paper` leaves out the cream border, because the report page is the paper; keep the border for a plate shown by itself. Use one as the cover. For a section, draw another object of the same kind on a wide, low canvas, about 12 by 5. Judge the plate, not the drawing, and add midtones if it looks flat. A picture made elsewhere works too, if its background is transparent. The effect comes from Gleb Kalinin's *The Near Twins*, after John Emslie's *Comparative Magnitudes of the Planets*; credit Emslie under `reference`.
 
 **Codex or Antigravity.** Best for photographic scenes, materials and light. `ar picture` lists which are installed. Write the brief to a text file: purpose and proportions, subject and scene, composition and light, palette, what to avoid. Then:
 

@@ -278,7 +278,7 @@ onload = () => { document.getElementById('plate').textContent = engrave(document
 </script>"""
 
 
-def engrave(drawing, out, lights=("daylight",), seed=8):
+def engrave(drawing, out, lights=("daylight",), seed=8, paper=True):
     """Render a drawing as a hand-tinted engraving in the local Chrome, one JPEG for each light."""
     drawing, out = Path(drawing), Path(out)
     require(drawing.is_file(), f"{drawing} not found")
@@ -286,7 +286,7 @@ def engrave(drawing, out, lights=("daylight",), seed=8):
     raw = drawing.read_bytes()
     mime, width, height = measure(raw, drawing.name)
     require(0.2 <= width / height <= 5, f"{drawing.name}: the drawing is too long and thin for a plate")
-    wide, margin = 1200, 64
+    wide, margin = 1200, 64 if paper else 0
     source = f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"
     options = {"margin": margin, "seed": seed, "width": wide, "height": round((wide - 2 * margin) * height / width) + 2 * margin}
     binary, script, saved = layout.chrome(), ENGRAVER.read_text(encoding="utf-8"), []
@@ -309,9 +309,10 @@ def engrave(drawing, out, lights=("daylight",), seed=8):
 def cmd_picture(a):
     if a.engrave:
         require(a.prompt and a.output, "give a drawing and an output path")
-        for path in engrave(a.prompt, a.output, LIGHTS if a.engrave == "both" else (a.engrave,)):
+        for path in engrave(a.prompt, a.output, LIGHTS if a.engrave == "both" else (a.engrave,), paper=not a.no_paper):
             print(path)
         return
+    require(not a.no_paper, "--no-paper goes with --engrave")
     if not a.tool:
         print(json.dumps({"available": available()}))
         return
@@ -331,4 +332,5 @@ def register(sub):
     how = p.add_mutually_exclusive_group()
     how.add_argument("--with", dest="tool", choices=TOOLS, help="generate with your own sign-in")
     how.add_argument("--engrave", choices=(*LIGHTS, "both"), help="turn a drawing into a hand-tinted engraving (needs Chrome)")
+    p.add_argument("--no-paper", action="store_true", help="with --engrave, leave out the paper border; use this for pictures inside a report")
     p.set_defaults(fn=cmd_picture)

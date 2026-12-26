@@ -112,6 +112,8 @@ class EngraveTests(Base):
         sizes = {pictures.measure(p.read_bytes(), p.name)[1:] for p in (day, lit)}
         self.assertEqual(len(sizes), 1)
         self.assertNotEqual(day.read_bytes(), lit.read_bytes())
+        bare = pictures.engrave(drawing, self.dir / "bare", paper=False)[0]
+        self.assertEqual(pictures.measure(bare.read_bytes(), bare.name)[1:], (1200, 1600))
         self.assertEqual(pictures.engrave(drawing, self.dir / "again")[0].read_bytes(), day.read_bytes())
 
 

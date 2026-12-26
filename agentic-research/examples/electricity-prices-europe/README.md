@@ -6,16 +6,16 @@ What price per kilowatt-hour should a household budget for? The file answers fro
 scripts/ar report examples/electricity-prices-europe/findings.json ../preview/electricity-prices-europe.html
 ```
 
-With the cover and two illustrations, which Claude drew as vectors:
+With the cover and two illustrations, which Claude drew as vectors and `ar picture` engraved in the Near Twins style:
 
 ```sh
 scripts/ar report examples/electricity-prices-europe/findings.json ../preview/electricity-prices-europe.html --pictures examples/electricity-prices-europe/pictures.json
 ```
 
-An alternative cover in the Near Twins engraving style starts from the plain drawing `pictures/meter.svg`:
+`pictures-paper-cut.json` holds an earlier set in the paper-cut style. To engrave a drawing again:
 
 ```sh
-scripts/ar picture examples/electricity-prices-europe/pictures/meter.svg ../preview/meter --engrave both
+scripts/ar picture examples/electricity-prices-europe/pictures/meter.svg examples/electricity-prices-europe/pictures/meter --engrave daylight --no-paper
 ```
 
 Prices are in current euro, without an adjustment for inflation. Ireland and the Netherlands are missing from the shares figure because their allowances exceeded their taxes in 2025. An agent read the tables; no person has confirmed the deciding claims yet.

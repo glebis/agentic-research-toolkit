@@ -6,6 +6,7 @@
  "date": "2026-12-21",
  "answer": "**Launch in Denmark, Finland and Sweden**, the three highest adoption rates in the EU, if the product assumes some AI experience. Prepare **Estonia and Lithuania as the second wave**: they are the only two countries that moved from below the EU average to above it between 2023 and 2025. Adoption says little about willingness to pay, so test the price with buyers in each country before committing.",
  "ledger": "evidence.json",
+ "lead": "map",
  "sections": [
   {
    "heading": "Where adoption is high",
@@ -21,7 +22,9 @@
      "key": {
       "series": "Denmark",
       "period": "2025",
-      "suffix": "%"
+      "suffix": "%",
+      "digits": 0,
+      "finding": "About twice the EU average"
      },
      "form": "tiles",
      "title": "Adoption peaks in the north and thins out to the south-east",
@@ -346,7 +349,9 @@
      "key": {
       "series": "Estonia",
       "period": "2025",
-      "suffix": "%"
+      "suffix": "%",
+      "digits": 0,
+      "finding": "Up from 5% in two years"
      },
      "form": "slope",
      "title": "Estonia and Lithuania passed the EU average",
@@ -473,7 +478,9 @@
      "key": {
       "series": "Greece",
       "period": "2025",
-      "suffix": "%"
+      "suffix": "%",
+      "digits": 1,
+      "finding": "The only fall since 2024"
      },
      "form": "sparklines",
      "title": "Greece is the only country that slipped in the latest year",
@@ -740,7 +747,10 @@
      "key": {
       "series": "Denmark",
       "against": true,
-      "suffix": "%"
+      "suffix": "%",
+      "digits": 1,
+      "unit": "of jobs in ICT",
+      "finding": "Few specialists for the top rate"
      },
      "form": "scatter",
      "title": "Denmark leads on AI with a modest share of ICT specialists",

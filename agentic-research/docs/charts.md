@@ -31,6 +31,8 @@ One or two numbers belong in a sentence. For exact lookup with no pattern, use a
 | Compare parts of a whole | `shares`, two to five parts | Parts that overlap or miss a remainder; the total must match |
 | Find a regional pattern in Europe | `tiles`, equal squares | A large country looking important because it is large. Use rates, never counts |
 
+If one figure carries the answer, name it with `"lead": "map"` at the top level of the findings file, using its `id`. It then stands beside the answer instead of in its section. A report opens with a lead figure or with a cover picture, one of the two.
+
 Before you settle, name the closest alternative and the reading error it would invite. If you cannot name one, look again.
 
 Set `"emphasis": true` on what the title names and leave the rest grey. If two unrelated things need it, you have two figures. Rows sort by value; set `"ordered": true` on `dots` or `bars` when they have an order of their own, such as decades or age groups.

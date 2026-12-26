@@ -123,7 +123,7 @@ def rich(value):
 
 def key_findings(doc):
     """Every figure's finding on one line each, with its number, linked to the figure."""
-    drawn = [c for s in doc.sections for c in s.charts]
+    drawn = doc.figures
     if len(drawn) < 2:
         return ""
     def unit(key):
@@ -172,6 +172,12 @@ def render(sl, style=None, review_url=None, pics=None):
         link = escape(source["url"], quote=True)
         lines.append(f'<li id="src-{numbered[sid]}">{escape(label)}<a class="source-url" href="{link}">{link}</a></li>')
     data = sl.data
+    note, lead = (checks_note if style == "tufte" else checks_html)(checks(sl), review_url), is_findings and data.get("lead")
+    if lead:
+        if pics and pics.cover:
+            raise ValueError("a report opens with a cover or a lead figure; remove one")
+        chart = sl.figures[0]
+        note += charts.figure(chart, "Figure 1. ", refs(source_ids(sl, chart.claim_ids), numbered), lead=True)
     answer = rich(data["answer"]) if is_findings else escape(data["decision"])
     if is_findings:
         answer += refs(source_ids(sl, sl.ledger["decision_claim_ids"]), numbered)
@@ -179,7 +185,7 @@ def render(sl, style=None, review_url=None, pics=None):
         title=escape(data["title"]), edition=escape(date.fromisoformat(data["date"]).strftime("%d %b %Y").lstrip("0")),
         question=escape(data["question"]), scope=escape(data["scope"]), decision=answer,
         decision_heading="Answer" if is_findings else "Recommendation", results=body, sources="\n".join(lines), 
-        checks=(checks_note if style == "tufte" else checks_html)(checks(sl), review_url),
+        checks=note,
         findings=key_findings(sl) if is_findings else "",
         cover=pictures.cover_html(pics), credit=pictures.credit_html(pics),
         layout=pictures.body_attributes(pics),
@@ -233,12 +239,13 @@ def plate(doc, chart, label, numbered):
 
 
 def section(doc, part, n, numbered, pics=None):
-    figures = [c.id for s in doc.sections for c in s.charts]
+    figures = [c.id for c in doc.figures]
     links = refs(source_ids(doc, part.claim_ids), numbered)
     prose = "".join(f"<p>{rich(p)}{links if i == len(part.paragraphs) else ''}</p>"
                     for i, p in enumerate(part.paragraphs, start=1))
     copy = f'<div class="result-copy"><h2 id="part-{n}">{escape(part.heading)}</h2>{prose}</div>'
-    drawn = "".join(plate(doc, c, f"Figure {figures.index(c.id) + 1}. ", numbered) for c in part.charts)
+    drawn = "".join(plate(doc, c, f"Figure {figures.index(c.id) + 1}. ", numbered)
+                    for c in part.charts if c.id != doc.data.get("lead"))
     return (f'<section class="part" aria-labelledby="part-{n}">{pictures.section_html(pics, part.heading)}<div class="result">{copy}'
             f"{margin(doc, part.claim_ids, numbered)}</div>{drawn}</section>")
 

@@ -933,9 +933,11 @@ def table(chart):
             f"<tbody>{body}</tbody></table></div></details>")
 
 
-def figure(chart, label, refs=""):
-    wide, narrow = (svg(chart, *DRAW[chart.form](chart, w), cls) for w, cls in ((WIDE, "wide"), (NARROW, "narrow")))
+def figure(chart, label, refs="", *, lead=False):
+    """A lead figure sits in half the page, so it is drawn once, at the narrow width."""
+    sizes = ((NARROW, ""),) if lead else ((WIDE, "wide"), (NARROW, "narrow"))
+    drawn = "".join(svg(chart, *DRAW[chart.form](chart, w), cls) for w, cls in sizes)
     caption = (" ".join(filter(None, (escape(chart.note), escape(reading(chart))))) + refs).lstrip()
     return (f'<figure id="fig-{chart.id}"><figcaption><b>{escape(chart.title)}</b><span class="unit">{escape(label)}'
-            f'{escape(chart.unit)}</span></figcaption>{wide}{narrow}'
+            f'{escape(chart.unit)}</span></figcaption>{drawn}'
             + (f'<p class="reading-note">{caption}</p>' if caption else "") + f"{table(chart)}</figure>")

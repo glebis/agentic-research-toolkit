@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: quick-question-no-skill
+description: "Control for the wider description: a simple question gets a short answer, and the skill stays out."
+tags: [offline, should-not-fire, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  timeout_seconds: 600
+  allowed_tools: [Read, Bash, Skill]
+  disallowed_tools: [WebFetch, WebSearch]
+  prompt: |
+    What does HTTP status 429 mean? One sentence is enough.

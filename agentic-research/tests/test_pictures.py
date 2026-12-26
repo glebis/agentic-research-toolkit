@@ -13,8 +13,14 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "lib"))
 
-from agentic_research import pictures, report
+from agentic_research import layout, pictures, report
 from agentic_research.cli import main
+
+try:
+    layout.chrome()
+    HAS_CHROME = True
+except layout.LayoutError:
+    HAS_CHROME = False
 
 EXAMPLE = ROOT / "examples" / "electricity-prices-europe"
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><path d="M0 0H9V9Z"/>%s</svg>'
@@ -89,6 +95,24 @@ class RenderTests(Base):
             report.render(shortlist, pics=pics)
         for style in report.STYLES:
             self.assertIn('class="cover"', report.render(shortlist, style, pics=pictures.build(self.spec(), self.dir)))
+
+
+class EngraveTests(Base):
+    def test_refuses_what_cannot_be_engraved(self):
+        (self.dir / "a.svg").write_text(SVG % "<text>1</text>")
+        with self.assertRaisesRegex(pictures.PictureError, "words and numbers"):
+            pictures.engrave(self.dir / "a.svg", self.dir / "out")
+
+    @unittest.skipUnless(HAS_CHROME, "needs Chrome")
+    def test_two_lights_share_one_frame_and_repeat_exactly(self):
+        drawing = self.dir / "a.svg"
+        drawing.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><circle cx="45" cy="60" r="30" fill="#999"/></svg>')
+        day, lit = pictures.engrave(drawing, self.dir / "out", pictures.LIGHTS)
+        self.assertEqual((day.name, lit.name), ("out-daylight.jpg", "out-backlit.jpg"))
+        sizes = {pictures.measure(p.read_bytes(), p.name)[1:] for p in (day, lit)}
+        self.assertEqual(len(sizes), 1)
+        self.assertNotEqual(day.read_bytes(), lit.read_bytes())
+        self.assertEqual(pictures.engrave(drawing, self.dir / "again")[0].read_bytes(), day.read_bytes())
 
 
 @unittest.skipIf(os.name == "nt", "uses a shell script as the tool")

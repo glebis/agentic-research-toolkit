@@ -31,7 +31,7 @@ If the `humane` plugin is installed, use `humane:data-visualisation` when the ri
 
 ## 3. Add a cover or illustrations, if wanted
 
-Off unless the user asks. For a report that goes to other people, you may offer a cover once. [pictures.md](references/pictures.md) covers the brief, the styles, and three ways to make a picture: draw it yourself as an SVG, or have Codex or Antigravity generate it. Add the result with `ar report … --pictures pictures.json`.
+Off unless the user asks. For a report that goes to other people, you may offer a cover once. [pictures.md](references/pictures.md) covers the brief, the styles, and how to make a picture: draw it as an SVG, engrave a drawing in the Near Twins style, or have Codex or Antigravity generate it. Add the result with `ar report … --pictures pictures.json`.
 
 ## 4. Check the layout
 

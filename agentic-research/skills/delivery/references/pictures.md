@@ -19,7 +19,8 @@ Tell the user the idea and the style in one line, then make the cover first. Dra
 | Style | What makes it | Suits |
 |---|---|---|
 | Paper cut | Flat layers with soft edge shadows, a sky in bands, four to six colours | Most reports; the default |
-| Engraving | Parallel ink lines whose weight makes light and shade, cream paper, one red accent | History, science, long reads |
+| Near Twins engraving | One object on a dark plate, hand-tinted washes under broken cuts, cream paper around it. Comes in daylight and lit from behind | A report with one telling object; pairs that contrast before and after, or off and on |
+| Line engraving | Parallel ink lines whose weight makes light and shade, cream paper, one red accent | History, science, long reads |
 | Poster | Three or four flat colours, large geometric shapes, one object cropped or oversized | Swiss pages, short briefs |
 | Two-colour print | Two inks that overlap, halftone dots, slight grain | Culture, essays, informal reports |
 | Photographic | One real object, one light source, plain background; needs Codex or Antigravity | Products, places, materials |
@@ -31,6 +32,14 @@ Tell the user the idea and the style in one line, then make the cover first. Dra
 Use the maker that the user or the project named. Otherwise draw it yourself, which works everywhere.
 
 **Draw it as an SVG.** Best for objects, landscapes, symbols and patterns. Write a short script that computes the shapes, so that lines meet and repeated parts match. Use a `viewBox` of `0 0 900 1200` for a cover and `0 0 1600 640` for a section. Build from back to front, with a large quiet area and one focus. No `<text>`, scripts, web fonts or links to other files. Aim for under 200 KB.
+
+**Near Twins engraving.** Draw one object as an SVG with a transparent background, clean edges and good midtones: gradients from dark to light grey, highlights near white. Leave room around it. Grey becomes warm ink, and a coloured part keeps its colour as a second pigment, so tint one thing at most. Then:
+
+```sh
+sh "$AR" picture meter.svg pictures/cover --engrave both
+```
+
+It writes `cover-daylight.jpg` and `cover-backlit.jpg` with every shape in the same place. Use one as the cover. Judge the plate, not the drawing, and add midtones if it looks flat. A picture made elsewhere works too, if its background is transparent. The effect comes from Gleb Kalinin's *The Near Twins*, after John Emslie's *Comparative Magnitudes of the Planets*; credit Emslie under `reference`.
 
 **Codex or Antigravity.** Best for photographic scenes, materials and light. `ar picture` lists which are installed. Write the brief to a text file: purpose and proportions, subject and scene, composition and light, palette, what to avoid. Then:
 

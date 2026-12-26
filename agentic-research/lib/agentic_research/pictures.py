@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+from . import layout
 from .shortlist import read_json
 from .urls import check_url
 
@@ -203,6 +204,8 @@ TOOLS = {"codex": "codex", "antigravity": "agy"}
 ASK = ("Use your built-in image generation tool to make exactly one picture and save it in the current folder as "
        "picture.png. Do not draw it with code, do not make variants and do not write any other file. "
        "No words, letters, numbers, logos or signatures in the picture.\n\n")
+LIGHTS = ("daylight", "backlit")
+ENGRAVER = Path(__file__).resolve().parents[2] / "templates" / "engrave.js"
 KEY = re.compile(r"(_API_KEY|_ACCESS_TOKEN|_AUTH_TOKEN)$")
 
 
@@ -268,7 +271,47 @@ def make(tool, prompt, out, timeout=420):
         return target
 
 
+PLATE = """<!doctype html><meta charset="utf-8"><script>
+%s
+</script><body><img id="drawing" src="%s"><pre id="plate"></pre><script>
+onload = () => { document.getElementById('plate').textContent = engrave(document.getElementById('drawing'), %s) }
+</script>"""
+
+
+def engrave(drawing, out, lights=("daylight",), seed=8):
+    """Render a drawing as a hand-tinted engraving in the local Chrome, one JPEG for each light."""
+    drawing, out = Path(drawing), Path(out)
+    require(drawing.is_file(), f"{drawing} not found")
+    require(out.parent.is_dir(), f"{out.parent} is not a folder")
+    raw = drawing.read_bytes()
+    mime, width, height = measure(raw, drawing.name)
+    require(0.2 <= width / height <= 5, f"{drawing.name}: the drawing is too long and thin for a plate")
+    wide, margin = 1200, 64
+    source = f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"
+    options = {"margin": margin, "seed": seed, "width": wide, "height": round((wide - 2 * margin) * height / width) + 2 * margin}
+    binary, script, saved = layout.chrome(), ENGRAVER.read_text(encoding="utf-8"), []
+    work = Path(tempfile.mkdtemp(prefix="ar-engrave-"))
+    try:
+        for light in lights:
+            page = work / "plate.html"
+            page.write_text(PLATE % (script, source, json.dumps({**options, "lit": light == "backlit"})), encoding="utf-8")
+            done = layout._run(binary, work, "--virtual-time-budget=30000", "--dump-dom", page.as_uri())
+            found = re.search(r'<pre id="plate">data:image/jpeg;base64,([A-Za-z0-9+/=]+)</pre>', done.stdout)
+            require(found, f"Chrome could not engrave {drawing.name}")
+            target = out.with_name(f"{out.stem}-{light}.jpg") if len(lights) > 1 else out.with_suffix(".jpg")
+            target.write_bytes(base64.b64decode(found.group(1)))
+            saved.append(target)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)  # Chrome may still be closing its profile
+    return saved
+
+
 def cmd_picture(a):
+    if a.engrave:
+        require(a.prompt and a.output, "give a drawing and an output path")
+        for path in engrave(a.prompt, a.output, LIGHTS if a.engrave == "both" else (a.engrave,)):
+            print(path)
+        return
     if not a.tool:
         print(json.dumps({"available": available()}))
         return
@@ -282,8 +325,10 @@ def cmd_picture(a):
 
 
 def register(sub):
-    p = sub.add_parser("picture", help="have Codex or Antigravity generate one illustration with your own sign-in; without --with, list what is installed")
-    p.add_argument("prompt", type=Path, nargs="?", help="text file with the picture brief")
+    p = sub.add_parser("picture", help="engrave a drawing, or have Codex or Antigravity generate one picture; with no option, list which of the two are installed")
+    p.add_argument("prompt", type=Path, nargs="?", help="text file with the picture brief, or the drawing to engrave (SVG, PNG or JPEG)")
     p.add_argument("output", type=Path, nargs="?", help="where to save it; the ending follows the real file type")
-    p.add_argument("--with", dest="tool", choices=TOOLS)
+    how = p.add_mutually_exclusive_group()
+    how.add_argument("--with", dest="tool", choices=TOOLS, help="generate with your own sign-in")
+    how.add_argument("--engrave", choices=(*LIGHTS, "both"), help="turn a drawing into a hand-tinted engraving (needs Chrome)")
     p.set_defaults(fn=cmd_picture)

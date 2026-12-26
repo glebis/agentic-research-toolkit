@@ -11,13 +11,14 @@ Site: <https://research.salient.community>
 
 ## What is in the plugin
 
-Three skills, one evidence format, one CLI.
+Four skills, one evidence format, one CLI.
 
 | Skill | Use it to | Main commands |
 |---|---|---|
 | `evidence-first-research` | Answer a question or map a landscape with a report and an evidence ledger. Picks a route: search API, domain API, browser, Deep Research, firsthand accounts. | `ar check`, `ar authority` |
 | `shortlist` | Choose among options under hard constraints, with every value checked at its source. A verified breach excludes; anything unverified stays pending; limits are inclusive. | `ar check`, `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` |
 | `verify-report` | Import a Deep Research run or any report, fetch the cited originals, check quotes, review them on one page, record verdicts, export a ledger, and diff a refresh. | `ar run …`, `ar claims`, `ar diff` |
+| `delivery` | Turn the finished result into a page: pick a preset for the reader, check the layout at desktop, phone and print width, critique the picture and fix it. | `ar report`, `ar catalogue`, `ar layout` |
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/skills/evidence-first-research/references/routes.md).
 
@@ -47,6 +48,7 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
 | `ar report FINDINGS OUT.html` | An answer in sections with [figures](agentic-research/skills/evidence-first-research/references/charts.md), every plotted number tied to a ledger claim. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
+| `ar layout PAGE.html [--shots DIR] [--json]` | Measures any finished page in local headless Chrome at desktop, phone and print width: sideways scrolling, overlapping or cut-off text, missing images, dead links in the page, tiny text, weak contrast. Exits 1 on faults. Says nothing about design quality or content. |
 | `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
 | `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |

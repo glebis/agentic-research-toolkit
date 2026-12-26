@@ -119,9 +119,11 @@ def inspect(root, since):
             if book_path is None or book_path.name != "evidence.json":
                 checked, problems = pagecheck.check(book, base, root=root)
                 total = sum(len(c["evidence"]) for c in book["claims"])
-                lines = lines + problems
+                missing = [p for p in problems if "no saved page for: " in p]
+                lines = lines + [p for p in problems if p not in missing]
                 if checked < total:
-                    warnings.append(f"{label}: {checked} of {total} evidence values looked up on saved pages")
+                    where = "".join("; no saved page for: " + p.split("no saved page for: ")[1] for p in missing)
+                    warnings.append(f"{label}: {checked} of {total} evidence values looked up on saved pages{where}")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             errors.append(f"{label}: {exc}")
             continue
@@ -183,7 +185,7 @@ def respond(event, root):
             return {"decision": "block", "reason":
                     "The evidence files have errors:\n" + listed(errors)
                     + "\nCompare each one with its source and correct the record and anything you wrote from it. "
-                    "If the source doesn't settle it, mark the claim unverified and say so. "
+                    "If the source doesn't settle it, mark the claim unverified, say why in its `note`, and tell the user. "
                     "Don't delete a claim or its saved page to clear the message."}
     lines = errors + warnings
     new = [line for line in lines if line not in state["seen"]]

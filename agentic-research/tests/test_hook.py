@@ -166,6 +166,8 @@ class Hook(Case):
         answer = self.stop()
         self.assertNotIn("decision", answer)
         self.assertIn("0 of 4 evidence values looked up", answer["systemMessage"])
+        self.assertEqual(answer["systemMessage"].count("no saved page for"), 1)
+        self.assertNotIn("not looked up", answer["systemMessage"])
 
     def test_broken_ledger_blocks(self):
         (self.project / "evidence/evidence.json").write_text('{"schema_version": 1, "sources": [], "claims": []}')

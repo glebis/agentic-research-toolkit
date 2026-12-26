@@ -103,7 +103,7 @@ function layoutProbe(doc, smallest = 10) {
   const behind = (el, r) => {
     const layers = []
     for (const e of doc.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
-      if (e.closest('text')) continue
+      if (e.closest('text') || /^(line|svg|g)$/.test(e.tagName)) continue // these have a fill colour but paint none
       const s = win.getComputedStyle(e)
       if (/^(img|canvas|video|image)$/i.test(e.tagName) || (!e.ownerSVGElement && s.backgroundImage !== 'none')) return null
       const paint = e.ownerSVGElement ? s.fill : s.backgroundColor
@@ -144,4 +144,44 @@ function layoutProbe(doc, smallest = 10) {
     if (id && id !== 'top' && !doc.getElementById(id) && !doc.getElementsByName(id).length) add('error', 'dead link', quote(a.textContent) || '#' + id, `nothing is named #${id}`)
   }
   return { found, texts: runs.length, height: root.scrollHeight }
+}
+
+// Turn on the page's print rules and return the width in px that its paper leaves between the margins.
+function printLayout(doc) {
+  const MEDIA_WIDTH = 740
+  const papers = { a3: [297, 420], a4: [210, 297], a5: [148, 210], letter: [215.9, 279.4], legal: [215.9, 355.6] }
+  const px = { px: 1, mm: 96 / 25.4, cm: 96 / 2.54, in: 96, pt: 96 / 72, pc: 16, em: 16, rem: 16 }
+  const size = text => { const m = /^([\d.]+)([a-z]*)$/.exec((text || '').trim()); return m ? m[1] * (px[m[2]] || 0) : null }
+  let paper = null, left = null, right = null
+  const holds = query => query
+    .replace(/\bprint\b/g, 'all')
+    .replace(/\((min|max)-width:\s*([^)]+)\)/g, (all, edge, at) => {
+      const limit = size(at)
+      if (limit === null) return all
+      return (edge === 'min' ? MEDIA_WIDTH >= limit : MEDIA_WIDTH <= limit) ? '(min-width: 0px)' : '(max-width: 0px)'
+    })
+  const visit = rules => {
+    for (const rule of rules) {
+      if (rule.type === 6 && !rule.selectorText) { // @page
+        paper = rule.style.getPropertyValue('size') || paper
+        left = size(rule.style.marginLeft) ?? left
+        right = size(rule.style.marginRight) ?? right
+      }
+      if (rule.type === 4) { // @media
+        const query = rule.media.mediaText
+        rule.media.mediaText = /\bscreen\b/.test(query) && !/\bprint\b/.test(query) ? 'not all' : holds(query)
+      }
+      if (rule.cssRules) visit(rule.cssRules)
+    }
+  }
+  for (const sheet of doc.styleSheets) {
+    const media = sheet.media.mediaText
+    if (media) sheet.media.mediaText = /\bscreen\b/.test(media) && !/\bprint\b/.test(media) ? 'not all' : holds(media)
+    try { visit(sheet.cssRules) } catch (e) { /* a style sheet from another site can't be read */ }
+  }
+  const words = (paper || 'a4').toLowerCase().split(/\s+/)
+  let [wide, tall] = papers[words.find(w => papers[w])]?.map(mm => mm * px.mm) || words.map(size).filter(Boolean)
+  if (!wide) [wide, tall] = papers.a4.map(mm => mm * px.mm)
+  if (words.includes('landscape')) wide = tall
+  return Math.round(wide - (left ?? 38) - (right ?? 38))
 }

@@ -162,6 +162,11 @@ class ChartRules(unittest.TestCase):
         self.assertEqual(len(marks(charts.load(raw, known), "rect", "tile")), 6)
         self.assertEqual(len(set(charts.EUROPE.values())), len(charts.EUROPE))
 
+    def test_an_emphasised_dot_row_prints_the_value_it_moved_from(self):
+        raw = spec("dots", ("2021", "2025"))
+        raw["series"][0]["emphasis"] = True
+        self.assertIn("10.5", [e.text for e in marks(charts.load(raw, claims()), "text", "hi")])
+
     def test_tile_labels_stay_readable_on_every_shade(self):
         inks = {"on-dark": (255, 255, 255), "ink": (26, 26, 26), "on-mid": (0, 0, 0)}
         used = set()

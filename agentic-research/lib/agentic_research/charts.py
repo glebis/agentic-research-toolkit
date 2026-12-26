@@ -481,6 +481,12 @@ def draw_dots(chart, width):
         body.append(dot(x(point[1]), y, 4.5, "" if chart.solid(point) else "open", cls))
         if start and close:
             body.append(before)
+        if start and series.emphasis:  # the title is about this row, so print the value it moved from
+            label, a, b = chart.show(start[1]), x(start[1]), x(point[1])
+            wide = width_of(label) + 9
+            after = a >= b and a + wide <= width - right or a < b and a - wide < left
+            body.append(text(max(a, b if a < b else a) + 9, y + 4, label, "hi small halo") if after
+                        else text(min(a, b) - 9, y + 4, label, "hi small halo", "end"))
         body.append(text(width, y + 5, chart.show(point[1]), cls or "ink", "end"))
     return width, bottom + 4, body
 

@@ -153,6 +153,8 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
   .narrow,.data{display:none}
   .lede{font-size:15pt}
   .number{font-size:19pt}
+  .findings{grid-template-columns:repeat(auto-fit,minmax(7.9rem,1fr));gap:0 1rem}
+  .findings:has(li:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}
   .findings li{break-inside:avoid}
   .reading,header{max-width:none}
 }

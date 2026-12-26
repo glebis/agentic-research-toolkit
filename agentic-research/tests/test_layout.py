@@ -80,6 +80,10 @@ class ChromeTests(unittest.TestCase):
             ".tip{display:none}"))
         self.assertEqual(rows, {})
 
+    def test_a_line_behind_a_label_is_not_its_background(self):
+        svg = '<svg width="300" height="60"><line x1="0" x2="300" y1="25" y2="25" stroke="#ddd" stroke-width="9"/><text x="10" y="30" fill="#932c24">Denmark</text></svg>'
+        self.assertEqual(self.rows(page(svg)), {})
+
     def test_labels_inside_a_chart_are_measured(self):
         svg = '<svg width="300" height="60"><rect width="300" height="60" fill="#c98"/><text x="10" y="30" fill="#fff">Germany</text><text x="30" y="32" fill="#000">Estonia</text></svg>'
         self.assertEqual(self.rows(page(svg)).keys(), {"overlapping text", "weak contrast"})
@@ -87,6 +91,21 @@ class ChromeTests(unittest.TestCase):
     def test_print_rules_apply_only_to_the_print_view(self):
         rows = self.rows(page("<p class='a'>Words</p>", "@media print{.a{width:900px;background:#eee}}"))
         self.assertEqual(rows["sideways scroll"]["views"], ["print"])
+
+    def test_print_uses_the_paper_width_and_not_the_phone_rules(self):
+        wide = "<p class='a'>Words</p>"
+        style = "@page{size:A4;margin:16mm} @media (max-width:720px){.a{width:2000px}} @media print{.a{width:670px}}"
+        self.assertNotIn("print", self.rows(page(wide, "body{margin:0}" + style))["sideways scroll"]["views"])
+        rows = self.rows(page(wide, "body{margin:0} @page{size:A5;margin:16mm} @media print{.a{width:670px}}"))
+        self.assertEqual(rows["sideways scroll"]["views"], ["print"])
+
+    def test_a_long_page_is_saved_in_readable_pieces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "page-phone-9.png").write_bytes(b"old")
+            self.rows(page("<p style='height:3000px'>Top</p><p>End</p>"), tmp)
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()),
+                             ["page-desktop-1.png", "page-desktop-2.png", "page-desktop-3.png",
+                              "page-phone-1.png", "page-phone-2.png", "page-phone-3.png", "page-print.pdf"])
 
     def test_page_script_text_cannot_end_the_wrapper(self):
         self.assertEqual(self.rows(page("<p>Fine</p><script>var a = '<\\/script>%s';</script>")), {})
@@ -100,7 +119,7 @@ class ChromeTests(unittest.TestCase):
                 self.assertEqual(main(["layout", str(path), "--json", "--shots", str(Path(tmp) / "shots")]), 1)
             self.assertEqual(json.loads(out.getvalue())[0]["kind"], "dead link")
             self.assertEqual(sorted(p.name for p in (Path(tmp) / "shots").iterdir()),
-                             ["page-desktop.png", "page-phone.png", "page-print.png"])
+                             ["page-desktop-1.png", "page-phone-1.png", "page-print.pdf"])
             path.write_text(page("<p>Fine</p>"), encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main(["layout", str(path)]), 0)

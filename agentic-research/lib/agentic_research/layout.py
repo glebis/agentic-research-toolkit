@@ -1,10 +1,14 @@
 """Measure a finished HTML page at desktop, phone and print width, in a local headless Chrome.
 
+The print view applies the page's print rules at the width its paper and margins leave. Chrome
+tests width queries against a fixed 740px or so when it prints, whatever the paper, so this does too.
+
 It finds faults that can be measured: sideways scrolling, overlapping or cut-off text, missing
 images, dead links inside the page, tiny text and weak contrast. It can't tell whether a page is
 well designed or whether its content is right.
 """
 import base64
+import glob
 import html
 import json
 import os
@@ -17,35 +21,21 @@ from pathlib import Path
 from .browser import _chrome
 
 PROBE = Path(__file__).resolve().parents[2] / "templates" / "layout-probe.js"
-# A4 is 794px wide at 96dpi; print is measured inside 15mm margins.
-VIEWS = {"desktop": (1280, 900), "phone": (390, 844), "print": (680, 1010)}
+VIEWS = {"desktop": (1280, 900), "phone": (390, 844), "print": (718, 1010)}  # print: replaced by the page's own paper size
+SLICE = 1400  # a taller picture is shrunk until its text can't be read
 RESULT = re.compile(r'<pre id="layout-result">(.*?)</pre>', re.S)
 
-WRAPPER = """<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff}iframe{border:0;display:block}
+WRAPPER = """<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#8a8a8a;overflow:hidden}iframe{border:0;display:block;background:#fff}
 #layout-result{display:none}</style><iframe id="page"></iframe><script>
 %(probe)s
 const view = %(view)s, frame = document.getElementById('page')
 frame.width = view.width; frame.height = view.height
+frame.style.marginTop = -view.from + 'px'
 frame.onload = async () => {
   let out
   try {
     const doc = frame.contentDocument
-    if (view.name === 'print') {
-      for (const sheet of doc.styleSheets) {
-        const media = sheet.media.mediaText
-        if (/\\bprint\\b/.test(media)) sheet.media.mediaText = 'all'
-        let rules; try { rules = sheet.cssRules } catch (e) { continue }
-        const visit = list => { for (const rule of list) {
-          if (rule.type === CSSRule.MEDIA_RULE) {
-            const m = rule.media.mediaText
-            if (/\\bprint\\b/.test(m)) rule.media.mediaText = 'all'
-            else if (/\\bscreen\\b/.test(m)) rule.media.mediaText = 'not all'
-          }
-          if (rule.cssRules) visit(rule.cssRules)
-        } }
-        visit(rules)
-      }
-    }
+    if (view.name === 'print') frame.width = printLayout(doc)
     await Promise.race([doc.fonts.ready, new Promise(r => setTimeout(r, 3000))])
     await new Promise(r => setTimeout(r, 300))
     // Measure the whole page at once, so that every element can be hit-tested.
@@ -95,20 +85,36 @@ def with_base(page, folder):
 
 
 def inspect(path, shots=None):
-    """Return {view: [finding]}. With `shots`, also save a picture of each view there."""
+    """Return {view: [finding]}. With `shots`, also save what a reader would see: screen-sized
+    pictures from top to bottom for desktop and phone, and the printed pages as a PDF."""
     path = Path(path)
     page = with_base(path.read_text(encoding="utf-8"), path.parent)
     binary, probe = chrome(), PROBE.read_text(encoding="utf-8")
-    result = {}
+    encoded = base64.b64encode(page.encode("utf-8")).decode("ascii")
+    result, wait = {}, "--virtual-time-budget=8000"
+    if shots:
+        shots = Path(shots).resolve()
+        shots.mkdir(parents=True, exist_ok=True)
+        for old in shots.glob(f"{glob.escape(path.stem)}-*"):  # a shorter page must not keep old pictures
+            if re.fullmatch(re.escape(path.stem) + r"-((desktop|phone)-\d+\.png|print\.pdf)", old.name):
+                old.unlink()
     work = Path(tempfile.mkdtemp(prefix="ar-layout-"))
+
+    def wrapper(name, start=0):
+        width, height = VIEWS[name]
+        out = work / "view.html"
+        out.write_text(WRAPPER % {"probe": probe, "page": encoded, "view": json.dumps(
+            {"name": name, "width": width, "height": height, "from": start})}, encoding="utf-8")
+        return out.as_uri()
+
+    def saved(target):
+        if not target.is_file():
+            raise LayoutError(f"Chrome did not save {target.name}")
+
     try:
         for name, (width, height) in VIEWS.items():
-            wrapper = work / f"{name}.html"
-            wrapper.write_text(WRAPPER % {
-                "probe": probe, "view": json.dumps({"name": name, "width": width, "height": height}),
-                "page": base64.b64encode(page.encode("utf-8")).decode("ascii")}, encoding="utf-8")
-            size, wait = f"--window-size={max(width, 500)},{height}", "--virtual-time-budget=8000"
-            done = _run(binary, work, size, wait, "--dump-dom", wrapper.as_uri())
+            # Chrome windows are at least 500px wide; the grey strip beside a phone picture is outside the page.
+            done = _run(binary, work, f"--window-size={max(width, 500)},{height}", wait, "--dump-dom", wrapper(name))
             match = RESULT.search(done.stdout)
             measured = json.loads(html.unescape(match.group(1))) if match else {"failed": done.stderr.strip()[-300:] or "no result"}
             if "failed" in measured:
@@ -116,13 +122,18 @@ def inspect(path, shots=None):
             if not measured["texts"]:
                 raise LayoutError(f"the {name} view shows no text, so there was nothing to check")
             result[name] = measured["found"]
-            if shots:
-                Path(shots).mkdir(parents=True, exist_ok=True)
-                target = (Path(shots) / f"{path.stem}-{name}.png").resolve()
-                tall = min(max(measured["height"], height), 12000)
-                _run(binary, work, f"--window-size={max(width, 500)},{tall}", wait, f"--screenshot={target}", wrapper.as_uri())
-                if not target.is_file():
-                    raise LayoutError(f"Chrome saved no picture of the {name} view")
+            if shots and name != "print":
+                for n, start in enumerate(range(0, min(measured["height"], 30000), SLICE), 1):
+                    target = shots / f"{path.stem}-{name}-{n}.png"
+                    tall = max(min(SLICE, measured["height"] - start), 200)
+                    _run(binary, work, f"--window-size={max(width, 500)},{tall}", wait, f"--screenshot={target}", wrapper(name, start))
+                    saved(target)
+        if shots:
+            plain = work / "page.html"
+            plain.write_text(page, encoding="utf-8")
+            target = shots / f"{path.stem}-print.pdf"
+            _run(binary, work, wait, "--no-pdf-header-footer", f"--print-to-pdf={target}", plain.as_uri())
+            saved(target)
     finally:
         shutil.rmtree(work, ignore_errors=True)  # Chrome may still be closing its profile
     return result
@@ -158,6 +169,6 @@ def cmd_layout(a):
 def register(sub):
     p = sub.add_parser("layout", help="measure a finished HTML page at desktop, phone and print width (needs Chrome)")
     p.add_argument("page", type=Path)
-    p.add_argument("--shots", type=Path, help="save a picture of each view in this folder")
+    p.add_argument("--shots", type=Path, help="save pictures of the desktop and phone views, and the print as PDF, in this folder")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_layout)

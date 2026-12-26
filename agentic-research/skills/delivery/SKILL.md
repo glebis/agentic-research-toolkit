@@ -5,9 +5,9 @@ description: Turn finished research into a page people want to read. Use when fi
 
 # Delivery
 
-The facts are settled before this skill starts. It chooses how to show them, looks at the result and fixes it. It never changes a value, a verdict or a caveat. If the facts have no sources yet, check them first with this plugin's evidence skill, or say on the page that they are unchecked.
+The facts are settled before this skill starts. It chooses how to show them, looks at the result and fixes it. It never changes a value, a verdict or a caveat. Titles, headings and captions may be reworded as long as the same claims support them. If the facts have no sources yet, check them first with this plugin's evidence skill, or say on the page that they are unchecked.
 
-`AR=<this skill's base directory>/../../scripts/ar`, run with `sh`.
+`AR=<this skill's base directory>/../../scripts/ar`, run with `sh "$AR"`. Save the page beside the research files, and the check's pictures in a temporary folder.
 
 ## 1. Choose a preset
 
@@ -32,17 +32,17 @@ If the `humane` plugin is installed, use `humane:data-visualisation` when the ri
 ## 3. Check the layout
 
 ```sh
-sh $AR layout out.html --shots shots
+sh "$AR" layout out.html --shots shots
 ```
 
-It measures the page at desktop, phone and print width in the local Chrome. Fix every `error:`. For each `review:` line, fix it or say why it stays. If Chrome is missing, tell the user that the layout was not checked.
+It measures the page at desktop, phone and print width in the local Chrome, and saves what a reader would see: numbered pictures from top to bottom for desktop and phone, and the printed pages as a PDF. The grey strip beside a phone picture is outside the page. Fix every `error:`. For each `review:` line, fix it or say why it stays. If Chrome is missing, tell the user that the layout was not checked.
 
 ## 4. Critique the page
 
-Open the three pictures and follow [critique.md](references/critique.md). Make the most useful change, render again and repeat step 3. One round is enough unless the first read is still wrong.
+Open the pictures and the PDF, then follow [critique.md](references/critique.md). Make the most useful change, render again and repeat step 3. One round is enough unless the first read is still wrong.
 
-Change the page or its template, never the ledger, to solve a design problem.
+To solve a design problem, change wording, order, chart form or template. Leave the ledger alone.
 
 ## 5. Hand over
 
-Give the user the file. Say which preset you used, what you changed after looking at it, and what you did not check. Your critique is one opinion, so offer matters of taste as choices.
+Give the user the file. Say which preset you used, what you changed after looking at it, and what you did not check. Pass on any `review:` line that says no person has confirmed a deciding claim. Your critique is one opinion, so offer matters of taste as choices.

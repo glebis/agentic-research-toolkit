@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import stat
 import struct
 import sys
@@ -78,6 +79,14 @@ class RenderTests(Base):
         plain = report.render(doc)
         self.assertNotIn("<img ", plain)
         self.assertIn("<body>", plain)
+
+    def test_the_sheet_leaves_most_of_the_cover_in_view(self):
+        for style in report.STYLES:
+            css = (ROOT / "templates" / f"{style}.html").read_text(encoding="utf-8")
+            wide, phone = re.findall(r"\.covered\{[^}]*--over:(\.\d+)", css)[:2]
+            self.assertLessEqual(0.66 * float(wide), 0.29)
+            self.assertLessEqual(float(phone), 0.29)
+            self.assertIn("filter:grayscale(1)", css)
 
     def test_text_is_escaped_and_the_source_is_credited(self):
         ref = {"title": "Plate <1>", "creator": "A. Name", "licence": "Public domain", "url": "https://example.org/", "borrowed": "the low horizon"}

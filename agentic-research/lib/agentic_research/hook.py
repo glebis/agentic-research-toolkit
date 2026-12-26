@@ -1,5 +1,8 @@
 """Claude Code Stop hook: check evidence files changed in this conversation before Claude finishes.
 
+It runs in every conversation while the plugin is installed, so it stays silent and does
+almost nothing until the conversation names an evidence file.
+
 Clear errors send Claude back to fix them, a limited number of times. Anything else, and
 anything still open after that, is shown to the user. The hook runs without a person
 choosing the files, so it opens nothing outside the project folder.
@@ -35,6 +38,19 @@ def started(transcript):
     return time.time() - 86400
 
 
+def mentioned(transcript):
+    """Whether the conversation or its subagents named an evidence file. Unreadable counts as yes."""
+    try:
+        path = Path(transcript)
+        for log in [path, *path.with_suffix("").rglob("*.jsonl")]:
+            with open(log, "rb") as lines:
+                if any(name.encode() in line for line in lines for name in NAMES):
+                    return True
+        return False
+    except (OSError, TypeError):
+        return True
+
+
 def find(root):
     """Return (evidence files, whether the whole folder was searched)."""
     found, deadline = [], time.monotonic() + WALK_SECONDS
@@ -44,6 +60,19 @@ def find(root):
         if time.monotonic() > deadline:
             return found, False
     return found, True
+
+
+def ours(path, root):
+    """Whether the file looks like this toolkit's, even when it is broken: the names are common ones."""
+    if not pagecheck.within(root, path):
+        return False
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return True  # surfaces as an error below
+    if path.name == "shortlist.json":
+        return shortlist.SCHEMA in text
+    return '"schema_version"' in text and '"claims"' in text and '"sources"' in text
 
 
 def ledger_of(path, root):
@@ -72,23 +101,19 @@ def inspect(root, since):
         warnings.append("the project is large, so only part of it was searched for evidence files")
     for path in sorted(files):
         book_path = ledger_of(path, root) if path.name == "shortlist.json" else None
-        if not changed((path, book_path), since):
+        if not changed((path, book_path), since) or not ours(path, root):
             continue
         label = path.relative_to(root)
         try:
             data = shortlist.read_json(path)
             if path.name == "shortlist.json":
-                if not isinstance(data, dict) or data.get("schema") != shortlist.SCHEMA:
-                    continue  # someone else's file with the same name
-                if isinstance(data.get("ledger"), str) and book_path is None:
+                if isinstance(data, dict) and isinstance(data.get("ledger"), str) and book_path is None:
                     warnings.append(f"{label}: its evidence file is outside the project, so it was not checked")
                     continue
                 sl = shortlist.load(path)
                 lines, book = sl.warnings, sl.ledger
                 base = book_path.parent if book_path else path.parent
             else:
-                if not isinstance(data, dict) or "schema_version" not in data:
-                    continue
                 lines, book, base = ledger.validate(data), data, path.parent
             # A ledger called evidence.json is looked up once, on its own turn.
             if book_path is None or book_path.name != "evidence.json":
@@ -141,7 +166,7 @@ def respond(event, root):
     """The hook's JSON answer, or None to stay silent."""
     config, notes = settings.load(root)
     mode, limit = config["check.on_finish"][0], config["check.fix_rounds"][0]
-    if mode == "off":
+    if mode == "off" or not mentioned(event.get("transcript_path")):
         return None
     errors, warnings = inspect(root, started(event.get("transcript_path")))
     warnings += [f"settings: {n}" for n in notes] if errors or warnings else []

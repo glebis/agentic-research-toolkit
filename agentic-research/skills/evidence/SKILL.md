@@ -1,12 +1,6 @@
 ---
 name: evidence
 description: Keep research checkable and reusable. Use when facts or a comparison must be verified at their sources, when someone will review, repeat or refresh the result later, or when asked to fact-check a memo or report before it is shared. Also for setting up or changing this plugin's settings. Not for editing text, or for sorting a list the user already trusts.
-hooks:
-  Stop:
-    - hooks:
-        - type: command
-          command: sh "${CLAUDE_PLUGIN_ROOT}/scripts/ar" hook
-          timeout: 30
 ---
 
 # Evidence

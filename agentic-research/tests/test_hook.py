@@ -168,15 +168,15 @@ class Hook(Case):
         self.assertIn("0 of 4 evidence values looked up", answer["systemMessage"])
 
     def test_broken_ledger_blocks(self):
-        (self.project / "evidence/evidence.json").write_text('{"schema_version": 1}')
+        (self.project / "evidence/evidence.json").write_text('{"schema_version": 1, "sources": [], "claims": []}')
         self.assertIn("question is required", self.stop()["reason"])
 
     def test_only_files_changed_in_this_conversation(self):
         write(self.project, price="Alpha costs 999 EUR")
         log = self.project / "log.jsonl"
-        log.write_text('{"type":"x"}\n{"timestamp":"2099-01-01T00:00:00.000Z"}\n')
+        log.write_text('{"type":"evidence.json"}\n{"timestamp":"2099-01-01T00:00:00.000Z"}\n')
         self.assertIsNone(self.stop(transcript_path=str(log)))
-        log.write_text('{"timestamp":"2020-01-01T00:00:00.000Z"}\n')
+        log.write_text('{"timestamp":"2020-01-01T00:00:00.000Z","text":"evidence.json"}\n')
         self.assertEqual(self.stop(transcript_path=str(log))["decision"], "block")
         old = time.time() - 3 * 86400
         os.utime(self.project / "evidence/evidence.json", (old, old))
@@ -199,9 +199,30 @@ class Hook(Case):
         self.assertIn("evidence file is outside", self.stop()["systemMessage"])
 
     def test_other_peoples_files_are_left_alone(self):
-        for name in ("evidence.json", "shortlist.json"):
-            (self.project / name).write_text('{"items": []}')
-        self.assertIsNone(self.stop())
+        for text in ('{"items": []}', '{"schema_version": 3, "items": []}', "not JSON"):
+            for name in ("evidence.json", "shortlist.json"):
+                (self.project / name).write_text(text)
+            self.assertIsNone(self.stop())
+
+    def test_unparseable_evidence_blocks(self):
+        (self.project / "evidence.json").write_text('{"schema_version": 1, "sources": [], "claims": [')
+        self.assertEqual(self.stop()["decision"], "block")
+
+    def test_conversations_that_name_no_evidence_file_are_left_alone(self):
+        write(self.project, price="Alpha costs 999 EUR")
+        log = self.project / "log.jsonl"
+        log.write_text('{"timestamp":"2020-01-01T00:00:00.000Z"}\n')
+        with mock.patch("agentic_research.hook.find", side_effect=AssertionError("searched")):
+            self.assertIsNone(self.stop(transcript_path=str(log)))
+        (self.project / "log/subagents").mkdir(parents=True)
+        (self.project / "log/subagents/a.jsonl").write_text('{"text":"wrote evidence.json"}\n')
+        self.assertEqual(self.stop(transcript_path=str(log))["decision"], "block")
+
+    def test_always_on(self):
+        hooks = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]
+        self.assertEqual(list(hooks), ["Stop"])
+        self.assertIn("ar\" hook", hooks["Stop"][0]["hooks"][0]["command"])
+        self.assertNotIn("hooks:", (ROOT / "skills/evidence/SKILL.md").read_text())
 
     def test_a_failure_is_said_and_does_not_block(self):
         _, out, _ = self.ar("hook", stdin="nonsense")

@@ -60,13 +60,13 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 ### Checked before Claude finishes
 
-In Claude Code, once the `evidence` skill has been used, a hook checks the evidence files changed in that conversation each time Claude is about to finish.
+In Claude Code, a hook checks the evidence files changed in the conversation each time Claude is about to finish. It is on while the plugin is installed, resumed conversations included, and says nothing in conversations that never name an evidence file. To turn it off, see [Settings](#settings).
 
 - **Clear errors** send Claude back to fix them: a number that isn't on the saved page, or has another sign, currency or period there; a missing saved page; a broken evidence file; a stated verdict the limits contradict.
 - **Everything else** is shown to you as a warning, such as "4 of 6 evidence values looked up on saved pages".
 - Claude gets one round of fixes. Whatever is still open is then shown to you, and Claude finishes.
 
-It confirms that recorded values are printed on the saved pages. It can't tell whether Claude read them correctly, and it can't see claims Claude never recorded. It looks for files named `evidence.json` and `shortlist.json` in the project folder and opens nothing outside it. The hook stops when you leave the conversation; after resuming one, it starts again when the skill is next used.
+It confirms that recorded values are printed on the saved pages. It can't tell whether Claude read them correctly, and it can't see claims Claude never recorded. It looks for files named `evidence.json` and `shortlist.json` in the project folder and opens nothing outside it.
 
 ### Settings
 

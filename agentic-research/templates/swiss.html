@@ -35,8 +35,13 @@ ol{margin:0;padding-left:1.4em}
 li+li{margin-top:0.6em}
 .source-url{display:block;color:var(--muted);font-size:0.84em}
 @media screen{
-  li[id^="src-"]{scroll-margin-block-start:2rem}
+  li[id^="src-"]{scroll-margin-block:30vh}
   li[id^="src-"]:target{background:#ededed;outline:6px solid #ededed;box-shadow:-9px 0 0 #777}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  li[id^="src-"]:target{animation:arrive 1.8s ease-out .25s both}
+  @keyframes arrive{0%{background:transparent;outline-color:transparent;box-shadow:-9px 0 0 transparent}30%{box-shadow:-9px 0 0 var(--accent)}}
 }
 @page{size:A4;margin:13mm 16mm 13mm 12mm}
 @media print{

@@ -86,7 +86,25 @@ class RenderTests(Base):
             wide, phone = re.findall(r"\.covered\{[^}]*--over:(\.\d+)", css)[:2]
             self.assertLessEqual(0.66 * float(wide), 0.29)
             self.assertLessEqual(float(phone), 0.29)
-            self.assertIn("filter:grayscale(1)", css)
+            self.assertIn("filter:var(--print,grayscale(1))", css)
+
+    def test_one_colour_replaces_the_black_and_reaches_the_accents_when_text_stays_readable(self):
+        doc = report.load(EXAMPLE / "findings.json")
+        for colour, names in (("#c32c1c", "covered tinted toned"), ("#f3bf27", "covered tinted")):
+            page = report.render(doc, pics=pictures.build(self.spec(colour=colour), self.dir))
+            self.assertIn(f'<body class="{names}" style="--tint:{colour}">', page)
+        self.refuse("colour must look like", self.spec(colour="red;}"))
+
+    def test_marked_groups_become_layers_and_keep_the_drawing_whole(self):
+        layered = SVG.replace("%s", '<g data-drift="0 8"><path d="M1 1H2"/></g><g data-drift="0 -2.5"><path d="M3 3H4"/></g>')
+        pics = pictures.build(self.spec(layered), self.dir)
+        self.assertEqual([drift for _, drift in pics.cover.layers], [None, "0 8", "0 -2.5"])
+        page = pictures.cover_html(pics)
+        self.assertEqual((page.count("<img"), page.count("class=drift"), page.count('alt=""')), (3, 2, 2))
+        self.assertIn("--drift:0% -2.5%", page)
+        self.assertEqual(pictures.build(self.spec(), self.dir).cover.layers, [])
+        self.refuse("two numbers", self.spec(SVG % '<g data-drift="0 90"/>'))
+        self.refuse("everything after", self.spec(SVG % '<g data-drift="0 5"/><path d="M0 0H9"/>'))
 
     def test_text_is_escaped_and_the_source_is_credited(self):
         ref = {"title": "Plate <1>", "creator": "A. Name", "licence": "Public domain", "url": "https://example.org/", "borrowed": "the low horizon"}

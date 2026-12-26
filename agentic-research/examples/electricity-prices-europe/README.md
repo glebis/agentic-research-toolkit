@@ -12,6 +12,8 @@ With a cover and two illustrations that Claude drew as a woodcut, after Félix V
 scripts/ar report examples/electricity-prices-europe/findings.json ../preview/electricity-prices-europe.html --pictures examples/electricity-prices-europe/pictures-woodcut.json
 ```
 
+`pictures-woodcut-red.json` prints the same woodcut in red and white. In both, the parts of each picture drift apart slightly as you scroll.
+
 `pictures-patent.json` holds the same subject as a patent drawing, after US patents 419,367 (Shallenberger's meter, 1890), 448,676 (lamps on a line, 1891), 159,124 (a ratchet, 1875) and 223,898 (Edison's lamp, 1880). `pictures.json` is a fine engraving that Codex made through `ar picture --with codex`.
 
 `pictures-near-twins.json` and `pictures-paper-cut.json` hold two earlier sets that Claude drew for an upright cover, so their covers are now cropped. To engrave a drawing again:

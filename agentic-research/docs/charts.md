@@ -41,7 +41,7 @@ There is no log scale, forecast, geographic map or density plot here. If the com
 
 - `title`: the finding, in a sentence a reader could disagree with.
 - `unit`: the measure, the population and the period.
-- `key`: the one number that stands for the figure, as `{"series": "Denmark", "period": "2025", "suffix": "%"}`. It is looked up in the chart's own data. The report opens with the answer, then lists every title with its key number, so read the titles in a row: together they should make the case.
+- `key`: the one number that stands for the figure, as `{"series": "Denmark", "period": "2025", "suffix": "%"}`. It is looked up in the chart's own data. The report opens with the answer, then lists every title with its key number, so read the titles in a row: together they should make the case. Up to five share one row. Round with `"digits": 2`, since the chart keeps the exact value, and name the measure with `"unit": "/kWh"`. If the title is longer than about five words, give the row a shorter one with `"finding"`.
 - `**words**` in `answer` and `text` get the highlight, the same colour as the emphasised marks. Highlight the finding, once per paragraph at most. If everything is highlighted, nothing is.
 - `note`: what changes the reading, such as a break in series, provisional values or a year nobody surveyed. The report adds the axis range, the gaps and the meaning of open marks by itself.
 

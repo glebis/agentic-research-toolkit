@@ -181,20 +181,27 @@ def load_key(chart, key):
     if key == {}:
         return {}
     where, axis = f"{chart.id}: key", "part" if chart.parts else "period"
-    require(isinstance(key, dict) and set(key) <= {"series", axis, "against", "prefix", "suffix"}, f"{where} takes series, {axis}, prefix and suffix")
-    require(all(isinstance(key.get(k, ""), str) for k in ("prefix", "suffix")), f"{where} prefix and suffix must be text")
+    require(isinstance(key, dict) and set(key) <= {"series", axis, "against", "prefix", "suffix", "unit", "digits", "finding"},
+            f"{where} takes series, {axis}, prefix, suffix, unit, digits and finding")
+    require(all(isinstance(key.get(k, ""), str) for k in ("prefix", "suffix", "unit", "finding")), f"{where} prefix, suffix, unit and finding must be text")
+    digits = key.get("digits")
+    require(digits is None or (type(digits) is int and 0 <= digits <= 6), f"{where} digits must be a whole number from 0 to 6")
     series = next((s for s in chart.series if s.name == key.get("series")), None)
     require(series, f"{where} must name a series")
     if key.get("against"):
         require(series.against and chart.drawn((None, *series.against)), f"{where} has no verified value")
-        point, shown = (series.points[0][0], *series.against), fmt(series.against[0])
+        point = (series.points[0][0], *series.against)
+        shown = fmt(point[1])
     else:
         at = str(key.get(axis, chart.periods[-1]))
         point = next((p for p in series.points if p[0] == at and chart.drawn(p)), None)
         require(point, f"{where} has no verified value")
         shown = f"{point[1] / series.total * 100:.0f}%" if chart.parts else chart.show(point[1])
+    if digits is not None and not chart.parts:
+        shown = f"{point[1]:,.{digits}f}"  # rounded for the row; the chart keeps the exact value
     label = (f"{point[0]}, {series.name}" if chart.parts else f"{series.name}, {spoken(point[0])}") + ("" if chart.solid(point) else f" ({chart.status[point[2]]})")
-    return {"value": key.get("prefix", "") + shown + key.get("suffix", ""), "label": label}
+    return {"value": key.get("prefix", "") + shown + key.get("suffix", ""), "label": label,
+            "unit": key.get("unit", ""), "finding": key.get("finding", "")}
 
 
 def load_series(chart, row, claims):

@@ -27,7 +27,11 @@ LIMIT = 2_000_000  # bytes per picture; a report is one file that people send ar
 HEAVY = 900_000
 WIDE = 2000  # pixels; enough for a cover that spans the page
 FOCUS = re.compile(r"\d{1,3}% \d{1,3}%")
-KEYS = {"schema", "idea", "style", "made_with", "reference", "cover", "sections"}
+COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
+DRIFT = re.compile(r"-?\d{1,2}(\.\d)? -?\d{1,2}(\.\d)?")
+SVG = "{http://www.w3.org/2000/svg}"
+PAPER = 0.99  # the page's luminance
+KEYS = {"schema", "idea", "style", "colour", "made_with", "reference", "cover", "sections"}
 
 
 class PictureError(ValueError):
@@ -50,6 +54,7 @@ class Picture:
     height: int
     alt: str
     focus: str
+    layers: list  # (uri, drift) from back to front; empty for a picture in one piece
 
 
 @dataclass
@@ -80,6 +85,32 @@ def _svg_size(raw, name):
     except ValueError:
         raise PictureError(f"{name}: the SVG needs a viewBox") from None
     return round(width), round(height)
+
+
+def _uri(mime, raw):
+    return f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}"
+
+
+def _layers(raw, name):
+    """Split a drawing at its top-level groups with data-drift="ACROSS DOWN", in percent of the picture."""
+    root = ET.fromstring(raw)
+    moving = [n for n in root if n.get("data-drift") is not None]
+    if not moving:
+        return []
+    ET.register_namespace("", SVG[1:-1])
+    shared = [n for n in root if n.tag == SVG + "defs"]
+    rest = [n for n in root if n not in shared]
+    first = rest.index(moving[0])
+    require(all(n in moving for n in rest[first:]), f"{name}: put everything after the first data-drift group into such a group too")
+    layers = []
+    for group, drift in [(rest[:first], None), *(([n], n.get("data-drift")) for n in moving)]:
+        if drift is not None:
+            require(DRIFT.fullmatch(drift) and max(abs(float(v)) for v in drift.split()) <= 12,
+                    f'{name}: data-drift must be two numbers from -12 to 12, such as "0 8"')
+        sheet = ET.Element(root.tag, root.attrib)
+        sheet.extend(shared + group)
+        layers.append((_uri("image/svg+xml", ET.tostring(sheet)), drift))
+    return layers
 
 
 def _jpeg_size(raw, name):
@@ -132,7 +163,8 @@ def _picture(row, base, where):
     require(size <= LIMIT, f"{where}: {row['file']} is {size / 1e6:.1f} MB; shrink it below {LIMIT / 1e6:.0f} MB")
     raw = path.read_bytes()
     mime, width, height = measure(raw, row["file"])
-    return Picture(f"data:{mime};base64,{base64.b64encode(raw).decode('ascii')}", width, height, row["alt"], focus)
+    layers = _layers(raw, row["file"]) if mime == "image/svg+xml" else []
+    return Picture(_uri(mime, raw), width, height, row["alt"], focus, layers)
 
 
 def load(path):
@@ -147,6 +179,7 @@ def build(data, base=Path(".")):
     require(text(data.get("made_with")), "made_with is required; name the tool or person that made the pictures")
     for key in ("idea", "style"):
         require(key not in data or text(data[key]), f"{key} must be text")
+    require("colour" not in data or (isinstance(data["colour"], str) and COLOUR.fullmatch(data["colour"])), 'colour must look like "#c32c1c"')
     ref = data.get("reference")
     if ref is not None:
         require(isinstance(ref, dict) and text(ref.get("title")), "reference needs a title")
@@ -167,7 +200,36 @@ def build(data, base=Path(".")):
 
 def _img(p):
     crop = "" if p.focus == "50% 50%" else f' style="object-position:{p.focus}"'
-    return f'<img src="{p.uri}" width="{p.width}" height="{p.height}" alt="{escape(p.alt, quote=True)}"{crop}>'
+    if not p.layers:
+        return _sheet(f'<img src="{p.uri}" width="{p.width}" height="{p.height}" alt="{escape(p.alt, quote=True)}"{crop}>')
+    out = ""
+    for uri, drift in p.layers:
+        across, down = drift.split() if drift else ("", "")
+        style = "".join((f"object-position:{p.focus};" if crop else "", f"--drift:{across}% {down}%" if drift else ""))
+        out += (f'<img{" class=drift" if drift else ""} src="{uri}" width="{p.width}" height="{p.height}" '
+                f'alt="{"" if out else escape(p.alt, quote=True)}"' + (f' style="{style}">' if style else ">"))
+    return _sheet(out)
+
+
+def _sheet(images):
+    return f'<div class="sheet"><div class="ink">{images}</div></div>'
+
+
+def _luminance(colour):
+    parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in parts)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def body_attributes(pics):
+    """The page takes the pictures' colour for its accents too, where text in it stays readable."""
+    colour = pics.data.get("colour") if pics else None
+    names = ["covered"] if pics and pics.cover else []
+    if colour:
+        names.append("tinted")
+        if (PAPER + 0.05) / (_luminance(colour) + 0.05) >= 4.5:
+            names.append("toned")
+    return (f' class="{" ".join(names)}"' if names else "") + (f' style="--tint:{colour}"' if colour else "")
 
 
 def cover_html(pics):

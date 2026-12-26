@@ -19,7 +19,10 @@
      "key": {
       "series": "EU average",
       "period": "2026-S1",
-      "prefix": "€"
+      "prefix": "€",
+      "unit": "/kWh",
+      "digits": 2,
+      "finding": "Well above the 2019 price"
      },
      "form": "trend",
      "title": "Prices settled well above where they started",
@@ -112,7 +115,10 @@
      "key": {
       "series": "Germany",
       "period": "2026-S1",
-      "prefix": "€"
+      "prefix": "€",
+      "unit": "/kWh",
+      "digits": 2,
+      "finding": "High in the EU range"
      },
      "form": "strip",
      "title": "Germany sits near the top of a wide range",
@@ -397,7 +403,10 @@
      "key": {
       "series": "Denmark",
       "period": "2026-S1",
-      "prefix": "€"
+      "prefix": "€",
+      "unit": "/kWh",
+      "digits": 2,
+      "finding": "Below its 2019 price"
      },
      "form": "dots",
      "title": "Only Denmark and Malta pay less than in 2019",
@@ -802,7 +811,10 @@
      "key": {
       "series": "Denmark",
       "period": "2022-S2",
-      "prefix": "€"
+      "prefix": "€",
+      "unit": "/kWh",
+      "digits": 2,
+      "finding": "The peak, since gone"
      },
      "form": "multiples",
      "title": "Denmark's spike has gone; Germany's rise has mostly stayed",
@@ -1354,7 +1366,9 @@
      "id": "parts",
      "key": {
       "series": "Denmark",
-      "part": "Taxes"
+      "part": "Taxes",
+      "unit": "of the price",
+      "finding": "The largest tax share shown"
      },
      "form": "shares",
      "title": "Of the six countries shown, tax weighs most in Denmark",

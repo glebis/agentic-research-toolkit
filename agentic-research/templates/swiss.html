@@ -60,10 +60,10 @@ li+li{margin-top:0.6em}
   li+li{margin-top:3pt}
 }
 .checks{margin:1.5rem 0 0;padding:.9rem 1rem;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent);max-width:58ch;font-size:.9rem}.checks-open{border-left-color:var(--accent)}.checks-title{margin:0 0 .35rem;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.checks ul{margin:0;padding:0;list-style:none}.checks li+li{margin-top:.2rem}.checks-link{display:inline-block;margin-top:.5rem}
-/* An optional cover: wide and black and white. The header lies over its lower left on a white sheet,
+/* An optional cover: wide, in black and white or in one colour and white. The header lies over its lower left on a white sheet,
    which hides less than 30% of it: --sheet of its width times --over of its height. */
 .cover{margin:0}
-.cover img{display:block;width:100%;height:auto;filter:grayscale(1);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover img{display:block;width:100%;height:auto;filter:var(--print,grayscale(1));-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .covered{overflow-x:clip;--tall:min(50vw,36rem);--sheet:min(44rem,66vw);--over:.42;--edge:1.5rem}
 .covered main{padding-top:0}
 .covered .cover{position:relative;width:100vw;margin:0 calc(50% - 50vw)}
@@ -85,6 +85,23 @@ li+li{margin-top:0.6em}
   .covered .edition{padding-top:9pt}
   .covered h1{font-size:30pt;padding-block:7pt 10pt}
 }
+/* One colour and white: the picture's black lets the colour through. */
+.tinted{--print:grayscale(1) contrast(1.2)}
+.tinted .sheet{background:var(--tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tinted .ink{mix-blend-mode:screen}
+.sheet{overflow:hidden;isolation:isolate}
+.ink{position:relative}
+.ink img+img{position:absolute;inset:0}
+/* Layers of a drawing drift apart a little as the page scrolls. Without support, in print and with
+   reduced motion the picture stands still. */
+@supports (animation-timeline:view()){
+  @media screen and (prefers-reduced-motion:no-preference){
+    .sheet{view-timeline:--picture block}
+    .drift{animation:drift linear both;animation-timeline:--picture;animation-range:cover;will-change:transform}
+    .cover .drift{animation-range:exit}
+  }
+}
+@keyframes drift{to{translate:var(--drift)}}
 </style>
 </head>
 <body${layout}>

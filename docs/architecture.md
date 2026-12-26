@@ -14,6 +14,8 @@ agentic-research/                      the plugin
     gates.py       the only elimination rule (inclusive min/max, supported claims decide)
     shortlist.py   shortlist@1 loader: validates its ledger, evaluates gates, formats numbers
     report.py      Swiss and Tufte HTML            templates/swiss.html, tufte.html
+    findings.py    findings@1 loader: an answer in sections with charts
+    charts.py      standalone SVG figures; every mark traces to a claim
     catalogue.py   filterable catalogue            templates/catalogue.html
     vault.py       Open Knowledge Format notes
     runs.py        Deep Research import, fetch, locate, judge, to-ledger
@@ -21,7 +23,8 @@ agentic-research/                      the plugin
     authority.py   source authority classification
     diff.py        refresh comparison by claim ID
     cli.py         `ar` subcommands
-  skills/evidence                      the one skill: rules, ledger and shortlist formats
+  skills/evidence                      rules, ledger and shortlist formats
+  skills/delivery                      presets, layout check and critique for a finished page
   docs/                                guides for routes, app exports, runs and presentation
   examples/  tests/
 proofs/    comparison with the weighted generator, offline rebuild, live refresh

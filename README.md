@@ -11,17 +11,18 @@ Site: <https://research.salient.community>
 
 ## What is in the plugin
 
-One skill, one evidence format, one CLI.
+Two skills, one evidence format, one CLI.
 
-The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed.
+The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed. The **`delivery`** skill turns the finished result into a page: it picks a preset for the reader, checks the layout at desktop, phone and print width, critiques the picture and fixes it.
 
 | Task | Main commands | Guide |
 |---|---|---|
 | Answer a question with an evidence ledger | `ar check`, `ar authority` | [Ledger](agentic-research/skills/evidence/references/ledger.md), [routes](agentic-research/docs/routes.md) |
 | Choose among options under hard limits | `ar gate`, `ar report`, `ar catalogue shortlist`, `ar vault shortlist` | [Shortlist](agentic-research/skills/evidence/references/shortlist.md), [presentation](agentic-research/docs/presentation.md) |
 | Check a Deep Research run or any report | `ar run …`, `ar claims`, `ar diff` | [Runs and reports](agentic-research/docs/deep-research-runs.md) |
+| Turn the result into a page, and check its layout | `ar report`, `ar catalogue`, `ar layout` | [`delivery` skill](agentic-research/skills/delivery/SKILL.md) |
 
-Version 0.2.0 replaced three skills (`evidence-first-research`, `shortlist` and `verify-report`) with this one. Every `ar` command still works. [Why](#one-skill-instead-of-three).
+Version 0.2.0 replaced three skills (`evidence-first-research`, `shortlist` and `verify-report`) with `evidence`. Every `ar` command still works. [Why](#one-skill-instead-of-three).
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/docs/routes.md).
 
@@ -49,7 +50,9 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
 | `ar gate SHORTLIST [--json] [--csv OUT] [--table FILE]` | Applies hard gates using only supported claims. `--csv` writes the verdicts; `--table` compares an existing table with them. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
+| `ar report FINDINGS OUT.html` | An answer in sections with [figures](agentic-research/docs/charts.md), every plotted number tied to a ledger claim. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
+| `ar layout PAGE.html [--shots DIR] [--json]` | Measures any finished page in local headless Chrome at desktop, phone and print width: sideways scrolling, overlapping or cut-off text, missing images, dead links in the page, tiny text, weak contrast. Exits 1 on faults. Says nothing about design quality or content. |
 | `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
 | `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |
@@ -59,6 +62,7 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 - **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin` and `reviewed_by` (`agent:` or `human:`). See [the contract](agentic-research/skills/evidence/references/ledger.md).
 - **Shortlist** (`agentic-research/shortlist@1`): criteria with inclusive `min`/`max` and candidates whose observations cite ledger claims. It has no sources of its own. See [the format](agentic-research/skills/evidence/references/shortlist.md).
+- **Findings** (`agentic-research/findings@1`): an answer in sections with charts whose every value cites a ledger claim. See [the format and method](agentic-research/docs/charts.md).
 
 ## Proofs
 
@@ -69,6 +73,7 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 ## Examples
 
 - [Search API shortlist](agentic-research/examples/search-api-shortlist/README.md): hard gates, Swiss and Tufte reports, catalogue, vault, optional Workroom site.
+- [AI adoption in Europe](agentic-research/examples/ai-adoption-europe/README.md), [electricity prices](agentic-research/examples/electricity-prices-europe/README.md) and [carbon dioxide](agentic-research/examples/co2-observation/README.md): Tufte reports with figures from Eurostat and NOAA data.
 - [Citation review](agentic-research/examples/citation-review/report.md): a firsthand-accounts pilot with a claim catalogue.
 - [DOI reconciliation](agentic-research/examples/doi-reconciliation/doi-reconciliation.md): the publisher settles a metadata conflict.
 

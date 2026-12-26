@@ -11,8 +11,6 @@ Site: <https://research.salient.community>
 
 ## What is in the plugin
 
-Two skills, one evidence format, one CLI.
-
 The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed. The **`delivery`** skill turns the finished result into a page: it picks a preset for the reader, checks the layout at desktop, phone and print width, critiques the picture and fixes it.
 
 | Task | Main commands | Guide |
@@ -23,7 +21,7 @@ The **`evidence`** skill lets Claude work its usual way and adds five rules: no 
 | Check a Deep Research run or any report | `ar run …`, `ar claims`, `ar diff` | [Runs and reports](agentic-research/docs/deep-research-runs.md) |
 | Turn the result into a page, check its layout and add a cover | `ar report`, `ar catalogue`, `ar layout`, `ar picture` | [`delivery` skill](agentic-research/skills/delivery/SKILL.md) |
 
-Version 0.2.0 replaced three skills (`evidence-first-research`, `shortlist` and `verify-report`) with `evidence`. Every `ar` command still works. [Why](#one-skill-instead-of-three).
+Version 0.2.0 replaced three skills (`evidence-first-research`, `shortlist` and `verify-report`) with `evidence`. Every `ar` command still works. [Why](#why-one-evidence-skill).
 
 `ar` is stdlib-only Python 3.9+ with no install step: `agentic-research/scripts/ar`. `ar papers`, `ar search`, `ar stats compare`, `ar firsthand search`, `ar history url`, Deep Research API calls and `ar run fetch` use the network. `ar dr open` can launch a browser. Use `--print-only` for a local handoff. See [routes and costs](agentic-research/docs/routes.md).
 
@@ -31,9 +29,17 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 ### What you get back
 
-**A shortlist report.** The recommendation comes first, then a verdict for each option with its source beside it. This is the bundled [search API example](agentic-research/examples/search-api-shortlist/README.md).
+**A report with charts.** The answer comes first, then the key numbers and the figures behind them, each tied to a recorded source. This is the bundled [electricity prices example](agentic-research/examples/electricity-prices-europe/README.md). Claude drew the cover as a woodcut, after Félix Vallotton's *Money* (1898). Covers and illustrations are optional: ask for one, or turn them on in [Settings](#settings).
 
-![Shortlist report: a recommendation, then two eligible search services and one excluded, with the source for each in the margin](docs/images/shortlist-report.png)
+![Report on household electricity prices: a black and white woodcut of a meter, a lamp and a table, with the title and answer laid over it and the key numbers below](docs/images/electricity-report.png)
+
+**A shortlist report.** The answer comes first, then a chart of the limit and a verdict for each option with its source beside it. This is the bundled [search API example](agentic-research/examples/search-api-shortlist/README.md).
+
+![Shortlist report: the answer, a chart where Firecrawl falls below the limit of 1,000 searches, then a verdict and source for each service](docs/images/shortlist-report.png)
+
+**An executive summary.** The same shortlist for the person who has to approve it: the decision needed, the options and the reasons on one page, with the evidence after it.
+
+![Executive summary: the decision needed, a table where Firecrawl's 500 searches miss the limit, and the reasons](docs/images/executive-summary.png)
 
 **A claim catalogue.** Each finding is marked as supported, an inference or an open question. Filter the list, or open a claim to see its sources.
 
@@ -215,7 +221,7 @@ The other six cases passed 26 of 28 runs with the single skill. Without the plug
 
 Runs are few, so a gap of one or two runs means little. Deep Research API submissions are excluded from automated evaluations.
 
-### One skill instead of three
+### Why one evidence skill
 
 On 24 and 25 December 2026, 17 separate offline cases compared four set-ups: no plugin, a 133-word prompt, the three skills, and the single skill. Scripts did the scoring. The table shows the average share of checks passed on four smaller models (GPT-5.6 Luna and Terra, DeepSeek V4.1 Flash, GLM 5.3 Flash).
 

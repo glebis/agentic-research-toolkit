@@ -29,7 +29,7 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 ### What you get back
 
-**A report with charts.** The answer comes first, then the key numbers and the figures behind them, each tied to a recorded source. This is the bundled [electricity prices example](agentic-research/examples/electricity-prices-europe/README.md). Claude drew the cover as a woodcut, after Félix Vallotton's *Money* (1898). Covers and illustrations are optional: ask for one, or turn them on in [Settings](#settings).
+**A report with charts.** The answer comes first, then the key numbers and the charts behind them, each tied to a recorded source. This is the bundled [example on electricity prices](agentic-research/examples/electricity-prices-europe/README.md). Claude drew the cover as a woodcut, after Félix Vallotton's *Money* (1898). Covers and illustrations are optional: ask for one, or turn them on in [Settings](#settings).
 
 ![Report on household electricity prices: a black and white woodcut of a meter, a lamp and a table, with the title and answer laid over it and the key numbers below](docs/images/electricity-report.png)
 
@@ -37,7 +37,7 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 ![Shortlist report: the answer, a chart where Firecrawl falls below the limit of 1,000 searches, then a verdict and source for each service](docs/images/shortlist-report.png)
 
-**An executive summary.** The same shortlist for the person who has to approve it: the decision needed, the options and the reasons on one page, with the evidence after it.
+**An executive summary.** The same shortlist for the person who has to approve it: what they need to decide, the options and the reasons on one page, followed by the evidence.
 
 ![Executive summary: the decision needed, a table where Firecrawl's 500 searches miss the limit, and the reasons](docs/images/executive-summary.png)
 

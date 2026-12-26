@@ -1,0 +1,1515 @@
+{
+ "schema": "agentic-research/findings@1",
+ "title": "Will household electricity get cheap again?",
+ "question": "What price per kilowatt-hour should a household in the EU budget for?",
+ "scope": "Households using 2,500 to 4,999 kWh a year, all taxes and levies included, in euro at current prices. Inflation, income and individual tariffs were left out, so this sets a planning figure and leaves the choice of contract open.",
+ "date": "2026-12-21",
+ "answer": "**Plan with today's price.** The EU average has stayed between 0.28 and 0.30 euro per kWh since 2023, and the first half of 2026 was still **31% above the first half of 2019**. Use the national figure wherever you can: Ireland paid 3.4 times as much as Hungary.",
+ "ledger": "evidence.json",
+ "sections": [
+  {
+   "heading": "The shock became the new level",
+   "text": "The average climbed from 0.2203 euro in early 2021 to 0.2887 in early 2023. **It has moved within a narrow band since then.**",
+   "claims": [
+    "price-eu"
+   ],
+   "charts": [
+    {
+     "id": "average",
+     "key": {
+      "series": "EU average",
+      "period": "2026-S1",
+      "prefix": "€"
+     },
+     "form": "trend",
+     "title": "Prices settled well above where they started",
+     "unit": "EU average, euro per kWh",
+     "limit": {
+      "max": 0.2168,
+      "label": "first half of 2019:"
+     },
+     "series": [
+      {
+       "name": "EU average",
+       "claim": "price-eu",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2168
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.2169
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.2139
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.2153
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.2203
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.2415
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.249
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.2768
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.2887
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.2847
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.2916
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.2887
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.2879
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.2896
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2832
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The average hides the country",
+   "text": "Prices in the first half of 2026 ran **from 0.1139 euro in Hungary to 0.3871 in Ireland**.",
+   "claims": [
+    "price-hu",
+    "price-ie"
+   ],
+   "charts": [
+    {
+     "id": "spread",
+     "key": {
+      "series": "Germany",
+      "period": "2026-S1",
+      "prefix": "€"
+     },
+     "form": "strip",
+     "title": "Germany sits near the top of a wide range",
+     "unit": "Euro per kWh, first half of 2026, 27 EU countries",
+     "note": "The Polish and Maltese figures are provisional.",
+     "series": [
+      {
+       "name": "Belgium",
+       "claim": "price-be",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.3575
+        }
+       ]
+      },
+      {
+       "name": "Bulgaria",
+       "claim": "price-bg",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.1341
+        }
+       ]
+      },
+      {
+       "name": "Czechia",
+       "claim": "price-cz",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2884
+        }
+       ]
+      },
+      {
+       "name": "Denmark",
+       "claim": "price-dk",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2375
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "claim": "price-de",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.3618
+        }
+       ]
+      },
+      {
+       "name": "Estonia",
+       "claim": "price-ee",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2118
+        }
+       ]
+      },
+      {
+       "name": "Ireland",
+       "claim": "price-ie",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.3871
+        }
+       ]
+      },
+      {
+       "name": "Greece",
+       "claim": "price-el",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2401
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "claim": "price-es",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2509
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "claim": "price-fr",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2485
+        }
+       ]
+      },
+      {
+       "name": "Croatia",
+       "claim": "price-hr",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.1816
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "claim": "price-it",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.3142
+        }
+       ]
+      },
+      {
+       "name": "Cyprus",
+       "claim": "price-cy",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2688
+        }
+       ]
+      },
+      {
+       "name": "Latvia",
+       "claim": "price-lv",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2415
+        }
+       ]
+      },
+      {
+       "name": "Lithuania",
+       "claim": "price-lt",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2162
+        }
+       ]
+      },
+      {
+       "name": "Luxembourg",
+       "claim": "price-lu",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2023
+        }
+       ]
+      },
+      {
+       "name": "Hungary",
+       "claim": "price-hu",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.1139
+        }
+       ]
+      },
+      {
+       "name": "Malta",
+       "claim": "price-mt",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.1268
+        }
+       ]
+      },
+      {
+       "name": "Netherlands",
+       "claim": "price-nl",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.244
+        }
+       ]
+      },
+      {
+       "name": "Austria",
+       "claim": "price-at",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.326
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "claim": "price-pl",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2999
+        }
+       ]
+      },
+      {
+       "name": "Portugal",
+       "claim": "price-pt",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2367
+        }
+       ]
+      },
+      {
+       "name": "Romania",
+       "claim": "price-ro",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2836
+        }
+       ]
+      },
+      {
+       "name": "Slovenia",
+       "claim": "price-si",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2118
+        }
+       ]
+      },
+      {
+       "name": "Slovakia",
+       "claim": "price-sk",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.1985
+        }
+       ]
+      },
+      {
+       "name": "Finland",
+       "claim": "price-fi",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.2694
+        }
+       ]
+      },
+      {
+       "name": "Sweden",
+       "claim": "price-se",
+       "points": [
+        {
+         "period": "2026-S1",
+         "value": 0.3062
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "change",
+     "key": {
+      "series": "Denmark",
+      "period": "2026-S1",
+      "prefix": "€"
+     },
+     "form": "dots",
+     "title": "Only Denmark and Malta pay less than in 2019",
+     "unit": "Euro per kWh",
+     "note": "The Polish and Maltese figures for 2026 are provisional.",
+     "series": [
+      {
+       "name": "Belgium",
+       "claim": "price-be",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2839
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3575
+        }
+       ]
+      },
+      {
+       "name": "Bulgaria",
+       "claim": "price-bg",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.0997
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.1341
+        }
+       ]
+      },
+      {
+       "name": "Czechia",
+       "claim": "price-cz",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1748
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2884
+        }
+       ]
+      },
+      {
+       "name": "Denmark",
+       "claim": "price-dk",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2984
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2375
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "claim": "price-de",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.3088
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3618
+        }
+       ]
+      },
+      {
+       "name": "Estonia",
+       "claim": "price-ee",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1357
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2118
+        }
+       ]
+      },
+      {
+       "name": "Ireland",
+       "claim": "price-ie",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2423
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3871
+        }
+       ]
+      },
+      {
+       "name": "Greece",
+       "claim": "price-el",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1595
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2401
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "claim": "price-es",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2403
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2509
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "claim": "price-fr",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1778
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2485
+        }
+       ]
+      },
+      {
+       "name": "Croatia",
+       "claim": "price-hr",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1321
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.1816
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "claim": "price-it",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2301
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3142
+        }
+       ]
+      },
+      {
+       "name": "Cyprus",
+       "claim": "price-cy",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2203
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2688
+        }
+       ]
+      },
+      {
+       "name": "Latvia",
+       "claim": "price-lv",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1629
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2415
+        }
+       ]
+      },
+      {
+       "name": "Lithuania",
+       "claim": "price-lt",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1255
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2162
+        }
+       ]
+      },
+      {
+       "name": "Luxembourg",
+       "claim": "price-lu",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1798
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2023
+        }
+       ]
+      },
+      {
+       "name": "Hungary",
+       "claim": "price-hu",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.112
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.1139
+        }
+       ]
+      },
+      {
+       "name": "Malta",
+       "claim": "price-mt",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.129
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.1268
+        }
+       ]
+      },
+      {
+       "name": "Netherlands",
+       "claim": "price-nl",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.206
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.244
+        }
+       ]
+      },
+      {
+       "name": "Austria",
+       "claim": "price-at",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2034
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.326
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "claim": "price-pl",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1343
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2999
+        }
+       ]
+      },
+      {
+       "name": "Portugal",
+       "claim": "price-pt",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.215
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2367
+        }
+       ]
+      },
+      {
+       "name": "Romania",
+       "claim": "price-ro",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1358
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2836
+        }
+       ]
+      },
+      {
+       "name": "Slovenia",
+       "claim": "price-si",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1634
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2118
+        }
+       ]
+      },
+      {
+       "name": "Slovakia",
+       "claim": "price-sk",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1577
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.1985
+        }
+       ]
+      },
+      {
+       "name": "Finland",
+       "claim": "price-fi",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1734
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2694
+        }
+       ]
+      },
+      {
+       "name": "Sweden",
+       "claim": "price-se",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2033
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3062
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Countries took different paths",
+   "text": "Denmark peaked at 0.5871 euro in late 2022 and **came back below its starting point**. The Netherlands fell to 0.0336 euro in early 2022 and then jumped to 0.3572 a year later. Germany rose later and stayed high.",
+   "claims": [
+    "price-dk",
+    "price-nl",
+    "price-de"
+   ],
+   "charts": [
+    {
+     "id": "paths",
+     "key": {
+      "series": "Denmark",
+      "period": "2022-S2",
+      "prefix": "€"
+     },
+     "form": "multiples",
+     "title": "Denmark's spike has gone; Germany's rise has mostly stayed",
+     "unit": "Euro per kWh, half-yearly",
+     "note": "Prices include taxes, levies and allowances.",
+     "series": [
+      {
+       "name": "Denmark",
+       "claim": "price-dk",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2984
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.2924
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.2833
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.2819
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.29
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.3448
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.4559
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.5871
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.3811
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.3554
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.3708
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.3763
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.3485
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.3312
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2375
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "claim": "price-de",
+       "emphasis": true,
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.3088
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.2878
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.3043
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.3006
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.3193
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.3234
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.3279
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.3357
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.4125
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.402
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.3951
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.3943
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.3835
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.3869
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3618
+        }
+       ]
+      },
+      {
+       "name": "Netherlands",
+       "claim": "price-nl",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.206
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.205
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.1433
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.1351
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.1284
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.1436
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.0336
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.1418
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.3572
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.2486
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.2529
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.2177
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.2385
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.2551
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.244
+        }
+       ]
+      },
+      {
+       "name": "Ireland",
+       "claim": "price-ie",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2423
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.2546
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.2409
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.2616
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.2555
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.2974
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.2324
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.3225
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.2735
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.3794
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.259
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.3046
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.3231
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.4042
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3871
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "claim": "price-fr",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1778
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.1913
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.1893
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.1958
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.1946
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.2022
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.2092
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.2204
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.23
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.2591
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.2847
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.2926
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.2671
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.2561
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2485
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "claim": "price-es",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2403
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.2394
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.2239
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.2298
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.2323
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.2816
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.3071
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.335
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.2454
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.2347
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.2436
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.2408
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.2612
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.2669
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2509
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "claim": "price-it",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.2301
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.2341
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.2226
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.2153
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.2259
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.236
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.3115
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.3641
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.3782
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.3347
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.3274
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.3111
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.3291
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.2966
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.3142
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "claim": "price-pl",
+       "points": [
+        {
+         "period": "2019-S1",
+         "value": 0.1343
+        },
+        {
+         "period": "2019-S2",
+         "value": 0.1376
+        },
+        {
+         "period": "2020-S1",
+         "value": 0.1475
+        },
+        {
+         "period": "2020-S2",
+         "value": 0.151
+        },
+        {
+         "period": "2021-S1",
+         "value": 0.1548
+        },
+        {
+         "period": "2021-S2",
+         "value": 0.1574
+        },
+        {
+         "period": "2022-S1",
+         "value": 0.1464
+        },
+        {
+         "period": "2022-S2",
+         "value": 0.1604
+        },
+        {
+         "period": "2023-S1",
+         "value": 0.1769
+        },
+        {
+         "period": "2023-S2",
+         "value": 0.2162
+        },
+        {
+         "period": "2024-S1",
+         "value": 0.209
+        },
+        {
+         "period": "2024-S2",
+         "value": 0.2477
+        },
+        {
+         "period": "2025-S1",
+         "value": 0.2559
+        },
+        {
+         "period": "2025-S2",
+         "value": 0.2709
+        },
+        {
+         "period": "2026-S1",
+         "value": 0.2999
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What a government can change",
+   "text": "**Taxes made up nearly half of the Danish price** in 2025, against about a quarter to a third in most of the others shown. That is the part a policy decision can move quickly.",
+   "claims": [
+    "parts-dk"
+   ],
+   "charts": [
+    {
+     "id": "parts",
+     "key": {
+      "series": "Denmark",
+      "part": "Taxes"
+     },
+     "form": "shares",
+     "title": "Tax weighs most in Denmark",
+     "unit": "Share of the 2025 household price, with the price in euro per kWh",
+     "parts": [
+      "Energy",
+      "Network",
+      "Taxes"
+     ],
+     "highlight": "Taxes",
+     "note": "Ireland and the Netherlands are left out because allowances exceeded taxes there, and a negative part has no share.",
+     "series": [
+      {
+       "name": "EU average",
+       "emphasis": false,
+       "claim": "parts-eu",
+       "total": 0.2887,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.1246
+        },
+        {
+         "part": "Network",
+         "value": 0.0815
+        },
+        {
+         "part": "Taxes",
+         "value": 0.0826
+        }
+       ]
+      },
+      {
+       "name": "Denmark",
+       "emphasis": true,
+       "claim": "parts-dk",
+       "total": 0.3413,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.0964
+        },
+        {
+         "part": "Network",
+         "value": 0.079
+        },
+        {
+         "part": "Taxes",
+         "value": 0.1659
+        }
+       ]
+      },
+      {
+       "name": "Germany",
+       "emphasis": false,
+       "claim": "parts-de",
+       "total": 0.3852,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.1481
+        },
+        {
+         "part": "Network",
+         "value": 0.113
+        },
+        {
+         "part": "Taxes",
+         "value": 0.1241
+        }
+       ]
+      },
+      {
+       "name": "Spain",
+       "emphasis": false,
+       "claim": "parts-es",
+       "total": 0.2638,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.1108
+        },
+        {
+         "part": "Network",
+         "value": 0.0712
+        },
+        {
+         "part": "Taxes",
+         "value": 0.0818
+        }
+       ]
+      },
+      {
+       "name": "France",
+       "emphasis": false,
+       "claim": "parts-fr",
+       "total": 0.262,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.1088
+        },
+        {
+         "part": "Network",
+         "value": 0.0759
+        },
+        {
+         "part": "Taxes",
+         "value": 0.0773
+        }
+       ]
+      },
+      {
+       "name": "Italy",
+       "emphasis": false,
+       "claim": "parts-it",
+       "total": 0.3132,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.18
+        },
+        {
+         "part": "Network",
+         "value": 0.0444
+        },
+        {
+         "part": "Taxes",
+         "value": 0.0888
+        }
+       ]
+      },
+      {
+       "name": "Poland",
+       "emphasis": false,
+       "claim": "parts-pl",
+       "total": 0.2626,
+       "points": [
+        {
+         "part": "Energy",
+         "value": 0.0772
+        },
+        {
+         "part": "Network",
+         "value": 0.0725
+        },
+        {
+         "part": "Taxes",
+         "value": 0.1129
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -45,6 +45,7 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 | `ar authority LEDGER [--owner DOMAIN] [--write]` | Classifies sources as owner, independent, aggregator, community or unknown. |
 | `ar gate SHORTLIST [--json]` | Applies hard gates using only supported claims. |
 | `ar report SHORTLIST OUT.html --style swiss\|tufte` | Standalone, print-ready report. |
+| `ar report FINDINGS OUT.html` | An answer in sections with [figures](agentic-research/skills/evidence-first-research/references/charts.md), every plotted number tied to a ledger claim. |
 | `ar catalogue shortlist\|ledger …` | Filterable catalogue of candidates or claims. |
 | `ar vault init\|audit\|shortlist …` | Open Knowledge Format notes: criteria, candidates, claims, sources, decision. |
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
@@ -55,6 +56,7 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 
 - **Ledger** (`evidence.json`, schema version 1): sources with URL, check date, read status and route; claims with status `supported | inference | conflicting | unverified`, evidence rows (source, locator, excerpt or value), and the claim IDs a decision rests on. Optional `authority`, `origin` and `reviewed_by` (`agent:` or `human:`). See [the contract](agentic-research/skills/evidence-first-research/references/evidence.md).
 - **Shortlist** (`agentic-research/shortlist@1`): criteria with inclusive `min`/`max` and candidates whose observations cite ledger claims. It has no sources of its own. See [the format](agentic-research/skills/shortlist/references/format.md).
+- **Findings** (`agentic-research/findings@1`): an answer in sections with charts whose every value cites a ledger claim. See [the format and method](agentic-research/skills/evidence-first-research/references/charts.md).
 
 ## Proofs
 
@@ -65,6 +67,7 @@ Optional [OpenRouter research](agentic-research/skills/evidence-first-research/r
 ## Examples
 
 - [Search API shortlist](agentic-research/examples/search-api-shortlist/README.md): hard gates, Swiss and Tufte reports, catalogue, vault, optional Workroom site.
+- [AI adoption in Europe](agentic-research/examples/ai-adoption-europe/README.md), [electricity prices](agentic-research/examples/electricity-prices-europe/README.md) and [carbon dioxide](agentic-research/examples/co2-observation/README.md): Tufte reports with figures from Eurostat and NOAA data.
 - [Citation review](agentic-research/examples/citation-review/report.md): a firsthand-accounts pilot with a claim catalogue.
 - [DOI reconciliation](agentic-research/skills/evidence-first-research/examples/doi-reconciliation.md): the publisher settles a metadata conflict.
 

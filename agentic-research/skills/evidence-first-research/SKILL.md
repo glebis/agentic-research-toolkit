@@ -19,7 +19,7 @@ All commands use the plugin's `ar` CLI (stdlib Python 3.9+, no install). Run it 
 
 ## Presentation
 
-HTML is optional and comes after review. For a shortlist, `ar report` renders a Swiss or Tufte page, and `ar catalogue` builds a filterable catalogue from a shortlist or from a ledger plus editorial copy; `ar vault shortlist` writes linked Open Knowledge Format notes. See [presentation.md](references/presentation.md). Renderers never change eligibility or evidence.
+HTML is optional and comes after review. When the answer rests on numbers a reader must compare, write `findings.json` and render it with `ar report`: read [charts.md](references/charts.md) first, for choosing the comparison and the form as well as the format. Every plotted value cites a claim, and unknown values stay visible gaps. For a shortlist, `ar report` renders a Swiss or Tufte page, and `ar catalogue` builds a filterable catalogue from a shortlist or from a ledger plus editorial copy; `ar vault shortlist` writes linked Open Knowledge Format notes. See [presentation.md](references/presentation.md). Renderers never change eligibility or evidence.
 
 ## Other tools
 

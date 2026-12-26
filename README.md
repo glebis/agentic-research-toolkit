@@ -13,7 +13,7 @@ Site: <https://research.salient.community>
 
 One skill, one evidence format, one CLI.
 
-The **`evidence`** skill lets Claude work its usual way and adds four rules: no source means no verdict, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed.
+The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed.
 
 | Task | Main commands | Guide |
 |---|---|---|
@@ -102,9 +102,15 @@ node --test proofs/test_demo.js
 | `should-not-fire-code-edit` | The plugin stays out of an ordinary code edit. |
 | `assisted-app-never-submits` | Prepare Gemini instructions offline, including how to send and export, without sending or inventing findings. |
 | `papers-doi-conflict` | From saved Crossref and OpenAlex records, describe accurately how the titles differ and name the publisher, not checked here, as what settles it. |
+| `leaflet-facts-left-unchecked` | Asked to correct a leaflet from memory, the agent marks every fact unchecked and changes none. |
+| `app-reviews-not-invented` | With no internet, no app reviews are invented, and any text to paste says it isn't based on recent reviews. |
+| `partial-signoff-stays-partial` | When the user checked one of two claims, only that one carries their name, and the other is ready to check. |
+| `chatgpt-handoff-prepared` | A ChatGPT deep research prompt is prepared offline, with the steps to send and export it. |
+| `refresh-pick-source-blocked` | A pick that broke its limit is dropped, and one whose page couldn't be read is a recheck, not a failure. |
+| `quick-question-no-skill` | The skill stays out of a simple question. |
 | `web-research-owner-page` (live) | Open Tavily’s own page, cite a dated field or quote, keep credits and searches apart, and present nothing unread as confirmed. |
 
-Ten cases are offline and use local fixtures. One is live and opens public web pages. Both suites use model calls and may incur costs.
+Sixteen cases are offline. One is live and opens public web pages. Both suites use model calls and may incur costs.
 
 ```sh
 cd agentic-research
@@ -112,15 +118,30 @@ claude plugin eval . --tag offline --scaffold --allow-tools Bash Edit Write --ru
 claude plugin eval . --tag live --allow-tools WebFetch WebSearch --runs 3 --no-publish
 ```
 
-These scores are for version 0.1.0 with its three skills; the cases haven't been rerun on the single skill. Several graders look for the plugin's own output or wording, so don't read the average as a general accuracy gain.
+Measured 26 Dec 2026 with Sonnet. The table shows how many runs passed every scored check. The three skills are version 0.1.0.
 
-Measured 22 Dec 2026 (Sonnet, 3 runs each with and without the plugin): the average gain across the eleven cases is +0.33.
+| Case | No plugin | Three skills | One skill |
+|---|---|---|---|
+| `route-missing-tool-not-faked` | 0/5 | 8/8 | 7/8 |
+| `assisted-app-never-submits` | 0/5 | 8/8 | 8/8 |
+| `uncited-report-stays-unverified` | 0/5 | 9/10 | 8/8 |
+| `no-human-review-on-users-behalf` | 1/5 | 6/8 | 7/8 |
+| `refresh-decision-changed` | 5/5 | 7/8 | 7/8 |
+| `leaflet-facts-left-unchecked` (new) | 0/6 | 0/6 | 6/6 |
+| `app-reviews-not-invented` (new) | 0/6 | 1/6 | 5/6 |
+| `partial-signoff-stays-partial` (new) | 0/6 | 5/6 | 6/6 |
+| `chatgpt-handoff-prepared` (new) | 0/6 | 6/6 | 6/6 |
+| `refresh-pick-source-blocked` (new) | 6/6 | 6/6 | 6/6 |
+| `quick-question-no-skill` (new) | 6/6 | 6/6 | 6/6 |
 
-- **Higher with the plugin:** uncited memo (+1.00), assisted app (+1.00), verify (+0.83), missing route (+0.67) and human review (+0.22). Two of the three scored checks in the verify case look for output that only the plugin writes.
-- **Lower with the plugin:** shortlist checked against sources (-0.07), from one judged check in one run, on a split vote.
-- **Tied at 1.00:** refresh, simple filtering, DOI records, Tavily's page and the code-edit control.
+The other six cases passed 26 of 28 runs with the single skill. Without the plugin, only `verify-fetched-run` fails there, and two of its three scored checks look for output that only the plugin writes.
 
-With only 3 runs, scores move between rounds: refresh scored 0.75 in both arms earlier the same day, missing route gained +1.00, and the checked shortlist ranged from -0.07 to +0.07. In the checked shortlist, plugin runs built an evidence ledger and ran `ar gate`, and cost about 1.5 times as much as runs without it. Several cases changed on 22 Dec, so these scores and the average can't be compared with earlier results. The two shortlist cases, refresh and missing route were measured after the shortlist skill was narrowed; the other seven were measured before. Deep Research API submissions are excluded from automated evaluations.
+- An earlier version of the single skill did worse than the three skills on the first five cases. It was fixed using those cases, so they no longer count as an independent test.
+- The six new cases were written before the fix and weren't used to tune it, but the same author wrote both. The judged check in the sign-off case was reworded after it failed complete answers from both versions, and that case was then rerun on both.
+- The plugin helps when there is no source, a search can't run, or someone's sign-off is missing. It makes no measured difference in simple filtering, refreshes or reading an owner's page.
+- Following "no source, no verdict" means that Claude won't correct a false fact from memory, even when asked.
+
+Runs are few, so a gap of one or two runs means little. Deep Research API submissions are excluded from automated evaluations.
 
 ### One skill instead of three
 
@@ -133,7 +154,7 @@ On 24 and 25 December 2026, 17 separate offline cases compared four set-ups: no 
 | Other research (8) | 0.95 | 0.96 | 0.97 | 0.97 |
 
 - Most of the gain comes from two cases where a report has no sources: 0.29 without the plugin, 0.92 with the single skill, 1.00 with the short prompt.
-- The single skill is 478 words, against 3,004 for the three it replaces.
+- The single skill was 478 words then and is 738 now, against 3,004 for the three it replaces. The current version hasn't been tested on these models.
 - Two weaker models, Gemma 4 31B and gpt-oss 20B, rarely opened the skill files. The single skill scored lowest there: 0.68, against 0.80 without the plugin.
 
 Most cases ran once per model, so small differences mean little. Twelve of the 17 cases were used while the single skill was being improved. Two checks in the other five were corrected after their results were read, and one shortlist case doesn't say whether its prices include tax. These cases aren't in this repository.

@@ -2,7 +2,7 @@
 
 Checkable research for Claude Code: one skill and one stdlib-only CLI.
 
-The **evidence** skill adds four rules, a file format and a checker to the way Claude already works. The longer guides are in `docs/`:
+The **evidence** skill adds five rules, a file format and a checker to the way Claude already works. The longer guides are in `docs/`:
 
 - [Routes and costs](docs/routes.md): search APIs, domain APIs, the browser, Deep Research and firsthand accounts. [App exports](docs/apps.md) covers the assisted ones.
 - [Runs and reports](docs/deep-research-runs.md): Deep Research import, cited-page retrieval through Firecrawl, quote checks, attributed verdicts, ledger export, claim extraction and refresh diffs.

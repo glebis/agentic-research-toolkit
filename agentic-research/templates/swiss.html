@@ -88,10 +88,10 @@ li+li{margin-top:0.6em}
 /* One colour and white: the picture's black lets the colour through. */
 .tinted{--print:grayscale(1) contrast(1.2)}
 .tinted .sheet{background:var(--tint);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.tinted .ink{mix-blend-mode:screen}
+.tinted .sheet .ink{mix-blend-mode:screen}
 .sheet{overflow:hidden;isolation:isolate}
-.ink{position:relative}
-.ink img+img{position:absolute;inset:0}
+.sheet .ink{position:relative}
+.sheet .ink img+img{position:absolute;inset:0}
 /* Layers of a drawing drift apart a little as the page scrolls. Without support, in print and with
    reduced motion the picture stands still. */
 @supports (animation-timeline:view()){

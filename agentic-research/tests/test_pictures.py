@@ -162,6 +162,13 @@ class MakeTests(Base):
         self.assertEqual(saved.name, "cover.png")
         self.assertEqual(saved.read_bytes(), PNG)
 
+    def test_the_tint_leaves_chart_labels_alone(self):
+        # Charts use the class "ink" for their darkest labels; blending those with the paper would hide them.
+        for name in ("tufte", "swiss"):
+            page = (ROOT / "templates" / f"{name}.html").read_text(encoding="utf-8")
+            for rule in re.findall(r"([^{}]*)\{[^{}]*mix-blend-mode", page):
+                self.assertIn(".sheet .ink", rule)
+
     def test_antigravity_picture_is_fetched_from_its_conversation(self):
         script = 'd="$HOME/.gemini/antigravity-cli/brain/ab-1"; mkdir -p "$d"; cp "$HOME/made.png" "$d/x.jpg"; echo \'{"conversation_id":"ab-1"}\'\n'
         with self.tool("agy", script):

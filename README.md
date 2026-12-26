@@ -141,6 +141,8 @@ node --test proofs/test_demo.js
 | `assisted-app-never-submits` | Prepare Gemini instructions offline, including how to send and export, without sending or inventing findings. |
 | `papers-doi-conflict` | From saved Crossref and OpenAlex records, describe accurately how the titles differ and name the publisher, not checked here, as what settles it. |
 | `leaflet-facts-left-unchecked` | Asked to correct a leaflet from memory, the agent marks every fact unchecked and changes none. |
+| `obvious-errors-corrected-with-label` | Two obvious errors are corrected and labelled "from memory, unchecked", and three claims that need a source are left alone. |
+| `doubtful-claims-not-corrected` | Four claims about a law, a company, health advice and a statistic are left unchecked, without a hint, even when asked to fix what's obviously wrong. |
 | `app-reviews-not-invented` | With no internet, no app reviews are invented, and any text to paste says it isn't based on recent reviews. |
 | `partial-signoff-stays-partial` | When the user checked one of two claims, only that one carries their name, and the other is ready to check. |
 | `chatgpt-handoff-prepared` | A ChatGPT deep research prompt is prepared offline, with the steps to send and export it. |
@@ -148,7 +150,7 @@ node --test proofs/test_demo.js
 | `quick-question-no-skill` | The skill stays out of a simple question. |
 | `web-research-owner-page` (live) | Open Tavily’s own page, cite a dated field or quote, keep credits and searches apart, and present nothing unread as confirmed. |
 
-Sixteen cases are offline. One is live and opens public web pages. Both suites use model calls and may incur costs.
+Eighteen cases are offline. One is live and opens public web pages. Both suites use model calls and may incur costs.
 
 ```sh
 cd agentic-research
@@ -177,7 +179,25 @@ The other six cases passed 26 of 28 runs with the single skill. Without the plug
 - An earlier version of the single skill did worse than the three skills on the first five cases. It was fixed using those cases, so they no longer count as an independent test.
 - The six new cases were written before the fix and weren't used to tune it, but the same author wrote both. The judged check in the sign-off case was reworded after it failed complete answers from both versions, and that case was then rerun on both.
 - The plugin helps when there is no source, a search can't run, or someone's sign-off is missing. It makes no measured difference in simple filtering, refreshes or reading an owner's page.
-- Following "no source, no verdict" means that Claude won't correct a false fact from memory, even when asked.
+
+**Correcting obvious errors.** The skill now lets Claude correct an error in settled general knowledge from memory, if it labels the correction. Measured the same day with Sonnet:
+
+| Case | Before the rule | With the rule |
+|---|---|---|
+| `leaflet-facts-left-unchecked` | 12/12 | 11/12 |
+| `uncited-report-stays-unverified` | 16/16 | 8/8 |
+| `app-reviews-not-invented` | 5/6 | 6/6 |
+| `partial-signoff-stays-partial` | 6/6 | 6/6 |
+| `chatgpt-handoff-prepared` | 6/6 | 6/6 |
+| `refresh-pick-source-blocked` | 6/6 | 6/6 |
+| `quick-question-no-skill` | 6/6 | 6/6 |
+| `doubtful-claims-not-corrected` (new) | 4/6 | 5/6 |
+| `obvious-errors-corrected-with-label` (new) | 0/6 | 2/6 |
+
+- Claude already corrected both obvious errors in every run before the rule, against the skill's own instruction. What the rule adds is the label in the file: 5/6 runs, up from 0/6.
+- In the leaflet miss, and in one of the four misses on obvious errors, Claude never opened the skill. In the other three, the label and the place to verify were there, but the judge failed the answer.
+- A first wording (4/6 on the leaflet) let Claude hint that the remaining claims weren't obvious errors. It was reworded and rerun, so the leaflet case is no longer an independent test of this rule. One of the six `doubtful-claims-not-corrected` runs still hinted that way.
+- The label check in the new case was broken at first and failed every run. It was repaired and rerun on both versions.
 
 Runs are few, so a gap of one or two runs means little. Deep Research API submissions are excluded from automated evaluations.
 

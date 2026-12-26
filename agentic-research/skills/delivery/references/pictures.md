@@ -86,6 +86,6 @@ sh "$AR" report findings.json out.html --pictures pictures.json
 
 For a slight parallax, end the SVG with top-level groups from back to front, each with `data-drift="ACROSS DOWN"`: how far it moves while the picture scrolls by, in percent of its size, 12 at most. Distant things drift down (`0 10`), near ones up (`0 -2`). Shapes that touch belong in one group, and the drawing must also look right standing still, as it does in print, with reduced motion and in browsers without scroll timelines. See `examples/electricity-prices-europe/pictures/woodcut-cover.svg`.
 
- `focus` is the point that must survive cropping, since the cover is cropped to about 2:1 and a section picture to between 5:2 and 5:1. A section picture spans the page, so its ground, and any line that leaves the subject, must reach both edges. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
+ `focus` is the point that must survive cropping, since the cover is cropped to about 2:1 and a section picture to between 5:2 and about 7:1. A section picture spans the page, so its ground, and any line that leaves the subject, must reach both edges. A shortlist takes a cover only, and the catalogue takes none. SVG, PNG and JPEG are embedded, up to 2 MB each. The page labels the cover as an illustration and names who made it.
 
 Then check the layout again. On a phone, the answer must still begin on the first screen, and on every width the sheet must leave the subject in view.

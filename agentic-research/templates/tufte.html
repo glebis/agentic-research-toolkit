@@ -147,8 +147,17 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
   .sidenote{margin-top:0;margin-inline-start:.35rem}
 }
 @media screen{
-  li[id^="src-"]{scroll-margin-block-start:2rem}
-  li[id^="src-"]:target{background:#eeeae0;outline:4px solid #eeeae0}
+  /* What a link points to: a source, or the title of a figure. */
+  li:target{scroll-margin-block:30vh}
+  figure:target{scroll-margin-block:2rem}
+  li:target,figure:target figcaption{background:var(--stripe);box-shadow:var(--halo) var(--stripe);--halo:0 0 0 .4rem}
+  li:target{--halo:-1.4rem 0 0 0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  /* It lights up as the page arrives, then settles to a faint mark. */
+  li:target,figure:target figcaption{animation:arrive 2.6s ease-out .25s both}
+  @keyframes arrive{0%{background:transparent;box-shadow:var(--halo) transparent}18%,45%{background:var(--wash);box-shadow:var(--halo) var(--wash)}}
 }
 .chart{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:A4;margin:13mm 16mm}
@@ -190,7 +199,7 @@ figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;te
 /* A section picture spans the page. */
 body:has(.scene){overflow-x:clip}
 .scene{width:100vw;margin:0 calc(50% - 50vw) 1.4rem}
-.scene img{height:min(40vw,26rem);object-fit:cover}
+.scene img{height:max(min(24vw,17rem),15vw,8rem);object-fit:cover}
 .credit{margin-top:1.2rem;font-size:.84rem;line-height:1.42;color:var(--muted)}
 @media screen and (max-width:720px){
   .covered{--tall:66vw;--sheet:calc(100vw - 2*clamp(1.1rem,6vw,4.2rem) + 2*var(--edge));--over:.22;--edge:.8rem}
@@ -206,7 +215,7 @@ body:has(.scene){overflow-x:clip}
   .covered .answer .result{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
   .cover figcaption{right:0}
   .scene{width:auto;margin-inline:0;break-inside:avoid;break-after:avoid;margin-bottom:8pt}
-  .scene img{height:45mm}
+  .scene img{height:36mm}
 }
 /* One colour and white: the picture's black lets the colour through. */
 .tinted{--print:grayscale(1) contrast(1.2)}

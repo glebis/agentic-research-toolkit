@@ -24,7 +24,8 @@ from .urls import check_url
 
 SCHEMA = "agentic-research/pictures@1"
 LIMIT = 2_000_000  # bytes per picture; a report is one file that people send around
-HEAVY = 700_000
+HEAVY = 900_000
+WIDE = 2000  # pixels; enough for a cover that spans the page
 FOCUS = re.compile(r"\d{1,3}% \d{1,3}%")
 KEYS = {"schema", "idea", "style", "made_with", "reference", "cover", "sections"}
 
@@ -237,9 +238,12 @@ def _newest(folder):
 
 def _shrink(source, target):
     """Save a smaller JPEG with whatever this computer has. False if it has nothing suitable."""
-    for binary, args in (("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "82", "-Z", "1500", str(source), "--out", str(target)]),
-                         ("magick", [str(source), "-resize", "1500x1500>", "-quality", "82", str(target)]),
-                         ("convert", [str(source), "-resize", "1500x1500>", "-quality", "82", str(target)])):
+    width, height = measure(source.read_bytes(), source.name)[1:]
+    smaller = ["-Z", str(WIDE)] if max(width, height) > WIDE else []  # sips would also enlarge
+    size = f"{WIDE}x{WIDE}>"
+    for binary, args in (("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "82", *smaller, str(source), "--out", str(target)]),
+                         ("magick", [str(source), "-resize", size, "-quality", "82", str(target)]),
+                         ("convert", [str(source), "-resize", size, "-quality", "82", str(target)])):
         found = shutil.which(binary)
         if found and subprocess.run([found, *args], capture_output=True, timeout=60).returncode == 0 and target.is_file():
             return True

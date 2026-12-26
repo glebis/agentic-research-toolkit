@@ -6,13 +6,13 @@ What price per kilowatt-hour should a household budget for? The file answers fro
 scripts/ar report examples/electricity-prices-europe/findings.json ../preview/electricity-prices-europe.html
 ```
 
-With the cover and two illustrations, which Claude drew as vectors and `ar picture` engraved in the Near Twins style:
+With the cover and two illustrations, which Codex made through `ar picture --with codex`:
 
 ```sh
 scripts/ar report examples/electricity-prices-europe/findings.json ../preview/electricity-prices-europe.html --pictures examples/electricity-prices-europe/pictures.json
 ```
 
-`pictures-paper-cut.json` holds an earlier set in the paper-cut style. To engrave a drawing again:
+`pictures-near-twins.json` and `pictures-paper-cut.json` hold two earlier sets that Claude drew for an upright cover, so their covers are now cropped. To engrave a drawing again:
 
 ```sh
 scripts/ar picture examples/electricity-prices-europe/pictures/meter.svg examples/electricity-prices-europe/pictures/meter --engrave daylight --no-paper

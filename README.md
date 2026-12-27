@@ -33,9 +33,9 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 
 ![Report on household electricity prices: a red and white woodcut of a meter, a lamp and a table, with the title and answer laid over it and the key numbers below](docs/images/electricity-report.png)
 
-**A staged report.** For research about a subject people should be drawn into. Claude lays the page out for that subject: a full-screen picture with the question and answer, scenes that each make one point, and marks a reader can count. Every claim stays one click away. Here, [one lit pane is one cent](agentic-research/examples/electricity-prices-europe/staged.html) of the price of electricity.
+**A staged report.** For research about a subject people should be drawn into. Claude lays the page out for that subject: a full-screen picture with the question and answer, scenes that each make one point, and marks a reader can count. Every claim stays one click away. Here, [one lamp on the wire is one cent](agentic-research/examples/electricity-prices-europe/staged.html) of the price of electricity.
 
-![Staged report on electricity prices: the question and answer over a full-screen engraving of a hallway with a meter, then rows of lit panes that compare countries](docs/images/staged-report.png)
+![Staged report on electricity prices: the question and answer over a red and white drawing of a lamp above a kitchen table, then wires of small lamps that compare countries](docs/images/staged-report.png)
 
 **A shortlist report.** The answer comes first, then a chart of the limit and a verdict for each option with its source beside it. This is the bundled [search API example](agentic-research/examples/search-api-shortlist/README.md).
 

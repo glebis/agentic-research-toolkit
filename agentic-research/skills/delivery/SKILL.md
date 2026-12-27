@@ -27,7 +27,7 @@ Ask what the reader has to do with the page. If the user named a style, use it. 
 | Browse, filter and compare many options | Catalogue: cards and a table | `ar catalogue shortlist shortlist.json outdir` |
 | Look through the claims behind an answer | Claim catalogue | `ar catalogue ledger`; run it with `--help` |
 
-A staged page takes the most work and needs good pictures. Choose it when the user asks for it, when the page is meant for the public, or when the research is about people and what they made. For a quick decision, take a smaller preset.
+A staged page takes the most work and needs good pictures: real photographs of the subject, or a few spare drawings. Choose it when the user asks for it, when the page is meant for the public, or when the research is about people and what they made. For a quick decision, take a smaller preset.
 
 If no preset fits, write one standalone HTML file by hand: take the styles from the nearest preset, put the answer first and link every figure to its source.
 

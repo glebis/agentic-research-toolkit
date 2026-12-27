@@ -13,14 +13,18 @@ The second file can be findings, a shortlist or a bare evidence ledger; `{{figur
 Write these down first, and tell the user the visual idea in one sentence.
 
 1. **The question and the answer.** One question, answered on the first screen in a sentence a stranger would understand.
-2. **One visual idea from the material.** Look for an object, a gesture or a document in the research itself, and make it explain something. A report on artists and AI held an embroidery made to refuse AI, so a stitch became the unit for every count. A report on electricity prices lights one pane for every cent. An idea that would suit any other report is the wrong one. Don't reuse the stitch, or its red and grey, for another subject.
+2. **One visual idea from the material.** Look for an object, a gesture or a document in the research itself, and make it explain something. A report on artists and AI held an embroidery made to refuse AI, so a stitch became the unit for every count. A report on electricity prices runs one wire from the meter to a kitchen lamp, then hangs a lamp on it for every cent. An idea that would suit any other report is the wrong one. Don't reuse the stitch, or its red and grey, for another subject.
 3. **What the colour means.** `--mark` stands for one thing on the whole page, such as "a person decides" or "what a household pays", and `--other` for its counterpart. Draw charts about anything else in ink: `:root{--chart:var(--ink)}`.
 4. **What can be counted.** One mark is one work, one person, one cent. Say which.
 5. **The scenes.** One finding each, five to nine in all. The heading says what the part found, without numbers.
 
 ## 2. Find the pictures
 
-Look for real photographs of the thing the text discusses: free licences, then press pictures. Read the terms, save the file beside the page, and credit the maker, the licence and the source in the caption. Say when the photographer is unknown, when the picture is old, and when it shows something other than the work discussed. Press pictures may allow only some uses; tell the user which permissions are needed before the page goes public. In a link, write `)` as `%29`. Show artworks whole. An illustration will do when no photograph fits, labelled as one; [pictures.md](pictures.md) says how to make it.
+Look for real photographs of the thing the text discusses: free licences, then press pictures. Read the terms, save the file beside the page, and credit the maker, the licence and the source in the caption. Say when the photographer is unknown, when the picture is old, and when it shows something other than the work discussed. Press pictures may allow only some uses; tell the user which permissions are needed before the page goes public. In a link, write `)` as `%29`. Show artworks whole. When no photograph shows the subject itself, draw.
+
+**When you draw, draw less.** Use a print style from [pictures.md](pictures.md): a few flat shapes in one colour and white, on a ground that is mostly empty. No textures, gradients, grain or realistic shading. The interest comes from the idea and from a few exact details, such as a chair that turns from white to red where the lamplight crosses it. Draw the cover for the whole screen, with one side left empty for the words, and a second, upright version for phones; show one or the other with your own CSS. Let one thing from the cover return in the charts and the later pictures. Label the drawings as illustrations.
+
+**Keep the detail in the charts.** Simple pictures leave room for richer evidence: a strip of all the countries, small multiples, a line against its starting level. A page of only large marks and headings says too little.
 
 Put a picture where it helps the point, not where the layout has room. The loudest picture belongs to an important scene.
 

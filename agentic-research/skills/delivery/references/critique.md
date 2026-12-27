@@ -18,7 +18,7 @@ Look at the pictures, not the source. If you can't see the rendered page, say so
 - **Weight.** The chart or picture that carries the main finding is the largest thing after the cover. The loudest picture doesn't illustrate the smallest example.
 - **Order.** Each scene opens with its heading, before any quotation or picture that needs it. Two large quotations never follow each other.
 - **The best line.** Read the captions. If the sharpest sentence on the page is in one, make it the quotation.
-- **Pictures.** No words lie over a face, a hand or an artwork, on any width. Nothing stands in for the real subject without saying so. No two pictures look alike.
+- **Pictures.** No words lie over a face, a hand or an artwork, on any width. Nothing stands in for the real subject without saying so. No two pictures look alike. A drawing has a few flat shapes and much empty ground; take out any texture or object that the idea doesn't need.
 - **Colour.** The mark colour means the same thing everywhere, and a coloured ground has a reason.
 
 ## Remove before adding

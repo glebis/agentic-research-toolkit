@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+${fonts}
+${charts}
+/* The page's own <style> comes last and sets these from the subject. --mark has one meaning on the whole page; --other is its counterpart. */
+:root{color-scheme:light;--mark:#d42a14;--on-mark:#fff;--other:#a9afb2;--paper:#fff;--pale:#e9ebec;--ink:#111;--muted:#55585a;--night:#0b090a;
+--sans:Archivo,"Helvetica Neue",Arial,sans-serif;--serif:Newsreader,Georgia,serif;
+--pad:clamp(1.15rem,4.4vw,4.5rem);--near:.6rem;--gap:clamp(1.4rem,3vw,3rem);--far:clamp(4.5rem,9vw,8.5rem);
+--accent:var(--ink);--rule:#b9bec0;--stripe:#0000000b;--wash:#0001}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.19rem/1.5 var(--serif);overflow-x:clip}
+p,figure,blockquote,ul,ol,dl,dd{margin:0}p{text-wrap:pretty;overflow-wrap:break-word}p+p{margin-top:.9em}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* A section is a column with a margin on both sides. .bleed runs to the edges of the screen. */
+section,.intro{display:grid;grid-template-columns:[full-start] minmax(var(--pad),1fr) [column-start] minmax(0,92rem) [column-end] minmax(var(--pad),1fr) [full-end];padding-block:var(--far)}
+section>*,.intro>*{grid-column:column}section>*+*{margin-top:var(--gap)}section>.bleed{grid-column:full}
+.plain{padding-top:0}.plain:has(+.plain){padding-bottom:var(--far)}
+section>.far,section>.q,section>.said,section>.bleed:not(:first-child),section>*+.pair{margin-top:var(--far)}section>h2+.q{margin-top:var(--gap)}section>.bleed+h2{margin-top:calc(var(--gap)*1.7)}
+h1,h2,h3{font-family:var(--sans);margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(2.1rem,5.2vw,4.9rem);line-height:.98;font-stretch:92%;letter-spacing:-.035em;max-width:16ch}
+h3{font-weight:750;font-size:1.45rem;line-height:1.15;letter-spacing:-.015em}h3+*{margin-top:.6em}
+.text{max-width:37rem}.lead{font-size:1.35rem;line-height:1.42;max-width:38rem}.note{max-width:44rem}
+figcaption,.cap,.note{font:400 .92rem/1.42 var(--sans);color:var(--muted)}figcaption{margin-top:.7rem;max-width:44rem}.bleed>figcaption{padding-inline:var(--pad);max-width:none}
+/* Grounds */
+.pale{background:var(--pale)}.dark{background:var(--night);color:#f4f0ec;--ink:#f4f0ec;--paper:var(--night);--muted:#bdb6b1;--rule:#5c5654;--stripe:#ffffff12;--wash:#fff2}
+.marked{background:var(--mark);color:var(--on-mark);--ink:var(--on-mark);--paper:var(--mark);--muted:var(--on-mark)}
+/* Cover: one picture fills the screen and the words lie on its quiet part. --focus is the point that must survive cropping. */
+.cover{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,34rem);display:grid;padding:clamp(1.4rem,4.6svh,3rem) var(--pad) 3.6rem;background:var(--night);color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);z-index:-2}
+.cover .words{align-self:end;justify-self:start;max-width:min(46rem,52vw)}.cover.top .words{align-self:start}.cover.right .words{justify-self:end}
+.cover.veil::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--veil,0deg),rgb(0 0 0/.82),transparent 62%)}
+.cover.light{background:var(--pale);color:#111}.cover.light .cap{color:#2c2320}
+h1{font-weight:850;font-size:clamp(2.6rem,min(5.5vw,9.6svh),7rem);line-height:.9;font-stretch:88%;letter-spacing:-.044em}
+.edition{font:600 1rem/1.3 var(--sans);margin-top:1rem}
+.answer{font:700 clamp(1.25rem,min(1.9vw,3.4svh),2.1rem)/1.16 var(--sans);letter-spacing:-.02em;max-width:34ch}.words .answer{margin-top:clamp(1.1rem,3svh,2rem)}
+.cover .cap{position:absolute;right:var(--pad);bottom:1.1rem;left:var(--pad);color:#d9d3ce;font-size:.85rem}
+.intro{padding-bottom:0;font-size:1.35rem;line-height:1.42}
+/* Marks: one stands for one thing that can be counted */
+.mark{position:relative;display:inline-block;flex:none;width:var(--mark-w,2.6rem);height:var(--mark-h,.72rem);border-radius:var(--mark-round,1rem);background:var(--mark)}
+.mark.other{background:var(--other)}.mark.open{background:none;box-shadow:inset 0 0 0 2.5px var(--mark)}.mark.unsure{opacity:.45}
+.mark.cross{background:linear-gradient(45deg,transparent 42%,var(--mark) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--mark) 42% 58%,transparent 58%);width:calc(var(--mark-h,.72rem)*2);height:calc(var(--mark-h,.72rem)*2);border-radius:0}
+.marked :is(.run,.key){--mark:var(--on-mark)}
+.run{display:flex;flex-wrap:wrap;gap:.7rem .5rem;align-items:center}
+.key{display:inline-flex;align-items:center;gap:.5rem}.key .mark{--mark-w:1.6rem;--mark-h:.55rem}
+/* A chart of groups: what each is on the left, its marks on the right, all at one size */
+.group{display:grid;grid-template-columns:minmax(0,17rem) 1fr;gap:var(--gap);align-items:center}.group+.group{margin-top:clamp(1.6rem,2.3vw,2.2rem)}
+.group p{font:400 1rem/1.4 var(--sans);color:var(--muted);margin-top:.35rem}
+.group .run{display:grid;grid-template-columns:repeat(var(--per-row,12),1fr);gap:clamp(.5rem,1.3vw,1.3rem) clamp(.25rem,.7vw,.7rem);--mark-w:100%;--mark-h:clamp(.62rem,1.45vw,1.45rem)}
+/* One whole, cut into equal parts */
+.band .run{flex-wrap:nowrap;gap:.7%;--mark-h:clamp(.6rem,2vw,1.9rem)}.band .mark{flex:1 1 0}.band figcaption{color:inherit;font-size:1.05rem;margin-top:1.2rem}
+.ends{display:flex;justify-content:space-between;gap:1rem;font:600 1rem/1.25 var(--sans);margin-bottom:.8rem}.ends>:last-child{text-align:right}
+/* Quotations take the width of the page */
+.q p{font:italic 400 clamp(2.4rem,7vw,7.4rem)/1 var(--serif);letter-spacing:-.025em;max-width:22ch;text-wrap:balance}.q.long p{font-size:clamp(2rem,4.9vw,5.2rem);max-width:27ch}
+.q p::before{content:"“";margin-left:-.37em}.q p::after{content:"”"}.q footer{font:500 1rem/1.4 var(--sans);margin-top:1.1rem;max-width:32rem}
+/* Columns. .said sets a picture beside the words of the person it shows */
+.two,.three,.pair,.said{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) clamp(1.6rem,6vw,6rem);align-items:start}.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.two>p,.three>p,.pair>p{margin:0;max-width:37rem}.said{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}.said .q p{font-size:clamp(2.4rem,5.6vw,6rem)}.said .q{padding-left:.35em}
+/* A picture that fills the screen, with the heading on its quiet top */
+.scene{position:relative;isolation:isolate}.scene img{height:max(100svh,50vw);object-fit:cover;object-position:var(--focus,50% 50%)}
+.scene h2{position:absolute;z-index:1;top:clamp(1.8rem,4vw,4rem);left:var(--pad);color:#fff}.scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:50svh;background:linear-gradient(#000c,#0000)}section:has(>.scene:first-child){padding-top:0}
+/* A tall picture on one half, words on the other */
+.split{display:grid;grid-template-columns:1.12fr 1fr;padding:0}.split>*{grid-column:auto;margin:0}.split>figure{position:relative;min-height:min(100svh,60rem)}.split>figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+.split>figure figcaption{position:absolute;inset:auto 0 0;margin:0;padding:2.6rem 1.2rem .8rem;color:#fff;background:linear-gradient(transparent,#000b);max-width:none}.split>div{padding:var(--far) var(--pad)}.split>div>*+*{margin-top:var(--gap)}.split p+p{margin-top:.9em}.split h2{font-size:clamp(2.1rem,4.2vw,4rem)}.split.flip>figure{order:2}
+/* What is missing, said large on an empty page */
+.big{font:850 clamp(3.4rem,11vw,12rem)/.84 var(--sans);font-stretch:86%;letter-spacing:-.05em;max-width:9ch}
+/* Short facts under a label */
+.facts{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:var(--gap)}.facts ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.6rem var(--gap)}.facts li b{display:block;font:700 1.12rem/1.25 var(--sans);margin-bottom:.25rem}
+/* The record behind the story */
+.item,.more{background:var(--paper)}section:not(.pale) :is(.item,.more){background:var(--pale)}.item+.item,.more+.more,.pick+.item{margin-top:.3rem}
+summary{cursor:pointer}.item>summary,.more>summary{list-style:none;display:flex;gap:1.4rem;align-items:baseline;padding:.8rem 1.3rem;font:600 1.05rem/1.35 var(--sans)}.more>summary{font-size:1.25rem}
+.item>summary::-webkit-details-marker,.more>summary::-webkit-details-marker{display:none}.item>summary::after,.more>summary::after{content:"+";font-size:1.4rem;line-height:1;margin-left:auto}.item[open]>summary::after,.more[open]>summary::after{content:"–"}
+.item .t{flex:1}.item .m{font-weight:400;font-size:.94rem;color:var(--muted)}.rec,.more>div{padding:.3rem 1.3rem 1.3rem;font:400 1rem/1.5 var(--sans)}.rec ul{padding:0;list-style:none;overflow-wrap:anywhere}.rec li+li{margin-top:.5em}.more>div>:not(.item)+*{margin-top:.8rem}.item+.more{margin-top:1.2rem}
+.pick{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}.pick button{font:600 1rem/1.2 var(--sans);color:var(--ink);background:var(--paper);border:0;border-radius:2rem;padding:.7rem 1.1rem;cursor:pointer}.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sources{columns:3 17rem;column-gap:clamp(2rem,4vw,4rem);padding-left:1.7em;font:400 .92rem/1.4 var(--sans)}.sources li{break-inside:avoid;margin-bottom:.8em;overflow-wrap:anywhere}.source-url{display:block;color:var(--muted);font-size:.86em}
+.sidenote{font:400 1rem/1.5 var(--sans);max-width:44rem}.alert{font-weight:650}
+section>*+.sources{margin-top:var(--gap)}.record h2,.end h2{font-size:clamp(1.9rem,3.4vw,3rem)}
+.table{overflow-x:auto}.table table{border-collapse:collapse;width:100%;font:400 1rem/1.42 var(--sans);text-align:left;font-variant-numeric:tabular-nums}.table :is(td,th){padding:.6rem .9rem;vertical-align:top}.table tbody tr:nth-child(odd){background:var(--stripe)}
+/* Citations: a raised number that fills on hover and shows the source's title */
+.refs{font:500 .68rem/0 var(--sans);vertical-align:.5em;white-space:nowrap;letter-spacing:0}:is(.q p,h2,.answer) .refs{font-size:.8rem;vertical-align:1em}
+.cite{text-decoration:none;padding:.25em .2em;border-radius:.2em}
+@media screen{
+  .cite:hover,.cite:focus-visible{background:var(--ink);color:var(--paper);outline:0}
+  @supports (position-area:block-start){
+    .cite:hover,.cite:focus-visible{anchor-name:--cite}
+    .cite:hover::after,.cite:focus-visible::after{content:attr(data-source);position:fixed;position-anchor:--cite;position-area:block-start span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline;z-index:9;width:max-content;max-width:min(19rem,80vw);margin-block:.45rem;padding:.6rem .8rem;font:400 .85rem/1.35 var(--sans);white-space:normal;text-align:start;background:var(--ink);color:var(--paper);pointer-events:none}
+  }
+}
+.chart{--accent:var(--chart,var(--mark))}.chart text{font-family:var(--sans)}figcaption b{font:750 1.45rem/1.15 var(--sans);letter-spacing:-.015em;color:var(--ink)}figure:has(>.chart)>figcaption{margin:0 0 1rem}.unit{font-style:normal}
+figure .reading-note,.data{font-family:var(--sans)}
+/* Chart ink is made for a light ground, so on a dark one a chart brings its own sheet */
+:is(.dark,.marked) figure:has(>.chart){--ink:#111;--muted:#55585a;--paper:#fff;--rule:#b9bec0;--stripe:#0000000b;--wash:#0001;--chart:#111;background:#fff;color:#111;padding:clamp(1rem,2vw,1.8rem)}
+@media screen{:is(.item,.more,section,figure):target{scroll-margin-top:1rem}.sources li{scroll-margin-block:30vh}.sources li:target{background:var(--pale);box-shadow:0 0 0 .4rem var(--pale)}}
+@media(hover:hover){.hot:hover .tip{display:block} .data tbody tr:hover,.table tbody tr:hover{background:var(--wash)} .item>summary:hover,.more>summary:hover{background:var(--wash)}}
+@media screen and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:900px){.two,.pair,.three,.split,.facts,.group{grid-template-columns:1fr}.group{gap:1rem}.split>figure{min-height:0}.split>figure img{position:static;height:auto;max-height:80svh}.split.flip>figure{order:0}.cover .words{max-width:min(46rem,76vw)}}
+@media(max-width:720px){.chart.wide{display:none}.chart.narrow{display:block}}
+@media(max-width:640px){body{font-size:1.13rem}.intro,.lead{font-size:1.2rem}.said{grid-template-columns:1fr}.cover .words{max-width:none}.cover img{object-position:var(--focus-tall,var(--focus,50% 50%))}h1{font-size:min(13.4vw,6rem)}.cite{padding:.6em .4em}.group .run{--mark-h:.7rem}
+.scene h2{position:static;color:inherit;padding:var(--far) var(--pad) var(--gap)}.scene{display:flex;flex-direction:column}.scene h2{order:-1}.scene::before{content:none}.scene img{height:auto;min-height:62svh}.item>summary{flex-wrap:wrap;gap:.2rem 1rem}.item .t{flex-basis:80%}.item .m{order:2}}
+@page{size:A4;margin:12mm}
+@media print{:root{--far:11mm;--gap:6mm;--pad:0mm}body{font-size:9.5pt}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section,.intro{display:block}.plain{padding-top:0}.dark,.marked,.pale{padding-inline:7mm}.dark:has(>.scene),.dark.split{padding-inline:0}section:has(>.scene)>:not(.scene){margin-inline:7mm}.bleed>figcaption{padding-inline:7mm}
+.cover{min-height:150mm;padding:7mm 7mm 12mm}.cover .cap{inset-inline:7mm;font-size:7.5pt}h1{font-size:38pt}.answer{font-size:14pt}h2{font-size:24pt}h1,h2,h3{break-after:avoid;break-inside:avoid}h2::after{content:"";display:block;height:100mm;margin-bottom:-100mm}.big::after{content:"";display:block;height:75mm;margin-bottom:-75mm}.big{break-inside:avoid}:is(.record,.end) h2::after{height:30mm;margin-bottom:-30mm}.scene h2::after,.split h2::after{content:none}.big{font-size:60pt}.q p,.said .q p{font-size:30pt}.lead,.intro{font-size:11.5pt}
+.two,.pair,.three{grid-template-columns:1fr 1fr;gap:6mm 9mm}.three{grid-template-columns:repeat(3,1fr)}.two:has(.chart){display:block}.two:has(.chart)>*+*{margin-top:4mm}figure,.two:not(:has(.chart)),.pair,.three,.q,.group,.said,.facts li,.item,.run{break-inside:avoid}.group{grid-template-columns:45mm 1fr}.scene img{height:110mm}.scene h2{left:7mm;top:7mm}.split{display:grid;grid-template-columns:1fr 1fr}.split>figure{min-height:110mm}.split>div{padding:7mm}
+.pick,.data,.item>summary::after,.more>summary::after{display:none}.chart.wide{display:block}.chart.narrow{display:none}.item>summary{padding:1.2mm 3mm;font-size:8pt}.sources{columns:2;font-size:7.5pt}}
+</style>
+<style>
+${own}
+</style>
+</head>
+<body>
+${body}
+<script>
+const all = q => [...document.querySelectorAll(q)]
+all('.pick button').forEach(b => b.onclick = () => {
+  all('.pick button').forEach(x => x.setAttribute('aria-pressed', x === b))
+  all('.item').forEach(i => i.hidden = b.value && i.dataset.kind !== b.value)
+})
+const arrive = () => {
+  const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+  if (t && t.matches('details')) { for (let d = t; d; d = d.parentElement.closest('details')) { d.hidden = false; d.open = true } t.scrollIntoView() }
+}
+addEventListener('hashchange', arrive); arrive()
+</script>
+</body>
+</html>

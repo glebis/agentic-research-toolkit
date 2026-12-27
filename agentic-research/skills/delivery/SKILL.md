@@ -1,6 +1,6 @@
 ---
 name: delivery
-description: Turn finished research into a page people want to read. Use when findings, a comparison or a shortlist must be shown, sent or printed as a designed report, brief or catalogue, when a report needs a cover or illustrations, or when an existing research page needs a design critique or layout check. Not for doing the research, slides, or app interfaces.
+description: Turn finished research into a page people want to read. Use when findings, a comparison or a shortlist must be shown, sent or printed as a designed report, brief, visual story or catalogue, when a report needs a cover or illustrations, or when an existing research page needs a design critique or layout check. Not for doing the research, slides, or app interfaces.
 ---
 
 # Delivery
@@ -23,8 +23,11 @@ Ask what the reader has to do with the page. If the user named a style, use it. 
 | Approve what a shortlist recommends (a CEO, CTO, budget owner or client) | Executive summary: one page with the ask first, then the evidence | `ar report shortlist.json out.html --style summary`; write its [`brief`](../evidence/references/shortlist.md#executive-summary-brief) first |
 | Understand findings that rest on numbers | Tufte with charts: answer, key numbers, figures, sources in the margin | `ar report findings.json out.html`, see [charts.md](../../docs/charts.md) |
 | Read the reasoning beside a shortlist's evidence | Tufte: the same page, with each numeric limit drawn | `ar report shortlist.json out.html --style tufte` |
+| Be drawn into a subject and remember it: people, works, places, a story for the public | Staged: a page laid out for its subject, with a full-screen picture, large quotations and things to count | write the scenes, then `ar stage scenes.html findings.json out.html`, see [staged.md](references/staged.md) |
 | Browse, filter and compare many options | Catalogue: cards and a table | `ar catalogue shortlist shortlist.json outdir` |
 | Look through the claims behind an answer | Claim catalogue | `ar catalogue ledger`; run it with `--help` |
+
+A staged page takes the most work and needs good pictures. Choose it when the user asks for it, when the page is meant for the public, or when the research is about people and what they made. For a quick decision, take a smaller preset.
 
 If no preset fits, write one standalone HTML file by hand: take the styles from the nearest preset, put the answer first and link every figure to its source.
 
@@ -36,7 +39,7 @@ If the `humane` plugin is installed, use `humane:data-visualisation` when the ri
 
 ## 3. Add a cover or illustrations, if wanted
 
-With `report.pictures` at `off`, add pictures only when the user asks; for a report that goes to other people, you may offer a cover once. With `claude`, `codex` or `antigravity`, add a cover made that way, and a section picture only where it helps the reader. [pictures.md](references/pictures.md) covers the brief, the styles, and how to make a picture: draw it as an SVG, engrave a drawing in the Near Twins style, or have Codex or Antigravity generate it. Add the result with `ar report … --pictures pictures.json`.
+With `report.pictures` at `off`, add pictures only when the user asks; for a report that goes to other people, you may offer a cover once. With `claude`, `codex` or `antigravity`, add a cover made that way, and a section picture only where it helps the reader. [pictures.md](references/pictures.md) covers the brief, the styles, and how to make a picture: draw it as an SVG, engrave a drawing in the Near Twins style, or have Codex or Antigravity generate it. Add the result with `ar report … --pictures pictures.json`. A staged page takes its pictures as `<img>` in the scenes and always opens with one, whatever the setting says.
 
 ## 4. Check the layout
 

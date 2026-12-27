@@ -15,12 +15,19 @@ STYLES = ("swiss", "tufte")  # and "summary", which needs a brief and is rendere
 STATES = {"eligible": "Eligible for trial", "excluded": "Excluded for this trial", "pending": "Pending evidence"}
 
 
-def fontfaces():
-    """EB Garamond inside the page, so a report stays one file and looks the same on a computer without the font."""
-    rule = ('@font-face{font-family:"EB Garamond";font-style:%s;font-weight:400 800;font-display:swap;'
-            'src:url(data:font/woff2;base64,%s) format("woff2")}')
-    return "\n".join(rule % (style, base64.b64encode((TEMPLATES / "fonts" / name).read_bytes()).decode("ascii"))
-                     for style, name in (("normal", "ebgaramond.woff2"), ("italic", "ebgaramond-italic.woff2")))
+GARAMOND = (("EB Garamond", "font-style:normal;font-weight:400 800", "ebgaramond.woff2"),
+            ("EB Garamond", "font-style:italic;font-weight:400 800", "ebgaramond-italic.woff2"))
+
+
+def fontfaces(fonts=GARAMOND):
+    """The fonts inside the page, so a report stays one file and looks the same on a computer without them."""
+    rule = '@font-face{font-family:"%s";%s;font-display:swap;src:url(data:font/woff2;base64,%s) format("woff2")}'
+    return "\n".join(rule % (family, look, base64.b64encode((TEMPLATES / "fonts" / name).read_bytes()).decode("ascii"))
+                     for family, look, name in fonts)
+
+
+def chart_styles():
+    return (TEMPLATES / "charts.css").read_text(encoding="utf-8").rstrip()
 
 
 RELATIVE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]*(?:#[A-Za-z0-9_-]+)?")
@@ -37,9 +44,9 @@ def source_ids(doc, claim_ids):
     return list(dict.fromkeys(row["source_id"] for cid in claim_ids for row in doc.claims[cid]["evidence"]))
 
 
-def checks(sl):
+def checks(sl, cited=None):
     """How well the evidence behind this report was checked, counted from its ledger."""
-    cited = sl.claim_ids if isinstance(sl, findings.Findings) else list(dict.fromkeys(cid for s in sl.standings for cid in s.claim_ids))
+    cited = cited or (sl.claim_ids if isinstance(sl, findings.Findings) else list(dict.fromkeys(cid for s in sl.standings for cid in s.claim_ids)))
     claims = {}
     for cid in cited:
         status = sl.claims[cid]["status"]
@@ -171,15 +178,6 @@ def render(sl, style=None, review_url=None, pics=None):
         body = "\n".join(article(sl, s, numbered, sidenotes=style == "tufte") for s in sl.standings)
         if style == "tufte":
             body = shortlist_section(sl, body, numbered)
-    lines = []
-    for sid in cited:
-        source = sl.sources[sid]
-        problem = check_url(source["url"], https_only=True)
-        if problem:
-            raise ValueError(f"{sid}: {problem}")
-        label = f'{source.get("title", sid)} · checked {source["checked_on"]}'
-        link = escape(source["url"], quote=True)
-        lines.append(f'<li id="src-{numbered[sid]}">{escape(label)}<a class="source-url" href="{link}">{link}</a></li>')
     data = sl.data
     note, lead = (checks_note if style == "tufte" else checks_html)(checks(sl), review_url), is_findings and data.get("lead")
     if lead:
@@ -191,10 +189,10 @@ def render(sl, style=None, review_url=None, pics=None):
     if is_findings:
         answer += refs(source_ids(sl, sl.ledger["decision_claim_ids"]), numbered)
     return Template((TEMPLATES / f"{style}.html").read_text(encoding="utf-8")).substitute(
-        fonts=fontfaces() if style == "tufte" else "",
+        fonts=fontfaces() if style == "tufte" else "", charts=chart_styles() if style == "tufte" else "",
         title=escape(data["title"]), edition=escape(date.fromisoformat(data["date"]).strftime("%d %b %Y").lstrip("0")),
         question=escape(data["question"]), scope=escape(data["scope"]), decision=answer,
-        decision_heading="Answer" if is_findings else "Recommendation", results=body, sources="\n".join(lines), 
+        decision_heading="Answer" if is_findings else "Recommendation", results=body, sources=source_list(sl, numbered),
         checks=note,
         findings=key_findings(sl) if is_findings else "",
         cover=pictures.cover_html(pics), credit=pictures.credit_html(pics),
@@ -217,6 +215,19 @@ def cite(target, n, kind, title):
     """A raised number that links to its evidence and shows what it is on hover and focus."""
     title = escape(title, quote=True)
     return f'<a class="cite" href="#{target}" aria-label="{kind} {n}: {title}" data-source="{title}">{n}</a>'
+
+
+def source_list(doc, numbered):
+    lines = []
+    for sid, n in numbered.items():
+        source = doc.sources[sid]
+        problem = check_url(source["url"], https_only=True)
+        if problem:
+            raise ValueError(f"{sid}: {problem}")
+        label = f'{source.get("title", sid)} · checked {source["checked_on"]}'
+        link = escape(source["url"], quote=True)
+        lines.append(f'<li id="src-{n}">{escape(label)}<a class="source-url" href="{link}">{link}</a></li>')
+    return "\n".join(lines)
 
 
 def refs(ids, numbered):

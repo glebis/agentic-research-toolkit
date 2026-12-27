@@ -15,7 +15,7 @@ Render only after checking the facts, interpretation, and unresolved items. A re
 | `ar vault ledger LEDGER OUTDIR` | evidence ledger | The same notes for research without a shortlist: every claim and source, with the claims the answer rests on listed first. |
 | `ar export LEDGER\|SHORTLIST OUT.json` | either | One JSON file for other agents and tools. |
 
-Run `ar layout OUT.html --shots DIR` on the finished page to measure its layout at desktop, phone and print width. It needs Chrome.
+Run `ar layout OUT.html --shots DIR` on the finished page to measure its layout in many window shapes and in print, and to check that every line can be read against what is behind it. It needs Chrome.
 
 Open the HTML directly or print it to A4 from the browser. Check that the question comes before the conclusion, eligibility is unchanged, and the sources link correctly. Review audience permissions before sharing; margin notes and collapsed catalogue fields are embedded in the file.
 

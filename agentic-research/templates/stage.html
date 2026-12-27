@@ -38,6 +38,9 @@ figcaption,.cap,.note{font:400 .92rem/1.42 var(--sans);color:var(--muted)}figcap
 .cover.veil::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--veil,0deg),rgb(0 0 0/.82),transparent 62%)}
 .cover.light{background:var(--pale);color:#111}.cover.light .cap{color:#2c2320}
 h1{font-weight:850;font-size:clamp(2.6rem,min(5.5vw,9.6svh),7rem);line-height:.9;font-stretch:88%;letter-spacing:-.044em}
+/* Words that a picture runs under get a ground of their own, line by line. The script below decides, for each window. */
+@media screen{.backed .words :is(h1,p)>.line,.backed .cap>.line{background:var(--back,var(--night));padding:.06em .5rem;-webkit-box-decoration-break:clone;box-decoration-break:clone}.backed.light :is(.words,.cap) .line{background:var(--back,var(--pale))}
+.backed :is(.words,.cap){margin-left:-.5rem}.backed h1{line-height:1.07}.backed h1>.line{padding-block:0}.backed .answer{line-height:1.2}}
 .edition{font:600 1rem/1.3 var(--sans);margin-top:1rem}
 .answer{font:700 clamp(1.25rem,min(1.9vw,3.4svh),2.1rem)/1.16 var(--sans);letter-spacing:-.02em;max-width:34ch}.words .answer{margin-top:clamp(1.1rem,3svh,2rem)}
 .cover .cap{position:absolute;right:var(--pad);bottom:1.1rem;left:var(--pad);color:#d9d3ce;font-size:.85rem}
@@ -121,6 +124,43 @@ const all = q => [...document.querySelectorAll(q)]
 all('.pick button').forEach(b => b.onclick = () => {
   all('.pick button').forEach(x => x.setAttribute('aria-pressed', x === b))
   all('.item').forEach(i => i.hidden = b.value && i.dataset.kind !== b.value)
+})
+// A cover is cropped differently in every window. Where the picture under the words would hide them, back the words.
+const backWords = cover => {
+  cover.classList.remove('backed')
+  const img = [...cover.querySelectorAll('img')].find(i => i.offsetWidth)
+  if (!img || !img.naturalWidth) return
+  const box = img.getBoundingClientRect(), pen = Object.assign(document.createElement('canvas'), { width: box.width, height: box.height }).getContext('2d', { willReadFrequently: true })
+  const k = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k
+  const [fx, fy] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100)
+  const light = ([r, g, b]) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b) + .05 }
+  const hidden = line => {
+    const style = getComputedStyle(line), step = parseFloat(style.fontSize) / 2, ink = light(style.color.match(/[\d.]+/g).map(Number))
+    return [...line.getClientRects()].some(r => {
+      const wide = Math.min(r.width, box.right - r.left)
+      if (wide < 1) return false
+      const { data, width } = pen.getImageData(r.left - box.left, r.top - box.top + r.height * .22, wide, r.height * .56), all = [], lost = []
+      for (let i = 0; i < data.length; i += 4) {
+        const at = Math.floor(i / 4 % width / step), back = light([data[i], data[i + 1], data[i + 2]])
+        all[at] = (all[at] || 0) + 1
+        if (Math.max(ink, back) / Math.min(ink, back) < 2.5) lost[at] = (lost[at] || 0) + 1
+      }
+      return all.some((n, at) => lost[at] > n * .25)
+    })
+  }
+  try {
+    pen.drawImage(img, (box.width - w) * fx, (box.height - h) * fy, w, h)
+    cover.classList.toggle('backed', [...cover.querySelectorAll('.line')].some(hidden))
+  } catch (e) { cover.classList.add('backed') } // the picture can't be read, so play safe
+}
+all('.cover:not(.veil)').forEach(cover => {
+  cover.querySelectorAll('.words h1,.words p,.cap').forEach(e => {
+    const line = document.createElement('span'); line.className = 'line'; line.append(...e.childNodes); e.append(line)
+  })
+  const check = () => backWords(cover)
+  new ResizeObserver(check).observe(cover)
+  cover.querySelectorAll('img').forEach(i => i.addEventListener('load', check))
+  document.fonts.ready.then(check)
 })
 const arrive = () => {
   const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))

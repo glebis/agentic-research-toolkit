@@ -67,8 +67,8 @@ class ChromeTests(unittest.TestCase):
             '<a href="#gone">[4]</a><img src="missing.png" alt="A chart">'))
         self.assertEqual(rows.keys(), {"sideways scroll", "overlapping text", "cut-off text", "tiny text",
                                        "weak contrast", "dead link", "missing image"})
-        self.assertEqual(rows["sideways scroll"]["views"], ["phone"])
-        self.assertEqual(rows["tiny text"]["views"], ["desktop", "phone", "print"])
+        self.assertEqual(rows["sideways scroll"]["views"], ["phone", "small phone"])
+        self.assertEqual(rows["tiny text"]["views"], list(layout.VIEWS))
 
     def test_deliberate_patterns_pass(self):
         rows = self.rows(page(
@@ -99,13 +99,37 @@ class ChromeTests(unittest.TestCase):
         rows = self.rows(page(wide, "body{margin:0} @page{size:A5;margin:16mm} @media print{.a{width:670px}}"))
         self.assertEqual(rows["sideways scroll"]["views"], ["print"])
 
+    PICTURE = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700' preserveAspectRatio='xMaxYMid slice'><path d='M0 0H1000V700H0Z' fill='%23c32c1c'/>{}</svg>"
+
+    def cover(self, shape, words="A title over a picture", style=""):
+        src = "data:image/svg+xml," + self.PICTURE.format(shape).replace("#", "%23").replace("<", "%3C").replace(">", "%3E")
+        return page(f'<div class="c"><img src="{src}" alt=""><p><span>{words}</span></p></div>',
+                    "body{margin:0}.c{position:relative;height:100vh}img{position:absolute;width:100%;height:100%;object-fit:cover}"
+                    "p{position:absolute;left:20px;top:200px;margin:0;font:700 40px/1.2 sans-serif;color:#fff}" + style)
+
+    def test_words_lost_in_a_picture_are_found_and_a_backed_line_passes(self):
+        leg = "<path d='M0 0H400V700H0Z' fill='white'/>"
+        row = self.rows(self.cover(leg))["unreadable text"]
+        self.assertEqual(row["level"], "error")
+        self.assertIn("desktop", row["views"])
+        self.assertEqual(self.rows(self.cover(leg, style="span{background:#c32c1c}")), {})
+
+    def test_a_thin_line_behind_words_passes(self):
+        self.assertEqual(self.rows(self.cover("<path d='M0 235H1000' stroke='white' stroke-width='2'/>")), {})
+
+    def test_rules_about_the_windows_shape_see_the_window(self):
+        rows = self.rows(page("<p class='a'>Words</p><div style='height:3000px'></div>", "@media (min-aspect-ratio:1/1){.a{width:3000px}}"))
+        self.assertEqual(rows["sideways scroll"]["views"],
+                         ["desktop", "phone sideways", "tablet sideways", "square window", "low window", "wide screen"])
+
     def test_a_long_page_is_saved_in_readable_pieces(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "page-phone-9.png").write_bytes(b"old")
             self.rows(page("<p style='height:3000px'>Top</p><p>End</p>"), tmp)
-            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()),
-                             ["page-desktop-1.png", "page-desktop-2.png", "page-desktop-3.png",
-                              "page-phone-1.png", "page-phone-2.png", "page-phone-3.png", "page-print.pdf"])
+            names = {p.name for p in Path(tmp).iterdir()}
+            self.assertEqual({n for n in names if n.endswith(("-2.png", "-3.png", "-9.png"))},
+                             {"page-desktop-2.png", "page-desktop-3.png", "page-phone-2.png", "page-phone-3.png"})
+            self.assertLessEqual({"page-desktop-1.png", "page-phone-1.png", "page-square-window-1.png", "page-print.pdf"}, names)
 
     def test_page_script_text_cannot_end_the_wrapper(self):
         self.assertEqual(self.rows(page("<p>Fine</p><script>var a = '<\\/script>%s';</script>")), {})
@@ -118,8 +142,7 @@ class ChromeTests(unittest.TestCase):
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 self.assertEqual(main(["layout", str(path), "--json", "--shots", str(Path(tmp) / "shots")]), 1)
             self.assertEqual(json.loads(out.getvalue())[0]["kind"], "dead link")
-            self.assertEqual(sorted(p.name for p in (Path(tmp) / "shots").iterdir()),
-                             ["page-desktop-1.png", "page-phone-1.png", "page-print.pdf"])
+            self.assertEqual(len(list((Path(tmp) / "shots").iterdir())), len(layout.VIEWS))
             with mock.patch.object(layout.settings, "get", return_value="warn"), \
                     contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
                 self.assertEqual(main(["layout", str(path)]), 0)

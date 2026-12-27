@@ -11,7 +11,7 @@ Site: <https://research.salient.community>
 
 ## What is in the plugin
 
-The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed. The **`delivery`** skill turns the finished result into a page: it picks a preset for the reader, checks the layout at desktop, phone and print width, critiques the picture and fixes it.
+The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed. The **`delivery`** skill turns the finished result into a page: it picks a preset for the reader, checks the layout in many window shapes and in print, checks that every line can be read, critiques the picture and fixes it.
 
 | Task | Main commands | Guide |
 |---|---|---|
@@ -85,7 +85,7 @@ Optional [OpenRouter research](agentic-research/docs/routes.md#openrouter) suppo
 | `ar picture DRAWING.svg OUT --engrave daylight\|backlit\|both [--no-paper]` | Turns a drawing into a hand-tinted engraving on a dark plate, in local headless Chrome. |
 | `ar vault init\|audit\|shortlist\|ledger …` | Open Knowledge Format 0.3 notes from a shortlist or an evidence ledger. The audit reads 0.2 and 0.3. |
 | `ar export LEDGER\|SHORTLIST OUT.json [--answer FILE]` | One JSON file for other agents and tools: question, answer, claims, sources, verdicts and what the checker looked up. |
-| `ar layout PAGE.html [--shots DIR] [--json]` | Measures any finished page in local headless Chrome at desktop, phone and print width: sideways scrolling, overlapping or cut-off text, missing images, dead links in the page, tiny text, weak contrast. Exits 1 on faults, unless `report.layout_check` is `warn` or `off`. Says nothing about design quality or content. |
+| `ar layout PAGE.html [--shots DIR] [--json]` | Measures any finished page in local headless Chrome, in nine window shapes and in print: text that disappears into a picture or colour behind it, sideways scrolling, overlapping or cut-off text, missing images, dead links in the page, tiny text, weak contrast. Exits 1 on faults, unless `report.layout_check` is `warn` or `off`. Says nothing about design quality or content. |
 | `ar run import\|fetch\|locate\|judge\|status\|report\|to-ledger …` | Deep Research run verification; `report` writes a review page of every citation, failures first. |
 | `ar claims REPORT.md OUT.json` | Extracts checkable claims from an uncited report into an unverified ledger skeleton. |
 | `ar diff OLD NEW [--old-shortlist --new-shortlist]` | Compares ledgers by claim ID; failed re-reads are rechecks, not reversals. |

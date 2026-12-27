@@ -70,7 +70,11 @@ The file is an HTML fragment: a `<style>`, a `.cover`, and one `<section>` per s
 | `.facts` holding `<h3>` and `<ul>` | Short dated facts, `<li><b>Label</b>text</li>` |
 | `details.item`, `details.more` | Your own records. `.pick` holds buttons that filter items by `data-kind` |
 
-`--focus` is the point of a picture that must survive cropping, and `--focus-tall` the same on a phone. `--mark-w`, `--mark-h` and `--mark-round` shape the marks. Add your own CSS for a scene the classes don't cover, and draw a diagram as inline SVG. Your own fonts work as `.woff2` files beside the page. Keep charts on a light ground.
+`--focus` is the point of a picture that must survive cropping, and `--focus-tall` the same on a phone.
+
+Compose the cover so that the words have empty ground in most windows. Where the picture still runs under them, the page gives each line of words a background by itself, in that window only. `--back` sets its colour; without it, it is the cover's ground (`--night`, or `--pale` on a `.light` cover). A `.veil` cover is left alone, so check it with `ar layout`, and add the class `backed` to the cover if its words need the background everywhere.
+
+`--mark-w`, `--mark-h` and `--mark-round` shape the marks. Add your own CSS for a scene the classes don't cover, and draw a diagram as inline SVG. Your own fonts work as `.woff2` files beside the page. Keep charts on a light ground.
 
 ## 4. Rules for the content
 

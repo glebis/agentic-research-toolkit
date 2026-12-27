@@ -1,4 +1,5 @@
 """Render a checked shortlist (Swiss, Tufte or executive summary) or findings with charts (Tufte) as standalone HTML."""
+import base64
 import re
 from datetime import date
 from html import escape
@@ -12,6 +13,14 @@ from .urls import check_url
 TEMPLATES = Path(__file__).resolve().parents[2] / "templates"
 STYLES = ("swiss", "tufte")  # and "summary", which needs a brief and is rendered by brief.py
 STATES = {"eligible": "Eligible for trial", "excluded": "Excluded for this trial", "pending": "Pending evidence"}
+
+
+def fontfaces():
+    """EB Garamond inside the page, so a report stays one file and looks the same on a computer without the font."""
+    rule = ('@font-face{font-family:"EB Garamond";font-style:%s;font-weight:400 800;font-display:swap;'
+            'src:url(data:font/woff2;base64,%s) format("woff2")}')
+    return "\n".join(rule % (style, base64.b64encode((TEMPLATES / "fonts" / name).read_bytes()).decode("ascii"))
+                     for style, name in (("normal", "ebgaramond.woff2"), ("italic", "ebgaramond-italic.woff2")))
 
 
 RELATIVE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]*(?:#[A-Za-z0-9_-]+)?")
@@ -182,6 +191,7 @@ def render(sl, style=None, review_url=None, pics=None):
     if is_findings:
         answer += refs(source_ids(sl, sl.ledger["decision_claim_ids"]), numbered)
     return Template((TEMPLATES / f"{style}.html").read_text(encoding="utf-8")).substitute(
+        fonts=fontfaces() if style == "tufte" else "",
         title=escape(data["title"]), edition=escape(date.fromisoformat(data["date"]).strftime("%d %b %Y").lstrip("0")),
         question=escape(data["question"]), scope=escape(data["scope"]), decision=answer,
         decision_heading="Answer" if is_findings else "Recommendation", results=body, sources="\n".join(lines), 

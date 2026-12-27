@@ -269,6 +269,11 @@ class FindingsReport(unittest.TestCase):
             for target in targets:
                 self.assertIn(f'id="{target}"', page)
 
+    def test_a_tufte_report_carries_its_fonts(self):
+        page = report.render(report.load(ROOT / "examples" / "ai-adoption-europe" / "findings.json"))
+        self.assertEqual(page.count("@font-face"), 2)
+        self.assertNotRegex(page, r"url\((?!data:)")
+
     def test_a_lead_figure_stands_beside_the_answer_and_leaves_its_section(self):
         path = ROOT / "examples" / "ai-adoption-europe" / "findings.json"
         doc = report.load(path)

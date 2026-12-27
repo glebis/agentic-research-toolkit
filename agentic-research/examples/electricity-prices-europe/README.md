@@ -22,7 +22,7 @@ scripts/ar report examples/electricity-prices-europe/findings.json ../preview/el
 scripts/ar picture examples/electricity-prices-europe/pictures/meter.svg examples/electricity-prices-europe/pictures/meter --engrave daylight --no-paper
 ```
 
-`staged.html` tells the same findings as a staged report, where one lit pane is one cent:
+`staged.html` tells the same findings as a staged report, in red and white, where one lamp on the wire is one cent. Claude drew its pictures; two of them are the woodcut's, in red:
 
 ```sh
 scripts/ar stage examples/electricity-prices-europe/staged.html examples/electricity-prices-europe/findings.json ../preview/electricity-prices-staged.html

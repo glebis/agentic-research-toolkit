@@ -1,7 +1,7 @@
 {
   "name": "agentic-research",
   "description": "Evidence-first research for agents: evidence ledgers with a structural checker, hard-gate shortlists where unknown never means failed, Deep Research import and citation verification, refresh diffs, and Swiss, Tufte, staged, catalogue and vault outputs. One stdlib-only `ar` CLI.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Gleb Kalinin",
     "url": "https://github.com/glebis"

@@ -117,6 +117,7 @@ function layoutProbe(doc, smallest = 10) {
   }
 
   const small = new Map()
+  const blocks = [] // every line of text with its colour, to compare with the pixels behind it
   for (const run of runs) {
     if (decoration(run.el)) continue
     const svg = run.el.ownerSVGElement
@@ -126,14 +127,19 @@ function layoutProbe(doc, smallest = 10) {
       const size = px.toFixed(1)
       small.set(size, [...(small.get(size) || []), run.text])
     }
+    if (svg && /^(none|url)/.test(run.style.fill)) continue
+    const ink = rgba(svg ? run.style.fill : run.style.webkitTextFillColor)
+    if (!ink[3]) continue // filled by a gradient or a picture
+    for (const p of parents(run.el)) ink[3] *= +win.getComputedStyle(p).opacity
+    const large = px >= 24 || (px >= 18.66 && +run.style.fontWeight >= 700)
     const r = run.rects[0]
     const back = behind(run.el, r)
+    // Text scrolled out of a box isn't painted where it was measured.
+    const box = boxAround(run.el)?.getBoundingClientRect()
+    const rects = run.rects.filter(q => q.left >= 0 && q.right <= width + 1 && (!box || (q.left >= box.left - 1 && q.right <= box.right + 1)))
+    if (rects.length) blocks.push({ text: run.text, ink, px, large, picture: !back, rects: rects.map(q => [q.left, q.top, q.width, q.height].map(Math.round)) })
     if (!back || r.top < 0 || r.left < 0 || r.left + r.width / 2 > width) continue
-    const ink = rgba(svg ? run.style.fill : run.style.color)
-    if (svg && run.style.fill === 'none') continue
-    for (const p of parents(run.el)) ink[3] *= +win.getComputedStyle(p).opacity
     const ratio = contrast(over(ink, back), back)
-    const large = px >= 24 || (px >= 18.66 && +run.style.fontWeight >= 700)
     if (ratio < (large ? 3 : 4.5)) add('review', 'weak contrast', run.text, `${ratio.toFixed(1)}:1, needs ${large ? 3 : 4.5}:1`)
   }
   for (const [size, texts] of small) add('review', 'tiny text', texts[0], `${size}px, ${texts.length} place${texts.length > 1 ? 's' : ''}`)
@@ -143,7 +149,67 @@ function layoutProbe(doc, smallest = 10) {
     const id = decodeURIComponent(a.getAttribute('href').slice(1))
     if (id && id !== 'top' && !doc.getElementById(id) && !doc.getElementsByName(id).length) add('error', 'dead link', quote(a.textContent) || '#' + id, `nothing is named #${id}`)
   }
-  return { found, texts: runs.length, height: root.scrollHeight }
+  return { found, blocks, texts: runs.length, height: root.scrollHeight }
+}
+
+// Settle the rules that depend on the window's height or shape, before the page is measured in a frame as tall as itself.
+function settleShape(doc) {
+  const visit = rules => {
+    for (const rule of rules) {
+      if (rule.type === 4 && /height|aspect-ratio|orientation/.test(rule.media.mediaText)) {
+        rule.media.mediaText = doc.defaultView.matchMedia(rule.media.mediaText).matches ? 'all' : 'not all'
+      }
+      if (rule.cssRules) visit(rule.cssRules)
+    }
+  }
+  for (const sheet of doc.styleSheets) try { visit(sheet.cssRules) } catch (e) { /* a style sheet from another site can't be read */ }
+}
+
+// Leave everything on the page but the letters, so that a picture shows what is behind them.
+function hideLetters(doc) {
+  const style = doc.createElement('style')
+  style.textContent = `*,*::before,*::after{-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important;transition:none!important}
+    svg text,svg tspan{fill:transparent!important}`
+  doc.head.append(style)
+}
+
+// Compare each line of text with the pixels behind it. `pictures` show the page without its
+// letters. A line is read in pieces about half a letter wide, so a thin wire under a title passes, and a table leg
+// that hides two letters of a long line doesn't.
+async function readBlocks({ blocks, pictures }) {
+  const light = (r, g, b) => { const f = v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
+  const found = [], reported = new Set()
+  for (const { from, src } of pictures) {
+    const img = await new Promise((yes, no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = no; i.src = src })
+    const pen = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }).getContext('2d', { willReadFrequently: true })
+    pen.drawImage(img, 0, 0)
+    for (const block of blocks) for (const [left, top, wide, high] of block.rects) {
+      // Letters fill the middle of their line box.
+      const y = Math.round(top + high * 0.22) - from, h = Math.max(1, Math.round(high * 0.56))
+      if (y < 0 || y + h > img.height || left >= img.width) continue
+      const w = Math.min(wide, img.width - left), { data } = pen.getImageData(left, y, w, h)
+      const need = block.large ? 3 : 4.5, step = Math.max(3, Math.round(block.px / 2)), alpha = block.ink[3]
+      const sizes = [], lost = [], weak = []
+      for (let row = 0; row < h; row++) for (let x = 0; x < w; x++) {
+        const i = (row * w + x) * 4, cell = Math.floor(x / step)
+        const back = [data[i], data[i + 1], data[i + 2]]
+        const [a, b] = [light(...back), light(...back.map((c, k) => block.ink[k] * alpha + c * (1 - alpha)))]
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+        sizes[cell] = (sizes[cell] || 0) + 1
+        if (ratio < 1.6) lost[cell] = (lost[cell] || 0) + 1
+        if (ratio < need) weak[cell] = (weak[cell] || 0) + 1
+      }
+      const part = list => sizes.filter((all, k) => (list[k] || 0) > all * 0.35).length / sizes.length
+      const say = (level, kind, share, detail) => {
+        if (reported.has(kind + block.text)) return
+        reported.add(kind + block.text)
+        found.push({ level, kind, text: block.text, detail: `${Math.max(1, Math.round(share * 100))}% of a line ${detail}` })
+      }
+      if (part(lost)) say('error', 'unreadable text', part(lost), 'disappears into what is behind it')
+      else if (block.picture && part(weak)) say('review', 'weak contrast over a picture', part(weak), `is below ${need}:1`)
+    }
+  }
+  return { found }
 }
 
 // Turn on the page's print rules and return the width in px that its paper leaves between the margins.

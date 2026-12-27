@@ -49,7 +49,9 @@ Skip this if `report.layout_check` is `off`, and say so when you hand over.
 sh "$AR" layout out.html --shots shots
 ```
 
-It measures the page at desktop, phone and print width in the local Chrome, and saves what a reader would see: numbered pictures from top to bottom for desktop and phone, and the printed pages as a PDF. The grey strip beside a phone picture is outside the page. Fix every `error:`. For each `review:` line, fix it or say why it stays. If Chrome is missing, tell the user that the layout was not checked.
+It measures the page in print and in nine window shapes in the local Chrome, from a small phone to a wide screen, with a nearly square window among them. It compares every line of text with the pixels behind it. It saves what a reader would see: numbered pictures from top to bottom for desktop and phone, the first screen of the other windows, and the printed pages as a PDF. The grey strip beside a phone picture is outside the page.
+
+Then read every block of text in the pictures yourself: title, answer, date, credit, captions, chart labels. Nothing may cross a letter, and every block must be easy to read at its size. Fix every `error:`. `unreadable text` means that words disappear into what is behind them: move the words or the picture, or give those words a background that follows each line, on a `<span>` and not on the whole block. Use that background only where words and picture collide. For each `review:` line, fix it or say why it stays. If Chrome is missing, tell the user that the layout was not checked.
 
 ## 5. Critique the page
 

@@ -12,6 +12,12 @@ sys.path.insert(0, str(ROOT / "lib"))
 from agentic_research import layout, pictures, stage
 from agentic_research.cli import main
 
+try:
+    layout.chrome()
+    HAS_CHROME = True
+except layout.LayoutError:
+    HAS_CHROME = False
+
 EXAMPLE = ROOT / "examples" / "electricity-prices-europe"
 COVER = '<style>:root{--mark:#123456}</style><header class="cover"><h1>What now?</h1></header>'
 END = "<section><h2>Record</h2>{{record}}</section><section><h2>Sources</h2>{{sources}}</section>"
@@ -40,6 +46,17 @@ class StageTests(unittest.TestCase):
         self.assertIn("<title>What should a household budget for electricity?</title>", html)
         self.assertIn('id="fig-average"', html)
         self.assertEqual(html.count('data-kind="supported"'), len(self.doc.claims))
+
+    @unittest.skipUnless(HAS_CHROME, "Chrome is not installed")
+    def test_words_on_the_cover_stay_readable_in_every_window(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            out = Path(tmp) / "out.html"
+            main(["stage", str(EXAMPLE / "staged.html"), str(EXAMPLE / "findings.json"), str(out)])
+            readable = {r["kind"] for r in layout.merge(layout.inspect(out))}
+            out.write_text(out.read_text(encoding="utf-8").replace("cover.classList.toggle('backed'", "cover.classList.toggle('off'"), encoding="utf-8")
+            unbacked = {r["kind"]: r["views"] for r in layout.merge(layout.inspect(out))}
+        self.assertNotIn("unreadable text", readable)
+        self.assertIn("square window", unbacked["unreadable text"])
 
     def test_every_citation_leads_to_a_listed_source(self):
         html, _ = self.build()

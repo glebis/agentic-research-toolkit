@@ -5,13 +5,14 @@ Look at the pictures, not the source. If you can't see the rendered page, say so
 ## Look in this order
 
 1. **First read.** What does the eye reach first, second and third? The first should be the answer, or the question with the answer right under it. A date, a label or a decorative number should never win.
-2. **The answer survives skimming.** Read only the title, the headings and the highlighted words. They should give the conclusion and the condition that would change it. The title asks the question that the answer answers, and the answer includes its number.
-3. **Emphasis.** One strong device per screen. If everything is bold, large or red, nothing is. Highlight the finding, not the topic.
-4. **Grouping.** Things that belong together sit closer than things that don't. Try space before you add a line, a box or a background.
-5. **Evidence nearby.** A reader can get from a number to its source in one step. Unknown and conflicting values look different from checked ones.
-6. **Charts.** The title states the finding, and the picture shows it without the caption, with the values it rests on. It claims no more than the data covers: "of the six countries shown", not "in Europe". No colour, texture or shape hints at a measure that isn't there.
-7. **Phone.** The answer is on the first screen. Tables still show what a row is about. Margin notes follow the text they explain.
-8. **Print.** Headings stay with their text, captions with their charts, no row is split across pages, and nothing is left alone on a last page.
+2. **Every block can be read.** Go through the title, answer, date, credit, captions and chart labels one by one, in every window shape. A picture that sits well on a wide screen can run under the words in a square one.
+3. **The answer survives skimming.** Read only the title, the headings and the highlighted words. They should give the conclusion and the condition that would change it. The title asks the question that the answer answers, and the answer includes its number.
+4. **Emphasis.** One strong device per screen. If everything is bold, large or red, nothing is. Highlight the finding, not the topic.
+5. **Grouping.** Things that belong together sit closer than things that don't. Try space before you add a line, a box or a background.
+6. **Evidence nearby.** A reader can get from a number to its source in one step. Unknown and conflicting values look different from checked ones.
+7. **Charts.** The title states the finding, and the picture shows it without the caption, with the values it rests on. It claims no more than the data covers: "of the six countries shown", not "in Europe". No colour, texture or shape hints at a measure that isn't there.
+8. **Phone.** The answer is on the first screen. Tables still show what a row is about. Margin notes follow the text they explain.
+9. **Print.** Headings stay with their text, captions with their charts, no row is split across pages, and nothing is left alone on a last page.
 
 ## On a staged page, look also at
 

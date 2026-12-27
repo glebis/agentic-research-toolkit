@@ -3,13 +3,13 @@
 <style>
 :root{--mark:#c32c1c;--on-mark:#fff;--night:#c32c1c}
 .cover .words{max-width:37vw}.cover h1{font-size:clamp(2.4rem,min(4.6vw,9.6svh),6.4rem)}
-.cover .tall{display:none}
+.cover .tall{display:none}.cover .cap{color:#fff}
 .lamps .run{--per-row:40;gap:0}
 .lamps .mark{--mark-h:3rem;--drop:1.9rem;--bulb:clamp(.24rem,.42vw,.42rem);border-radius:0;background:
   linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,
   linear-gradient(#fff,#fff) 50% 0/2px var(--drop) no-repeat,
   radial-gradient(circle at 50% var(--drop),#fff var(--bulb),#0000 calc(var(--bulb) + .6px))}
-@media screen and (max-width:640px),screen and (max-aspect-ratio:1/1){.cover .words{max-width:none}.cover h1{font-size:min(12.4vw,6rem)}.cover .answer{font-size:max(1.25rem,2.9vw)}.cover img{object-position:var(--focus-tall)}.cover .wide{display:none}.cover .tall{display:block}}
+@media screen and (max-width:640px),screen and (max-aspect-ratio:1/1){.cover .words{max-width:none}.cover h1{font-size:min(12.4vw,7.5svh,6rem)}.cover .answer{font-size:max(1.25rem,2.9vw)}.cover img{object-position:var(--focus-tall)}.cover .wide{display:none}.cover .tall{display:block}}
 @media(max-width:640px){.lamps .run{--per-row:20}.lamps .mark{--bulb:.3rem}}
 @media print{.cover{min-height:103mm}.cover .tall{display:none}.cover .words{max-width:40%}.cover h1{font-size:22pt}.answer{font-size:10.5pt}.lamps .mark{--mark-h:9mm;--drop:5mm;--bulb:1.1mm}}
 .bleed img{height:max(20vw,11rem);object-fit:cover}

@@ -1,0 +1,47 @@
+<!-- The idea: a dark house where every lit pane is one cent of the price of a kilowatt-hour.
+     Amber means what a household pays, and nothing else. Charts about anything else are drawn in black or white. -->
+<style>
+:root{--mark:#eda81c;--on-mark:#17120a;--night:#0c0b0a;--mark-w:1.15rem;--mark-h:1.7rem;--mark-round:1px}
+:root{--chart:var(--ink)}
+.cover .words{max-width:min(60rem,66vw)}
+@media(max-width:640px){.cover .words{max-width:none}}
+.panes .run{--per-row:20;--mark-h:clamp(1.05rem,2.9vw,2.9rem);gap:clamp(.25rem,.5vw,.5rem)}
+.years .run{gap:.35rem}
+</style>
+<header class="cover veil" style="--focus:78% 40%;--focus-tall:97% 50%;--veil:20deg">
+<img src="pictures/hallway.jpg" alt="A dim hallway: an old electricity meter on the wall, and a cable that runs from it to a half-open door with a lit kitchen behind">
+<div class="words"><h1>What should a household budget for electricity?</h1>
+<p class="answer">Plan with 28 cents per kilowatt-hour, the EU average, and use your own country’s figure if you can.</p><p class="edition">Research brief · {{date}}</p></div>
+<p class="cap">Illustration made with Codex</p></header>
+
+<div class="intro"><div class="two"><p>The price that shocked households in 2022 never went back. The EU average has moved between 28 and 29 cents since 2023, about a third above its level in early 2019.{{cite: price-eu}}</p>
+<p>All prices are for homes that use 2,500 to 4,999 kilowatt-hours a year, with every tax included. They are in current euro, so inflation is still in them.{{cite: price-eu}}</p></div></div>
+
+<section class="dark" id="countries" style="margin-top:var(--far)"><h2>The average hides the country</h2>
+<div class="panes">
+<div class="group"><div><h3>Hungary</h3><p>11 cents, the lowest price in the EU</p></div>{{marks: 11 | Hungary, 11 cents}}</div>
+<div class="group"><div><h3>EU average</h3><p>28 cents, the planning figure</p></div>{{marks: 28 | EU average, 28 cents}}</div>
+<div class="group"><div><h3>Germany</h3><p>36 cents</p></div>{{marks: 36 | Germany, 36 cents}}</div>
+<div class="group"><div><h3>Ireland</h3><p>39 cents, the highest</p></div>{{marks: 39 | Ireland, 39 cents}}</div></div>
+<p class="note">Each lit pane is one cent of the price of a kilowatt-hour in the first half of 2026, rounded to whole cents.{{cite: price-hu, price-eu, price-de, price-ie}}</p></section>
+
+<section id="level"><h2>The shock became the new level</h2>
+<div class="two"><div class="text"><p>Prices rose for two years, from 22 cents in early 2021 to 29 in early 2023. Then they stopped rising, and they stayed where they were.{{cite: price-eu}}</p>
+<p>So a budget built on the years before the crisis will fall short. The latest figure is the better guide.</p></div>{{figure: average}}</div></section>
+
+<section class="pale" id="paths"><h2>Two countries, two shocks</h2>
+<div class="two years"><div><h3>Denmark</h3><p>The price reached 59 cents in late 2022, its highest since 2019. It is now 24, below its level in 2019.{{cite: price-dk}}</p>
+<p class="cap" style="margin:1.6rem 0 .5rem">Late 2022</p>{{marks: 59 | Denmark in late 2022, 59 cents}}<p class="cap" style="margin:1.4rem 0 .5rem">Early 2026</p>{{marks: 24 | Denmark in early 2026, 24 cents}}</div>
+<div><h3>The Netherlands</h3><p>The price first fell to 3 cents in early 2022. A year later it was 36. It has since come down to 24.{{cite: price-nl}}</p>
+<p class="cap" style="margin:1.6rem 0 .5rem">Early 2022</p>{{marks: 3 | The Netherlands in early 2022, 3 cents}}<p class="cap" style="margin:1.4rem 0 .5rem">Early 2023</p>{{marks: 36 | The Netherlands in early 2023, 36 cents}}<p class="cap" style="margin:1.4rem 0 .5rem">Early 2026</p>{{marks: 24 | The Netherlands in early 2026, 24 cents}}</div></div></section>
+
+<section id="parts" style="padding-top:0"><figure class="bleed"><img src="pictures/lamp-wide.jpg" alt="A light bulb taken apart into its glass, the wire supports with the filament, and the screw cap"><figcaption>Illustration made with Codex</figcaption></figure>
+<h2>A price in three parts</h2>
+<div class="two"><div class="text"><p>A household pays for the energy itself, for the network that carries it, and in taxes. In Denmark taxes made up nearly half of the price in 2025. In most of the other countries shown they took between a quarter and a third.{{cite: parts-dk, parts-de, parts-es, parts-fr, parts-it, parts-pl}}</p>
+<p>That matters for a budget, because a change in tax can move the price while the market stands still.</p></div>{{figure: parts}}</div></section>
+
+<section id="missing"><p class="big">Left out</p><div class="two"><p class="lead">Your own contract. These are averages for whole countries, and a single tariff can sit well above or below them.</p>
+<p>Income is left out as well, so the figures say what electricity costs and leave open who can afford it. Ireland and the Netherlands are missing from the chart of parts, because their allowances were larger than their taxes in 2025.{{cite: parts-negative}}</p></div></section>
+
+<section class="pale record" id="record"><h2>The full record</h2><p class="lead">Every figure behind this page, with the table it was read from.</p><div>{{record}}</div></section>
+<section class="end" id="sources"><h2>Sources</h2>{{sources}}</section>

@@ -22,4 +22,10 @@ scripts/ar report examples/electricity-prices-europe/findings.json ../preview/el
 scripts/ar picture examples/electricity-prices-europe/pictures/meter.svg examples/electricity-prices-europe/pictures/meter --engrave daylight --no-paper
 ```
 
+`staged.html` tells the same findings as a staged report, where one lit pane is one cent:
+
+```sh
+scripts/ar stage examples/electricity-prices-europe/staged.html examples/electricity-prices-europe/findings.json ../preview/electricity-prices-staged.html
+```
+
 Prices are in current euro, without an adjustment for inflation. Ireland and the Netherlands are missing from the shares figure because their allowances exceeded their taxes in 2025. An agent read the tables; no person has confirmed the deciding claims yet.

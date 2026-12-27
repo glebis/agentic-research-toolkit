@@ -13,6 +13,14 @@ Look at the pictures, not the source. If you can't see the rendered page, say so
 7. **Phone.** The answer is on the first screen. Tables still show what a row is about. Margin notes follow the text they explain.
 8. **Print.** Headings stay with their text, captions with their charts, no row is split across pages, and nothing is left alone on a last page.
 
+## On a staged page, look also at
+
+- **Weight.** The chart or picture that carries the main finding is the largest thing after the cover. The loudest picture doesn't illustrate the smallest example.
+- **Order.** Each scene opens with its heading, before any quotation or picture that needs it. Two large quotations never follow each other.
+- **The best line.** Read the captions. If the sharpest sentence on the page is in one, make it the quotation.
+- **Pictures.** No words lie over a face, a hand or an artwork, on any width. Nothing stands in for the real subject without saying so. No two pictures look alike.
+- **Colour.** The mark colour means the same thing everywhere, and a coloured ground has a reason.
+
 ## Remove before adding
 
 Take away one thing that does no work: a repeated label, a box around a single paragraph, section numbers where order means nothing, a statistic that only restates the sentence above it. Keep it out if the page is as clear without it.

@@ -127,12 +127,26 @@ def _jpeg_size(raw, name):
     raise PictureError(f"{name}: not a readable JPEG")
 
 
+def _webp_size(raw, name):
+    form = raw[12:16]
+    if form == b"VP8X" and len(raw) >= 30:
+        return tuple(1 + int.from_bytes(raw[at:at + 3], "little") for at in (24, 27))
+    if form == b"VP8 " and len(raw) >= 30:
+        return tuple(v & 0x3FFF for v in struct.unpack("<HH", raw[26:30]))
+    if form == b"VP8L" and len(raw) >= 25:
+        bits = int.from_bytes(raw[21:25], "little")
+        return 1 + (bits & 0x3FFF), 1 + (bits >> 14 & 0x3FFF)
+    raise PictureError(f"{name}: not a readable WebP")
+
+
 def kind(raw):
     """The picture's real type, whatever its name says."""
     if raw.startswith(b"\x89PNG\r\n\x1a\n") and len(raw) > 24:
         return "png"
     if raw.startswith(b"\xff\xd8\xff"):
         return "jpg"
+    if raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
+        return "webp"
     if b"<svg" in raw[:2000]:
         return "svg"
     return None
@@ -141,11 +155,13 @@ def kind(raw):
 def measure(raw, name):
     """(mime type, width, height)"""
     found = kind(raw)
-    require(found, f"{name}: use an SVG, PNG or JPEG file")
+    require(found, f"{name}: use an SVG, PNG, JPEG or WebP file")
     if found == "png":
         mime, (width, height) = "image/png", struct.unpack(">II", raw[16:24])
     elif found == "jpg":
         mime, (width, height) = "image/jpeg", _jpeg_size(raw, name)
+    elif found == "webp":
+        mime, (width, height) = "image/webp", _webp_size(raw, name)
     else:
         mime, (width, height) = "image/svg+xml", _svg_size(raw, name)
     require(width > 0 and height > 0, f"{name}: the picture has no size")

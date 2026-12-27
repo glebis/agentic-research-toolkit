@@ -86,13 +86,23 @@ def with_base(page, folder):
     return page[:at] + tag + page[at:]
 
 
+TALL = re.compile(r"url\([^)]*\)|(?<![\w.#-])(\d*\.?\d+)[sld]?vh\b")
+
+
+def with_height(page, height):
+    """Fix the screen's height in the styles. The page is measured in a frame as tall as itself, where
+    a picture set to fill the screen would grow without end."""
+    def fixed(style):
+        return TALL.sub(lambda m: f"{float(m.group(1)) * height / 100:g}px" if m.group(1) else m.group(0), style.group(0))
+    return re.sub(r"<style\b[^>]*>.*?</style>|\sstyle=\"[^\"]*\"", fixed, page, flags=re.S | re.I)
+
+
 def inspect(path, shots=None):
     """Return {view: [finding]}. With `shots`, also save what a reader would see: screen-sized
     pictures from top to bottom for desktop and phone, and the printed pages as a PDF."""
     path = Path(path)
     page = with_base(path.read_text(encoding="utf-8"), path.parent)
     binary, probe = chrome(), PROBE.read_text(encoding="utf-8")
-    encoded = base64.b64encode(page.encode("utf-8")).decode("ascii")
     result, wait = {}, "--virtual-time-budget=8000"
     if shots:
         shots = Path(shots).resolve()
@@ -105,6 +115,7 @@ def inspect(path, shots=None):
     def wrapper(name, start=0):
         width, height = VIEWS[name]
         out = work / "view.html"
+        encoded = base64.b64encode(with_height(page, height).encode("utf-8")).decode("ascii")
         out.write_text(WRAPPER % {"probe": probe, "page": encoded, "view": json.dumps(
             {"name": name, "width": width, "height": height, "from": start})}, encoding="utf-8")
         return out.as_uri()

@@ -74,69 +74,7 @@ li+li{margin-top:.32rem}
 .source-url{display:block;color:var(--muted);font:0.75em/1.5 var(--mono)}
 .part .result{padding-block:0}
 .plate{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;margin-block:var(--gap) var(--far)}
-figure{margin:0;min-width:0}
-figcaption{margin-bottom:.7rem}
-figcaption b{display:block;font-weight:400;font-size:1.26rem;line-height:1.22;text-wrap:balance}
-.unit{display:block;font-size:.84rem;font-style:italic;color:var(--muted)}
-.reading-note{font-size:.84rem;line-height:1.42;color:var(--muted);margin-top:.6rem}
-.chart{--accent:#932c24;display:block;width:100%;height:auto;overflow:visible}
-.narrow{display:none}
-.chart text{font:15px var(--serif);font-variant-numeric:lining-nums tabular-nums;fill:var(--muted)}
-.chart text.ink{fill:var(--ink)}
-.chart text.hi{fill:var(--accent)}
-.chart .halo{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
-.chart .axis,.chart .leader{stroke:#77736a;stroke-width:1}
-.chart .guide{stroke:#dedacd;stroke-width:1}
-.chart .limit{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
-.chart .line{fill:none;stroke:#77736a;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.chart .span{stroke:#77736a;stroke-width:1.5}
-.chart .strong{stroke:var(--ink)}
-.chart .line.hi,.chart .span.hi{stroke:var(--accent);stroke-width:2.25}
-.chart .line.ghost{stroke:#dedacd;stroke-width:1}
-.chart .dot{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}
-.chart .dot.hi{fill:var(--accent)}
-.chart .dot.ghost{fill:#dedacd;stroke:none}
-.chart .dot.open{fill:var(--paper);stroke:var(--ink)}
-.chart .dot.open.hi{stroke:var(--accent)}
-.chart line.strong{stroke-width:1.5}
-.chart .bar{fill:#77736a}
-.chart .bar.hi{fill:var(--accent)}
-.chart .bar.open{fill:var(--paper);stroke:#77736a}
-.chart .part-hi{fill:var(--accent)}
-.chart .part-s1{fill:#4a463e}
-.chart .part-s2{fill:#77736a}
-.chart .part-s3{fill:#aca798}
-.chart .part-s4{fill:#cdc8b9}
-.chart .part-s5{fill:#e4e0d3}
-.chart .tile{stroke:#cdc8b9;stroke-width:1}
-.chart .tile.picked{stroke:var(--ink);stroke-width:2}
-.chart text.on-dark{fill:#fff}
-.chart text.small{font-size:12.5px}
-.chart .wash{fill:var(--wash);opacity:.55}
-.chart text.hi{font-weight:600}
-.focus .line:not(.hi):not(.ghost):not(.strong),.focus .span:not(.hi){stroke:#a19c8e}
-.focus .dot:not(.hi):not(.ghost):not(.open){fill:#6d685d}
-.focus .dot.open:not(.hi){stroke:#6d685d}
-.focus text.ink:not(.small){fill:#5a564c}
-.focus .line.hi{stroke-width:2.75}
-.focus .tile~text.ink{fill:var(--ink)}
-.focus .tile~text.on-dark{fill:#fff}
-.chart text.on-mid,.focus .tile~text.on-mid{fill:#000}
-.chart .apart{stroke:var(--accent);stroke-width:1}
-.hit{fill:transparent}
-.tip{display:none;pointer-events:none}
-.tip text{fill:var(--ink)}
-.data{font-size:.81rem;color:var(--muted);margin-top:.45rem}
-.data summary{cursor:pointer;width:max-content;padding-block:.25rem;text-decoration:underline;text-underline-offset:.16em}
-.data summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* A table wider than the text column runs into the margin below the source note, then scrolls. */
-.plate{container-type:inline-size}
-.scroll{overflow-x:auto;width:max-content;max-width:100%;max-width:100cqw}
-.data table{border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
-.data th,.data td{font-weight:400;text-align:right;padding:.24rem .7rem;white-space:nowrap}
-.data tbody tr:nth-child(odd){background:var(--stripe)}
-.data tbody th{text-align:left;color:var(--ink)}
-.data thead>tr>*{border-bottom:1px solid var(--rule)}
+${charts}
 @media(hover:hover){.hot:hover .tip{display:block} .data tbody tr:hover{background:var(--wash)}}
 @media(max-width:720px){
   :root{--far:2.4rem}

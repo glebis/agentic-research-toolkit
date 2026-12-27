@@ -59,6 +59,7 @@ SETTINGS = {
         choices={"auto": "Claude picks what fits the research and the reader",
                  "swiss": "large type with the answer first",
                  "tufte": "text with charts, and sources in the margin",
+                 "staged": "a page laid out for its subject, with full-screen pictures, large quotations and things to count",
                  "summary": "one page for the person who has to approve it, then the evidence",
                  "catalogue": "cards and a table to browse and filter"}, ask=True),
     "report.pictures": Setting(

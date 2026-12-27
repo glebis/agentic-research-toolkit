@@ -30,7 +30,18 @@ section{margin-top:clamp(3.9rem,8vw,6.3rem);padding-top:0.55rem}
 .metric{font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration-thickness:0.08em;text-underline-offset:0.16em}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.refs{font-size:.85em;color:var(--muted)}
+/* Citations: a raised number. On hover or focus it fills, and the source's title appears above it. */
+.refs{white-space:nowrap;margin-inline-start:.08em;color:var(--muted);font-size:.68em;font-weight:700;letter-spacing:0;line-height:0;vertical-align:baseline;position:relative;inset-block-start:-.5em}
+.cite{color:var(--accent);text-decoration:none;padding:.12em .22em;margin-inline:-.1em;transition:background-color .15s,color .15s}
+.cite:focus-visible{outline-offset:1px}
+@media screen{
+  .cite:hover,.cite:focus-visible{background:var(--accent);color:var(--paper)}
+  @supports (position-area:block-start){
+    .cite:hover,.cite:focus-visible{anchor-name:--cite}
+    .cite:hover::after,.cite:focus-visible::after{content:attr(data-source);position:fixed;position-anchor:--cite;position-area:block-start span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline;z-index:9;width:max-content;max-width:min(19rem,80vw);margin-block:.45rem;padding:.5rem .7rem;font:400 .8rem/1.35 var(--sans);white-space:normal;text-align:start;text-indent:0;color:var(--ink);background:var(--paper);border:1px solid var(--line);box-shadow:0 .3rem 1rem rgb(0 0 0/.1);pointer-events:none}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){.cite::after{animation:cite .16s ease-out}@keyframes cite{from{opacity:0;translate:0 .25rem}}}
 ol{margin:0;padding-left:1.4em}
 li+li{margin-top:0.6em}
 .source-url{display:block;color:var(--muted);font-size:0.84em}

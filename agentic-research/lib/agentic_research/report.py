@@ -155,7 +155,7 @@ def render(sl, style=None, review_url=None, pics=None):
             if heading not in headings:
                 raise ValueError(f"pictures: no section is called {heading!r}" if is_findings else "pictures: a shortlist takes a cover only")
     cited = source_ids(sl, sl.claim_ids if is_findings else [cid for s in sl.standings for cid in s.claim_ids])
-    numbered = {sid: n for n, sid in enumerate(cited, start=1)}
+    numbered = Citations(cited, sl.sources)
     if is_findings:
         body = "\n".join(section(sl, part, n, numbered, pics) for n, part in enumerate(sl.sections, start=1))
     else:
@@ -192,9 +192,26 @@ def render(sl, style=None, review_url=None, pics=None):
     )
 
 
+class Citations(dict):
+    """The number of each cited source, in order of first use."""
+
+    def __init__(self, cited, sources):
+        super().__init__((sid, n) for n, sid in enumerate(cited, start=1))
+        self.titles = {sid: sources[sid].get("title", sid) for sid in cited}
+
+    def mark(self, sid):
+        return cite(f"src-{self[sid]}", self[sid], "Source", self.titles[sid])
+
+
+def cite(target, n, kind, title):
+    """A raised number that links to its evidence and shows what it is on hover and focus."""
+    title = escape(title, quote=True)
+    return f'<a class="cite" href="#{target}" aria-label="{kind} {n}: {title}" data-source="{title}">{n}</a>'
+
+
 def refs(ids, numbered):
-    links = " ".join(f'<a href="#src-{numbered[r]}" aria-label="Source {numbered[r]}">[{numbered[r]}]</a>' for r in ids)
-    return f'\u00a0<span class="refs">{links}</span>' if links else ""
+    links = ", ".join(map(numbered.mark, ids))
+    return f'<span class="refs">{links}</span>' if links else ""
 
 
 def short_quote(quote):
@@ -219,15 +236,15 @@ def margin(doc, claim_ids, numbered, *, quotes=True):
     for cid in claim_ids:
         claim = doc.claims[cid]
         for row in claim["evidence"]:
-            n = numbered[row["source_id"]]
+            sid = row["source_id"]
             if not quotes:
-                places.setdefault(n, []).append(row["locator"])
+                places.setdefault(sid, []).append(row["locator"])
                 continue
             quote = escape(short_quote(row.get("excerpt") or row.get("value")))
-            notes.append(f'<p><b><a href="#src-{n}">[{n}]</a> {escape(row["locator"])}</b> {quote}</p>')
+            notes.append(f'<p>{numbered.mark(sid)} <b>{escape(row["locator"])}</b> {quote}</p>')
         if claim["status"] != "supported":
             notes.append(f'<p><i>{claim["status"].capitalize()}.</i> {escape(claim["note"])}</p>')
-    where = [f'<p><b><a href="#src-{n}">[{n}]</a></b> {escape(locations(found))}</p>' for n, found in places.items()]
+    where = [f'<p>{numbered.mark(sid)} {escape(locations(found))}</p>' for sid, found in places.items()]
     notes = "".join(dict.fromkeys(where + notes))
     return f'<aside class="sidenote" aria-label="Evidence notes">{notes}</aside>' if notes else ""
 

@@ -256,6 +256,19 @@ class FindingsReport(unittest.TestCase):
             with self.assertRaises(ValueError):
                 findings.build(doc(spec(key=bad)))
 
+    def test_citations_are_plain_numbers_that_name_their_source(self):
+        mark = report.cite("src-2", 2, "Source", 'A "quoted" <title>')
+        self.assertIn(">2</a>", mark)
+        self.assertEqual(mark.count("A &quot;quoted&quot; &lt;title&gt;"), 2)
+        for example, style in (("ai-adoption-europe/findings.json", "tufte"), ("search-api-shortlist/shortlist.json", "tufte"),
+                               ("search-api-shortlist/shortlist.json", "swiss"), ("search-api-shortlist/shortlist.json", "summary")):
+            page = report.render(report.load(ROOT / "examples" / example), style=style)
+            self.assertNotRegex(page, r"\[\d+\]</a>")
+            targets = re.findall(r'class="cite" href="#([^"]+)"', page)
+            self.assertTrue(targets)
+            for target in targets:
+                self.assertIn(f'id="{target}"', page)
+
     def test_a_lead_figure_stands_beside_the_answer_and_leaves_its_section(self):
         path = ROOT / "examples" / "ai-adoption-europe" / "findings.json"
         doc = report.load(path)

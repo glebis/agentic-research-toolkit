@@ -23,7 +23,7 @@ p{margin:0;overflow-wrap:anywhere}
 p+p{margin-top:.55em}
 .intro{max-width:37rem;font-size:.92rem;line-height:1.45;color:var(--muted)}
 .lede{font-size:1.42rem;line-height:1.38;text-wrap:pretty}
-.lede .refs{font-size:.5em}
+.lede .refs{font-size:.58em}
 .answer{margin-top:0}
 .answer .result{padding-block:0}
 .answer .result+.intro{margin-top:var(--gap)}
@@ -50,12 +50,22 @@ section{margin-top:calc(1.5*var(--far))}
 .result{display:grid;grid-template-columns:minmax(0,37rem) minmax(0,16rem);gap:clamp(1rem,4vw,3rem);align-items:start;padding-block:.72rem}
 .result+.result{border-top:1px solid var(--rule)}
 .metric{font-variant-numeric:tabular-nums}
-.refs{white-space:nowrap;font:.70em var(--mono);vertical-align:super}
+/* Citations: a raised number. On hover or focus it fills, and the source's title appears above it. */
+.refs{white-space:nowrap;margin-inline-start:.08em;color:var(--muted);font-size:.7em;font-variant-numeric:lining-nums;line-height:0;vertical-align:baseline;position:relative;inset-block-start:-.5em}
+.cite{color:var(--accent);text-decoration:none;border-radius:.2em;padding:.12em .22em;margin-inline:-.1em;transition:background-color .15s,color .15s}
+.cite:focus-visible{outline-offset:1px}
+@media screen{
+  .cite:hover,.cite:focus-visible{background:var(--accent);color:var(--paper)}
+  @supports (position-area:block-start){
+    .cite:hover,.cite:focus-visible{anchor-name:--cite}
+    .cite:hover::after,.cite:focus-visible::after{content:attr(data-source);position:fixed;position-anchor:--cite;position-area:block-start span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline;z-index:9;width:max-content;max-width:min(19rem,80vw);margin-block:.45rem;padding:.5rem .7rem;font:.84rem/1.35 var(--serif);white-space:normal;text-align:start;text-indent:0;color:var(--ink);background:var(--paper);border:1px solid var(--rule);box-shadow:0 .3rem 1rem rgb(0 0 0/.1);pointer-events:none}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){.cite::after{animation:cite .16s ease-out}@keyframes cite{from{opacity:0;translate:0 .25rem}}}
 .sidenote{border-inline-start:1px solid var(--rule);padding-inline-start:1rem;margin-top:.36rem;font:.81rem/1.45 var(--serif);color:var(--muted)}
 .sidenote b{font:inherit;font-weight:bold;color:var(--ink)}
-.sidenote a{display:inline}
+.sidenote .cite{font-variant-numeric:lining-nums;font-weight:600;margin-inline-start:-.22em}
 a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
-.refs a{color:var(--accent);text-decoration:none}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 ol{font-size:.84rem;margin:0;padding-left:1.5rem}
 li{overflow-wrap:anywhere}

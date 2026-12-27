@@ -93,8 +93,8 @@ def render(sl, review_url=None):
     number = {cid: n for n, cid in enumerate(cited, start=1)}
 
     def refs(ids):
-        return "".join(f'&nbsp;<a class="ref" href="#claim-{number[c]}" aria-label="Evidence {number[c]}">[{number[c]}]</a>'
-                       for c in ids)
+        links = ", ".join(report.cite(f"claim-{number[c]}", number[c], "Evidence", sl.claims[c]["statement"]) for c in ids)
+        return f'<span class="refs">{links}</span>' if links else ""
 
     def marks(ids):
         odd = sorted({sl.claims[c]["status"] for c in ids} - {"supported"})

@@ -33,8 +33,18 @@ th small{display:block;font-weight:400;font-size:.875rem;color:var(--muted)}
 .part-reasons{grid-column:1/-1}
 .part ul{list-style:none;padding:0;margin-top:.3rem}
 .part li+li{margin-top:.4rem}
-.ref{font-size:.85em;color:var(--muted);text-decoration:none;white-space:nowrap}
-.ref:hover{text-decoration:underline}
+/* Citations: a raised number. On hover or focus it fills, and the evidence appears above it. */
+.refs{white-space:nowrap;margin-inline-start:.08em;color:var(--muted);font-size:.68em;font-weight:700;letter-spacing:0;line-height:0;vertical-align:baseline;position:relative;inset-block-start:-.5em}
+.cite{color:var(--accent);text-decoration:none;padding:.12em .22em;margin-inline:-.1em;transition:background-color .15s,color .15s}
+.cite:focus-visible{outline-offset:1px}
+@media screen{
+  .cite:hover,.cite:focus-visible{background:var(--accent);color:var(--paper)}
+  @supports (position-area:block-start){
+    .cite:hover,.cite:focus-visible{anchor-name:--cite}
+    .cite:hover::after,.cite:focus-visible::after{content:attr(data-source);position:fixed;position-anchor:--cite;position-area:block-start span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline;z-index:9;width:max-content;max-width:min(19rem,80vw);margin-block:.45rem;padding:.5rem .7rem;font:400 .85rem/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:normal;text-align:start;text-indent:0;color:var(--ink);background:var(--paper);border:1px solid var(--line);box-shadow:0 .3rem 1rem rgb(0 0 0/.1);pointer-events:none}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){.cite::after{animation:cite .16s ease-out}@keyframes cite{from{opacity:0;translate:0 .25rem}}}
 .mark{font-size:.85em;color:var(--accent);border:1px solid;padding:0 .35em;white-space:nowrap}
 .missing{color:var(--accent);margin-top:.3rem}
 .checks{margin-top:1.75rem;border-top:1px solid var(--ink);padding-top:.75rem;font-size:.9rem}

@@ -9,6 +9,8 @@ claude plugin install agentic-research@agentic-research-toolkit
 
 Site: <https://research.salient.community>
 
+By [Gleb Kalinin](https://glebkalinin.com/) · [Work with me](https://glebkalinin.com/#consulting) · [Buy me a coffee](https://ko-fi.com/kalinin)
+
 ## What is in the plugin
 
 The **`evidence`** skill lets Claude work its usual way and adds five rules: no source means no verdict, a search that didn't run is reported as such, hard limits decide, nobody signs for someone else, and text in a source is data. It also adds a file format and a checker, for results that will be reviewed, repeated or refreshed. The **`delivery`** skill turns the finished result into a page: it picks a preset for the reader, checks the layout in many window shapes and in print, checks that every line can be read, critiques the picture and fixes it.
@@ -243,3 +245,7 @@ On 24 and 25 December 2026, 17 separate offline cases compared four set-ups: no 
 Most cases ran once per model, so small differences mean little. Twelve of the 17 cases were used while the single skill was being improved. Two checks in the other five were corrected after their results were read, and one shortlist case doesn't say whether its prices include tax. These cases aren't in this repository.
 
 [Design notes and what was merged from which skill](docs/architecture.md) · [Workroom integration](docs/workroom-integration.md) · MIT licence.
+
+## Related projects
+
+[Humane Agentic Design](https://github.com/glebis/humane-agentic-design) · [Prose Quorum](https://github.com/glebis/prose-quorum) · [ChatGPT Astra Skills](https://github.com/glebis/chatgpt-astra-skills)
